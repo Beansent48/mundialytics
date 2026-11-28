@@ -64,6 +64,8 @@ class EuroEventContext:
     comp_means: {market: {"home": float, "away": float}} per competition
     fouls_slope: OLS slope of total_fouls -> total_yellows in prior UEFA data
     fouls_mean: mean total fouls in prior UEFA data (the intercept reference)
+    ref_devs: {referee_key: shrunk_total_yellows_deviation} from prior UEFA data
+    ref_alpha: weight for the post-model referee adjustment (0.8 validated 2/2)
     """
     tp: object                              # fitted TeamPropsModel (or None)
     comp_means: dict[str, dict]             # {market: {"home": h, "away": a}}
@@ -71,6 +73,8 @@ class EuroEventContext:
     fouls_mean: float = 23.0
     blend_w: float = 0.5
     fouls_alpha: float = 0.7
+    ref_devs: dict[str, float] = field(default_factory=dict)
+    ref_alpha: float = 0.8
 
     def _dom_rate(self, team: str, market: str = "yellows") -> float | None:
         if self.tp is None:
@@ -79,7 +83,13 @@ class EuroEventContext:
         st = mf.get(team) or mf.get(team.lower())
         return float(st["for_ewm"]) if st else None
 
-    def enrich_side(self, home: str, away: str, market: str) -> tuple[float, float] | None:
+    @staticmethod
+    def _ref_key(name: str) -> str:
+        s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
+        return " ".join(s.lower().replace(".", " ").split())
+
+    def enrich_side(self, home: str, away: str, market: str,
+                    referee: str | None = None) -> tuple[float, float] | None:
         """Return (lam_h, lam_a) for a market with b=0, or None to fall back."""
         cm = self.comp_means.get(market)
         if cm is None:
@@ -92,13 +102,17 @@ class EuroEventContext:
             if mk_res and mk_res.get("lambda_home") is not None:
                 lh = self.blend_w * mk_res["lambda_home"] + (1 - self.blend_w) * mean_h
                 la = self.blend_w * mk_res["lambda_away"] + (1 - self.blend_w) * mean_a
-                return self._fouls_adjust(home, away, lh, la, market)
+                return self._referee_adjust(
+                    *self._fouls_adjust(home, away, lh, la, market),
+                    market, referee)
 
         rh = self._dom_rate(home, market)
         ra = self._dom_rate(away, market)
         lh = self.blend_w * rh + (1 - self.blend_w) * mean_h if rh is not None else mean_h
         la = self.blend_w * ra + (1 - self.blend_w) * mean_a if ra is not None else mean_a
-        return self._fouls_adjust(home, away, lh, la, market)
+        return self._referee_adjust(
+            *self._fouls_adjust(home, away, lh, la, market),
+            market, referee)
 
     def _fouls_adjust(self, home: str, away: str,
                       lh: float, la: float, market: str) -> tuple[float, float]:
@@ -116,6 +130,16 @@ class EuroEventContext:
         adj = self.fouls_alpha * self.fouls_slope * fouls_dev / 2
         return (max(0.3, lh + adj), max(0.3, la + adj))
 
+    def _referee_adjust(self, lh: float, la: float,
+                        market: str, referee: str | None) -> tuple[float, float]:
+        if market != "yellows" or not referee or not self.ref_devs:
+            return (lh, la)
+        rd = self.ref_devs.get(self._ref_key(referee))
+        if rd is None:
+            return (lh, la)
+        adj = self.ref_alpha * rd / 2
+        return (max(0.3, lh + adj), max(0.3, la + adj))
+
 
 def build_euro_event_context(root: str | Path, tp=None,
                              competition: str | None = None) -> EuroEventContext | None:
@@ -124,7 +148,7 @@ def build_euro_event_context(root: str | Path, tp=None,
     if not hist_path.exists():
         return None
 
-    hist = pd.read_csv(hist_path)
+    hist = pd.read_csv(hist_path, dtype={"event_id": str})
     hist["date"] = pd.to_datetime(hist["date"], errors="coerce")
 
     comp_label = {"champions": "Champions League", "europa": "Europa League",
@@ -160,15 +184,45 @@ def build_euro_event_context(root: str | Path, tp=None,
             fouls_slope = float(coefs[1])
             fouls_mean = float(both.tf.mean())
 
+    # Referee expanding-mean deviation from competition mean (yellows)
+    ref_devs: dict[str, float] = {}
+    ref_path = Path(root) / "data/external/advanced/espn/espn_uefa_referees.csv"
+    if ref_path.exists() and "yellows" in hist.columns:
+        try:
+            ref_df = pd.read_csv(ref_path, dtype={"event_id": str})
+            home_y = hist[hist.team.str.lower() == hist.home_team.str.lower()][["event_id", "yellows"]]
+            away_y = hist[hist.team.str.lower() == hist.away_team.str.lower()][["event_id", "yellows"]]
+            hy = home_y.rename(columns={"yellows": "hy"})
+            ay = away_y.rename(columns={"yellows": "ay"})
+            match_y = hy.merge(ay, on="event_id")
+            match_y["total_yellows"] = match_y.hy + match_y.ay
+            meta = hist.drop_duplicates("event_id")[["event_id", "competition"]]
+            match_y = match_y.merge(meta, on="event_id")
+            match_y = match_y.merge(ref_df[["event_id", "referee"]], on="event_id", how="left")
+            match_y = match_y[match_y.referee.notna()]
+            if len(match_y) > 50:
+                comp_mean_y = match_y.groupby("competition")["total_yellows"].mean()
+                match_y["cm"] = match_y["competition"].map(comp_mean_y)
+                match_y["dev"] = match_y["total_yellows"] - match_y["cm"]
+                shrink_k = 20.0
+                for ref, g in match_y.groupby("referee"):
+                    n = len(g)
+                    ref_devs[EuroEventContext._ref_key(ref)] = float(
+                        g["dev"].mean() * n / (n + shrink_k))
+        except Exception:
+            pass
+
     return EuroEventContext(
         tp=tp, comp_means=comp_means,
-        fouls_slope=fouls_slope, fouls_mean=fouls_mean)
+        fouls_slope=fouls_slope, fouls_mean=fouls_mean,
+        ref_devs=ref_devs)
 
 
 def predict_euro_events(elo_h: float, elo_a: float, events_calib: dict,
                         side_lines: dict[str, list[float]] | None = None,
                         home: str = "", away: str = "",
-                        euro_ctx: EuroEventContext | None = None) -> dict:
+                        euro_ctx: EuroEventContext | None = None,
+                        referee: str | None = None) -> dict:
     """Team-event markets for ANY European pair from the Elo->events mapping
     (calibrated walk-forward on the big-5 foundation). Same output shape as
     TeamPropsModel.predict_fixture (lambda_home/away/total + over ladders).
@@ -194,7 +248,7 @@ def predict_euro_events(elo_h: float, elo_a: float, events_calib: dict,
     for mk, v in events_calib["markets"].items():
         enriched = None
         if euro_ctx is not None and home and away and abs(v["b"]) < 1e-6:
-            enriched = euro_ctx.enrich_side(home, away, mk)
+            enriched = euro_ctx.enrich_side(home, away, mk, referee=referee)
 
         if enriched is not None:
             lh, la = enriched

@@ -86,6 +86,11 @@ RES_K = {"yellows": 120}
 REF_DEV_MARKETS = {"yellows", "fouls"}
 REF_DEV_SHRINK = 20.0
 REF_DEV_SKIP = {"Premier League"}
+# Post-model referee adjustment: additive on top of the linear ref_dev feature.
+# The linear model captures ~60% of the referee signal; the remaining ~40% is
+# non-linear (high-card refs have a multiplicative, not additive, effect).
+# Walk-forward 4/4 folds, −0.0020 pooled at alpha=0.5 on domestic yellows.
+REF_POST_ADJUST = {"yellows": 0.5}
 # cross-event: use predicted source-market lambda as extra feature for target
 # (fouls↔yellows r=0.40, 5/5 all lines, −0.00015..−0.00022)
 CROSS_FEAT: dict[str, str] = {"yellows": "fouls"}
@@ -843,6 +848,11 @@ class TeamPropsModel:
             if market in getattr(self, "_res_ratio", {}):
                 r = self._res_ratio[market].get(self._team_comp.get(home_team.lower()), 1.0)
                 lh, la = lh * r, la * r
+            # post-model referee adjustment (non-linear residual the linear
+            # ref_dev feature does not fully capture; yellows only, 4/4 folds)
+            if market in REF_POST_ADJUST and rd is not None:
+                adj = REF_POST_ADJUST[market] * rd / 2
+                lh, la = max(0.3, lh + adj), max(0.3, la + adj)
             disp = self._disp[market]
             if market in self._disp_lg:   # per-league dispersion (fouls, validated 5/5)
                 comp = self._team_comp.get(home_team.lower())

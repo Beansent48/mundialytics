@@ -132,6 +132,85 @@ def espn_referee(r) -> str | None:
     return None
 
 
+ESPN_UEFA_CODES = {"champions": "uefa.champions", "europa": "uefa.europa",
+                   "conference": "uefa.europa.conf"}
+
+
+def _build_uefa_event_lookup(
+    horizon: pd.Timestamp,
+    resolver=None,
+) -> dict[tuple[str, str, str], tuple[str, str]]:
+    """ESPN scoreboard → {(date_str, home_lower, away_lower): (event_id, kickoff_utc)}.
+
+    One scoreboard request per UEFA competition (cached for the year), filtered
+    to matches up to *horizon*.  Keys use the same resolver as the European loop
+    so the names match.  Returns an empty dict on any failure — the prediction
+    still runs without a referee.
+    """
+    from mundialytics.providers.espn_fixtures import fetch_scoreboard_events
+    from datetime import date as dt_date
+
+    def canon(name: str) -> str:
+        if resolver is not None:
+            r = resolver(name)
+            if r:
+                return r.lower()
+        return name.strip().lower()
+
+    lookup: dict[tuple[str, str, str], tuple[str, str]] = {}
+    today = dt_date.today()
+    hi = horizon.date() if hasattr(horizon, "date") else today
+    for comp, code in ESPN_UEFA_CODES.items():
+        try:
+            events = fetch_scoreboard_events(code, today, hi, timeout=30, tries=2)
+        except Exception:
+            continue
+        for ev in events:
+            eid = str(ev.get("id", ""))
+            d = str(ev.get("date", ""))[:10]
+            kick = str(ev.get("date", ""))
+            comps = ev.get("competitions", [{}])
+            c = comps[0] if comps else {}
+            teams = c.get("competitors", [])
+            home = next((t for t in teams if t.get("homeAway") == "home"), {})
+            away = next((t for t in teams if t.get("homeAway") == "away"), {})
+            h_name = canon(str(home.get("team", {}).get("displayName", "")))
+            a_name = canon(str(away.get("team", {}).get("displayName", "")))
+            if eid and h_name and a_name:
+                lookup[(d, h_name, a_name)] = (eid, kick)
+    return lookup
+
+
+def _euro_referee(event_id: str, kickoff: str, comp: str) -> str | None:
+    """Referee for a UEFA match, from ESPN summary API.
+
+    Same logic as espn_referee() but takes an explicit event_id + ESPN code
+    instead of needing a row with those attributes.
+    """
+    if not event_id:
+        return None
+    try:
+        kick_ts = pd.Timestamp(kickoff)
+    except Exception:
+        return None
+    if kick_ts - pd.Timestamp.now(tz="UTC") > timedelta(days=REFEREE_HORIZON_DAYS):
+        return None
+    code = ESPN_UEFA_CODES.get(comp)
+    if not code:
+        return None
+    try:
+        from mundialytics.providers.espn_fixtures import espn_json
+        s = espn_json(
+            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/summary?event={event_id}",
+            timeout=20, tries=2)
+    except Exception:
+        return None
+    for o in (s.get("gameInfo", {}) or {}).get("officials", []) or []:
+        if str((o.get("position") or {}).get("name", "")).lower() == "referee" or o.get("order") == 1:
+            return str(o.get("fullName") or o.get("displayName") or "").strip() or None
+    return None
+
+
 def _iso(ts) -> str:
     """A kick-off as ISO-8601 UTC, or "" when the source gave none."""
     return "" if ts is None or pd.isna(ts) else pd.Timestamp(ts).strftime("%Y-%m-%dT%H:%MZ")
@@ -342,7 +421,12 @@ def european_rows(year: int, horizon: pd.Timestamp, now: pd.Timestamp,
         if euro_ctxs:
             print(f"  contexto europeo enriquecido para {list(euro_ctxs)}")
 
+    uefa_eid_lookup = _build_uefa_event_lookup(horizon, resolver=resolver)
+    if uefa_eid_lookup:
+        print(f"  ESPN UEFA lookup: {len(uefa_eid_lookup)} partidos mapeados")
+
     rows: list[dict] = []
+    n_euro_refs = 0
     for comp, slug in FD_SLUG.items():
         fx = fetch_season_fixtures(ROOT, comp, year)
         if fx is None or fx.empty:
@@ -413,15 +497,25 @@ def european_rows(year: int, horizon: pd.Timestamp, now: pd.Timestamp,
                              "seleccion": "OVER" if pr >= 0.5 else "UNDER"})
             if ev_calib:
                 e_ctx = euro_ctxs.get(comp)
+                euro_ref = None
+                eid_key = (f"{r_date:%Y-%m-%d}", h.lower(), a.lower())
+                eid_hit = uefa_eid_lookup.get(eid_key)
+                if eid_hit:
+                    euro_ref = _euro_referee(eid_hit[0], eid_hit[1], comp)
+                    if euro_ref:
+                        n_euro_refs += 1
                 for mk, dd in predict_euro_events(
                         elo[h], elo[a], ev_calib,
-                        home=h, away=a, euro_ctx=e_ctx).items():
+                        home=h, away=a, euro_ctx=e_ctx,
+                        referee=euro_ref).items():
                     for ln, pr in dd.get("over", {}).items():
                         rows.append({**base, "mercado": mk, "ambito": "Total", "linea": ln,
                                      "prob": round(float(pr), 4),
                                      "seleccion": "OVER" if pr >= 0.5 else "UNDER"})
         print(f"  {comp:12s} {len(up):3d} partidos -> {len(rows)-n_before} predicciones"
               + (f"  (omitidos {len(skipped)}: {skipped[:3]})" if skipped else ""))
+    if n_euro_refs:
+        print(f"  arbitros UEFA identificados: {n_euro_refs}")
     return rows
 
 
