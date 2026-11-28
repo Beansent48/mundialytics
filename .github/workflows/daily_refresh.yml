@@ -125,12 +125,45 @@ jobs:
             fi
           }
 
+      # ── Real odds from The Odds API (free tier, best-effort) ─────────
+      - name: Fetch real betting odds
+        if: env.THE_ODDS_API_KEY != ''
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+        run: python scripts/fetch_theoddsapi_odds.py --corners-cards --days 2 || true
+
       # ── Extract a small window for the Telegram bot ──────────────────
       # The full prediction log is 24 MB+; the Cloudflare Worker can't
       # download it on the free plan. This extracts ±3 days into a tiny
       # JSON file the bot reads instead.
       - name: Generar predictions_latest.json
         run: python -I scripts/generate_bot_json.py
+
+      # ── Push to Cloudflare KV + trigger Telegram bot ─────────────────
+      - name: Upload bot JSON to Cloudflare KV
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm install -g wrangler@latest
+          BOT_JSON="data/processed/logs/predictions_latest.json"
+          if [ -f "$BOT_JSON" ]; then
+            wrangler kv key put \
+              --namespace-id "0d2f340d508e4a88a78bbf72231f8aba" \
+              "predictions_raw" --path "$BOT_JSON" --remote
+            echo "bot JSON uploaded to KV"
+          else
+            echo "::warning::predictions_latest.json not found"
+          fi
+
+      - name: Trigger Telegram bot
+        if: env.MUNDIALYTICS_CHAT_ID != ''
+        env:
+          MUNDIALYTICS_CHAT_ID: ${{ secrets.MUNDIALYTICS_CHAT_ID }}
+        run: |
+          curl -sf "https://mundialytics-bot.vvazquezg04.workers.dev/send?key=$MUNDIALYTICS_CHAT_ID" \
+            --max-time 30 || echo "::warning::Telegram trigger failed"
 
       # ── Commit the track record ───────────────────────────────────────
       # Only the prediction log and drift report — the same two files
