@@ -154,6 +154,12 @@ def fetch_bulk_odds(api_key: str, sport: str,
         "commenceTimeTo": to_dt,
     }
     data, _ = _get(url, params, f"bulk {sport}")
+    if data:
+        raw_dir = CACHE_DIR / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        (raw_dir / f"{sport}_{ts}.json").write_text(
+            json.dumps(data, indent=2), encoding="utf-8")
     return data or []
 
 
@@ -197,6 +203,11 @@ def parse_odds_rows(events: list[dict], market_filter: str | None = None,
                     home = next((o for o in outcomes if o.get("name") == ev.get("home_team")), None)
                     draw = next((o for o in outcomes if o.get("name") == "Draw"), None)
                     away = next((o for o in outcomes if o.get("name") == ev.get("away_team")), None)
+                    if not (home and draw and away) and len(outcomes) == 3:
+                        draw = next((o for o in outcomes if o.get("name", "").lower() in ("draw", "tie")), None)
+                        rest = [o for o in outcomes if o is not draw] if draw else []
+                        if draw and len(rest) == 2:
+                            home, away = rest[0], rest[1]
                     if home and draw and away:
                         rows.append({
                             **base,
