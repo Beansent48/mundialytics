@@ -331,7 +331,7 @@ class PredictionEngine:
         blend_weight_ad_xg: float = 0.0, # weight for the xG-target AttackDefense estimator
         learn_blend: bool = False,       # learn the GL/AD blend at fit time via internal temporal holdout
         use_xg_rate: bool = True,        # use the dedicated xG-rate predictor when xG is available
-        xg_rate_weight: float = 0.60,    # its blend weight vs goals-AD when active (backtest-optimal)
+        xg_rate_weight: float = 0.70,    # its blend weight vs goals-AD when active (backtest-optimal)
         sharpen_gamma_1x2: float = 1.0,  # 1X2 sharpening exponent (1.0 = off; 1.2 = LOFO-validated)
         sharpen_contrast_only: bool = False,  # apply it to the home-vs-away contrast only
         outcome_rho: float | None = None,  # DC rho for the OUTCOME matrix (None = ad_rho). LOFO-optimal -0.17 with gamma 1.3
@@ -354,8 +354,8 @@ class PredictionEngine:
         self.blend_learned_ = False  # set True once _learn_blend_weight overrides the blend
         # xG-rate predictor (first-class lambda source). When it fits (xG present),
         # the match lambda becomes xg_rate_weight*xG-rate + (1-xg_rate_weight)*goals-AD,
-        # and the GoalLambdaModel drops out — the RPS-optimal club config from the
-        # 5-fold backtest (0.60/0.40). Falls back to the GL/AD blend when xG is absent.
+        # and the GoalLambdaModel drops out. 0.70/0.30 is the full-chain optimum
+        # (6/6 folds, Nov 2026 re-scan). Falls back to the GL/AD blend when xG is absent.
         self.use_xg_rate = bool(use_xg_rate)
         self.xg_rate_weight = float(np.clip(xg_rate_weight, 0.0, 1.0))
         self.xg_rate_model_: XGRateModel | None = None
