@@ -78,6 +78,38 @@ def main():
                         "ay": r.get("away_yellow_cards", ""),
                     }
 
+    # ESPN current-season domestic results + team stats — the same source the
+    # web API prefers (api/main.py's _actual_from_espn): fresher than the
+    # football-data.co.uk foundation CSVs and, unlike them, covers the second
+    # divisions for the current season (football-data.co.uk's E1/SP2/I2/D2/F2
+    # files aren't refreshed daily, so e.g. Championship fixtures never get
+    # settled from the foundation alone). Overwrites foundation entries on
+    # purpose, matching the web's "ESPN preferred when available" priority.
+    espn_cur_match_f = ROOT / "data" / "external" / "advanced" / "espn" / "espn_matches_current.csv"
+    espn_cur_team_f = ROOT / "data" / "external" / "advanced" / "espn" / "espn_team_match_current.csv"
+    espn_cur_stats: dict[tuple, dict] = {}
+    if espn_cur_team_f.exists():
+        with open(espn_cur_team_f, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                espn_cur_stats[(r["date"], r["team"].lower())] = r
+    if espn_cur_match_f.exists():
+        with open(espn_cur_match_f, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                d = r.get("date", "")
+                if d not in window or not r.get("home_goals", ""):
+                    continue
+                h, a = r["home_team"].lower(), r["away_team"].lower()
+                sh = espn_cur_stats.get((d, h), {})
+                sa = espn_cur_stats.get((d, a), {})
+                results[h + "|" + a] = {
+                    "hg": int(float(r["home_goals"])),
+                    "ag": int(float(r["away_goals"])),
+                    "hc": sh.get("corners", ""),
+                    "ac": sa.get("corners", ""),
+                    "hy": sh.get("yellows", ""),
+                    "ay": sa.get("yellows", ""),
+                }
+
     # ESPN UEFA: match by (date, score) → event_id, then team stats by event_id
     espn_uefa_stats: dict[str, dict] = {}
     espn_by_score: dict[tuple, str] = {}  # (date, hg, ag) → event_id (+ teams)
