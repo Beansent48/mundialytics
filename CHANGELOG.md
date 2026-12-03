@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — `predictions_latest.json` reduced to predictions and results (2026-12-03)
+
+### Changed
+- **`scripts/export_latest_predictions.py` replaces `generate_bot_json.py`.**
+  `predictions_latest.json` now carries only the ±3-day window of the headline
+  markets, its results, and a new `results_season` section: every match played
+  since the log started, keyed `date|home|away`. The daily workflow and
+  `run_update.ps1` call the exporter and nothing else; the downstream steps
+  that lived next to it (and `fetch_theoddsapi_odds.py`) moved out of this
+  repository.
+
+### Fixed
+- **Settling by team names alone scored matches not yet played.** A season
+  result keyed `home|away` repeats across seasons and competitions, so a
+  consumer joining by name matched this week's fixtures to old results.
+  `results_season` puts the date in the key for that reason.
+
 ## v0.67.2 — Lineup watcher retries the ESPN schedule on network failure (2026-11-11)
 
 ### Fixed

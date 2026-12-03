@@ -155,49 +155,14 @@ try {
 # pushes to a remote unattended. Skipped after exit 1, which rolled the data
 # back and left nothing new to record.
 if ($code -eq 0 -or $code -eq 2) {
-    # Fetch real betting odds from The Odds API (free tier) before building the
-    # bot JSON.  Best-effort: if the key is not set or the API is down, the bot
-    # falls back to its approximate odds table.
-    if ($env:THE_ODDS_API_KEY) {
-        try {
-            & $python (Join-Path $root 'scripts\fetch_theoddsapi_odds.py') --corners-cards --days 2
-            if ($LASTEXITCODE -ne 0) { Write-Warning "odds fetch exited $LASTEXITCODE" }
-        } catch {
-            Write-Warning "odds fetch failed: $($_.Exception.Message)"
-        }
-    } else {
-        Write-Host "THE_ODDS_API_KEY not set - skipping real odds fetch"
-    }
-
-    # Generate the slim JSON the Telegram bot reads (same logic as the GH Actions
-    # workflow step "Generar predictions_latest.json"). Runs inline so a local
-    # update also refreshes the bot data when pushed.
+    # Export the recent slice of the track record (same step as the GH Actions
+    # workflow, "Exportar predictions_latest.json"): the +-3-day window with
+    # its results plus the season's results.
     try {
-        & $python -I (Join-Path $root 'scripts\generate_bot_json.py')
-        if ($LASTEXITCODE -ne 0) { Write-Warning "bot JSON generation exited $LASTEXITCODE" }
+        & $python -I (Join-Path $root 'scripts\export_latest_predictions.py')
+        if ($LASTEXITCODE -ne 0) { Write-Warning "predictions export exited $LASTEXITCODE" }
     } catch {
-        Write-Warning "bot JSON not generated: $($_.Exception.Message)"
-    }
-
-    $botJson = Join-Path $root 'data\processed\logs\predictions_latest.json'
-    if (Test-Path $botJson) {
-        try {
-            npx wrangler kv key put --namespace-id "0d2f340d508e4a88a78bbf72231f8aba" "predictions_raw" --path $botJson --remote 2>&1 | Out-Null
-            Write-Host "bot JSON uploaded to KV"
-        } catch {
-            Write-Warning "KV upload failed: $($_.Exception.Message)"
-        }
-
-        # Trigger the Telegram bot to send/refresh today's message.
-        # The worker reads the fresh KV, builds pages, and sends or edits
-        # the daily message. Best-effort: a missed trigger just means the
-        # 08:45 cron message stays until the user taps refresh.
-        try {
-            Invoke-RestMethod -Uri "https://mundialytics-bot.vvazquezg04.workers.dev/send?key=$($env:MUNDIALYTICS_CHAT_ID)" -Method Get -TimeoutSec 15 | Out-Null
-            Write-Host "Telegram bot triggered"
-        } catch {
-            Write-Warning "Telegram trigger failed: $($_.Exception.Message)"
-        }
+        Write-Warning "predictions export failed: $($_.Exception.Message)"
     }
 
     try {
