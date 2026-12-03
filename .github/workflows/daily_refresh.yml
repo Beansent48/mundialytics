@@ -125,41 +125,11 @@ jobs:
             fi
           }
 
-      # ── Real odds from The Odds API (free tier, best-effort) ─────────
-      - name: Fetch real betting odds
-        if: env.THE_ODDS_API_KEY != ''
-        env:
-          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
-        run: python scripts/fetch_theoddsapi_odds.py --corners-cards --days 2 || true
-
-      # ── Extract a small window for the Telegram bot ──────────────────
-      # The full prediction log is 24 MB+; the Cloudflare Worker can't
-      # download it on the free plan. This extracts ±3 days into a tiny
-      # JSON file the bot reads instead.
-      - name: Generar predictions_latest.json
-        run: python -I scripts/generate_bot_json.py
-
-      # ── Push to Cloudflare KV + trigger Telegram bot ─────────────────
-      - name: Upload bot JSON to Cloudflare KV
-        if: env.CLOUDFLARE_API_TOKEN != ''
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          npm install -g wrangler@latest
-          BOT_JSON="data/processed/logs/predictions_latest.json"
-          if [ -f "$BOT_JSON" ]; then
-            wrangler kv key put \
-              --namespace-id "0d2f340d508e4a88a78bbf72231f8aba" \
-              "predictions_raw" --path "$BOT_JSON" --remote
-            echo "bot JSON uploaded to KV"
-          else
-            echo "::warning::predictions_latest.json not found"
-          fi
-
-      # Telegram send is handled by the Worker's own cron at 09:30 UTC.
-      # Triggering /send here too caused duplicate messages (Telegram rejects
-      # editMessageText when content is identical → Worker sent a second one).
+      # ── Recent slice of the track record ─────────────────────────────
+      # The full prediction log is 25 MB+. This exports the +-3-day window
+      # with its results, plus the season's results, for light consumers.
+      - name: Exportar predictions_latest.json
+        run: python -I scripts/export_latest_predictions.py
 
       # ── Commit the track record ───────────────────────────────────────
       # Only the prediction log and drift report — the same two files
