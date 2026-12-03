@@ -13,7 +13,7 @@ de goles por partido: Over/Under 2.5 total, hardcodeada. Sin embargo, el módulo
 de líneas dinámicas (`dynamic_lines.py`) ya generaba múltiples líneas para
 córners, tarjetas y tiros, con distintos ámbitos (Total, Local, Visitante).
 Esta asimetría impedía evaluar el modelo de goles en el mismo nivel de detalle
-que los demás mercados de eventos.
+que los demás pronósticos de eventos.
 
 ## Objetivo
 
@@ -28,7 +28,7 @@ El prediction log debe contener, para cada partido:
 - 4 líneas por equipo local (0.5, 1.5, 2.5, 3.5)
 - 4 líneas por equipo visitante (0.5, 1.5, 2.5, 3.5)
 
-Total: 14 filas de mercado "Goles" por partido, frente a 1 anterior.
+Total: 14 filas de pronóstico "Goles" por partido, frente a 1 anterior.
 
 ## Datos y diseño
 
@@ -69,7 +69,7 @@ Las probabilidades son coherentes con las lambdas y monótonamente decrecientes.
 Desplegado. No cambia la calidad del modelo (mismas lambdas y distribución de
 marcadores), pero amplía la capacidad de evaluación: ahora se puede medir la
 calibración por línea, por ámbito y en conjunto, con el mismo rigor que los
-mercados de córners y tarjetas.
+pronósticos de córners y tarjetas.
 
 ## Qué quedó fuera
 

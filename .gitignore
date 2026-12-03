@@ -60,9 +60,6 @@ data/processed/logs/lineup_watch.lock
 data/processed/logs/uvicorn.log.err
 .wrangler/
 
-# Private TFG deliverables (not for the public repo)
-docs/tfg/
-
 # experiment outputs (results live in the scripts own docstrings)
 scripts/european_form/*.csv
 data/processed/logs/wf_totals_from_shots.csv

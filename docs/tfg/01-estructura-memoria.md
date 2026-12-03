@@ -18,7 +18,7 @@ otros tres son la aportación.
 | Apartado | Contenido | Material |
 |---|---|---|
 | 1.1 | Motivación personal: Erasmus en Dortmund, convención de estadística deportiva en Brescia | *(tuyo)* |
-| 1.2 | Contexto: analítica deportiva y el mercado de apuestas como patrón de calidad | bibliografía |
+| 1.2 | Contexto: analítica deportiva y la probabilidad de cierre de Bet365 como referencia de calidad | bibliografía |
 | 1.3 | Punto de partida: el proyecto previo, con commit y fecha | `00-punto-de-partida.md` *(listo)* |
 | 1.4 | Objetivos: uno general y cinco o seis específicos, medibles | *(generar)* |
 | 1.5 | Alcance y exclusiones | `00-punto-de-partida.md` |
@@ -37,7 +37,7 @@ mejora en el 1.4, el capítulo 9 tendrá que explicar por qué no está.
 | 2.1 | Modelos de goles: Poisson independiente, Maher, Dixon-Coles, Poisson bivariante |
 | 2.2 | Valoración de fuerza: Elo y variantes en fútbol |
 | 2.3 | xG: construcción, usos y límites |
-| 2.4 | Eficiencia del mercado de apuestas y el precio de cierre como referencia |
+| 2.4 | Pronósticos de referencia: por qué la probabilidad de cierre de Bet365 es el listón de comparación |
 | 2.5 | Evaluación de pronósticos probabilísticos: RPS, log loss, Brier, calibración |
 | 2.6 | Buenas prácticas y MLOps: validación temporal, trazabilidad, deriva, reproducibilidad |
 | 2.7 | El hueco que ocupa este trabajo |
@@ -58,8 +58,8 @@ aportación. Estructúralo como el recorrido del dato, no como un catálogo:
 | 3.3 | Ingesta y normalización: resolución de nombres de equipo y jugador, alias, deduplicación | *(listo)* |
 | 3.4 | La fundación: esquema, claves, validación cruzada entre fuentes | *(listo)*, anexo C |
 | 3.5 | Variables: fuerza ataque-defensa, Elo, xG, forma *walk-forward*, nivel de mercado | *(listo)* |
-| 3.6 | El motor: doble Poisson por máxima verosimilitud, matriz de marcador, coherencia entre mercados | *(listo)* |
-| 3.7 | Capa de mercados y props, con calibración | *(listo)* |
+| 3.6 | El motor: doble Poisson por máxima verosimilitud, matriz de marcador, coherencia entre pronósticos | *(listo)* |
+| 3.7 | Capa de pronósticos de equipo y de jugador, con calibración | *(listo)* |
 | 3.8 | Capa de competiciones y simulación Monte Carlo | *(listo)* |
 | 3.9 | SquadLab: valoración por rol, cartas, draft, minuto a minuto | *(listo)* |
 | 3.10 | Producto web, API y operación diaria | `docs/img/` *(listo)* |
@@ -78,7 +78,7 @@ una historia real de robustez frente a fuentes que se caen.
 | 4.4 | Pre-registro: hipótesis y criterio de éxito antes de ejecutar |
 | 4.5 | Registro de resultados negativos |
 | 4.6 | Reproducibilidad: entorno fijado, tests como verja, CI |
-| 4.7 | Amenazas a la validez: fugas, deriva de temporada, cobertura desigual, comparación contra un solo libro |
+| 4.7 | Amenazas a la validez: fugas, deriva de temporada, cobertura desigual, una sola referencia externa (Bet365) |
 
 Ya practicas todo esto; aquí solo hay que enunciarlo como protocolo y citarlo.
 El 4.4 es lo que convierte el capítulo 9 en ciencia y no en búsqueda de un
@@ -118,7 +118,7 @@ una fila, así que no lo dejes para el final: ve añadiéndolo.
 
 El 6.5 tiene material contado y fechado: la contaminación de plantillas al
 rellenar un fichero de producción, la caché que se auto-invalidaba, los diez días
-en que los mercados de jugador no se registraron. Un capítulo de incidentes y
+en que los pronósticos de jugador no se registraron. Un capítulo de incidentes y
 guardarraíles se defiende muy bien.
 
 ## 7. Evaluación en vivo de la temporada 2026/27
@@ -131,7 +131,7 @@ El capítulo con más valor y el que hay que generar entero. *(generar)*
 | 7.2 | RPS y log loss en vivo, **agregados por eras de modelo** |
 | 7.3 | Calibración: diagramas de fiabilidad y error esperado de calibración |
 | 7.4 | En vivo contra backtest: ¿se sostiene el 0.1998 fuera del periodo de ajuste? |
-| 7.5 | Desglose por liga y por mercado |
+| 7.5 | Desglose por liga y por tipo de pronóstico |
 | 7.6 | Cobertura: cuántos partidos se predijeron de los que se jugaron, y por qué faltó alguno |
 
 Fuente: `data/processed/logs/predictions_log.csv`. La separación por eras es
@@ -162,11 +162,10 @@ Un experimento, pre-registrado, con el resultado que salga. *(generar)*
 
 ## 10. Discusión
 
-Por qué el techo es informativo y no algorítmico, y qué implica para cualquiera
-que quiera batir a un libro afilado. Qué significa que el motor sea un activo
-analítico y no una ventaja de apuestas. Limitaciones: un solo libro, cinco ligas,
-Poisson independiente como base. Ética, juego responsable y la razón de la
-licencia no comercial.
+Por qué el techo es informativo y no algorítmico, y qué implica para cualquier
+modelo construido solo con datos públicos de partido. Limitaciones: una sola
+referencia externa, cinco ligas, Poisson independiente como base. La licencia
+no comercial.
 
 ## 11. Conclusiones y trabajo futuro
 
@@ -217,7 +216,7 @@ argumento que casi ningún TFG puede hacer con datos propios.
 ### Bibliografía de arranque, por verificar y completar
 
 - Maher (1982), modelos de Poisson para resultados de fútbol.
-- Dixon y Coles (1997), corrección de dependencia e ineficiencia del mercado.
+- Dixon y Coles (1997), corrección de dependencia entre goles y ponderación temporal.
 - Karlis y Ntzoufras (2003), Poisson bivariante en fútbol.
 - Epstein (1969), origen del *ranked probability score*.
 - Constantinou y Fenton (2012), por qué el RPS es la regla adecuada aquí.

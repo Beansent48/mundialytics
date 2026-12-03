@@ -27,7 +27,7 @@ cuando aparezca una.
 
 ## Datos y diseño
 
-`data/processed/logs/predictions_log.csv`, temporada 2026-2027, mercado 1X2.
+`data/processed/logs/predictions_log.csv`, temporada 2026-2027, pronóstico 1X2.
 Guiones: `scripts/tfg/score_live_track_record.py` (cálculo) y
 `scripts/audit_settlement.py` (guardarraíl).
 
@@ -116,7 +116,7 @@ huecos sin explicar.
 
 ## Qué quedó fuera
 
-El reparto por mercado **ya está asegurado**, no solo medido. La auditoría
+El reparto por tipo de pronóstico **ya está asegurado**, no solo medido. La auditoría
 trabaja en dos niveles, porque el de partido por sí solo es lo que dejó correr el
 agujero europeo durante semanas:
 
@@ -124,7 +124,7 @@ agujero europeo durante semanas:
 2. **Nivel de fila.** Toda fila que *sí* tiene resultado y no se puntuó debe
    nombrar la columna que le falta, y la auditoría falla si alguna no puede.
 
-| Mercado | registradas | puntuables | puntuadas | no puntuables porque |
+| Tipo de pronóstico | registradas | puntuables | puntuadas | no puntuables porque |
 |---|---|---|---|---|
 | 1X2 y Goles | 622 | 519 | 519 | — |
 | ht_1x2 y ht_ft | 622 | 514 | 514 | sin marcador al descanso (5) |
@@ -135,12 +135,12 @@ agujero europeo durante semanas:
 | puntos de tarjeta | 1188 | 1026 | 1026 | sin tarjetas (15) |
 | tiros de jugador | 18866 | 10361 | 10361 | sin datos de jugador (6235) |
 
-Déficit cero en los dieciséis mercados. El clasificador replica las propias
+Déficit cero en los dieciséis tipos de pronóstico. El clasificador replica las propias
 ramas de `evaluate_log`, así que lo que allí hace saltar una fila tiene que
 nombrarse aquí.
 
 Lo que sigue pendiente es de **fuente de datos, no de liquidación**: 20 de 519
-partidos sin marcador al descanso y unas 3.200 filas por mercado de jugador sin
+partidos sin marcador al descanso y unas 3.200 filas por pronóstico de jugador sin
 los datos del futbolista. Están declarados y vigilados, pero son cobertura que no
 tenemos. La foundation, en cambio, está impecable: 447 filas de la temporada y
 **cero** sin descanso.
