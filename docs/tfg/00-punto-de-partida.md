@@ -59,8 +59,8 @@ ligas (2020/21–2025/26) contra el cierre de Bet365:
 | Log loss O/U 2.5 | 0.6793 | 0.6793 |
 | Brecha cubierta | 86 % | 86 % |
 
-Referencias: Bet365 cierra en 0.1946, las tasas base dan 0.2308 y el reparto
-uniforme 0.2356. La brecha alcanzable entre las tasas base y el libro es de
+Referencias: el cierre de Bet365 da 0.1946, las tasas base dan 0.2308 y el reparto
+uniforme 0.2356. La brecha alcanzable entre las tasas base y Bet365 es de
 **0.0362 de RPS**, y el motor recorre el 85,7 % de ella.
 
 **Las dos columnas son idénticas, y eso es la decisión más importante de este
@@ -70,8 +70,8 @@ el 19 de octubre, un día antes del corte. Consecuencias:
 - El TFG **no hereda** ninguna mejora de métrica: cualquier ganancia de RPS hay
   que producirla dentro del alcance, partiendo de 0.1998.
 - El proyecto ya acumula **siete experimentos** que concluyen que la distancia
-  que queda hasta el libro es informativa y no algorítmica (diagnóstico de la
-  brecha, techo del mercado de totales, dependencia entre goles, forma europea,
+  que queda hasta Bet365 es informativa y no algorítmica (diagnóstico de la
+  brecha, techo del pronóstico de goles totales, dependencia entre goles, forma europea,
   nivel de liga para tiros, valores frescos, señales de motivación y descanso).
   La probabilidad de arrancar RPS significativo en unas semanas es baja.
 - Por tanto **la memoria no se puede sostener sobre «he mejorado el RPS»**. Se
@@ -85,10 +85,10 @@ llegar al capítulo de resultados sin ella.
 
 ### Tres series de RPS que no se deben mezclar
 
-- **0.1998** — backtest sobre los 10 080 partidos con cuota de Bet365. Es la
-  cifra de portada y la única comparable con el libro.
+- **0.1998** — backtest sobre los 10 080 partidos con referencia de Bet365. Es la
+  cifra de portada y la única comparable con Bet365.
 - **0.2004** — el mismo backtest sobre todos los partidos con predicción,
-  incluidos los que no tienen cuota.
+  incluidos los que no tienen referencia de Bet365.
 - **0.1976** — replay con la señal de alineación, que exige información
   disponible solo una hora antes del partido. No comparable con las otras dos.
 
@@ -131,8 +131,9 @@ computación de datos— pero no se reclama como trabajo de TFG.
   verosimilitud (Maher 1982 / Dixon-Coles 1997), Elo con reinicio de temporada,
   predictor dedicado de tasa de xG, forma reciente *walk-forward*, nivel de goles
   leído del mercado, afilado al contraste.
-- **Capa de mercados.** 1X2, marcador, over/under, BTTS, primera parte, props de
-  equipo y de jugador con calibración de Platt.
+- **Capa de pronósticos.** 1X2, marcador, número de goles (over/under), ambos
+  marcan, primera parte y pronósticos de equipo y de jugador, con calibración de
+  Platt.
 - **Capa de competiciones.** Pronóstico de liga desde el punto actual y Champions,
   Europa League y Conference con formato suizo.
 - **SquadLab.** Valoración por rol, cartas, draft, Champions histórica y partido
@@ -214,7 +215,7 @@ con su medición:
 | La temporada se escribía de un modo y se leía de otro | divergen en julio | en julio nadie mira |
 | El xG llevaba dos correcciones para la misma inflación | 4,8 % de λ | ambas correcciones eran razonables por separado |
 | La forma reciente se leía de una lista sin fechas | 13 de 96 equipos tasados con forma de temporadas viejas | RPS 0.2203 donde el resto daba 0.1941 |
-| Ningún partido europeo podía liquidar primera parte | 172 de 519 sin marcador al descanso | el mercado seguía puntuando, con menos partidos |
+| Ningún partido europeo podía liquidar primera parte | 172 de 519 sin marcador al descanso | el pronóstico seguía puntuando, con menos partidos |
 | Siete clubes europeos inencontrables por nombre | `københavn` se escribía `k benhavn` | `ä` sí se transliteraba, así que parecía arbitrario |
 | 25 partidos europeos registrados dos veces | `porto vs man city` y `fc porto vs manchester city` | un control de duplicados por texto no ve ninguno |
 
@@ -234,7 +235,7 @@ eso es ingeniería de datos y MLOps, no fontanería.
 
 Dos corolarios que también son resultado:
 
-1. **El techo no es algorítmico, es informativo.** Contra un libro afilado no
+1. **El techo no es algorítmico, es informativo.** Frente a Bet365 no
    falta modelo, falta información. Siete experimentos lo sostienen con cifras,
    y el único nivel de goles que valida es el que **lee del propio mercado**.
 2. **Un sistema vale lo que vale su medición.** Es la frase que conecta el

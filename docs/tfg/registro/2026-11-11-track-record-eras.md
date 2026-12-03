@@ -37,7 +37,7 @@ Escrito antes de ejecutar: RPS global fuera de muestra ≤ 0.2050 (tolerancia de
   una sola llamada a `attach_results` (fuente única de verdad).
 - **Guion**: `scripts/tfg/score_live_track_record.py` (1X2) y un script
   complementario para O/U, liga y diagrama de fiabilidad.
-- **Referencia**: backtest 0.1998 sobre 10 080 partidos con cuota de Bet365
+- **Referencia**: backtest 0.1998 sobre 10 080 partidos con referencia de Bet365
   (walk-forward, 5 folds). Tasas base del backtest: 0.2308.
 
 ## Resultado
@@ -54,7 +54,7 @@ Escrito antes de ejecutar: RPS global fuera de muestra ≤ 0.2050 (tolerancia de
 | `euro-74867bbf` | euro. | 54 | Nov 3 – Nov 5 | CL/EL/Conf jornada 4 |
 
 Las huellas solo-jugador (`073318eb087d`, `6b9c48f9ba56`, `8221827fc4f6`,
-`2f92991a1016`) afectan a mercados de props y no al 1X2 ni al O/U.
+`2f92991a1016`) afectan a pronósticos de jugador y no al 1X2 ni al O/U.
 
 La huella cambia cuando cambian los fuentes del motor, los parámetros o el corte
 de entrenamiento. La transición de `03c5a85aea75` a `c5fb8baba200` (solapadas
@@ -161,7 +161,7 @@ donde el modelo subestima ligeramente el over (52 % pred. vs 55 % obs.).
 | Concepto | n |
 |---|---:|
 | Partidos en la foundation 2026-27 | 500 |
-| Partidos predichos (cualquier mercado) | 616 |
+| Partidos predichos (cualquier tipo de pronóstico) | 616 |
 | Partidos con huella de modelo | 407 |
 | 1X2 predichos (total) | 616 |
 | 1X2 predichos (con huella) | 406 |
@@ -200,13 +200,13 @@ predecible (0.1785). El sesgo del empate, que era significativo en el backtest
 
 - **Sin huella**: 210 partidos de Sep 3 – Oct 21 no pueden puntuarse. Para el
   TFG se reportan como «fase sin trazabilidad».
-- **Mercados de eventos** (corners, tiros, faltas, tarjetas, booking points):
+- **Pronósticos de eventos** (córners, tiros, faltas, tarjetas, puntos de tarjeta):
   tienen predicciones liquidadas pero no se analizan aquí. Material para una
   sección complementaria del capítulo 7.
-- **Mercados de jugador** (goleador, tiros, asistencia, amarilla): ídem.
-- **Mercados de medio tiempo** (HT 1X2, HT O/U, HT-FT): ídem.
-- **Comparación con cierre de Bet365**: el backtest usa la cuota de cierre como
-  benchmark (0.1946). No hay cuota de cierre en vivo para esta muestra.
+- **Pronósticos de jugador** (goleador, tiros, asistencia, amarilla): ídem.
+- **Pronósticos de medio tiempo** (HT 1X2, HT O/U, HT-FT): ídem.
+- **Comparación con Bet365**: el backtest usa la probabilidad de cierre de Bet365
+  como referencia (0.1946). En vivo no hay referencia de Bet365 para esta muestra.
 - **Desglose temporal** (por jornada o semana): no se incluye; el desglose por
   era captura los cambios estructurales que son más relevantes.
 

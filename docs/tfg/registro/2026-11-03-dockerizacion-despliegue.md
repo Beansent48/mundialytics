@@ -122,7 +122,7 @@ datos responden 200 con 58-111 KB de contenido real; `/engine/health` y
 `/engine/fixtures/day` responden 200; `/robots.txt` devuelve el Disallow; el alta
 de cuenta responde 200, crea la fila de usuario y la cookie de sesión resuelve.
 El nivel de mercado sale con sus multiplicadores reales por liga (LaLiga
-x1,0451, Serie A x1,0546, …) y el *benchmark* publicado con sus filas (mercado
+x1,0451, Serie A x1,0546, …) y el *benchmark* publicado con sus filas (Bet365
 0,1946, motor 0,1998).
 
 ## Veredicto
