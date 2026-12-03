@@ -41,7 +41,7 @@ modelos, las demás reciben 503 y cachean el aviso hasta una hora.
 `require-api.mjs` protege el `next build` de exactamente esto; nada protege la
 revalidación.
 
-**2. El memo del nivel de mercado borra los cachés de otros checkouts.**
+**2. El memo del nivel de goles externo borra los cachés de otros checkouts.**
 `api/engine.py:153` borra todo `market_level_*.json` que no sea el suyo.
 Escenario: un worktree y el checkout principal comparten
 `data/processed/cache` —lo normal al enlazar `data/`— y con huellas distintas por

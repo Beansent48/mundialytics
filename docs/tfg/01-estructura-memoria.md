@@ -57,7 +57,7 @@ aportación. Estructúralo como el recorrido del dato, no como un catálogo:
 | 3.2 | Degradación de proveedores: Understat muerta, FBref y Sofascore con 403, fixturedownload caída, y las respuestas construidas (ESPN como eje, Kaggle, xG desde comentario de texto) | *(listo)* |
 | 3.3 | Ingesta y normalización: resolución de nombres de equipo y jugador, alias, deduplicación | *(listo)* |
 | 3.4 | La fundación: esquema, claves, validación cruzada entre fuentes | *(listo)*, anexo C |
-| 3.5 | Variables: fuerza ataque-defensa, Elo, xG, forma *walk-forward*, nivel de mercado | *(listo)* |
+| 3.5 | Variables: fuerza ataque-defensa, Elo, xG, forma *walk-forward*, nivel de goles externo (variable exógena: tasa de goles por liga y temporada implícita en Bet365, solo de partidos ya jugados) | *(listo)* |
 | 3.6 | El motor: doble Poisson por máxima verosimilitud, matriz de marcador, coherencia entre pronósticos | *(listo)* |
 | 3.7 | Capa de pronósticos de equipo y de jugador, con calibración | *(listo)* |
 | 3.8 | Capa de competiciones y simulación Monte Carlo | *(listo)* |
@@ -135,7 +135,7 @@ El capítulo con más valor y el que hay que generar entero. *(generar)*
 | 7.6 | Cobertura: cuántos partidos se predijeron de los que se jugaron, y por qué faltó alguno |
 
 Fuente: `data/processed/logs/predictions_log.csv`. La separación por eras es
-obligatoria: la huella del modelo cambió al desplegar el nivel de mercado y el
+obligatoria: la huella del modelo cambió al desplegar el nivel de goles externo y el
 afilado al contraste, y mezclarlas haría la cifra ilegible.
 
 ## 8. Intento de mejora del modelo

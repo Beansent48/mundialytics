@@ -10,7 +10,7 @@
 El motor registra cada predicción antes del pitido inicial en
 `data/processed/logs/predictions_log.csv`, con una huella de modelo
 (`model_fp`) que identifica unívocamente el código, los parámetros y los datos
-de entrenamiento del fit que la produjo. Al desplegar el nivel de mercado
+de entrenamiento del fit que la produjo. Al desplegar el nivel de goles externo
 (2026-10-17) y el afilado al contraste (2026-10-18), la huella cambió, lo que
 permite separar el rendimiento antes y después de cada mejora.
 

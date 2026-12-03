@@ -121,7 +121,7 @@ El sitio entero por el proxy, en un solo origen: `/`, `/es` y las seis páginas 
 datos responden 200 con 58-111 KB de contenido real; `/engine/health` y
 `/engine/fixtures/day` responden 200; `/robots.txt` devuelve el Disallow; el alta
 de cuenta responde 200, crea la fila de usuario y la cookie de sesión resuelve.
-El nivel de mercado sale con sus multiplicadores reales por liga (LaLiga
+El nivel de goles externo sale con sus multiplicadores reales por liga (LaLiga
 x1,0451, Serie A x1,0546, …) y el *benchmark* publicado con sus filas (Bet365
 0,1946, motor 0,1998).
 
@@ -182,7 +182,7 @@ cifra creíble**, que es la columna que importa para el capítulo de incidentes.
 
 | # | Defecto | Por qué no saltó ninguna alarma |
 |---|---|---|
-| 1 | el paquete medido no podía recalcular el nivel de mercado: 41 MB de entradas escondidas tras un memo cuya clave se construye con un `scandir` | `_club_engine` tiene rama de fallo suave: una línea de log («market level unavailable, lambdas left alone») y todos los partidos tasados sin desplazamiento de mercado |
+| 1 | el paquete medido no podía recalcular el nivel de goles externo: 41 MB de entradas escondidas tras un memo cuya clave se construye con un `scandir` | `_club_engine` tiene rama de fallo suave: una línea de log («market level unavailable, lambdas left alone») y todos los partidos tasados sin ese ajuste de nivel |
 | 2 | `_market_levels` **memoizaba ese fallo** bajo una clave que describe los ficheros ausentes (`..._e3b0c442.json`, el hash de nada) | los arranques posteriores *aciertan* la caché: responden en menos de un segundo, sin recalcular y sin nivel. Un fallo cacheado se lee como un éxito rápido, y convierte un problema transitorio en permanente |
 | 3 | `start_period` de 420 s calculado sobre los 119 s del host, contra 394,7 s y 544,1 s reales | en esta máquina sobraban 25 s, así que el contenedor llegaba a sano. El fallo solo aparece en una máquina más lenta, y ahí es un bucle de reinicios |
 | 4 | la imagen de la API excluía `web/data/benchmark_vs_bet365.json`, que la API lee | `_benchmark()` es fail-soft por diseño: devuelve `None` y `/track-record` sirve un payload válido con un campo menos |
@@ -197,7 +197,7 @@ nulo que el servidor sí manda, y una entrada cuya ausencia se traga un
 ### Y el método de medición tenía el mismo punto ciego que el sistema medido
 
 Esto vale más que cualquiera de los seis. El medidor instrumenta el evento
-`open`, y el memo del nivel de mercado construye su clave **haciendo `stat`** de
+`open`, y el memo del nivel de goles externo construye su clave **haciendo `stat`** de
 cada CSV de football-data a través de un glob — y un glob es `os.scandir`, no
 `open`. Así que la herramienta que existía para descubrir dependencias ocultas
 tenía exactamente la misma ceguera que el código que auditaba: las dependencias

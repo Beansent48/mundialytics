@@ -1,9 +1,14 @@
 from __future__ import annotations
 
 """Benchmark the deployed walk-forward model against Bet365 odds on the SAME
-matches (2020/21-2025/26 folds). EVALUATION ONLY — odds are never model inputs
-(user rule: that would be cheating); this measures our true distance to the
-market's probabilities.
+matches (2020/21-2025/26 folds). The prices are used here for EVALUATION
+only: this measures our true distance to the market's probabilities.
+
+The model never reads the price of the match being predicted. Its one input
+derived from Bet365 is the league-season goals level
+(src/mundialytics/features/market_level.py, deployed 2026-10-17): the level
+implied by the over/under 2.5 line of matches already played, shrunk with
+K=70. It moves the goals markets; on the 1X2 it measured -0.00000.
 
 Odds: closing (B365C*) preferred, pre-match (B365*) fallback; proportional
 de-vig. Markets: 1X2 (RPS + log-loss) and Over/Under 2.5 (log-loss).

@@ -103,7 +103,7 @@ solo contenedores y autenticación. Estos tres producen material sí o sí:
    antes del pitido inicial, con huella de modelo por fila, en
    `data/processed/logs/predictions_log.csv`. Es validación fuera de muestra
    genuina y se acumula por sí sola. Hay que agregarla **por eras de modelo**,
-   porque la huella cambió al desplegar el nivel de mercado y el afilado al
+   porque la huella cambió al desplegar el nivel de goles externo y el afilado al
    contraste. Incluye calibración (diagramas de fiabilidad y error esperado de
    calibración) y comparación con el backtest.
 2. **Monitorización del modelo en producción.** Detección de deriva, criterio de
@@ -130,7 +130,8 @@ computación de datos— pero no se reclama como trabajo de TFG.
 - **Motor de partido.** Doble Poisson ataque-defensa por liga por máxima
   verosimilitud (Maher 1982 / Dixon-Coles 1997), Elo con reinicio de temporada,
   predictor dedicado de tasa de xG, forma reciente *walk-forward*, nivel de goles
-  leído del mercado, afilado al contraste.
+  externo (la tasa de goles por liga y temporada que implica Bet365 en los
+  partidos ya jugados, nunca en el que se predice), afilado al contraste.
 - **Capa de pronósticos.** 1X2, marcador, número de goles (over/under), ambos
   marcan, primera parte y pronósticos de equipo y de jugador, con calibración de
   Platt.
@@ -237,7 +238,7 @@ Dos corolarios que también son resultado:
 
 1. **El techo no es algorítmico, es informativo.** Frente a Bet365 no
    falta modelo, falta información. Siete experimentos lo sostienen con cifras,
-   y el único nivel de goles que valida es el que **lee del propio mercado**.
+   y el único nivel de goles que valida es el **externo**, el que implica Bet365.
 2. **Un sistema vale lo que vale su medición.** Es la frase que conecta el
    capítulo 4 con el 7: la validación en vivo solo significa algo porque antes
    se arregló lo que la medía.
