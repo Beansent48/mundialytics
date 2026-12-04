@@ -1,0 +1,7 @@
+{
+  "k": 16.0,
+  "hfa": 65.0,
+  "fitted_logloss": 0.993538,
+  "holdout_from": "2024-08-01",
+  "rolling_beats_freezing": "5/5"
+}
