@@ -73,6 +73,12 @@ def espn_x_dump_snapshot(club_map: pd.DataFrame, rosters: pd.DataFrame) -> pd.Da
     cache = pd.read_csv(sv.MATCH_CACHE_PATH) if sv.MATCH_CACHE_PATH.exists() else None
     teams, matches = sv.build_current(rosters, club_map=club_map, cache=cache)
     matches.to_csv(sv.MATCH_CACHE_PATH, index=False)
+    # the lineup pass weights missing regulars by these; without them (the cloud,
+    # where Transfermarkt refuses GitHub's servers) it would weigh them all alike
+    (matches.dropna(subset=["value"])
+            .assign(snap=pd.Timestamp.now().normalize())
+            .rename(columns={"value": "value_eur"})[["snap", "team", "player", "value_eur"]]
+            .to_csv(PLAYER_VALUES_PATH, index=False))
     print(f"espn x dump: {len(teams)} teams, {matches['player_id'].notna().mean():.1%} of "
           f"{len(matches)} roster players valued", flush=True)
     return teams.assign(source="espn_x_dump")
@@ -82,11 +88,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--history", action="store_true", help="rebuild the club map and weekly history")
     ap.add_argument("--download", action="store_true", help="download the Kaggle dump first")
+    ap.add_argument("--download-only", action="store_true",
+                    help="download the Kaggle dump and stop (the cloud run, weekly)")
     ap.add_argument("--force-live", action="store_true", help="refetch Transfermarkt even if fresh")
     ap.add_argument("--offline", action="store_true", help="never fetch Transfermarkt")
     args = ap.parse_args()
-    if args.download:
+    if args.download or args.download_only:
         download()
+        if args.download_only:
+            return 0
     missing = [n for n in NEEDED if not (sv.TM_DIR / n).exists()]
     # The dump (881 MB) is only for the club map, the history and the fallback.
     # The cloud run has none of it but has the club map, which is tracked, so
