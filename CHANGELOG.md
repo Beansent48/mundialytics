@@ -52,6 +52,10 @@
   toggle's label and a 4 px overflow at 375 px.
 
 ### Operations (2026-12-04)
+- The cloud run no longer commits the prediction log to master. The track
+  record in git is the statistical one, and only the PC's daily run commits
+  it. The cloud run feeds the bot and uploads its predictions to a `bot-feed`
+  release.
 - The European calibration JSONs are tracked, so the cloud run can price
   European ties. The run fails at the end on exit 2, after publishing, instead
   of stopping at a warning; it saves its cache even when red.
