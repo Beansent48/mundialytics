@@ -76,9 +76,11 @@ jobs:
             data/processed
           key: data-${{ github.run_id }}
           restore-keys: data-
-          # Excludes data/external/transfermarkt (881 MB, optional) and
-          # data/external/wyscout_2017_18 (922 MB, one-time study) to
-          # stay well within the 10 GB free tier.
+          # Excludes data/external/transfermarkt (downloaded fresh each run, see
+          # "Transfermarkt dump" below) and data/external/wyscout_2017_18
+          # (922 MB, one-time study). These paths are the cache's identity:
+          # change them and every older cache stops matching (lineup_pass.yml
+          # restores with the same list).
 
       # ── Bootstrap: first run only ─────────────────────────────────────
       # The first run has no cache. Download historical CSVs from
@@ -108,6 +110,23 @@ jobs:
           tar -xzf /tmp/seed/understat_seed.tar.gz -C data/external/advanced
           echo "ClubElo: $(ls data/external/clubelo/teams/ | wc -l) teams"
           echo "Understat: $(wc -l < data/external/advanced/understat/understat_shots.csv) shots"
+
+      # ── The track record comes from git, not from the cache ───────────
+      # This run is the logs' only writer and pushes them every day, so git
+      # holds the published copy; the cache's may be older (a push that
+      # failed) or miss a fix made in git by hand (the 13 Vallecano rows
+      # relabelled on 2026-12-04 never reached the cache and the fixture went
+      # on being reported unpredicted). The lineup logs are lineup_pass.yml's
+      # and are newer in git too.
+      - name: Track record desde git
+        run: |
+          git checkout HEAD -- \
+            data/processed/logs/predictions_log.csv \
+            data/processed/logs/morning_pass_log.csv \
+            data/processed/logs/market_drift.json \
+            data/processed/logs/lineup_pass_log.csv \
+            data/processed/logs/lineup_pass_players_log.csv \
+            data/processed/logs/lineup_pass_team_log.csv
 
       # ── Inputs only the PC had ────────────────────────────────────────
       # The first 250 matches of 2026/27 carry Sofascore's real xG, which the
@@ -142,6 +161,19 @@ jobs:
             echo "args=" >> "$GITHUB_OUTPUT"
           fi
 
+      # ── Squad values: the Kaggle dump ─────────────────────────────────
+      # The served engine tilts each match by squad market value. The PC reads
+      # Transfermarkt live, but Transfermarkt answers GitHub's servers with a
+      # page that has no squads ("no clubs parsed"), so here step 7g falls back
+      # to today's ESPN rosters valued from the Kaggle dump of Transfermarkt,
+      # which its author refreshes weekly. Fetched every run (245 MB zip, only
+      # the four CSVs needed are extracted) rather than cached: adding a path
+      # to the cache would orphan every existing cache entry.
+      - name: Transfermarkt dump
+        run: |
+          python scripts/build_squad_values.py --download-only \
+            || echo "::warning::Kaggle dump download failed: no squad values this run"
+
       # ── The pipeline ──────────────────────────────────────────────────
       # update_season.py handles its own error tolerance: optional steps
       # (Understat dead, Sofascore 403, FBref timeout) fail without
@@ -154,7 +186,10 @@ jobs:
         id: update
         run: |
           code=0
-          python scripts/update_season.py ${{ steps.mode.outputs.args }} || code=$?
+          # --skip-web: SquadLab dynamics, card rates and the API cache warm-up
+          # feed the web/API, which runs on the PC from its own data; nothing
+          # here reaches it.
+          python scripts/update_season.py --skip-web ${{ steps.mode.outputs.args }} || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -eq 2 ]; then
             echo "::error::update_season finished with required-step failures (exit 2); the job fails after publishing"
