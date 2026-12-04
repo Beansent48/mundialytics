@@ -446,6 +446,8 @@
     "autoSaveNote": "Se guarda en tu cuenta según eliges, así que puedes irte y volver.",
     "poolFailed": "No se ha podido cargar el pool de jugadores.",
     "seasonFailed": "No se ha podido jugar la temporada. Inténtalo en un momento.",
+    "saveFailed": "Esta partida no se ha guardado en tu cuenta.",
+    "saveRetry": "Volver a guardar",
     "newTeam": "Montar otro equipo",
     "replaced": "Sustituyendo a {team}",
     "nextMatchday": "Siguiente jornada",

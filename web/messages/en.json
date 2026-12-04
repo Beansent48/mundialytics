@@ -446,6 +446,8 @@
     "autoSaveNote": "Saved to your account as you pick, so you can leave and come back to it.",
     "poolFailed": "Could not load the player pool.",
     "seasonFailed": "Could not play the season. Try again in a moment.",
+    "saveFailed": "This run was not saved to your account.",
+    "saveRetry": "Save again",
     "newTeam": "Build another team",
     "replaced": "Replacing {team}",
     "nextMatchday": "Next matchday",
