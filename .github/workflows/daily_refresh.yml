@@ -6,7 +6,9 @@
 #
 # The data tree persists in the Actions cache (rolling key pattern — same as
 # PropsAI). The prediction log and drift report are committed to git so the
-# track record is part of the repo history.
+# track record is part of the repo history. This run is their only writer:
+# since 2026-12-04 the PC's run_update.ps1 no longer commits them, so the
+# pipeline (and the TFG's track record) needs no PC switched on.
 #
 # Public repo → unlimited free minutes on ubuntu-latest.
 
@@ -167,9 +169,9 @@ jobs:
         run: python -I scripts/export_latest_predictions.py
 
       # ── Commit the track record ───────────────────────────────────────
-      # Only the prediction log and drift report — the same two files
-      # that run_update.ps1 commits locally. Everything else persists in
-      # the Actions cache and does NOT go to git.
+      # The track record's only writer (run_update.ps1 stopped committing it
+      # on 2026-12-04: two writers raced on the same 25 MB file). Everything
+      # else persists in the Actions cache and does NOT go to git.
       - name: Publicar track record
         run: |
           git config user.name  "mundialytics-bot"
