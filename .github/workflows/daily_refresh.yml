@@ -171,20 +171,23 @@ jobs:
       # ── Commit the track record ───────────────────────────────────────
       # The track record's only writer (run_update.ps1 stopped committing it
       # on 2026-12-04: two writers raced on the same 25 MB file). Everything
-      # else persists in the Actions cache and does NOT go to git.
+      # else persists in the Actions cache and does NOT go to git. The lineup
+      # pass logs are not here: lineup_pass.yml owns them, and this run's
+      # cached copies are a day old (on 12-02 one of them overwrote 8 rows).
+      # Only on master: a run dispatched on a branch is a test and writes
+      # nothing. The drift report was listed as market_drift_report.json, a
+      # file that does not exist, so the cloud never published it.
       - name: Publicar track record
+        if: github.ref == 'refs/heads/master'
         run: |
           git config user.name  "mundialytics-bot"
           git config user.email "mundialytics-bot@users.noreply.github.com"
           for f in \
             data/processed/logs/predictions_log.csv \
             data/processed/logs/predictions_latest.json \
-            data/processed/logs/market_drift_report.json \
-            data/processed/logs/morning_pass_log.csv \
-            data/processed/logs/lineup_pass_log.csv \
-            data/processed/logs/lineup_pass_players_log.csv \
-            data/processed/logs/lineup_pass_team_log.csv; do
-            [ -f "$f" ] && git add "$f"
+            data/processed/logs/market_drift.json \
+            data/processed/logs/morning_pass_log.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
             echo "sin cambios que publicar"
@@ -192,9 +195,14 @@ jobs:
           fi
           git diff --cached --name-status
           git commit -q -m "Track record: $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash --quiet origin ${{ github.ref_name }}
-          git push --quiet
-          echo "publicado"
+          # lineup_pass.yml pushes too: on a race, rebase and try again
+          for i in 1 2 3; do
+            if git pull --rebase --autostash --quiet origin master && git push --quiet; then
+              echo "publicado"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::track record not pushed after 3 tries"; exit 1
 
       # ── ESPN commentary history (once) ────────────────────────────────
       # Text xG (step 3c) trains on every past season of commentary and the
