@@ -49,7 +49,5 @@ export const PUT = withUser(async (userId, request) => {
   if (locale !== undefined) patch.locale = locale;
   const theme = optional(payload, "theme", THEMES);
   if (theme !== undefined) patch.theme = theme;
-  const oddsFormat = optional(payload, "oddsFormat", null);
-  if (oddsFormat !== undefined) patch.oddsFormat = oddsFormat;
   return writeSettings(userId, patch);
 });
