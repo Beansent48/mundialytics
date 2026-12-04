@@ -73,6 +73,12 @@ def espn_x_dump_snapshot(club_map: pd.DataFrame, rosters: pd.DataFrame) -> pd.Da
     cache = pd.read_csv(sv.MATCH_CACHE_PATH) if sv.MATCH_CACHE_PATH.exists() else None
     teams, matches = sv.build_current(rosters, club_map=club_map, cache=cache)
     matches.to_csv(sv.MATCH_CACHE_PATH, index=False)
+    # the lineup pass weights missing regulars by these; without them (the cloud,
+    # where Transfermarkt refuses GitHub's servers) it would weigh them all alike
+    (matches.dropna(subset=["value"])
+            .assign(snap=pd.Timestamp.now().normalize())
+            .rename(columns={"value": "value_eur"})[["snap", "team", "player", "value_eur"]]
+            .to_csv(PLAYER_VALUES_PATH, index=False))
     print(f"espn x dump: {len(teams)} teams, {matches['player_id'].notna().mean():.1%} of "
           f"{len(matches)} roster players valued", flush=True)
     return teams.assign(source="espn_x_dump")
@@ -82,17 +88,27 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--history", action="store_true", help="rebuild the club map and weekly history")
     ap.add_argument("--download", action="store_true", help="download the Kaggle dump first")
+    ap.add_argument("--download-only", action="store_true",
+                    help="download the Kaggle dump and stop (the cloud run, weekly)")
     ap.add_argument("--force-live", action="store_true", help="refetch Transfermarkt even if fresh")
     ap.add_argument("--offline", action="store_true", help="never fetch Transfermarkt")
     args = ap.parse_args()
-    if args.download:
+    if args.download or args.download_only:
         download()
+        if args.download_only:
+            return 0
     missing = [n for n in NEEDED if not (sv.TM_DIR / n).exists()]
-    if missing:
+    # The dump (881 MB) is only for the club map, the history and the fallback.
+    # The cloud run has none of it but has the club map, which is tracked, so
+    # it can still take the live snapshot, the one the served engine reads.
+    have_dump = not missing
+    if missing and (args.history or args.offline or not sv.CLUB_MAP_PATH.exists()):
         print(f"Transfermarkt dump missing {missing} in {sv.TM_DIR}; run with --download", flush=True)
         return 2
+    if missing:
+        print(f"Transfermarkt dump missing {missing}: live snapshot only, no fallback", flush=True)
 
-    if args.history or not sv.CLUB_MAP_PATH.exists():
+    if have_dump and (args.history or not sv.CLUB_MAP_PATH.exists()):
         club_map = sv.build_club_map()
         club_map.to_csv(sv.CLUB_MAP_PATH, index=False)
         print(f"club map: {len(club_map)} Transfermarkt clubs -> canonical teams", flush=True)
@@ -128,8 +144,11 @@ def main() -> int:
                 print(f"live Transfermarkt failed ({type(exc).__name__}: {exc}); falling back", flush=True)
         # the fallback only runs when there is no live snapshot to keep: a newer
         # espn_x_dump row would otherwise shadow a fresh live one in squad_values_asof
-        if snap is None and (args.offline or age is None or age >= LIVE_MAX_AGE_DAYS or args.force_live):
+        stale = args.offline or age is None or age >= LIVE_MAX_AGE_DAYS or args.force_live
+        if snap is None and stale and have_dump:
             snap = espn_x_dump_snapshot(club_map, rosters)
+        elif snap is None and stale:
+            print("no live snapshot and no dump to fall back on: values left as they were", flush=True)
         if snap is not None:
             existing = sv.upsert_snapshots(existing, snap)
             low = snap[snap["known_share"] < 0.6].sort_values("known_share")
@@ -137,6 +156,9 @@ def main() -> int:
                 print("low coverage: " + ", ".join(f"{t} {s:.0%}" for t, s in zip(low.team, low.known_share)),
                       flush=True)
 
+    if existing is None:
+        print("no squad values to write", flush=True)
+        return 2
     existing.to_csv(sv.SQUAD_VALUES_PATH, index=False)
     print(f"WROTE {sv.SQUAD_VALUES_PATH} ({len(existing)} rows)", flush=True)
     return 0

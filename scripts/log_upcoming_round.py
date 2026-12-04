@@ -786,16 +786,34 @@ def _write(rows: list[dict], skipped: list[str], args) -> None:
     # the log therefore keeps the round it was logged with. Same failure shape
     # as the linea=""/NaN bug below, caught before it could happen: four LaLiga
     # fixtures already disagreed by one.
-    if len(old) and {"partido", "jornada"} <= set(old.columns):
-        seen = (old.dropna(subset=["partido"])
-                   .drop_duplicates("partido").set_index("partido")["jornada"])
-        moved = [p for p, j in zip(new["partido"], new["jornada"])
-                 if p in seen.index and seen[p] != j]
+    #
+    # Only for the SAME match, though: same season and a date within four days.
+    # Matching on the team pair alone also caught a fixture postponed by two
+    # months (vallecano vs ath bilbao, 2026-10-10 -> 12-09). Its new rows took the
+    # October round, collided with the October rows on the dedupe key and were
+    # dropped, so the December match was never predicted and the coverage check
+    # failed every day.
+    if len(old) and {"partido", "jornada", "season", "fecha"} <= set(old.columns):
+        prev = old.dropna(subset=["partido"]).drop_duplicates(["season", "partido", "fecha"])
+        prev_day = pd.to_datetime(prev["fecha"], errors="coerce")
+        seen: dict[tuple, list] = {}
+        for s, p, d, j in zip(prev["season"], prev["partido"], prev_day, prev["jornada"]):
+            seen.setdefault((str(s), p), []).append((d, j))
+
+        def carried(s, p, fecha, j):
+            day = pd.Timestamp(fecha)
+            for d, oj in seen.get((str(s), p), []):
+                if pd.notna(d) and abs((d - day).days) <= 4:
+                    return oj
+            return j
+
+        keep = [carried(s, p, f, j) for s, p, f, j
+                in zip(new["season"], new["partido"], new["fecha"], new["jornada"])]
+        moved = {p for p, j, k in zip(new["partido"], new["jornada"], keep) if j != k}
         if moved:
-            print(f"  {len(set(moved))} partidos ya registrados con otra jornada; "
+            print(f"  {len(moved)} partidos ya registrados con otra jornada; "
                   "se conserva la original para no duplicar")
-        new["jornada"] = [seen[p] if p in seen.index else j
-                          for p, j in zip(new["partido"], new["jornada"])]
+        new["jornada"] = keep
 
     comb = pd.concat([old, new], ignore_index=True) if len(old) else new
     # 1X2 rows carry linea="", which round-trips through CSV as NaN. Casting

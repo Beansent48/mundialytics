@@ -504,6 +504,14 @@ def xg_model() -> dict:
 
 
 def main() -> None:
+    # Check the inputs before anything is written: the live engine reads the
+    # xG model on every match, and the cloud run used to write the file with an
+    # empty one (no text xG there) and then crash on KeyError 'per_goal',
+    # leaving the broken file behind.
+    xg = xg_model()
+    if not xg:
+        raise SystemExit("no data/processed/espn_text_team_match_xg.csv: run "
+                         "scripts/build_espn_text_xg.py first; the dynamics file is left as it is")
     ms = load()
     ok = [m for m in ms if m["ok"]]
     print(f"matches parsed {len(ms)}, score reproduced by the commentary {len(ok)}")
@@ -522,7 +530,7 @@ def main() -> None:
         "who_comes_off": off_rates(ok),
         "injury_absence": injury_absence(),
         "own_goal_weights": own_goal_weights(),
-        "xg": xg_model(),
+        "xg": xg,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     # the live engine's normalising constant depends on the rules just written,

@@ -6,7 +6,9 @@
 #
 # The data tree persists in the Actions cache (rolling key pattern — same as
 # PropsAI). The prediction log and drift report are committed to git so the
-# track record is part of the repo history.
+# track record is part of the repo history. This run is their only writer:
+# since 2026-12-04 the PC's run_update.ps1 no longer commits them, so the
+# pipeline (and the TFG's track record) needs no PC switched on.
 #
 # Public repo → unlimited free minutes on ubuntu-latest.
 
@@ -32,7 +34,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 210   # ~25 min a day; up to 2 h more the first time it fetches the commentary history
 
     steps:
       - uses: actions/checkout@v4
@@ -53,9 +55,17 @@ jobs:
       # the freshest data. restore-keys finds the previous run's cache.
       # Total size: ~530 MB without Transfermarkt, ~1.4 GB with it —
       # well within the 10 GB free tier.
+      #
+      # restore and save are separate steps so the save runs even when the job
+      # fails at the end (see "Fallar si faltaron pasos requeridos"): a red run
+      # must still keep the data it downloaded, or the next run starts from an
+      # older cache. Exact-key hits never happen (the key is the run id), so
+      # "did we restore anything" is cache-matched-key, not cache-hit: cache-hit
+      # is 'true' only on an exact match, so the first-run bootstrap below ran on
+      # every run until 2026-12-04.
       - name: Restaurar datos
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             data/raw/football_data
@@ -66,16 +76,18 @@ jobs:
             data/processed
           key: data-${{ github.run_id }}
           restore-keys: data-
-          # Excludes data/external/transfermarkt (881 MB, optional) and
-          # data/external/wyscout_2017_18 (922 MB, one-time study) to
-          # stay well within the 10 GB free tier.
+          # Excludes data/external/transfermarkt (downloaded fresh each run, see
+          # "Transfermarkt dump" below) and data/external/wyscout_2017_18
+          # (922 MB, one-time study). These paths are the cache's identity:
+          # change them and every older cache stops matching (lineup_pass.yml
+          # restores with the same list).
 
       # ── Bootstrap: first run only ─────────────────────────────────────
       # The first run has no cache. Download historical CSVs from
       # football-data.co.uk and seed data (ClubElo + Understat) from the
       # GitHub release. Subsequent runs skip this because the cache has it.
       - name: Bootstrap historical data (first run only)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-matched-key == ''
         run: |
           echo "No cache found — downloading 26 seasons of historical data..."
           python scripts/download_football_data_stats.py \
@@ -87,7 +99,7 @@ jobs:
               2021 2122 2223 2324 2425 2526
 
       - name: Seed irrecoverable data (ClubElo + Understat)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -99,6 +111,46 @@ jobs:
           echo "ClubElo: $(ls data/external/clubelo/teams/ | wc -l) teams"
           echo "Understat: $(wc -l < data/external/advanced/understat/understat_shots.csv) shots"
 
+      # ── The track record comes from git, not from the cache ───────────
+      # This run is the logs' only writer and pushes them every day, so git
+      # holds the published copy; the cache's may be older (a push that
+      # failed) or miss a fix made in git by hand (the 13 Vallecano rows
+      # relabelled on 2026-12-04 never reached the cache and the fixture went
+      # on being reported unpredicted). The lineup logs are lineup_pass.yml's
+      # and are newer in git too.
+      - name: Track record desde git
+        run: |
+          git checkout HEAD -- \
+            data/processed/logs/predictions_log.csv \
+            data/processed/logs/morning_pass_log.csv \
+            data/processed/logs/market_drift.json \
+            data/processed/logs/lineup_pass_log.csv \
+            data/processed/logs/lineup_pass_players_log.csv \
+            data/processed/logs/lineup_pass_team_log.csv
+
+      # ── Inputs only the PC had ────────────────────────────────────────
+      # The first 250 matches of 2026/27 carry Sofascore's real xG, which the
+      # foundation prefers over text xG and which sets the text-xG level
+      # (build_espn_text_xg.align_to_real). Sofascore answers 403 since
+      # 2026-09-26, so the file is frozen and nothing in this run can rebuild
+      # it. It is third-party data, so it is not in the public repo: it comes
+      # from the SOFASCORE_XG_GZ_B64 secret (gzip | base64 of the CSV). Without
+      # it the run still works, on text xG alone, and says so.
+      - name: Sofascore xG (frozen, from secret)
+        env:
+          SOFA_B64: ${{ secrets.SOFASCORE_XG_GZ_B64 }}
+        run: |
+          f=data/processed/sofascore_team_match_xg.csv
+          if [ -f "$f" ]; then
+            echo "$f already in the cache ($(wc -l < "$f") lines)"
+          elif [ -n "$SOFA_B64" ]; then
+            mkdir -p data/processed
+            echo "$SOFA_B64" | base64 -d | gunzip > "$f"
+            echo "$f restored from secret ($(wc -l < "$f") lines)"
+          else
+            echo "::warning::$f missing and SOFASCORE_XG_GZ_B64 not set: 2026/27 xG is text xG only, unaligned"
+          fi
+
       # ── Decide --full (Mondays or manual) ─────────────────────────────
       - name: Decidir si --full
         id: mode
@@ -109,21 +161,56 @@ jobs:
             echo "args=" >> "$GITHUB_OUTPUT"
           fi
 
+      # ── Squad values: the Kaggle dump ─────────────────────────────────
+      # The served engine tilts each match by squad market value. The PC reads
+      # Transfermarkt live, but Transfermarkt answers GitHub's servers with a
+      # page that has no squads ("no clubs parsed"), so here step 7g falls back
+      # to today's ESPN rosters valued from the Kaggle dump of Transfermarkt,
+      # which its author refreshes weekly. Fetched every run (245 MB zip, only
+      # the four CSVs needed are extracted) rather than cached: adding a path
+      # to the cache would orphan every existing cache entry.
+      - name: Transfermarkt dump
+        run: |
+          python scripts/build_squad_values.py --download-only \
+            || echo "::warning::Kaggle dump download failed: no squad values this run"
+
+      # The European fouls/yellows model (predict_euro_events, v0.75.0) blends
+      # each club's past UEFA stats and referees from 2022-23 to 2025-26. Those
+      # seasons are closed, so the files are built once and then live in the
+      # cache (data/external/advanced). Without them Europe's fouls and
+      # yellows fall back to Elo alone and differ from the PC by ~0.05.
+      - name: UEFA history (once)
+        run: |
+          f=data/external/advanced/espn/espn_uefa_history.csv
+          if [ -f "$f" ] && [ -f data/external/advanced/espn/espn_uefa_referees.csv ]; then
+            echo "$f already in the cache ($(wc -l < "$f") lines)"
+          else
+            python scripts/fetch_uefa_history.py \
+              || echo "::warning::UEFA history fetch failed: European fouls/yellows on Elo only this run"
+          fi
+
       # ── The pipeline ──────────────────────────────────────────────────
       # update_season.py handles its own error tolerance: optional steps
       # (Understat dead, Sofascore 403, FBref timeout) fail without
       # breaking the run. Exit 0 = all good, 2 = finished but a required
-      # step failed (still worth committing what we got).
+      # step failed: still worth committing what we got, so this step passes
+      # and the job fails at the very end instead. It used to stop at a
+      # ::warning, so every run from 11-28 to 12-04 showed green while Europe
+      # was never predicted.
       - name: Ejecutar update_season.py
+        id: update
         run: |
-          python scripts/update_season.py ${{ steps.mode.outputs.args }} || {
-            code=$?
-            if [ "$code" -eq 2 ]; then
-              echo "::warning::update_season finished with required-step failures (exit 2)"
-            else
-              exit $code
-            fi
-          }
+          code=0
+          # --skip-web: SquadLab dynamics, card rates and the API cache warm-up
+          # feed the web/API, which runs on the PC from its own data; nothing
+          # here reaches it.
+          python scripts/update_season.py --skip-web ${{ steps.mode.outputs.args }} || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo "::error::update_season finished with required-step failures (exit 2); the job fails after publishing"
+          elif [ "$code" -ne 0 ]; then
+            exit $code
+          fi
 
       # ── Recent slice of the track record ─────────────────────────────
       # The full prediction log is 25 MB+. This exports the +-3-day window
@@ -132,22 +219,25 @@ jobs:
         run: python -I scripts/export_latest_predictions.py
 
       # ── Commit the track record ───────────────────────────────────────
-      # Only the prediction log and drift report — the same two files
-      # that run_update.ps1 commits locally. Everything else persists in
-      # the Actions cache and does NOT go to git.
+      # The track record's only writer (run_update.ps1 stopped committing it
+      # on 2026-12-04: two writers raced on the same 25 MB file). Everything
+      # else persists in the Actions cache and does NOT go to git. The lineup
+      # pass logs are not here: lineup_pass.yml owns them, and this run's
+      # cached copies are a day old (on 12-02 one of them overwrote 8 rows).
+      # Only on master: a run dispatched on a branch is a test and writes
+      # nothing. The drift report was listed as market_drift_report.json, a
+      # file that does not exist, so the cloud never published it.
       - name: Publicar track record
+        if: github.ref == 'refs/heads/master'
         run: |
           git config user.name  "mundialytics-bot"
           git config user.email "mundialytics-bot@users.noreply.github.com"
           for f in \
             data/processed/logs/predictions_log.csv \
             data/processed/logs/predictions_latest.json \
-            data/processed/logs/market_drift_report.json \
-            data/processed/logs/morning_pass_log.csv \
-            data/processed/logs/lineup_pass_log.csv \
-            data/processed/logs/lineup_pass_players_log.csv \
-            data/processed/logs/lineup_pass_team_log.csv; do
-            [ -f "$f" ] && git add "$f"
+            data/processed/logs/market_drift.json \
+            data/processed/logs/morning_pass_log.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
             echo "sin cambios que publicar"
@@ -155,9 +245,65 @@ jobs:
           fi
           git diff --cached --name-status
           git commit -q -m "Track record: $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash --quiet origin ${{ github.ref_name }}
-          git push --quiet
-          echo "publicado"
+          # lineup_pass.yml pushes too: on a race, rebase and try again
+          for i in 1 2 3; do
+            if git pull --rebase --autostash --quiet origin master && git push --quiet; then
+              echo "publicado"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::track record not pushed after 3 tries"; exit 1
+
+      # ── A test run's output, for comparing with the PC ────────────────
+      # A run dispatched on a branch commits nothing, so this is the only way
+      # to see what it predicted. Kept 3 days.
+      - name: Salida del run de prueba
+        if: github.ref != 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-run-output
+          retention-days: 3
+          path: |
+            data/processed/logs/predictions_log.csv
+            data/processed/squad_values.csv
+            data/processed/foundation_big5_multi_season.csv
+
+      # ── ESPN commentary history (once) ────────────────────────────────
+      # Text xG (step 3c) trains on every past season of commentary and the
+      # SquadLab match dynamics (7n) measure on it. Only the PC had it, so in
+      # the cloud 3c stopped at "No objects to concatenate", the current
+      # season's xG coverage was 0% and 7n crashed on an empty xG model. It is
+      # fetched here, after publishing so the day's track record is not held
+      # up, and kept in the cache; once both seasons are on disk this is a
+      # no-op. Resumable: a timeout keeps what it fetched.
+      - name: ESPN commentary history (first time only)
+        if: always() && (steps.update.outputs.code == '0' || steps.update.outputs.code == '2')
+        timeout-minutes: 120
+        continue-on-error: true
+        run: |
+          for y in 2024 2025; do
+            f="data/external/advanced/espn/commentary/${y}-$((y + 1)).jsonl"
+            if [ -s "$f" ] && [ "$(wc -l < "$f")" -ge 1700 ]; then
+              echo "$f: $(wc -l < "$f") matches, nothing to do"
+            else
+              python scripts/espn_xg/fetch_commentary.py "$y"
+            fi
+          done
+
+      # Only after a run that got through the pipeline (exit 0 or 2): a crash
+      # half-way must not become the newest cache.
+      - name: Guardar datos
+        if: always() && (steps.update.outputs.code == '0' || steps.update.outputs.code == '2')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw/football_data
+            data/external/advanced
+            data/external/clubelo
+            data/external/uefa
+            data/external/xg
+            data/processed
+          key: data-${{ github.run_id }}
 
       # ── Summary ───────────────────────────────────────────────────────
       - name: Resumen
@@ -177,3 +323,9 @@ jobs:
               print(f\"  [{tag:4s}] {step['step']:50s} {step['seconds']:6.0f}s\")
           "
           fi
+
+      - name: Fallar si faltaron pasos requeridos
+        if: steps.update.outputs.code == '2'
+        run: |
+          echo "::error::required steps failed; see the summary above"
+          exit 1
