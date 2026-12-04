@@ -14,6 +14,7 @@ hash of the engine code, so only the first start after a change pays the
 from __future__ import annotations
 
 import sys
+import traceback
 from functools import lru_cache
 from pathlib import Path
 
@@ -262,6 +263,10 @@ def _props_models(_version: float):
 
         tp = TeamPropsModel().fit(df, root=ROOT)
     except Exception:
+        # Still fails soft, but loudly: a silent (None, None) here took the
+        # props, /awards and the card rates down for nine days unnoticed.
+        print("team props model unavailable, serving no props:", file=sys.stderr)
+        traceback.print_exc()
         return None, None
     try:
         pmp = ROOT / "data/external/advanced/understat/understat_player_match.csv"
@@ -296,6 +301,8 @@ def _props_models(_version: float):
             current_minutes=mins,
         )
     except Exception:
+        print("player props model unavailable, serving team props only:", file=sys.stderr)
+        traceback.print_exc()
         pp = None
     try:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
