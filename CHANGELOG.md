@@ -62,6 +62,11 @@
   0% and the SquadLab dynamics step crashed.
 - Only the "X does not have valid feature names" sklearn warning is silenced;
   it printed up to 12,779 lines per run.
+- **Published figures re-run** on the deployed engine (xG-rate blend 0.70):
+  1X2 RPS 0.1998 → **0.1993** against Bet365's 0.1946, log loss 0.9846 →
+  0.9832, O/U 2.5 0.6793 → 0.6791; 87% of the way from base rates to the
+  closing line. The calibration figure is redrawn (0.1998 on all 10,403).
+  The model itself is unchanged.
 
 ## v0.75.0 — European event markets, referee effect, xG-rate blend 0.70 (2026-11-25 → 11-28)
 
