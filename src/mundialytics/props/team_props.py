@@ -91,9 +91,15 @@ REF_DEV_SKIP = {"Premier League"}
 # non-linear (high-card refs have a multiplicative, not additive, effect).
 # Walk-forward 4/4 folds, −0.0020 pooled at alpha=0.5 on domestic yellows.
 REF_POST_ADJUST = {"yellows": 0.5}
-# cross-event: use predicted source-market lambda as extra feature for target
-# (fouls↔yellows r=0.40, 5/5 all lines, −0.00015..−0.00022)
-CROSS_FEAT: dict[str, str] = {"yellows": "fouls"}
+# cross-event: use predicted source-market lambda as extra feature for target.
+# Off. The v0.71.0 evidence (fouls→yellows r=0.40, 5/5 lines, −0.00015..−0.00022)
+# came from scripts/experiment_event_round3.py, a simplified stand-alone model,
+# and production never ran it (fit crashed on lg_lvl/ref_dev until #45). A
+# 3-season walk-forward A/B of this class (2023-24..2025-26, 4,897 matches),
+# {"yellows": "fouls"} vs {}, was worse pooled on 4/5 yellows lines
+# (+0.00018..+0.00067 log loss) and won a majority of seasons on only 1/5.
+# Re-enable only after it passes in this class.
+CROSS_FEAT: dict[str, str] = {}
 # xG rolling features (team xG-for + opponent xG-for rollings): captures shot
 # quality / attacking threat, different from event count. corners 4/5 folds.
 XG_MARKETS = {"corners"}
@@ -501,8 +507,23 @@ class TeamPropsModel:
                 extra_t = {**extra_t, "ref_dev": "ref_dev"}
             lr_t = self._long_rows(mt, hc_t, ac_t, extra=extra_t,
                                    hl=EWM_HL.get(target, 5))
-            # build source long rows on the same match set for aligned predictions
-            lr_s = self._long_rows(mt, hc_s, ac_s, hl=EWM_HL.get(source, 5))
+            # build source long rows on the same match set for aligned predictions,
+            # with the same level/referee columns the source model was fitted on:
+            # without them _feature_names(source) asks for columns lr_s lacks and
+            # the whole fit raises KeyError (props_models() then serves no team or
+            # player model at all).
+            extra_s = {}
+            if source in LEVEL_K and getattr(self, "_lg_level", {}).get(source):
+                lvl_s, _ = _league_levels(mt, hc_s, ac_s, LEVEL_K[source])
+                mt["lg_lvl_src"] = mt["match_id"].map(lvl_s)
+                extra_s = {"lg_lvl": "lg_lvl_src"}
+            if source in REF_DEV_MARKETS and getattr(self, "_ref_dev", {}).get(source):
+                rd_s, _ = _referee_deviation(mt, hc_s, ac_s)
+                mt["ref_dev_src"] = mt["match_id"].map(rd_s).fillna(0.0)
+                extra_s = {**extra_s, "ref_dev": "ref_dev_src"}
+            lr_s = self._long_rows(mt, hc_s, ac_s, extra=extra_s,
+                                   hl=EWM_HL.get(source, 5),
+                                   include_xg=(source in XG_MARKETS))
             feats_s = self._feature_names(source)
             valid_s = lr_s.dropna(subset=feats_s)
             valid_s = valid_s.copy()
