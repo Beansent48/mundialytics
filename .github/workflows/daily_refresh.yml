@@ -1,12 +1,13 @@
-# Daily pipeline: keeps the data, models and track record fresh without the PC.
+# Daily pipeline: keeps the data and models fresh for the bot without the PC.
 #
 # Runs at 08:00 UTC every day (~10:00 Madrid in winter, ~10:00 CEST in summer).
 # GitHub Actions cron has no timezone support; ±1 h from DST is acceptable —
 # the pipeline only needs to finish before the first kick-off (~18:30 CET).
 #
 # The data tree persists in the Actions cache (rolling key pattern — same as
-# PropsAI). The prediction log and drift report are committed to git so the
-# track record is part of the repo history.
+# PropsAI). This run feeds the betting bot only: its predictions go to the
+# `bot-feed` release, never to master. The statistical track record in git is
+# committed by the PC's daily run alone.
 #
 # Public repo → unlimited free minutes on ubuntu-latest.
 
@@ -160,46 +161,38 @@ jobs:
             exit $code
           fi
 
-      # ── Recent slice of the track record ─────────────────────────────
+      # ── Recent slice of the predictions ──────────────────────────────
       # The full prediction log is 25 MB+. This exports the +-3-day window
-      # with its results, plus the season's results, for light consumers.
+      # with its results, plus the season's results, for the bot.
       - name: Exportar predictions_latest.json
         run: python -I scripts/export_latest_predictions.py
 
-      # ── Commit the track record ───────────────────────────────────────
-      # Only the prediction log and drift report — the same two files
-      # that run_update.ps1 commits locally. Everything else persists in
-      # the Actions cache and does NOT go to git.
-      - name: Publicar track record
+      # ── Feed for the bot (not the track record) ──────────────────────
+      # The cloud run is for the betting side: the private bot repo builds its
+      # payload and PnL from these two files. The statistical track record in
+      # master (the TFG's) is committed only by the PC's daily run
+      # (run_update.ps1 -> commit_track_record.py); until 2026-12-04 this step
+      # committed the same log to master as well, so two writers raced on it.
+      # A release asset is replaced in place and adds nothing to git history.
+      - name: Publicar feed del bot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name  "mundialytics-bot"
-          git config user.email "mundialytics-bot@users.noreply.github.com"
-          for f in \
-            data/processed/logs/predictions_log.csv \
-            data/processed/logs/predictions_latest.json \
-            data/processed/logs/market_drift_report.json \
-            data/processed/logs/morning_pass_log.csv \
-            data/processed/logs/lineup_pass_log.csv \
-            data/processed/logs/lineup_pass_players_log.csv \
-            data/processed/logs/lineup_pass_team_log.csv; do
-            [ -f "$f" ] && git add "$f"
-          done
-          if git diff --cached --quiet; then
-            echo "sin cambios que publicar"
-            exit 0
+          if ! gh release view bot-feed >/dev/null 2>&1; then
+            gh release create bot-feed --prerelease --title "bot-feed" \
+              --notes "Daily cloud predictions for the private bot. Not the track record: that is data/processed/logs in master."
           fi
-          git diff --cached --name-status
-          git commit -q -m "Track record: $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash --quiet origin ${{ github.ref_name }}
-          git push --quiet
-          echo "publicado"
+          gh release upload bot-feed --clobber \
+            data/processed/logs/predictions_latest.json \
+            data/processed/logs/predictions_log.csv
+          echo "feed publicado"
 
       # ── ESPN commentary history (once) ────────────────────────────────
       # Text xG (step 3c) trains on every past season of commentary and the
       # SquadLab match dynamics (7n) measure on it. Only the PC had it, so in
       # the cloud 3c stopped at "No objects to concatenate", the current
       # season's xG coverage was 0% and 7n crashed on an empty xG model. It is
-      # fetched here, after publishing so the day's track record is not held
+      # fetched here, after publishing so the day's bot feed is not held
       # up, and kept in the cache; once both seasons are on disk this is a
       # no-op. Resumable: a timeout keeps what it fetched.
       - name: ESPN commentary history (first time only)

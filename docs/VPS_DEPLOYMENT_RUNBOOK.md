@@ -65,9 +65,12 @@ El workflow está en `.github/workflows/daily_refresh.yml`. Resumen:
 3. **Bootstrap** (solo la primera vez): descarga 26 temporadas × 5 ligas de
    football-data.co.uk (~40 MB) si la caché está vacía.
 4. **`update_season.py`** con `--full` los lunes o por `workflow_dispatch`.
-   Exit 2 (paso requerido falló) se trata como warning, no como error.
-5. **Commit del track record**: prediction log, drift report, morning pass,
-   lineup pass — los mismos ficheros que `run_update.ps1` commitea en local.
+   Exit 2 (paso requerido falló) publica y guarda la caché, y el run acaba en
+   rojo.
+5. **Feed del bot**: sube `predictions_latest.json` y `predictions_log.csv` a
+   la release `bot-feed`, de donde los lee el repo privado del bot. No commitea
+   nada en master: el track record estadístico lo commitea solo
+   `run_update.ps1` en local.
 6. **Resumen**: imprime el JSON de `last_steps.json` como tabla.
 
 **Notas:**
@@ -82,9 +85,10 @@ El workflow está en `.github/workflows/daily_refresh.yml`. Resumen:
 
 ## Pasos para activarlo
 
-1. **Sin secretos que configurar.** El pipeline no usa claves (ESPN es público,
-   Understat está muerta, Sofascore da 403). Si algún día se añade una fuente
-   con clave, va como repository secret.
+1. **Secretos.** El pipeline no usa claves (ESPN es público, Understat está
+   muerta, Sofascore da 403). Opcional: `SOFASCORE_XG_GZ_B64` (gzip | base64
+   de `data/processed/sofascore_team_match_xg.csv`) repone el xG congelado de
+   Sofascore si la caché no lo tiene.
 2. El workflow ya existe en `.github/workflows/daily_refresh.yml`.
 3. Push a master (el workflow se activa al llegar al remoto).
 4. Ir a la pestaña **Actions** del repo y lanzar un run manual
