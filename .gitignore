@@ -48,6 +48,9 @@ data/processed/*
 !data/processed/elo_lambda_calibration.json
 !data/processed/elo_lambda_calibration_euro.json
 !data/processed/elo_event_calibration.json
+# Transfermarkt club id -> our club name, built once from the Kaggle dump.
+# Tracked so the cloud run, which has no dump, can still read live squad values.
+!data/processed/tm_club_map.csv
 !data/processed/logs
 # ...but not its rotating copies (update_season.py keeps 10; git already has the history)
 data/processed/logs/backup/

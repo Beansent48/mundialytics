@@ -88,11 +88,17 @@ def main() -> int:
     if args.download:
         download()
     missing = [n for n in NEEDED if not (sv.TM_DIR / n).exists()]
-    if missing:
+    # The dump (881 MB) is only for the club map, the history and the fallback.
+    # The cloud run has none of it but has the club map, which is tracked, so
+    # it can still take the live snapshot, the one the served engine reads.
+    have_dump = not missing
+    if missing and (args.history or args.offline or not sv.CLUB_MAP_PATH.exists()):
         print(f"Transfermarkt dump missing {missing} in {sv.TM_DIR}; run with --download", flush=True)
         return 2
+    if missing:
+        print(f"Transfermarkt dump missing {missing}: live snapshot only, no fallback", flush=True)
 
-    if args.history or not sv.CLUB_MAP_PATH.exists():
+    if have_dump and (args.history or not sv.CLUB_MAP_PATH.exists()):
         club_map = sv.build_club_map()
         club_map.to_csv(sv.CLUB_MAP_PATH, index=False)
         print(f"club map: {len(club_map)} Transfermarkt clubs -> canonical teams", flush=True)
@@ -128,8 +134,11 @@ def main() -> int:
                 print(f"live Transfermarkt failed ({type(exc).__name__}: {exc}); falling back", flush=True)
         # the fallback only runs when there is no live snapshot to keep: a newer
         # espn_x_dump row would otherwise shadow a fresh live one in squad_values_asof
-        if snap is None and (args.offline or age is None or age >= LIVE_MAX_AGE_DAYS or args.force_live):
+        stale = args.offline or age is None or age >= LIVE_MAX_AGE_DAYS or args.force_live
+        if snap is None and stale and have_dump:
             snap = espn_x_dump_snapshot(club_map, rosters)
+        elif snap is None and stale:
+            print("no live snapshot and no dump to fall back on: values left as they were", flush=True)
         if snap is not None:
             existing = sv.upsert_snapshots(existing, snap)
             low = snap[snap["known_share"] < 0.6].sort_values("known_share")
@@ -137,6 +146,9 @@ def main() -> int:
                 print("low coverage: " + ", ".join(f"{t} {s:.0%}" for t, s in zip(low.team, low.known_share)),
                       flush=True)
 
+    if existing is None:
+        print("no squad values to write", flush=True)
+        return 2
     existing.to_csv(sv.SQUAD_VALUES_PATH, index=False)
     print(f"WROTE {sv.SQUAD_VALUES_PATH} ({len(existing)} rows)", flush=True)
     return 0
