@@ -127,22 +127,11 @@ if ($code -eq 0 -or $code -eq 2) {
     }
 }
 
-# Start the day's lineup watcher (scripts/log_lineup_pass.py --watch). It sleeps
-# until 70 minutes before each Big Five kick-off, re-prices the match once both
-# XIs are out on ESPN, and exits after the last one -- at once on a day without
-# matches -- so nothing polls all day and no extra scheduled task is needed.
-# Detached: this script does not wait for it. A second start is a no-op (the
-# watcher holds a lock). Started whatever the refresh's exit code: after a
-# rolled-back run the engine still serves the previous fit.
-try {
-    $wlog = Join-Path $logDir "lineup_watch_$stamp.log"
-    Start-Process -FilePath $python `
-        -ArgumentList @((Join-Path $root 'scripts\log_lineup_pass.py'), '--watch') `
-        -WindowStyle Hidden -RedirectStandardOutput $wlog -RedirectStandardError "$wlog.stderr" | Out-Null
-    Write-Host "Lineup watcher started ($wlog)"
-} catch {
-    Write-Warning "lineup watcher not started: $($_.Exception.Message)"
-}
+# The lineup watcher (scripts/log_lineup_pass.py --watch) is no longer started
+# here. Since 2026-12-04 .github/workflows/lineup_pass.yml runs the lineup pass
+# in the cloud and is the only writer of its three logs, so the PC need not be
+# on; a watcher here would log the same matches into a second copy. It can
+# still be run by hand: python scripts/log_lineup_pass.py --watch
 
 # The track record is NOT committed here any more. Since 2026-12-04 the cloud
 # run (.github/workflows/daily_refresh.yml) is its only writer and pushes it
