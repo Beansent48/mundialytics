@@ -88,7 +88,8 @@ export function AnalyticsShell({
             onChange={(e) => onTeamChange(e.target.value)}
             className="rounded-lg border border-border bg-surface px-3 py-1.5 text-[0.85rem] text-text focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand-ring"
           >
-            {teams.map((name) => (
+            {/* a ?team= link to a club outside this season keeps its own option */}
+            {(team && !teams.includes(team) ? [team, ...teams] : teams).map((name) => (
               <option key={name} value={name}>
                 {titleCase(name)}
               </option>

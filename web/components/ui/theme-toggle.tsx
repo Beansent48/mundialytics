@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
@@ -12,6 +13,7 @@ const getSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 export function ThemeToggle() {
+  const t = useTranslations("theme");
   const { resolvedTheme, setTheme } = useTheme();
   const { data: session } = useSession();
   const mounted = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -33,7 +35,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? t("switchToLight") : t("switchToDark")}
       onClick={toggle}
       className="flex size-9 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-text"
     >

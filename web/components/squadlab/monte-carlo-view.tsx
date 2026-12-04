@@ -1,21 +1,19 @@
 "use client";
 
-import { ArrowRight, BarChart3, Check, ChevronLeft, RotateCcw, Trophy, Users, Zap } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { ArrowRight, BarChart3, Check, ChevronLeft, RotateCcw, Zap } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 
 import type {
   MonteCarloChampions,
   MonteCarloLeague,
   MonteCarloResult,
-  PlayerImpact,
   PlayerPerf,
   PositionProb,
-  RecommendedSwap,
   SquadAnalysis,
   TeamProb,
 } from "@/lib/api";
-import { cn, ordinal } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 function isChampions(r: MonteCarloResult): r is MonteCarloChampions {
   return !("mode" in r && r.mode === "league");
@@ -343,24 +341,21 @@ export function MonteCarloView({
   onReset: () => void;
 }) {
   const t = useTranslations("squadlab");
-  const locale = useLocale();
 
   if (isChampions(result)) {
-    return <ChampionsMC result={result} t={t} locale={locale} onBack={onBack} onReset={onReset} />;
+    return <ChampionsMC result={result} t={t} onBack={onBack} onReset={onReset} />;
   }
-  return <LeagueMC result={result} t={t} locale={locale} onBack={onBack} onReset={onReset} />;
+  return <LeagueMC result={result} t={t} onBack={onBack} onReset={onReset} />;
 }
 
 function ChampionsMC({
   result,
   t,
-  locale,
   onBack,
   onReset,
 }: {
   result: MonteCarloChampions;
   t: ReturnType<typeof useTranslations<"squadlab">>;
-  locale: string;
   onBack: () => void;
   onReset: () => void;
 }) {
@@ -506,13 +501,11 @@ function ChampionsMC({
 function LeagueMC({
   result,
   t,
-  locale,
   onBack,
   onReset,
 }: {
   result: MonteCarloLeague;
   t: ReturnType<typeof useTranslations<"squadlab">>;
-  locale: string;
   onBack: () => void;
   onReset: () => void;
 }) {

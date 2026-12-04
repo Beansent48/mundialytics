@@ -36,12 +36,6 @@ export function PreferencesForm() {
     return () => window.clearTimeout(id);
   };
 
-  const themes = [
-    { value: "light", label: t("themeLabel") + ": " + t("themeLabel"), icon: Sun },
-    { value: "dark", label: t("themeLabel"), icon: Moon },
-    { value: "system", label: t("themeLabel"), icon: Monitor },
-  ];
-
   const themeItems = [
     { value: "light", icon: Sun },
     { value: "dark", icon: Moon },

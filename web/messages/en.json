@@ -71,7 +71,9 @@
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
   },
   "language": {
     "label": "Language"
@@ -409,7 +411,7 @@
   "squadlab": {
     "eyebrow": "Build a team",
     "title": "SquadLab",
-    "lead": "Pick eleven players and seven substitutes and play the real Champions League, minute by minute. Your team takes a random club's slot in the draw, a different one every time.",
+    "lead": "Pick eleven players and seven substitutes and play the real Champions League or a full league season, minute by minute. Your team takes a real club's place.",
     "mode": {
       "draft": "Draft",
       "draftLead": "From packs: five candidates per slot, and each player you sign leaves the pool — no duplicates.",
@@ -422,7 +424,7 @@
     },
     "saved": {
       "title": "Your saved runs",
-      "inProgress": "Draft in progress — {players, plural, one {# pick} other {# picks}}",
+      "inProgress": "In progress — {players, plural, one {# pick} other {# picks}}",
       "finished": "Played",
       "continue": "Continue",
       "delete": "Delete this run",

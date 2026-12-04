@@ -22,7 +22,9 @@ CACHE = ROOT / "data/processed/cache"
 
 def _load_cached_props():
     import joblib
-    files = sorted(glob.glob(str(CACHE / "props_models_*.joblib")))
+    # Newest written, not last by name: the key holds a code hash, so after a
+    # code change an older fit can sort last and fail against the new code.
+    files = sorted(glob.glob(str(CACHE / "props_models_*.joblib")), key=lambda f: Path(f).stat().st_mtime)
     if not files:
         return None, None
     try:
@@ -33,7 +35,7 @@ def _load_cached_props():
 
 def _load_cached_engine(tag: str):
     import joblib
-    files = sorted(glob.glob(str(CACHE / f"engine_{tag}_*.joblib")))
+    files = sorted(glob.glob(str(CACHE / f"engine_{tag}_*.joblib")), key=lambda f: Path(f).stat().st_mtime)
     if not files:
         return None
     try:

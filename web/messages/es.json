@@ -71,7 +71,9 @@
     "label": "Tema",
     "light": "Claro",
     "dark": "Oscuro",
-    "system": "Sistema"
+    "system": "Sistema",
+    "switchToLight": "Cambiar a modo claro",
+    "switchToDark": "Cambiar a modo oscuro"
   },
   "language": {
     "label": "Idioma"
@@ -232,7 +234,7 @@
       "shots": "Tiros",
       "sot": "Tiros a puerta",
       "fouls": "Faltas",
-      "booking_pts": "Booking points",
+      "booking_pts": "Puntos de tarjeta",
       "shotsOnTarget": "A puerta",
       "possession": "Posesión"
     },
@@ -309,7 +311,7 @@
       "fouls": "Faltas",
       "shots": "Tiros",
       "sot": "A puerta",
-      "booking_pts": "Booking points",
+      "booking_pts": "Puntos de tarjeta",
       "ht_1x2": "Resultado al descanso",
       "ht_goles": "Goles al descanso",
       "ht_ft": "Descanso / final"
@@ -409,7 +411,7 @@
   "squadlab": {
     "eyebrow": "Monta un equipo",
     "title": "SquadLab",
-    "lead": "Ficha once jugadores y siete suplentes y juega la Champions League real, minuto a minuto. Tu equipo ocupa la plaza de un club del sorteo, al azar cada vez.",
+    "lead": "Ficha once jugadores y siete suplentes y juega la Champions League real o una liga entera, minuto a minuto. Tu equipo ocupa la plaza de un club real.",
     "mode": {
       "draft": "Draft",
       "draftLead": "Fichas de sobres: cinco candidatos por puesto y cada jugador que eliges sale del pool — sin duplicados.",
@@ -422,7 +424,7 @@
     },
     "saved": {
       "title": "Tus partidas guardadas",
-      "inProgress": "Draft a medias — {players, plural, one {# elegido} other {# elegidos}}",
+      "inProgress": "A medias — {players, plural, one {# elegido} other {# elegidos}}",
       "finished": "Jugada",
       "continue": "Continuar",
       "delete": "Borrar esta partida",

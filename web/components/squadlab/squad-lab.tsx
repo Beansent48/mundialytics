@@ -339,7 +339,7 @@ export function SquadLab() {
   const gatedMaxRerolls = Math.min(pool?.maxRerolls ?? 3, levelRewards.maxRerolls);
 
   const slots = pool ? buildSlots(pool.slots, pool.benchSlots) : [];
-  const taken = new Set(Object.values(picks).map((p) => p.player));
+  const taken = useMemo(() => new Set(Object.values(picks).map((p) => p.player)), [picks]);
   const complete = slots.length > 0 && Object.keys(picks).length === slots.length;
 
   const candidates = useCallback(
