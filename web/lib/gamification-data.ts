@@ -336,11 +336,13 @@ export type PostRunResult = {
  */
 export async function processFinishedRun(
   userId: string,
+  mode: string,
   result: SquadSeason | LeagueSeason,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number; league?: string }>,
 ): Promise<PostRunResult> {
   const oldProgress = await readProgress(userId);
-  const isLeague = (result as LeagueSeason).mode === "league";
+  // The run's own mode, as saved -- not a field inside the result.
+  const isLeague = mode === "league";
 
   // 1. Collect cards into the album
   await collectCards(userId, squad);

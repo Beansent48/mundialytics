@@ -27,11 +27,11 @@ import { TeamSheet } from "@/components/squadlab/team-sheet";
 import { useSession } from "@/lib/auth-client";
 import { rewardsForLevel } from "@/lib/gamification";
 import {
+  finishRun,
   loadRun,
   mintRunId,
   saveRun as saveRunToServer,
   type GamificationResult,
-  type RunInput,
 } from "@/lib/squadlab-runs";
 import {
   api,
@@ -158,10 +158,10 @@ export function SquadLab() {
   const [runId, setRunId] = useState<string | null>(null);
   const [resumeError, setResumeError] = useState(false);
   const [gamification, setGamification] = useState<GamificationResult>(null);
-  // A finished run whose save did not land, kept so it can be sent again. The
-  // autosave can shrug off a failure; this one cannot, because playing again
-  // does not recreate the same tournament.
-  const [unsaved, setUnsaved] = useState<RunInput | null>(null);
+  // A season played without being saved: the server could not play and save it
+  // (it alone may, since XP is awarded on the result), so it was played here
+  // directly and does not count. Said rather than hidden.
+  const [unsaved, setUnsaved] = useState(false);
   const { data: authSession } = useSession();
   const signedIn = Boolean(authSession);
   const [userLevel, setUserLevel] = useState(1);
@@ -199,7 +199,6 @@ export function SquadLab() {
         squad: picks,
         rerolls,
         status: "in_progress",
-        result: null,
         competition: competition ?? null,
       });
     }, 1200);
@@ -283,47 +282,55 @@ export function SquadLab() {
    * Sending it again is safe: the id is the same, so a retry updates the one
    * row instead of adding a second.
    */
-  function saveFinished(input: RunInput) {
-    setUnsaved(null);
-    void saveRunToServer(input).then((res) => {
-      if (!res.ok) {
-        setUnsaved(input);
-        return;
-      }
-      if (res.gamification) {
-        setGamification(res.gamification);
-        if (res.gamification.newLevel > userLevel) setUserLevel(res.gamification.newLevel);
-      }
+  /**
+   * Signed in, the server plays the season and saves it in one request: XP and
+   * achievements are awarded on the result, so it must not come from here. If
+   * that fails the season is played directly, unsaved, so the game still works
+   * when the database does not.
+   */
+  async function finishOnServer<R>(xi: string[], bench: string[], extra: {
+    mode: string;
+    competition: string | null;
+    replaced?: string;
+  }): Promise<R | null> {
+    if (!signedIn || !runId) return null;
+    const res = await finishRun<R>({
+      id: runId,
+      seed,
+      squad: picks,
+      rerolls,
+      lineup: { xi, bench },
+      ...extra,
     });
+    if (!res.ok) return null;
+    if (res.gamification) {
+      setGamification(res.gamification);
+      if (res.gamification.newLevel > userLevel) setUserLevel(res.gamification.newLevel);
+    }
+    return res.result;
   }
 
   async function playLeague() {
     if (!lineup || !competition) return;
     setPlaying(true);
     setSeasonError(null);
+    setUnsaved(false);
+    const xi = lineup.xi.map((p) => p.player);
+    const bench = lineup.bench.map((p) => p.player);
     try {
-      const result = await api.playLeague(
-        lineup.xi.map((p) => p.player),
+      let result = await finishOnServer<LeagueSeason>(xi, bench, {
+        mode: "league",
         competition,
-        mode === "league" ? "draft" : mode,
-        lineup.bench.map((p) => p.player),
-        replaced ?? undefined,
-      );
+        replaced: replaced ?? undefined,
+      });
+      if (!result) {
+        result = await api.playLeague(xi, competition, mode === "league" ? "draft" : mode,
+                                      bench, replaced ?? undefined);
+        setUnsaved(signedIn);
+      }
       setLeagueSeason(result);
       setRevealed(0);
       setPhase("season");
-      if (signedIn && runId) {
-        saveFinished({
-          id: runId,
-          mode: "league",
-          seed,
-          squad: picks,
-          rerolls,
-          status: "finished",
-          result,
-          competition: competition ?? null,
-        });
-      }
     } catch {
       setSeasonError(t("seasonFailed"));
     } finally {
@@ -414,31 +421,20 @@ export function SquadLab() {
     if (!lineup) return;
     setPlaying(true);
     setSeasonError(null);
+    setUnsaved(false);
+    const xi = lineup.xi.map((p) => p.player);
+    const bench = lineup.bench.map((p) => p.player);
     try {
-      const result = await api.playChampions(
-        lineup.xi.map((p) => p.player),
-        mode,
-        lineup.bench.map((p) => p.player),
-      );
+      // A finished run keeps its own outcome, and the row is final once it
+      // lands: playing again cannot recreate this tournament.
+      let result = await finishOnServer<SquadSeason>(xi, bench, { mode, competition: null });
+      if (!result) {
+        result = await api.playChampions(xi, mode, bench);
+        setUnsaved(signedIn);
+      }
       setSeason(result);
       setRevealed(0);
       setPhase("season");
-      // A finished run keeps its own outcome. Playing again cannot recreate
-      // this tournament — ratings and pools move with the daily refresh — so
-      // this is the save that actually matters, and the row is final once it
-      // lands.
-      if (signedIn && runId) {
-        saveFinished({
-          id: runId,
-          mode,
-          seed,
-          squad: picks,
-          rerolls,
-          status: "finished",
-          result,
-          competition: null,
-        });
-      }
     } catch {
       setSeasonError(t("seasonFailed"));
     } finally {
@@ -519,19 +515,12 @@ export function SquadLab() {
     setDealt({});
     setOpenSlot(null);
     setGamification(null);
-    setUnsaved(null);
+    setUnsaved(false);
   }
 
   const unsavedNotice = unsaved ? (
-    <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[13px] border border-negative/40 px-5 py-3">
+    <div className="mb-5 rounded-[13px] border border-negative/40 px-5 py-3">
       <p className="text-[0.85rem] text-negative">{t("saveFailed")}</p>
-      <button
-        type="button"
-        onClick={() => saveFinished(unsaved)}
-        className="inline-flex h-9 items-center rounded-[10px] border border-border px-4 text-[0.83rem] font-medium text-muted transition-colors hover:border-border-strong hover:text-text"
-      >
-        {t("saveRetry")}
-      </button>
     </div>
   ) : null;
 
