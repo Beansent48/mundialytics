@@ -54,9 +54,14 @@
 ### Operations (2026-12-04)
 - The cloud run is the only writer of the track record: `run_update.ps1` no
   longer commits the prediction log, so the pipeline needs no PC switched on.
-- The cloud run reads live squad values: `build_squad_values.py` used to quit
-  without the Kaggle dump, so the cloud's predictions went out with no
-  squad-value shift. The Transfermarkt club map is now tracked.
+- The cloud's predictions went out with no squad-value shift: the values
+  script quit without the Kaggle dump, and Transfermarkt refuses GitHub's
+  servers. The cloud now downloads the dump each run and values today's ESPN
+  rosters from it (players included, for the lineup pass); the Transfermarkt
+  club map is tracked.
+- The cloud takes the track record from git, not from its cache, and skips
+  the web-only steps (`--skip-web`); the PC refreshes its website's data with
+  `--skip-logging`, so pulls bring the cloud's log in without a conflict.
 - The lineup pass runs in the cloud (`lineup_pass.yml`, every 15 min from
   10:05 to 20:50 UTC behind a standard-library gate); `run_update.ps1` no
   longer starts the watcher, and the lineup logs have that one writer.
