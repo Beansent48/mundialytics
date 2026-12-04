@@ -123,3 +123,35 @@ def test_a_missing_calendar_in_season_fails(logger, monkeypatch):
     monkeypatch.setattr(logger.pd.Timestamp, "now", classmethod(
         lambda cls, *a, **k: pd.Timestamp("2026-10-01")))
     assert logger.check_coverage(_args()) == logger.EXIT_NO_CALENDAR
+
+
+# ── a postponed fixture keeps its own round ────────────────────────────────
+def _rows(partido, jornada, fecha, logged_at, markets):
+    return [{"logged_at": logged_at, "season": "2026-2027", "jornada": jornada,
+             "partido": partido, "fecha": fecha, "home": partido.split(" vs ")[0],
+             "away": partido.split(" vs ")[1], "mercado": m, "ambito": "Total",
+             "linea": ln, "prob": 0.5, "seleccion": "1"} for m, ln in markets]
+
+
+def test_a_fixture_postponed_by_weeks_is_logged_again(logger):
+    """vallecano vs ath bilbao moved 2026-10-10 -> 12-09. Carrying the October round onto
+    the December rows made them collide with the October ones on the dedupe key, so the
+    December match was never predicted. A move of a day or two still keeps its round."""
+    vab, ab = "vallecano vs ath bilbao", "a vs b"
+    old = pd.DataFrame(
+        _rows(vab, 7, "2026-10-10", "2026-09-25T11:00:00", [("1X2", ""), ("Goles", 2.5)])
+        + _rows(vab, 15, "2026-12-09", "2026-12-02T05:00:00", [("Goles", 0.5)])
+        + _rows(ab, 14, "2026-12-06", "2026-12-01T05:00:00", [("1X2", "")]))
+    old.to_csv(logger.PRED_LOG, index=False)
+    new = (_rows(vab, 15, "2026-12-09", "2026-12-04T08:00:00",
+                 [("1X2", ""), ("Goles", 2.5), ("Goles", 0.5)])
+           + _rows(ab, 15, "2026-12-07", "2026-12-04T08:00:00", [("1X2", "")]))
+    logger._write(new, [], SimpleNamespace(dry_run=False))
+
+    out = pd.read_csv(logger.PRED_LOG)
+    dec = out[(out.partido == vab) & (out.fecha == "2026-12-09")]
+    assert set(dec.jornada) == {15}
+    assert sorted(dec.mercado) == ["1X2", "Goles", "Goles"]       # 1X2 and O2.5 now logged
+    assert len(out[(out.partido == vab) & (out.fecha == "2026-10-10")]) == 2
+    moved = out[out.partido == ab]
+    assert len(moved) == 1 and moved.jornada.iloc[0] == 14         # one-day move: same match
