@@ -65,6 +65,12 @@
 - The cloud rolled ClubElo forward at the default K=32 (`local_elo_params.json`
   was PC-only), twice the PC's steps; European 1X2 differed by 0.03 on
   average. The fitted parameters are tracked.
+- European fouls and yellows had no UEFA history in the cloud: the script
+  that writes `espn_uefa_history.csv` and `espn_uefa_referees.csv` was never
+  committed, so they ran on Elo alone, 0.05 from the PC on average. The
+  fetcher is tracked and the cloud runs it once (closed seasons, then cached);
+  the gap is now 0.003. The frozen Sofascore xG reaches the cloud through the
+  `SOFASCORE_XG_GZ_B64` secret: 2026/27 xG is identical to the PC's.
 - The lineup pass runs in the cloud (`lineup_pass.yml`, every 15 min from
   10:05 to 20:50 UTC behind a standard-library gate); `run_update.ps1` no
   longer starts the watcher, and the lineup logs have that one writer.
