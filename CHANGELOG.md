@@ -62,6 +62,9 @@
 - The cloud takes the track record from git, not from its cache, and skips
   the web-only steps (`--skip-web`); the PC refreshes its website's data with
   `--skip-logging`, so pulls bring the cloud's log in without a conflict.
+- The cloud rolled ClubElo forward at the default K=32 (`local_elo_params.json`
+  was PC-only), twice the PC's steps; European 1X2 differed by 0.03 on
+  average. The fitted parameters are tracked.
 - The lineup pass runs in the cloud (`lineup_pass.yml`, every 15 min from
   10:05 to 20:50 UTC behind a standard-library gate); `run_update.ps1` no
   longer starts the watcher, and the lineup logs have that one writer.
