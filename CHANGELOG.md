@@ -16,6 +16,19 @@
   result keyed `home|away` repeats across seasons and competitions, so a
   consumer joining by name matched this week's fixtures to old results.
   `results_season` puts the date in the key for that reason.
+- **SquadLab's league mode shipped without its database migration.** The
+  league-mode commit (`1404e03`) added `squadlab_run.competition` and `'league'`
+  to the `squadlab_run_mode` check in `app-schema.ts` but generated no
+  migration. Drizzle names every column in its inserts and `select()`, so on a
+  database migrated only up to 0003 every SquadLab save, in any mode, and every
+  read of the runs panel failed with `column "competition" does not exist`.
+  `0004_squadlab_league_mode.sql` adds the column and widens the check; apply
+  it by hand with `npm run db:migrate`.
+- **A finished SquadLab run that failed to save was lost silently.** The
+  saves after a tournament or a league season only read `res.gamification`
+  and never checked `res.ok`. The season screen now says the run was not
+  saved and offers to save it again; the retry reuses the run id, so it
+  updates the same row.
 
 ## v0.67.2 — Lineup watcher retries the ESPN schedule on network failure (2026-11-11)
 

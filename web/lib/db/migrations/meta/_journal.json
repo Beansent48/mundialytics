@@ -29,6 +29,13 @@
       "when": 1796369700877,
       "tag": "0003_drop_odds_format",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796370154724,
+      "tag": "0004_squadlab_league_mode",
+      "breakpoints": true
     }
   ]
 }

@@ -31,6 +31,7 @@ import {
   mintRunId,
   saveRun as saveRunToServer,
   type GamificationResult,
+  type RunInput,
 } from "@/lib/squadlab-runs";
 import {
   api,
@@ -157,6 +158,10 @@ export function SquadLab() {
   const [runId, setRunId] = useState<string | null>(null);
   const [resumeError, setResumeError] = useState(false);
   const [gamification, setGamification] = useState<GamificationResult>(null);
+  // A finished run whose save did not land, kept so it can be sent again. The
+  // autosave can shrug off a failure; this one cannot, because playing again
+  // does not recreate the same tournament.
+  const [unsaved, setUnsaved] = useState<RunInput | null>(null);
   const { data: authSession } = useSession();
   const signedIn = Boolean(authSession);
   const [userLevel, setUserLevel] = useState(1);
@@ -272,6 +277,26 @@ export function SquadLab() {
     }
   }
 
+  /**
+   * Save a finished run, and say so when it did not land.
+   *
+   * Sending it again is safe: the id is the same, so a retry updates the one
+   * row instead of adding a second.
+   */
+  function saveFinished(input: RunInput) {
+    setUnsaved(null);
+    void saveRunToServer(input).then((res) => {
+      if (!res.ok) {
+        setUnsaved(input);
+        return;
+      }
+      if (res.gamification) {
+        setGamification(res.gamification);
+        if (res.gamification.newLevel > userLevel) setUserLevel(res.gamification.newLevel);
+      }
+    });
+  }
+
   async function playLeague() {
     if (!lineup || !competition) return;
     setPlaying(true);
@@ -288,7 +313,7 @@ export function SquadLab() {
       setRevealed(0);
       setPhase("season");
       if (signedIn && runId) {
-        saveRunToServer({
+        saveFinished({
           id: runId,
           mode: "league",
           seed,
@@ -297,11 +322,6 @@ export function SquadLab() {
           status: "finished",
           result,
           competition: competition ?? null,
-        }).then((res) => {
-          if (res.gamification) {
-            setGamification(res.gamification);
-            if (res.gamification.newLevel > userLevel) setUserLevel(res.gamification.newLevel);
-          }
         });
       }
     } catch {
@@ -408,7 +428,7 @@ export function SquadLab() {
       // this is the save that actually matters, and the row is final once it
       // lands.
       if (signedIn && runId) {
-        saveRunToServer({
+        saveFinished({
           id: runId,
           mode,
           seed,
@@ -417,11 +437,6 @@ export function SquadLab() {
           status: "finished",
           result,
           competition: null,
-        }).then((res) => {
-          if (res.gamification) {
-            setGamification(res.gamification);
-            if (res.gamification.newLevel > userLevel) setUserLevel(res.gamification.newLevel);
-          }
         });
       }
     } catch {
@@ -500,7 +515,21 @@ export function SquadLab() {
     setDealt({});
     setOpenSlot(null);
     setGamification(null);
+    setUnsaved(null);
   }
+
+  const unsavedNotice = unsaved ? (
+    <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[13px] border border-negative/40 px-5 py-3">
+      <p className="text-[0.85rem] text-negative">{t("saveFailed")}</p>
+      <button
+        type="button"
+        onClick={() => saveFinished(unsaved)}
+        className="inline-flex h-9 items-center rounded-[10px] border border-border px-4 text-[0.83rem] font-medium text-muted transition-colors hover:border-border-strong hover:text-text"
+      >
+        {t("saveRetry")}
+      </button>
+    </div>
+  ) : null;
 
   if (phase === "historic") {
     return <HistoricChampionsView onReset={reset} />;
@@ -607,29 +636,35 @@ export function SquadLab() {
 
   if (phase === "season" && leagueSeason) {
     return (
-      <LeagueSeasonView
-        season={leagueSeason}
-        squad={lineup?.xi ?? []}
-        revealed={revealed}
-        setRevealed={setRevealed}
-        onReset={reset}
-        gamification={gamification}
-      />
+      <>
+        {unsavedNotice}
+        <LeagueSeasonView
+          season={leagueSeason}
+          squad={lineup?.xi ?? []}
+          revealed={revealed}
+          setRevealed={setRevealed}
+          onReset={reset}
+          gamification={gamification}
+        />
+      </>
     );
   }
 
   if (phase === "season" && season) {
     return (
-      <SeasonView
-        season={season}
-        squad={lineup?.xi ?? []}
-        revealed={revealed}
-        setRevealed={setRevealed}
-        onReset={reset}
-        onMonteCarlo={runMonteCarlo}
-        mcRunning={mcRunning}
-        gamification={gamification}
-      />
+      <>
+        {unsavedNotice}
+        <SeasonView
+          season={season}
+          squad={lineup?.xi ?? []}
+          revealed={revealed}
+          setRevealed={setRevealed}
+          onReset={reset}
+          onMonteCarlo={runMonteCarlo}
+          mcRunning={mcRunning}
+          gamification={gamification}
+        />
+      </>
     );
   }
 
