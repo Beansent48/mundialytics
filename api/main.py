@@ -1146,9 +1146,15 @@ def analytics_calibration() -> dict:
 
 @app.get("/analytics/teams")
 def analytics_teams() -> list[str]:
-    """All team names the engine knows, for the team selector."""
-    _, teams, _ = _models()
-    return teams
+    """This season's teams, for the team selector.
+
+    Every club since 2000 (Aachen first) made the selector open on a team
+    with nothing to show. Older teams still answer through ?team= links.
+    """
+    _, teams, df = _models()
+    cur = df[df["season"] == df["season"].max()]
+    playing = set(cur["home_team"]) | set(cur["away_team"])
+    return [t for t in teams if t in playing] or teams
 
 
 # ── League forecast ────────────────────────────────────────────────────────────
