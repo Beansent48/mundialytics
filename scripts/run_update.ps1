@@ -51,7 +51,12 @@ $log    = Join-Path $logDir "update_$stamp.log"
 # --full only on the weekly day (or when forced): the heavy walk-forward cache
 # regeneration does not need to run every single day.
 $isFull = $Force -or ((Get-Date).DayOfWeek.ToString() -eq $FullDay)
-$argv   = @($script)
+# --skip-logging: the track record (pre-match log, morning pass, drift report)
+# is written by the cloud run alone since 2026-12-04, and the lineup pass by
+# lineup_pass.yml. This run refreshes the data the local web/API serves and
+# leaves the tracked logs as git has them, so a `git pull` brings the cloud's
+# track record in without a conflict.
+$argv   = @($script, '--skip-logging')
 if ($isFull) { $argv += '--full' }
 
 # Run the refresh. The plumbing here was rebuilt three times after unattended
@@ -138,8 +143,9 @@ if ($code -eq 0 -or $code -eq 2) {
 # every day, so the pipeline needs no PC switched on. Until then this run also
 # committed the prediction log and drift report (scripts/commit_track_record.py,
 # still there to run by hand), and the two writers raced on the same file. To
-# take the cloud's copy before pulling, discard the local one:
+# take the cloud's copy before pulling, discard the local one once:
 #   git checkout -- data/processed/logs/
+# (since --skip-logging above, this run no longer writes them).
 
 # Say it out loud when something failed. A failed step used to be visible only
 # to someone who opened last_run.json; a lost matchday of predictions cannot be
