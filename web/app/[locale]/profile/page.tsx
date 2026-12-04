@@ -24,12 +24,18 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
+import { ACHIEVEMENT_CATALOGUE } from "@/lib/gamification";
 import { cn } from "@/lib/utils";
+
+// Names and descriptions come from the catalogue in the page's own language.
+// The database row holds whichever language it was seeded in (Spanish), so
+// reading `a.name` showed Spanish names on /en.
+const CATALOGUE = new Map(ACHIEVEMENT_CATALOGUE.map((a) => [a.code, a]));
 
 type ProfileData = {
   progress: {
@@ -100,6 +106,7 @@ function AchievementIcon({ name, className }: { name: string; className?: string
 
 export default function ProfilePage() {
   const t = useTranslations("profile");
+  const en = useLocale() === "en";
   const { data: session } = useSession();
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -273,6 +280,9 @@ export default function ProfilePage() {
                   {inCat.map((a) => {
                     const earned = Boolean(a.awardedAt);
                     const isHidden = a.hidden && !earned;
+                    const def = CATALOGUE.get(a.code);
+                    const name = def ? (en ? def.nameEn : def.nameEs) : a.name;
+                    const description = def ? (en ? def.descEn : def.descEs) : a.description;
                     return (
                       <div
                         key={a.code}
@@ -297,10 +307,10 @@ export default function ProfilePage() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="text-[0.84rem] font-semibold leading-tight">
-                            {isHidden ? "???" : a.name}
+                            {isHidden ? "???" : name}
                           </p>
                           <p className="mt-0.5 text-[0.76rem] leading-relaxed text-muted">
-                            {isHidden ? t("hiddenHint") : a.description}
+                            {isHidden ? t("hiddenHint") : description}
                           </p>
                         </div>
                         <span className="shrink-0 text-[0.7rem] font-semibold tabular-nums text-dim">

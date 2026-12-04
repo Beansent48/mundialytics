@@ -78,6 +78,27 @@ async function signUp() {
 
 const json = (body) => ({ body: JSON.stringify(body) });
 
+const API = process.env.API_URL ?? "http://localhost:8000";
+
+/**
+ * A full squad from the live pool, and the lineup that plays it: the server
+ * plays a finished run itself, so the cards must be real.
+ */
+async function realSquad() {
+  const pool = await (await fetch(`${API}/squadlab/pool`)).json();
+  const squad = {};
+  const xi = [];
+  const bench = [];
+  for (const [position, starters] of Object.entries(pool.slots)) {
+    const reserves = pool.benchSlots[position] ?? 0;
+    pool.players[position].slice(0, starters + reserves).forEach((card, i) => {
+      squad[`${position}_${i}`] = card;
+      (i < starters ? xi : bench).push(card.player);
+    });
+  }
+  return { squad, lineup: { xi, bench } };
+}
+
 /** Not a failure of the thing under test — the auth library defending itself. */
 class RateLimited extends Error {}
 
@@ -172,8 +193,10 @@ test("the account layer keeps each account to its own rows", async (t) => {
   });
 
   let runId;
+  let stage;
+  const { squad, lineup } = await realSquad();
 
-  await t.test("a run saves, and a finished one keeps its result", async () => {
+  await t.test("a run saves, and the server plays the finished one", async () => {
     runId = crypto.randomUUID();
     const draft = await a.call("/api/user/squadlab/runs", {
       method: "POST",
@@ -181,10 +204,9 @@ test("the account layer keeps each account to its own rows", async (t) => {
         id: runId,
         mode: "sandbox",
         seed: 4000000000,
-        squad: { Forward_0: { player: "Someone", kind: "actual" } },
+        squad,
         rerolls: {},
         status: "in_progress",
-        result: null,
       }),
     });
     assert.equal(draft.status, 200, "sandbox is a real mode, and a big seed fits");
@@ -195,52 +217,67 @@ test("the account layer keeps each account to its own rows", async (t) => {
         id: runId,
         mode: "sandbox",
         seed: 4000000000,
-        squad: { Forward_0: { player: "Someone", kind: "actual" } },
+        squad,
         rerolls: {},
         status: "finished",
-        result: { stage: "Campeón", teamName: "Test XI" },
+        lineup,
+        // a client result is ignored: the season below is the server's own
+        result: { stage: "Campeón", teamName: "Forged XI", position: 1 },
       }),
     });
     assert.equal(finished.status, 200);
+    const body = await finished.json();
+    assert.ok(body.result?.stage, "the server played the season and returned it");
+    assert.notEqual(body.result.teamName, "Forged XI", "the client's result was not used");
+    assert.ok(body.gamification, "the finishing request is scored");
+    stage = body.result.stage;
 
     const list = await (await a.call("/api/user/squadlab/runs")).json();
     assert.equal(list.length, 1, "the draft and the season are one row, not two");
     assert.equal(list[0].status, "finished");
-    assert.equal(list[0].stage, "Campeón");
+    assert.equal(list[0].stage, stage);
     assert.equal(list[0].seed, 4000000000, "the seed survived the bigint column");
   });
 
-  await t.test("a finished run is never overwritten", async () => {
-    await a.call("/api/user/squadlab/runs", {
+  await t.test("a finished run is never overwritten, nor scored twice", async () => {
+    const xp = (await (await a.call("/api/user/progress")).json()).xp;
+    const again = await a.call("/api/user/squadlab/runs", {
       method: "POST",
       ...json({
         id: runId,
         mode: "sandbox",
         seed: 1,
-        squad: {},
+        squad,
         rerolls: {},
         status: "finished",
-        result: { stage: "Eliminado", teamName: "Rewritten" },
+        lineup,
       }),
     });
+    assert.equal((await again.json()).gamification, null, "re-posting earns nothing");
     const run = await (await a.call(`/api/user/squadlab/runs/${runId}`)).json();
-    assert.equal(run.result.stage, "Campeón", "replaying cannot rewrite history");
+    assert.equal(run.result.stage, stage, "replaying cannot rewrite history");
+    assert.equal((await (await a.call("/api/user/progress")).json()).xp, xp);
   });
 
-  await t.test("a finished run must carry a result", async () => {
-    const res = await a.call("/api/user/squadlab/runs", {
-      method: "POST",
-      ...json({
-        id: crypto.randomUUID(),
-        mode: "draft",
-        seed: 1,
-        squad: {},
-        rerolls: {},
-        status: "finished",
-        result: null,
-      }),
-    });
-    assert.equal(res.status, 400);
+  await t.test("a finished run must carry a lineup from its own squad", async () => {
+    const post = (extra) =>
+      a.call("/api/user/squadlab/runs", {
+        method: "POST",
+        ...json({
+          id: crypto.randomUUID(),
+          mode: "draft",
+          seed: 1,
+          squad,
+          rerolls: {},
+          status: "finished",
+          ...extra,
+        }),
+      });
+    assert.equal((await post({ result: { position: 1 } })).status, 400, "no lineup");
+    const stranger = { ...lineup, xi: [...lineup.xi.slice(1), "not_in_the_squad"] };
+    assert.equal((await post({ lineup: stranger })).status, 400, "a player not drafted");
+    const short = { ...lineup, xi: lineup.xi.slice(1) };
+    assert.equal((await post({ lineup: short })).status, 400, "ten men");
   });
 
   await t.test("another account's run is a 404, not a 403", async () => {
