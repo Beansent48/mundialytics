@@ -131,7 +131,7 @@ export function detectAchievements(
   const codes: AchievementCode[] = [];
   const matches = result.matches ?? [];
   const teamName = result.teamName;
-  const isChampion = result.champion === teamName;
+  const isChampion = Boolean(teamName) && result.champion === teamName;
 
   // ── Tournament ──
   if (isChampion) codes.push("cl_winner");
@@ -271,7 +271,7 @@ export function detectLeagueAchievements(
   const codes: AchievementCode[] = [];
   const matches = result.matches ?? [];
   const teamName = result.teamName;
-  const isChampion = result.champion === teamName;
+  const isChampion = Boolean(teamName) && result.champion === teamName;
 
   if (isChampion) codes.push("league_champion");
   if (result.finalPosition <= 4) codes.push("league_top4");

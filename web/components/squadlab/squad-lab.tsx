@@ -204,7 +204,7 @@ export function SquadLab() {
       });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [signedIn, runId, picks, rerolls, mode, seed, season]);
+  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition]);
 
   async function start() {
     if (mode === "historic") {
@@ -490,6 +490,10 @@ export function SquadLab() {
     setRunId(saved.id);
     setMode(saved.mode as Mode);
     setSeed(saved.seed);
+    // A league run is tied to its league: without it the pool below is the
+    // all-competition one and the season never starts (it waits on
+    // `competition`).
+    setCompetition(saved.mode === "league" ? saved.competition ?? null : null);
     // The whole card was stored, not just the name, so the pitch comes back
     // exactly as it was rather than as whatever the pool would deal today.
     setPicks(saved.squad);
