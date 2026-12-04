@@ -82,7 +82,15 @@ export async function Verdict({ match }: { match: Match }) {
       <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border sm:grid-cols-4">
         {[
           { k: t("expectedGoals"), v: `${xg.home.toFixed(2)} – ${xg.away.toFixed(2)}` },
-          { k: t("likeliestScore"), v: likely },
+          // Says which outcome the score is conditional on: a bare "Likely
+          // score 1-0" next to a scoreline chart whose top entry is 1-1 read
+          // as a contradiction.
+          {
+            k: leader.key === "draw"
+              ? t("likeliestScore")
+              : t("likeliestScoreIfWin", { team: leader.label }),
+            v: likely,
+          },
           { k: t("over25"), v: pct(match.prediction.goals.over25) },
           { k: t("btts"), v: pct(match.prediction.goals.btts) },
         ].map((m) => (
