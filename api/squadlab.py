@@ -25,6 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from api.team_names import display_team
 from mundialytics.statistical_core.squadlab.champions import (
     ROUND_LABELS,
     SQUAD_TEAM_NAME,
@@ -258,7 +259,7 @@ def _card_entry(c) -> dict:
     return {
         "player": c.card_id,
         "display": c.display,
-        "team": c.club if c.kind != "actual" else c.club.title(),
+        "team": c.club if c.kind != "actual" else display_team(c.club),
         "position": c.position,
         "role": c.role,
         "kind": c.kind,
@@ -486,7 +487,7 @@ def _pool_from_profiles(competition_id: str, limit_per_position: int) -> dict:
         by_pos[prof.position].append({
             "player": name,
             "display": _display(name),
-            "team": str(getattr(prof, "team", "") or "").title(),
+            "team": display_team(getattr(prof, "team", "") or ""),
             "position": prof.position,
             "role": getattr(prof, "role", ""),
             "kind": "actual",
@@ -1117,7 +1118,7 @@ def _squad_totals(totals: dict) -> list[dict]:
 
 
 def _label(team: str) -> str:
-    return team if team == SQUAD_TEAM_NAME else str(team).title()
+    return team if team == SQUAD_TEAM_NAME else display_team(team)
 
 
 def _stage_label(stage: str, matchday: int) -> str:
