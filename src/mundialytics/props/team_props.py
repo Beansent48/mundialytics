@@ -501,8 +501,23 @@ class TeamPropsModel:
                 extra_t = {**extra_t, "ref_dev": "ref_dev"}
             lr_t = self._long_rows(mt, hc_t, ac_t, extra=extra_t,
                                    hl=EWM_HL.get(target, 5))
-            # build source long rows on the same match set for aligned predictions
-            lr_s = self._long_rows(mt, hc_s, ac_s, hl=EWM_HL.get(source, 5))
+            # build source long rows on the same match set for aligned predictions,
+            # with the same level/referee columns the source model was fitted on:
+            # without them _feature_names(source) asks for columns lr_s lacks and
+            # the whole fit raises KeyError (props_models() then serves no team or
+            # player model at all).
+            extra_s = {}
+            if source in LEVEL_K and getattr(self, "_lg_level", {}).get(source):
+                lvl_s, _ = _league_levels(mt, hc_s, ac_s, LEVEL_K[source])
+                mt["lg_lvl_src"] = mt["match_id"].map(lvl_s)
+                extra_s = {"lg_lvl": "lg_lvl_src"}
+            if source in REF_DEV_MARKETS and getattr(self, "_ref_dev", {}).get(source):
+                rd_s, _ = _referee_deviation(mt, hc_s, ac_s)
+                mt["ref_dev_src"] = mt["match_id"].map(rd_s).fillna(0.0)
+                extra_s = {**extra_s, "ref_dev": "ref_dev_src"}
+            lr_s = self._long_rows(mt, hc_s, ac_s, extra=extra_s,
+                                   hl=EWM_HL.get(source, 5),
+                                   include_xg=(source in XG_MARKETS))
             feats_s = self._feature_names(source)
             valid_s = lr_s.dropna(subset=feats_s)
             valid_s = valid_s.copy()
