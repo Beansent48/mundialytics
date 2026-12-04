@@ -29,6 +29,7 @@ export const GET = withUser(async (userId, request) => {
     rerolls: run.rerolls,
     status: run.status,
     result: run.result,
+    competition: run.competition,
     engineFingerprint: run.engineFingerprint,
     createdAt: run.createdAt.toISOString(),
     updatedAt: run.updatedAt.toISOString(),
