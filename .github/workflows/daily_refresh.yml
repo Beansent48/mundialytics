@@ -174,6 +174,21 @@ jobs:
           python scripts/build_squad_values.py --download-only \
             || echo "::warning::Kaggle dump download failed: no squad values this run"
 
+      # The European fouls/yellows model (predict_euro_events, v0.75.0) blends
+      # each club's past UEFA stats and referees from 2022-23 to 2025-26. Those
+      # seasons are closed, so the files are built once and then live in the
+      # cache (data/external/advanced). Without them Europe's fouls and
+      # yellows fall back to Elo alone and differ from the PC by ~0.05.
+      - name: UEFA history (once)
+        run: |
+          f=data/external/advanced/espn/espn_uefa_history.csv
+          if [ -f "$f" ] && [ -f data/external/advanced/espn/espn_uefa_referees.csv ]; then
+            echo "$f already in the cache ($(wc -l < "$f") lines)"
+          else
+            python scripts/fetch_uefa_history.py \
+              || echo "::warning::UEFA history fetch failed: European fouls/yellows on Elo only this run"
+          fi
+
       # ── The pipeline ──────────────────────────────────────────────────
       # update_season.py handles its own error tolerance: optional steps
       # (Understat dead, Sofascore 403, FBref timeout) fail without
