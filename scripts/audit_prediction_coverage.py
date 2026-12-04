@@ -67,6 +67,42 @@ def played_fixtures(year: int) -> pd.DataFrame:
     return out.dropna(subset=["date"])
 
 
+def _logged_under_other_name(fx: pd.DataFrame) -> pd.Series:
+    """European ties that were logged, but under a spelling the calendar no longer uses.
+
+    The European calendar renames clubs between runs: the logger wrote "csu craiova" while
+    the same source now says "universitatea craiova", so the exact-name lookup reported
+    Brighton vs Craiova (2026-11-26) as a hole every day although it was logged a week
+    early. Both spellings resolve to one ClubElo club, so compare there, then let
+    find_logged apply its usual pre-kickoff rule to the logged spelling.
+    """
+    out = pd.Series(False, index=fx.index, dtype=bool)
+    if fx.empty:
+        return out
+    from mundialytics.serving.logged_prediction import _log
+    from mundialytics.statistical_core.competition.european import (
+        fetch_current_elo, make_resolver)
+    try:
+        resolve = make_resolver(fetch_current_elo(ROOT).keys())
+    except Exception:
+        return out
+    log = _log()
+    if log.empty:
+        return out
+    x = log[log["mercado"] == "1X2"].drop_duplicates(["home", "away", "fecha"])
+    rh = x["home"].map(lambda n: resolve(str(n)))
+    ra = x["away"].map(lambda n: resolve(str(n)))
+    for i, r in fx.iterrows():
+        h, a = resolve(r.home), resolve(r.away)
+        if not h or not a:
+            continue
+        near = x[(rh == h) & (ra == a)
+                 & ((x["_fecha"] - r.date.normalize()).abs() <= pd.Timedelta(days=4))]
+        out[i] = any(find_logged(lh, la, r.date) is not None
+                     for lh, la in zip(near["home"], near["away"]))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7, help="look back this many days")
@@ -86,6 +122,9 @@ def main() -> int:
     fx = fx.assign(logged=pd.Series([find_logged(r.home, r.away, r.date) is not None
                                      for r in fx.itertuples(index=False)],
                                     index=fx.index, dtype=bool))
+    from mundialytics.statistical_core.competition.european import FD_SLUG
+    retry = fx[~fx["logged"] & fx["competition"].isin(list(FD_SLUG))]
+    fx.loc[retry.index, "logged"] = _logged_under_other_name(retry)
     missed = fx[~fx["logged"]].sort_values("date")
     known = set()
     if KNOWN_GAPS.exists():
