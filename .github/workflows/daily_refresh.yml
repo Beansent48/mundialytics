@@ -32,7 +32,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 210   # ~25 min a day; up to 2 h more the first time it fetches the commentary history
 
     steps:
       - uses: actions/checkout@v4
@@ -53,9 +53,17 @@ jobs:
       # the freshest data. restore-keys finds the previous run's cache.
       # Total size: ~530 MB without Transfermarkt, ~1.4 GB with it —
       # well within the 10 GB free tier.
+      #
+      # restore and save are separate steps so the save runs even when the job
+      # fails at the end (see "Fallar si faltaron pasos requeridos"): a red run
+      # must still keep the data it downloaded, or the next run starts from an
+      # older cache. Exact-key hits never happen (the key is the run id), so
+      # "did we restore anything" is cache-matched-key, not cache-hit: cache-hit
+      # is 'true' only on an exact match, so the first-run bootstrap below ran on
+      # every run until 2026-12-04.
       - name: Restaurar datos
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             data/raw/football_data
@@ -75,7 +83,7 @@ jobs:
       # football-data.co.uk and seed data (ClubElo + Understat) from the
       # GitHub release. Subsequent runs skip this because the cache has it.
       - name: Bootstrap historical data (first run only)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-matched-key == ''
         run: |
           echo "No cache found — downloading 26 seasons of historical data..."
           python scripts/download_football_data_stats.py \
@@ -87,7 +95,7 @@ jobs:
               2021 2122 2223 2324 2425 2526
 
       - name: Seed irrecoverable data (ClubElo + Understat)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -98,6 +106,29 @@ jobs:
           tar -xzf /tmp/seed/understat_seed.tar.gz -C data/external/advanced
           echo "ClubElo: $(ls data/external/clubelo/teams/ | wc -l) teams"
           echo "Understat: $(wc -l < data/external/advanced/understat/understat_shots.csv) shots"
+
+      # ── Inputs only the PC had ────────────────────────────────────────
+      # The first 250 matches of 2026/27 carry Sofascore's real xG, which the
+      # foundation prefers over text xG and which sets the text-xG level
+      # (build_espn_text_xg.align_to_real). Sofascore answers 403 since
+      # 2026-09-26, so the file is frozen and nothing in this run can rebuild
+      # it. It is third-party data, so it is not in the public repo: it comes
+      # from the SOFASCORE_XG_GZ_B64 secret (gzip | base64 of the CSV). Without
+      # it the run still works, on text xG alone, and says so.
+      - name: Sofascore xG (frozen, from secret)
+        env:
+          SOFA_B64: ${{ secrets.SOFASCORE_XG_GZ_B64 }}
+        run: |
+          f=data/processed/sofascore_team_match_xg.csv
+          if [ -f "$f" ]; then
+            echo "$f already in the cache ($(wc -l < "$f") lines)"
+          elif [ -n "$SOFA_B64" ]; then
+            mkdir -p data/processed
+            echo "$SOFA_B64" | base64 -d | gunzip > "$f"
+            echo "$f restored from secret ($(wc -l < "$f") lines)"
+          else
+            echo "::warning::$f missing and SOFASCORE_XG_GZ_B64 not set: 2026/27 xG is text xG only, unaligned"
+          fi
 
       # ── Decide --full (Mondays or manual) ─────────────────────────────
       - name: Decidir si --full
@@ -113,17 +144,21 @@ jobs:
       # update_season.py handles its own error tolerance: optional steps
       # (Understat dead, Sofascore 403, FBref timeout) fail without
       # breaking the run. Exit 0 = all good, 2 = finished but a required
-      # step failed (still worth committing what we got).
+      # step failed: still worth committing what we got, so this step passes
+      # and the job fails at the very end instead. It used to stop at a
+      # ::warning, so every run from 11-28 to 12-04 showed green while Europe
+      # was never predicted.
       - name: Ejecutar update_season.py
+        id: update
         run: |
-          python scripts/update_season.py ${{ steps.mode.outputs.args }} || {
-            code=$?
-            if [ "$code" -eq 2 ]; then
-              echo "::warning::update_season finished with required-step failures (exit 2)"
-            else
-              exit $code
-            fi
-          }
+          code=0
+          python scripts/update_season.py ${{ steps.mode.outputs.args }} || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo "::error::update_season finished with required-step failures (exit 2); the job fails after publishing"
+          elif [ "$code" -ne 0 ]; then
+            exit $code
+          fi
 
       # ── Recent slice of the track record ─────────────────────────────
       # The full prediction log is 25 MB+. This exports the +-3-day window
@@ -159,6 +194,43 @@ jobs:
           git push --quiet
           echo "publicado"
 
+      # ── ESPN commentary history (once) ────────────────────────────────
+      # Text xG (step 3c) trains on every past season of commentary and the
+      # SquadLab match dynamics (7n) measure on it. Only the PC had it, so in
+      # the cloud 3c stopped at "No objects to concatenate", the current
+      # season's xG coverage was 0% and 7n crashed on an empty xG model. It is
+      # fetched here, after publishing so the day's track record is not held
+      # up, and kept in the cache; once both seasons are on disk this is a
+      # no-op. Resumable: a timeout keeps what it fetched.
+      - name: ESPN commentary history (first time only)
+        if: always() && (steps.update.outputs.code == '0' || steps.update.outputs.code == '2')
+        timeout-minutes: 120
+        continue-on-error: true
+        run: |
+          for y in 2024 2025; do
+            f="data/external/advanced/espn/commentary/${y}-$((y + 1)).jsonl"
+            if [ -s "$f" ] && [ "$(wc -l < "$f")" -ge 1700 ]; then
+              echo "$f: $(wc -l < "$f") matches, nothing to do"
+            else
+              python scripts/espn_xg/fetch_commentary.py "$y"
+            fi
+          done
+
+      # Only after a run that got through the pipeline (exit 0 or 2): a crash
+      # half-way must not become the newest cache.
+      - name: Guardar datos
+        if: always() && (steps.update.outputs.code == '0' || steps.update.outputs.code == '2')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw/football_data
+            data/external/advanced
+            data/external/clubelo
+            data/external/uefa
+            data/external/xg
+            data/processed
+          key: data-${{ github.run_id }}
+
       # ── Summary ───────────────────────────────────────────────────────
       - name: Resumen
         if: always()
@@ -177,3 +249,9 @@ jobs:
               print(f\"  [{tag:4s}] {step['step']:50s} {step['seconds']:6.0f}s\")
           "
           fi
+
+      - name: Fallar si faltaron pasos requeridos
+        if: steps.update.outputs.code == '2'
+        run: |
+          echo "::error::required steps failed; see the summary above"
+          exit 1

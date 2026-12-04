@@ -1,0 +1,9 @@
+{
+  "c": 0.17626011499752098,
+  "hfa": 0.20918150938273716,
+  "b": 0.7393927801465834,
+  "pooled_rps_elo_only": 0.20022259099782666,
+  "n_matches": 16923,
+  "fitted_through": "2026-05-24",
+  "model": "log lam_h = c + hfa + b*(eloH-eloA)/400 ; log lam_a = c - b*(...)"
+}
