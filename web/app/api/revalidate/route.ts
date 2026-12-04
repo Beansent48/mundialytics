@@ -1,6 +1,8 @@
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
 
+import { authorizedBySecret } from "@/lib/route-secret";
+
 /**
  * On-demand cache invalidation for the daily data refresh.
  *
@@ -13,25 +15,14 @@ import type { NextRequest } from "next/server";
  * which is what we want for an out-of-band trigger (updateTag is Server-Action
  * only, per the Next 16 docs).
  *
- * Auth: if REVALIDATE_SECRET is set it must match (?secret= or the
- * x-revalidate-secret header); otherwise only localhost callers are allowed, so
- * the local single-operator setup needs zero configuration while a public
- * deployment is protected the moment the secret is present.
+ * Auth (lib/route-secret.ts): if REVALIDATE_SECRET is set it must match
+ * (?secret= or the x-revalidate-secret header); otherwise only localhost
+ * callers are allowed, so the local single-operator setup needs zero
+ * configuration while a public deployment is protected the moment the secret
+ * is present.
  */
-function authorized(request: NextRequest): boolean {
-  const secret = process.env.REVALIDATE_SECRET;
-  if (secret) {
-    const provided =
-      request.nextUrl.searchParams.get("secret") ??
-      request.headers.get("x-revalidate-secret");
-    return provided === secret;
-  }
-  const host = (request.headers.get("host") ?? "").split(":")[0];
-  return host === "localhost" || host === "127.0.0.1" || host === "::1";
-}
-
 export async function GET(request: NextRequest) {
-  if (!authorized(request)) {
+  if (!authorizedBySecret(request)) {
     return Response.json({ revalidated: false, error: "unauthorized" }, { status: 401 });
   }
   revalidateTag("data", { expire: 0 });

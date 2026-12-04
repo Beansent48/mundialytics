@@ -28,7 +28,9 @@ export async function Preview() {
   ];
 
   return (
-    <Section className="border-t border-border">
+    // clip, not hidden: the figure's glow reaches 24px past it, 4px beyond the
+    // 20px page gutter on a phone, and clip trims that without a scroll box
+    <Section className="overflow-x-clip border-t border-border">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div>
           <SectionHead
