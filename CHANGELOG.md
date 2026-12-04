@@ -52,10 +52,11 @@
   toggle's label and a 4 px overflow at 375 px.
 
 ### Operations (2026-12-04)
-- The cloud run no longer commits the prediction log to master. The track
-  record in git is the statistical one, and only the PC's daily run commits
-  it. The cloud run feeds the bot and uploads its predictions to a `bot-feed`
-  release.
+- The cloud run is the only writer of the track record: `run_update.ps1` no
+  longer commits the prediction log, so the pipeline needs no PC switched on.
+- The cloud run reads live squad values: `build_squad_values.py` used to quit
+  without the Kaggle dump, so the cloud's predictions went out with no
+  squad-value shift. The Transfermarkt club map is now tracked.
 - The European calibration JSONs are tracked, so the cloud run can price
   European ties. The run fails at the end on exit 2, after publishing, instead
   of stopping at a warning; it saves its cache even when red.
