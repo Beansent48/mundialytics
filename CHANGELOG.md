@@ -57,6 +57,13 @@
 - The cloud run reads live squad values: `build_squad_values.py` used to quit
   without the Kaggle dump, so the cloud's predictions went out with no
   squad-value shift. The Transfermarkt club map is now tracked.
+- The lineup pass runs in the cloud (`lineup_pass.yml`, every 15 min from
+  10:05 to 20:50 UTC behind a standard-library gate); `run_update.ps1` no
+  longer starts the watcher, and the lineup logs have that one writer.
+- The cloud never published the drift report (it listed
+  `market_drift_report.json`, which does not exist), and committed day-old
+  lineup logs from its cache (8 rows lost on 12-02). Both fixed; a run on a
+  branch commits nothing.
 - The European calibration JSONs are tracked, so the cloud run can price
   European ties. The run fails at the end on exit 2, after publishing, instead
   of stopping at a warning; it saves its cache even when red.
