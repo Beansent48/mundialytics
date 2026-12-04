@@ -40,9 +40,6 @@ export const userSettings = pgTable("user_settings", {
   // preference the person never expressed.
   locale: text("locale"),
   theme: text("theme"),
-  // Nothing reads this yet. It is in the design's shape for settings and costs
-  // one nullable column now against a migration later.
-  oddsFormat: text("odds_format"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

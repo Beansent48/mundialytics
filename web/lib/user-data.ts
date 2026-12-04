@@ -28,7 +28,6 @@ export type Favorites = { teams: string[]; competitions: string[] };
 export type Settings = {
   locale: string | null;
   theme: string | null;
-  oddsFormat: string | null;
 };
 
 export type RunStatus = "in_progress" | "finished";
@@ -115,14 +114,13 @@ export async function mergeFavorites(
 
 // --- settings -----------------------------------------------------------
 
-const NO_SETTINGS: Settings = { locale: null, theme: null, oddsFormat: null };
+const NO_SETTINGS: Settings = { locale: null, theme: null };
 
 export async function readSettings(userId: string): Promise<Settings> {
   const [row] = await getDb()
     .select({
       locale: userSettings.locale,
       theme: userSettings.theme,
-      oddsFormat: userSettings.oddsFormat,
     })
     .from(userSettings)
     .where(eq(userSettings.userId, userId))

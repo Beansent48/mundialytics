@@ -3,7 +3,6 @@
 export type Settings = {
   locale: string | null;
   theme: string | null;
-  oddsFormat: string | null;
 };
 
 /**

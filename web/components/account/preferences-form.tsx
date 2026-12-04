@@ -3,21 +3,14 @@
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_NAMES, routing, type Locale } from "@/i18n/routing";
 import { useSession } from "@/lib/auth-client";
-import { fetchSettings, saveSettings } from "@/lib/settings-client";
+import { saveSettings } from "@/lib/settings-client";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
-
-const ODDS_FORMATS = [
-  { value: "decimal", key: "oddsDecimal" },
-  { value: "fractional", key: "oddsFractional" },
-  { value: "american", key: "oddsAmerican" },
-  { value: "probability", key: "oddsProbability" },
-] as const;
 
 const optionClass =
   "flex cursor-pointer items-center gap-2.5 rounded-[10px] border px-3.5 py-2.5 " +
@@ -35,15 +28,7 @@ export function PreferencesForm() {
   const { data: session } = useSession();
   const mounted = useMounted();
 
-  const [oddsFormat, setOddsFormat] = useState<string>("decimal");
   const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    if (!session) return;
-    fetchSettings().then((s) => {
-      if (s?.oddsFormat) setOddsFormat(s.oddsFormat);
-    });
-  }, [session]);
 
   const flash = () => {
     setSaved(true);
@@ -122,35 +107,6 @@ export function PreferencesForm() {
                   {code}
                 </span>
                 {LOCALE_NAMES[code]}
-                {active ? <Check className="ml-auto size-3.5 text-brand" /> : null}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Odds format */}
-      <div>
-        <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.11em] text-dim">
-          {t("oddsFormatLabel")}
-        </h3>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {ODDS_FORMATS.map(({ value, key }) => {
-            const active = oddsFormat === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => {
-                  setOddsFormat(value);
-                  if (session) {
-                    saveSettings({ oddsFormat: value });
-                    flash();
-                  }
-                }}
-                className={cn(optionClass, active ? activeClass : inactiveClass)}
-              >
-                {t(key)}
                 {active ? <Check className="ml-auto size-3.5 text-brand" /> : null}
               </button>
             );
