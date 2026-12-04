@@ -29,6 +29,141 @@
   and never checked `res.ok`. The season screen now says the run was not
   saved and offers to save it again; the retry reuses the run id, so it
   updates the same row.
+- **Team and player props were down from 2026-11-25 to 12-04** (#45). The
+  v0.71.0 fouls→yellows cross feature built its source rows without the fouls
+  model's `lg_lvl`/`ref_dev` columns, so `TeamPropsModel.fit` raised and
+  `api/engine.py` served no props: `/awards` answered 503, match pages lost
+  their props and the log lost every player market. The fit is fixed and the
+  cross feature is **off** (`CROSS_FEAT = {}`): a 3-season walk-forward A/B of
+  the production class was worse on 4/5 yellows lines. A failed props fit now
+  prints its traceback instead of failing silently (#47).
+- **The cloud run never predicted a European tie, and showed green.** See the
+  2026-12-04 ops entry below.
+- **A fixture postponed by weeks was never predicted again.** Its new rows took
+  the round it was first logged with and were deduplicated away
+  (vallecano vs ath bilbao, 10-10 → 12-09). The round now carries over only
+  to the same match (date within four days).
+- **The coverage audit reported a logged European tie as a hole** when the
+  calendar renamed a club between runs (csu / universitatea craiova).
+- Web (#46, #47): a league run resumes in its own league; a run with no name
+  no longer earns champion achievements; the analytics page opens on a
+  current team; both operator routes share one secret check, which no longer
+  lets `Host: localhost` past a set secret; Spanish strings, the theme
+  toggle's label and a 4 px overflow at 375 px.
+
+### Operations (2026-12-04)
+- The cloud run is the only writer of the track record: `run_update.ps1` no
+  longer commits the prediction log, so the pipeline needs no PC switched on.
+- The cloud's predictions went out with no squad-value shift: the values
+  script quit without the Kaggle dump, and Transfermarkt refuses GitHub's
+  servers. The cloud now downloads the dump each run and values today's ESPN
+  rosters from it (players included, for the lineup pass); the Transfermarkt
+  club map is tracked.
+- The cloud takes the track record from git, not from its cache, and skips
+  the web-only steps (`--skip-web`); the PC refreshes its website's data with
+  `--skip-logging`, so pulls bring the cloud's log in without a conflict.
+- The cloud rolled ClubElo forward at the default K=32 (`local_elo_params.json`
+  was PC-only), twice the PC's steps; European 1X2 differed by 0.03 on
+  average. The fitted parameters are tracked.
+- European fouls and yellows had no UEFA history in the cloud: the script
+  that writes `espn_uefa_history.csv` and `espn_uefa_referees.csv` was never
+  committed, so they ran on Elo alone, 0.05 from the PC on average. The
+  fetcher is tracked and the cloud runs it once (closed seasons, then cached);
+  the gap is now 0.003. The frozen Sofascore xG reaches the cloud through the
+  `SOFASCORE_XG_GZ_B64` secret: 2026/27 xG is identical to the PC's.
+- The lineup pass runs in the cloud (`lineup_pass.yml`, every 15 min from
+  10:05 to 20:50 UTC behind a standard-library gate); `run_update.ps1` no
+  longer starts the watcher, and the lineup logs have that one writer.
+- The cloud never published the drift report (it listed
+  `market_drift_report.json`, which does not exist), and committed day-old
+  lineup logs from its cache (8 rows lost on 12-02). Both fixed; a run on a
+  branch commits nothing.
+- The European calibration JSONs are tracked, so the cloud run can price
+  European ties. The run fails at the end on exit 2, after publishing, instead
+  of stopping at a warning; it saves its cache even when red.
+- The "first run only" bootstrap ran on every cloud run (`cache-hit` is only
+  true on an exact key); it now keys on `cache-matched-key`.
+- The cloud fetches the 2024/25 and 2025/26 ESPN commentary once, which text
+  xG trains on. Without it the current season's xG coverage in the cloud was
+  0% and the SquadLab dynamics step crashed.
+- Only the "X does not have valid feature names" sklearn warning is silenced;
+  it printed up to 12,779 lines per run.
+- **Published figures re-run** on the deployed engine (xG-rate blend 0.70):
+  1X2 RPS 0.1998 → **0.1993** against Bet365's 0.1946, log loss 0.9846 →
+  0.9832, O/U 2.5 0.6793 → 0.6791; 87% of the way from base rates to the
+  closing line. The calibration figure is redrawn (0.1998 on all 10,403).
+  The model itself is unchanged.
+
+## v0.75.0 — European event markets, referee effect, xG-rate blend 0.70 (2026-11-25 → 11-28)
+
+### Changed
+- **1X2 / goals: `xg_rate_weight` 0.60 → 0.70** (`271167f`, 2026-11-28). A
+  full-chain re-scan of the xG-rate / attack-defence blend after squad value,
+  lineups, market level and contrast-only sharpening had been added: 0.70
+  beats 0.60 in 6/6 seasons. This changes the deployed engine's fingerprint;
+  the published benchmark was not regenerated until 2026-12-04.
+- **European yellows and fouls** (`17d2a91`): `predict_euro_events` blends each
+  club's domestic profile 50/50 with the competition's UEFA means, plus the
+  fouls signal, for the markets Elo cannot price (−0.0071 binary log-loss,
+  3/3 folds).
+- **Referee effect on yellows** (`6f2c497`): a post-model adjustment
+  (alpha 0.5) on top of the linear `ref_dev` feature domestically, 4/4 folds,
+  and a shrunk referee deviation for UEFA matches. Fixed `event_id` read as
+  int64 against a string column, which had dropped every UEFA referee.
+
+### Operations
+- The daily pipeline also runs in GitHub Actions (`f4bb1bc`, 11-24): 08:00 UTC,
+  `--full` on Mondays, data in the Actions cache, prediction log committed
+  by the bot. The local Windows task stays as a backup.
+- `predictions_latest.json` export for downstream consumers (11-24), and a
+  per-match odds fetch (11-26); both were reduced or moved out on 12-03 (see
+  Unreleased).
+
+## v0.74.0 — Fouls: dispersion that depends on the matchup (2026-11-25)
+- NB dispersion for fouls as a function of |goal supremacy| in three bins
+  (close / medium / lopsided): 5/5 folds, −0.003 to −0.006 O/U log-loss per
+  fold. Tested and rejected: LightGBM Poisson, the same dispersion for other
+  markets, geometric-Poisson corners.
+
+## v0.73.0 — Corners: xG rolling features (2026-11-25)
+- Team and opponent xG-for rollings (5/10/19 matches + EWM) for corners,
+  4/5 folds. Six other signals were tested and rejected (all under 4/5).
+
+## v0.72.0 — EWMA half-life per market (2026-11-24)
+- Yellows 5 → 12, fouls 5 → 8, shots on target 5 → 12 (monotonic search);
+  shots stay at 5.
+- Also on 11-24: the log records every goal line, 0.5–5.5 total and
+  0.5–3.5 per team, with its scope (`1d61d8a`).
+
+## v0.71.0 — Fouls → yellows cross feature, corners half-life 20 (2026-11-24)
+- Corners EWMA half-life 12 → 20.
+- The fouls → yellows cross feature was validated in a stand-alone script
+  (`experiment_event_round3.py`). In production it crashed the props fit
+  until 12-04 and is now off (see Unreleased).
+
+## v0.70.0 — Corners and shots (2026-11-19)
+- Per-league NB dispersion for corners (5/5 folds on 7.5/8.5), stakes features
+  (table position, relegation battle, round fraction) for shots (4/5), and
+  Platt recalibration back on for yellows (4/5 with per-league dispersion).
+
+## v0.69.0 — Yellows and shots on target (2026-11-19)
+- Per-league NB dispersion for yellows (Ligue 1 ≈1.02 vs Premier League
+  ≈1.13) and stakes features for shots on target.
+
+## v0.68.0 — Analytics page, SquadLab league mode and Monte Carlo, accounts (2026-11-11 → 11-19)
+- **Analytics page** (`3c7a62a`): model decomposition, error analysis,
+  calibration and team profiles.
+- **SquadLab**: a domestic league mode (`1404e03`); Monte Carlo over the
+  Champions League with stage and position distributions (`23a58cd`),
+  player performance and the best composition (`6d92bbf`, `82b4048`); a
+  richer player panel (`fb64a8f`); gamification with achievements, a card
+  album, XP and levels (`a65fd49`).
+- **SquadLab match engine**: shots are now the primary events and resolve
+  into goals, saves, blocks and misses, so corners follow from them
+  (`0d8fdf9`); fouls drive bookings, shots follow the measured shot clock and
+  possession is derived (`1618652`).
+- **Site**: dark mode, a settings page (preferences, account, data privacy),
+  and a results table that no longer clips on mobile.
 
 ## v0.67.2 — Lineup watcher retries the ESPN schedule on network failure (2026-11-11)
 
@@ -45,6 +180,8 @@
   kickoff bound, and no-fixture-logged scenarios.
 
 ## v0.67.1 — Seven cold-start findings fixed (2026-11-11)
+
+(Committed as "v0.66.4" in `ed1fcd6`; it is the same change.)
 
 The cold-start review (v0.64.0, PR #29) found eleven issues; four were fixed in
 that PR and seven were catalogued without a fix. All seven are fixed here:

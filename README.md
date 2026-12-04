@@ -33,23 +33,24 @@ Where the engine sits, in ranked probability score (lower is better):
 |---|---|
 | Uniform 1/3 — no information at all | 0.2356 |
 | League base rates — home advantage only | 0.2308 |
-| **This engine** | **0.1998** |
+| **This engine** | **0.1993** |
 | Bet365 closing odds | 0.1946 |
 
-Between knowing nothing and the best-informed price on the market there is
-0.0362 of RPS. **The engine covers 86% of it.**
+Between home advantage alone and the best-informed price on the market there
+is 0.0362 of RPS. **The engine covers 87% of it** (89% of the 0.0410 from
+knowing nothing at all).
 
 Head to head with the closing line:
 
 | | RPS (1X2) | Log loss (1X2) | Log loss (O/U 2.5) |
 |---|---|---|---|
-| This engine | 0.1998 | 0.9846 | 0.6793 |
+| This engine | 0.1993 | 0.9832 | 0.6791 |
 | Bet365 closing | **0.1946** | **0.9680** | **0.6710** |
-| gap | +0.0052 | +0.0166 | +0.0083 |
+| gap | +0.0048 | +0.0152 | +0.0081 |
 
-It does **not** beat the closing line — about 2.7% behind, and the gap holds in
-every season and every league (worst Premier League +0.0064, best LaLiga
-+0.0041), which is what makes it a ceiling rather than noise. Bet365's
+It does **not** beat the closing line — about 2.5% behind, and the gap holds in
+every season and every league (worst Premier League +0.0056, best LaLiga
++0.0040), which is what makes it a ceiling rather than noise. Bet365's
 closing price carries injury news, confirmed lineups and the weight of informed
 money; this engine has public data and nothing else.
 
@@ -85,14 +86,14 @@ curve sat below it and the away curve above it through the 30–60% band; both n
 sit on it. The draw curve joined them on 2026-10-18, when the 1X2 sharpening
 stopped being applied to the draw axis: it used to run about two points low
 everywhere (0.2318 priced against 0.2540 happening), and now prices draws at
-0.2468 — within 0.2 points of Bet365's own 0.2489 on the same matches. The one
-visible miss is the top away bin (~83% said, 73% seen, 44 matches). It is not
-statistically significant (z = −1.75), Bet365 was less confident than us on
-those same matches (74%), and every recalibration tried for it lost out of
-sample, so it is left alone. Draws never get
-predicted above ~35% — a known property of the sport, not a defect: draws are
-genuinely rarely the favourite. The figure scores all 10,403 walk-forward
-predictions, so its RPS reads 0.2003; the benchmark above uses the 10,080 of them
+0.2470 — within 0.2 points of Bet365's own 0.2489 on the same matches. The top
+away bin (~83% said, 69% seen) is no longer drawn: it holds 39 matches, under
+the 40-match cut. Taken alone it is a miss (z = −2.2), but it is one bin of
+about two dozen, Bet365 was less confident than us on those same matches (74%),
+and every recalibration tried for it lost out of sample, so it is left alone.
+Draws never get predicted above ~35% — a known property of the sport, not a
+defect: draws are genuinely rarely the favourite. The figure scores all 10,403 walk-forward
+predictions, so its RPS reads 0.1998; the benchmark above uses the 10,080 of them
 that have Bet365 odds attached. Regenerate with
 `python scripts/plot_calibration.py`.
 
@@ -287,7 +288,7 @@ Recorded because negative results are the expensive part of the project:
 
 ## Conclusions
 
-- **The club engine works.** Calibrated 1X2 probabilities, 86% of the way from
+- **The club engine works.** Calibrated 1X2 probabilities, 87% of the way from
   an uninformed baseline to the closing line, validated out-of-sample in time.
   That is the part with an external yardstick behind it.
 - **As a betting edge, it does not.** That question was asked properly and the

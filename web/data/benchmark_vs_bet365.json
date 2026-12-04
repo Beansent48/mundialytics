@@ -8,7 +8,7 @@
     },
     {
       "key": "engine",
-      "rps": 0.1998
+      "rps": 0.1993
     },
     {
       "key": "baseRates",
@@ -20,44 +20,44 @@
     }
   ],
   "logLoss": {
-    "engine": 0.9846,
+    "engine": 0.9832,
     "market": 0.968
   },
-  "coverage": 0.8568,
+  "coverage": 0.8687,
   "bySeason": [
     {
       "season": "2020-2021",
-      "engine": 0.2027,
+      "engine": 0.2021,
       "market": 0.1966,
       "n": 1788
     },
     {
       "season": "2021-2022",
-      "engine": 0.1988,
+      "engine": 0.1987,
       "market": 0.1954,
       "n": 1789
     },
     {
       "season": "2022-2023",
-      "engine": 0.2037,
+      "engine": 0.2031,
       "market": 0.1986,
       "n": 1753
     },
     {
       "season": "2023-2024",
-      "engine": 0.194,
+      "engine": 0.1937,
       "market": 0.1877,
       "n": 1675
     },
     {
       "season": "2024-2025",
-      "engine": 0.1965,
+      "engine": 0.196,
       "market": 0.1911,
       "n": 1406
     },
     {
       "season": "2025-2026",
-      "engine": 0.2021,
+      "engine": 0.2017,
       "market": 0.1971,
       "n": 1669
     }
@@ -65,40 +65,40 @@
   "byLeague": [
     {
       "league": "LaLiga",
-      "gap": 0.0041,
+      "gap": 0.004,
       "n": 2275
     },
     {
       "league": "Serie A",
-      "gap": 0.0044,
+      "gap": 0.0042,
       "n": 2275
     },
     {
       "league": "Ligue 1",
-      "gap": 0.0055,
+      "gap": 0.005,
       "n": 2043
     },
     {
       "league": "Bundesliga",
-      "gap": 0.0059,
+      "gap": 0.0053,
       "n": 1359
     },
     {
       "league": "Premier League",
-      "gap": 0.0064,
+      "gap": 0.0056,
       "n": 2128
     }
   ],
   "overUnder25": {
     "n": 10078,
-    "logLossEngine": 0.6793,
+    "logLossEngine": 0.6791,
     "logLossMarket": 0.671
   },
   "provenance": {
-    "generated": "2026-10-18",
+    "generated": "2026-12-04",
     "script": "scripts/benchmark_vs_bet365.py",
     "predictions": "data/processed/enriched/understat_xg/walkforward_preds_deployed.csv",
-    "predictionsSha256": "715ddfef50be0b57",
-    "engineCode": "8860836d"
+    "predictionsSha256": "fc841f65b29d44be",
+    "engineCode": "a9c61790"
   }
 }
