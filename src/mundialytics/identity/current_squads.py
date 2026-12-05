@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -93,7 +94,14 @@ _TRANSLIT = str.maketrans({
 
 def _fold(name: object, keep_hyphen: bool = False) -> str:
     """Accent-stripped, punctuation-flattened, lowercase name."""
-    s = unicodedata.normalize("NFKD", str(name))
+    return _fold_text(str(name), keep_hyphen)
+
+
+# Memoised because the same few thousand names are folded over and over:
+# settling the track record called this 265,588 times (3.7 of its 17.6 s).
+@lru_cache(maxsize=200_000)
+def _fold_text(text: str, keep_hyphen: bool) -> str:
+    s = unicodedata.normalize("NFKD", text)
     # Combining marks AND invisible formatting characters. The audit found a
     # SOFT HYPHEN (U+00AD) sitting inside a player's surname: it renders as
     # nothing, so the name looks identical on screen and never joins.
