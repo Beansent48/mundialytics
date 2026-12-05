@@ -269,9 +269,27 @@ def predict_euro_events(elo_h: float, elo_a: float, events_calib: dict,
     return out
 
 
+# When the ClubElo API last failed, by the day asked for: a monotonic timestamp.
+# Kept in the process so a failure is paid once and not on every call.
+_CLUBELO_FAILED: dict[str, float] = {}
+# How long a failure is trusted before the API is asked again.
+CLUBELO_RETRY_AFTER_S = 3600.0
+# Connect, read. The connect half is what an unreachable host costs: with a
+# single 30 s timeout Windows gave up on the SYN after 21 s, and a cold
+# /fixtures/day paid that three times (63 of its 70 s) while the API was down.
+CLUBELO_TIMEOUT = (4, 30)
+
+
 def fetch_current_elo(root: str | Path, date_str: str | None = None) -> dict[str, float]:
-    """Full ClubElo snapshot for one day ({Club: Elo}, all UEFA clubs), disk-cached."""
+    """Full ClubElo snapshot for one day ({Club: Elo}, all UEFA clubs), disk-cached.
+
+    A failed download is remembered for CLUBELO_RETRY_AFTER_S, and calls in that
+    window go straight to the fallback below -- the same table they would have
+    reached after the timeout, so the ratings returned do not change, only how
+    long it takes to return them.
+    """
     import datetime
+    import time
 
     from io import StringIO
 
@@ -285,9 +303,17 @@ def fetch_current_elo(root: str | Path, date_str: str | None = None) -> dict[str
         df = pd.read_csv(cache)
     else:
         try:
-            r = requests.get(f"http://api.clubelo.com/{d}", timeout=30)
-            r.raise_for_status()
-            df = pd.read_csv(StringIO(r.text))
+            failed = _CLUBELO_FAILED.get(d)
+            if failed is not None and time.monotonic() - failed < CLUBELO_RETRY_AFTER_S:
+                raise ConnectionError(f"ClubElo failed for {d} recently; not retrying yet")
+            try:
+                r = requests.get(f"http://api.clubelo.com/{d}", timeout=CLUBELO_TIMEOUT)
+                r.raise_for_status()
+                df = pd.read_csv(StringIO(r.text))
+            except Exception:
+                _CLUBELO_FAILED[d] = time.monotonic()
+                raise
+            _CLUBELO_FAILED.pop(d, None)
             cache.parent.mkdir(parents=True, exist_ok=True)
             df.to_csv(cache, index=False)
         except Exception:

@@ -94,6 +94,34 @@
   closing line. The calibration figure is redrawn (0.1998 on all 10,403).
   The model itself is unchanged.
 
+### Performance (2026-12-05)
+- **A cold `/fixtures/day` took 70.5 s and a cold `/track-record` 60.7 s.** Most
+  of that was a wait, not computation: `api.clubelo.com` stopped answering
+  (the last snapshot that downloaded is from 2026-07-23). A failed download
+  wrote no file, so every call asked again and waited 21 s for the connection
+  to fail before falling back to `clubelo_local.csv`. `fetch_current_elo` now
+  connects with a 4 s timeout and remembers a failure for an hour. The ratings
+  it returns are the same, since it ends up on the same fallback. Measured
+  in-process: `/fixtures/day` 70.5 s → 3.0 s, `/track-record` 60.7 s → 22.2 s.
+  The daily scripts that read ClubElo (`log_upcoming_round`,
+  `audit_prediction_coverage`) stop paying the same wait.
+- **The payload cache no longer makes a visitor wait when an entry expires.**
+  Every 10 minutes the first request paid the whole rebuild again (22 s for
+  `/track-record`). An expired entry under an hour old is now served while
+  one background thread rebuilds it. Older than that, the request waits for a
+  fresh build as before.
+- **The API warms its payloads again after each data reload**, not only at
+  start-up. New data means new cache keys, so the first visitors after the
+  daily refresh used to pay every cold build again. A fresh API process now
+  answers `/track-record`, `/fixtures/day` and the calendar from memory about
+  17 s after launch.
+- **FBref's current-season player stats (step 7e) are fetched weekly** (on the
+  `--full` run), not daily. The step drives Chrome and cost 436 s of a
+  22-minute local run. It settles 106 of 47,664 settled player predictions
+  (0.22%, players ESPN spells differently), with the same hit rate with and
+  without it. Settlement reads the season-long file, so a weekly download
+  delays those rows by a few days and loses none.
+
 ## v0.75.0 — European event markets, referee effect, xG-rate blend 0.70 (2026-11-25 → 11-28)
 
 ### Changed

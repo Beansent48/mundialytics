@@ -439,9 +439,18 @@ def main() -> None:
     if not args.skip_players:
         run_step("7d/8 ESPN player stats (settles the jug_* markets)",
                  [PY, "scripts/fetch_espn_match_events.py"])
-        run_step("7e/8 FBref player stats (segunda fuente, puede fallar)",
-                 [PY, "scripts/fetch_fbref_player_stats.py"],
-                 optional=True, timeout=600)
+        # Weekly, not daily. It drives Chrome and cost 436 s of a 22-minute
+        # local run. Measured on 2026-12-05, it settled 106 of the 47,664
+        # settled player predictions (0.22%: players ESPN spells differently,
+        # such as Yeray Álvarez and Tete Morente), and the hit rate was 0.8964
+        # with it and without it. Settlement reads the season-long file when
+        # the track record is evaluated, so a weekly download delays those rows
+        # by a few days and loses none. The public track-record page leaves
+        # player markets out anyway.
+        if args.full:
+            run_step("7e/8 FBref player stats (segunda fuente, semanal, puede fallar)",
+                     [PY, "scripts/fetch_fbref_player_stats.py"],
+                     optional=True, timeout=600)
         # Europe writes to its own files, so this cannot corrupt the league
         # ones, and it is optional: a bad day at UEFA must not stop the
         # domestic markets settling. It feeds the scorers of the other 35
