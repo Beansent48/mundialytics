@@ -121,6 +121,13 @@
   (0.22%, players ESPN spells differently), with the same hit rate with and
   without it. Settlement reads the season-long file, so a weekly download
   delays those rows by a few days and loses none.
+- **Settling the track record takes 4.1 s instead of 9.1 s** (whole
+  `/track-record`, first call in a fresh process, same data). The response is
+  byte-for-byte the same, and so is the evaluated log (74,670 rows). Name
+  folding (`_fold`) and the Elo name resolver are memoised: they ran 265,588
+  and 287,216 times for a few thousand distinct names. `_fill_near_date`
+  parses each date once instead of per row and per candidate. The row loops
+  no longer read their text through pyarrow one value at a time.
 
 ## v0.75.0 — European event markets, referee effect, xG-rate blend 0.70 (2026-11-25 → 11-28)
 

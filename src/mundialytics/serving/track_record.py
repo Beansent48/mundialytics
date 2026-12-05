@@ -10,6 +10,7 @@ dataframes and gives back one row per settled prediction.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +32,9 @@ def _elo_resolver():
     try:
         from mundialytics.statistical_core.competition.european import (
             fetch_current_elo, make_resolver)
-        return make_resolver(list(fetch_current_elo(ROOT)))
+        # Memoised: settlement maps every row of the log through it, which was
+        # 287,216 calls (2.6 s) for a few hundred distinct team names.
+        return lru_cache(maxsize=None)(make_resolver(list(fetch_current_elo(ROOT))))
     except Exception:
         return None
 
@@ -341,19 +344,32 @@ def _fill_near_date(m: pd.DataFrame, res: pd.DataFrame,
     # predicted for.
     cols = [c for c in res.columns
             if c not in ("home", "away", "fecha", "date") and c in m.columns]
+    open_rows = m.index[m["home_goals"].isna()]
+    pairs = list(zip(m.loc[open_rows, home_col], m.loc[open_rows, away_col]))
+    wanted_pairs = set(pairs)
+    # Only the pairs some open row asks for, with every date parsed once: the
+    # row-by-row version parsed a Timestamp per candidate per open row, and
+    # iterated the whole result table to index it (3.3 s of the 17.6).
+    res_pairs = list(zip(res["home"], res["away"]))
+    keep = [p in wanted_pairs for p in res_pairs]
+    if not any(keep):
+        return m
+    sub = res.loc[keep]
+    sub_dates = pd.to_datetime(sub["fecha"]).tolist()
     idx: dict[tuple, list] = {}
-    for r in res.itertuples(index=False):
-        idx.setdefault((r.home, r.away), []).append(r)
+    for pos, pair in enumerate(zip(sub["home"], sub["away"])):
+        idx.setdefault(pair, []).append(pos)
+    values = {c: sub[c].tolist() for c in cols}
+    want_dates = pd.to_datetime(m.loc[open_rows, "fecha"]).tolist()
     tol = pd.Timedelta(days=tol_days)
-    for i in m.index[m["home_goals"].isna()]:
-        cands = idx.get((m.at[i, home_col], m.at[i, away_col]))
+    for i, pair, want in zip(open_rows, pairs, want_dates):
+        cands = idx.get(pair)
         if not cands:
             continue
-        want = pd.Timestamp(m.at[i, "fecha"])
-        near = [c for c in cands if abs(pd.Timestamp(c.fecha) - want) <= tol]
+        near = [p for p in cands if abs(sub_dates[p] - want) <= tol]
         if len(near) == 1:
             for c in cols:
-                m.at[i, c] = getattr(near[0], c)
+                m.at[i, c] = values[c][near[0]]
     return m
 
 
@@ -443,6 +459,17 @@ def attach_results(log: pd.DataFrame, df_clubs: pd.DataFrame) -> pd.DataFrame:
     return m
 
 
+def _plain_strings(frame: pd.DataFrame) -> pd.DataFrame:
+    """The same frame with its Arrow-backed text columns as plain objects.
+
+    Only for frames about to be walked row by row: `itertuples` over Arrow
+    strings fetched every value through pyarrow, 3.3 million times and 2.2 s
+    per settlement. The values are the same Python strings either way.
+    """
+    text = [c for c in frame.columns if isinstance(frame[c].dtype, pd.StringDtype)]
+    return frame.astype({c: object for c in text}) if text else frame
+
+
 def evaluate_log(df_clubs: pd.DataFrame,
                  labels: dict[str, str] | None = None) -> pd.DataFrame:
     """Join the served-predictions log with real results -> hit per prediction.
@@ -460,11 +487,11 @@ def evaluate_log(df_clubs: pd.DataFrame,
     pl = _player_match_actuals()
     plk = {}
     if len(pl):
-        for r in pl.itertuples(index=False):
+        for r in _plain_strings(pl).itertuples(index=False):
             plk[(r.fecha, str(r.equipo), str(r.player))] = r
     find_player = _player_finder(plk)
 
-    m = m.dropna(subset=["home_goals"])
+    m = _plain_strings(m.dropna(subset=["home_goals"]))
     out = []
     for r in m.itertuples(index=False):
         mk = r.mercado
