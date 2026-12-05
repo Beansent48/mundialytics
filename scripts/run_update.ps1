@@ -51,7 +51,12 @@ $log    = Join-Path $logDir "update_$stamp.log"
 # --full only on the weekly day (or when forced): the heavy walk-forward cache
 # regeneration does not need to run every single day.
 $isFull = $Force -or ((Get-Date).DayOfWeek.ToString() -eq $FullDay)
-$argv   = @($script)
+# --skip-logging: the track record (pre-match log, morning pass, drift report)
+# is written by the cloud run alone since 2026-12-04, and the lineup pass by
+# lineup_pass.yml. This run refreshes the data the local web/API serves and
+# leaves the tracked logs as git has them, so a `git pull` brings the cloud's
+# track record in without a conflict.
+$argv   = @($script, '--skip-logging')
 if ($isFull) { $argv += '--full' }
 
 # Run the refresh. The plumbing here was rebuilt three times after unattended
@@ -127,51 +132,20 @@ if ($code -eq 0 -or $code -eq 2) {
     }
 }
 
-# Start the day's lineup watcher (scripts/log_lineup_pass.py --watch). It sleeps
-# until 70 minutes before each Big Five kick-off, re-prices the match once both
-# XIs are out on ESPN, and exits after the last one -- at once on a day without
-# matches -- so nothing polls all day and no extra scheduled task is needed.
-# Detached: this script does not wait for it. A second start is a no-op (the
-# watcher holds a lock). Started whatever the refresh's exit code: after a
-# rolled-back run the engine still serves the previous fit.
-try {
-    $wlog = Join-Path $logDir "lineup_watch_$stamp.log"
-    Start-Process -FilePath $python `
-        -ArgumentList @((Join-Path $root 'scripts\log_lineup_pass.py'), '--watch') `
-        -WindowStyle Hidden -RedirectStandardOutput $wlog -RedirectStandardError "$wlog.stderr" | Out-Null
-    Write-Host "Lineup watcher started ($wlog)"
-} catch {
-    Write-Warning "lineup watcher not started: $($_.Exception.Message)"
-}
+# The lineup watcher (scripts/log_lineup_pass.py --watch) is no longer started
+# here. Since 2026-12-04 .github/workflows/lineup_pass.yml runs the lineup pass
+# in the cloud and is the only writer of its three logs, so the PC need not be
+# on; a watcher here would log the same matches into a second copy. It can
+# still be run by hand: python scripts/log_lineup_pass.py --watch
 
-# Commit the track record. Everything above refreshes files git ignores, bar
-# two: the prediction log and the drift report. Nothing committed them on its
-# own -- the "automated daily settlement" commits in the history were typed by
-# hand, and by 2026-10-18 the copy in git was 19 days behind the one on disk --
-# so the helper does it here. The drift report goes in every run (a few KB, and
-# its verdict moves every morning); the prediction log only when a new round
-# arrives, because it is 14 MB and a daily commit would pay that delta for a
-# handful of appended rows. It commits and stops -- nothing in this project
-# pushes to a remote unattended. Skipped after exit 1, which rolled the data
-# back and left nothing new to record.
-if ($code -eq 0 -or $code -eq 2) {
-    # Export the recent slice of the track record (same step as the GH Actions
-    # workflow, "Exportar predictions_latest.json"): the +-3-day window with
-    # its results plus the season's results.
-    try {
-        & $python -I (Join-Path $root 'scripts\export_latest_predictions.py')
-        if ($LASTEXITCODE -ne 0) { Write-Warning "predictions export exited $LASTEXITCODE" }
-    } catch {
-        Write-Warning "predictions export failed: $($_.Exception.Message)"
-    }
-
-    try {
-        & $python (Join-Path $root 'scripts\commit_track_record.py')
-        if ($LASTEXITCODE -ne 0) { Write-Warning "track record commit exited $LASTEXITCODE" }
-    } catch {
-        Write-Warning "track record not committed: $($_.Exception.Message)"
-    }
-}
+# The track record is NOT committed here any more. Since 2026-12-04 the cloud
+# run (.github/workflows/daily_refresh.yml) is its only writer and pushes it
+# every day, so the pipeline needs no PC switched on. Until then this run also
+# committed the prediction log and drift report (scripts/commit_track_record.py,
+# still there to run by hand), and the two writers raced on the same file. To
+# take the cloud's copy before pulling, discard the local one once:
+#   git checkout -- data/processed/logs/
+# (since --skip-logging above, this run no longer writes them).
 
 # Say it out loud when something failed. A failed step used to be visible only
 # to someone who opened last_run.json; a lost matchday of predictions cannot be

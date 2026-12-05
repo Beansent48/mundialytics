@@ -42,6 +42,19 @@ Thumbs.db
 !data/processed/logs/predictions_log.csv
 data/processed/*
 !data/processed/squadlab_card_enrichment.csv
+# The European layer's Elo->goals and Elo->events constants (2026-07-23). Our
+# own fitted numbers, and the cloud run cannot predict a European tie without
+# them: until 2026-12-04 only the PC had them and every cloud run skipped Europe.
+!data/processed/elo_lambda_calibration.json
+!data/processed/elo_lambda_calibration_euro.json
+!data/processed/elo_event_calibration.json
+# The local ClubElo update rule fitted by scripts/fit_local_elo.py (K=16,
+# home advantage 65). Without it the cloud rolled Elo forward at the default
+# K=32, twice the PC's steps, and priced European ties off different ratings.
+!data/processed/local_elo_params.json
+# Transfermarkt club id -> our club name, built once from the Kaggle dump.
+# Tracked so the cloud run, which has no dump, can still read live squad values.
+!data/processed/tm_club_map.csv
 !data/processed/logs
 # ...but not its rotating copies (update_season.py keeps 10; git already has the history)
 data/processed/logs/backup/

@@ -303,6 +303,9 @@ def main() -> None:
                     help="Skip the slow FBref player-stats download")
     ap.add_argument("--skip-logging", action="store_true",
                     help="Skip logging predictions for the upcoming round")
+    ap.add_argument("--skip-web", action="store_true",
+                    help="Skip the steps that only feed the local web/API (7n, 7n2, 7m): "
+                         "the cloud run, whose data never reaches the API")
     ap.add_argument("--full", action="store_true",
                     help="Also regenerate the deployed walk-forward cache (Resultados page, ~15 min)")
     args = ap.parse_args()
@@ -562,17 +565,21 @@ def main() -> None:
     # lengths) and names events by each card's per-90 rates from the props
     # model. Both move with the season -- the injury curve especially, whose
     # follow-up grows every week. Optional: the game keeps last week's rules.
-    run_step("7n/8 SquadLab match dynamics (ESPN commentary)",
-             [PY, "scripts/measure_squadlab_match_dynamics.py"], optional=True, timeout=900)
-    run_step("7n2/8 SquadLab card rates (props model per card)",
-             [PY, "scripts/build_squadlab_card_rates.py"], optional=True, timeout=1200)
+    if not args.skip_web:
+        run_step("7n/8 SquadLab match dynamics (ESPN commentary)",
+                 [PY, "scripts/measure_squadlab_match_dynamics.py"], optional=True, timeout=900)
+        run_step("7n2/8 SquadLab card rates (props model per card)",
+                 [PY, "scripts/build_squadlab_card_rates.py"], optional=True, timeout=1200)
 
     # League forecasts and Golden Boot races cost ~30 s each and are keyed on the
     # matches played, so this refresh has just invalidated them. Computing them
     # here means no visitor waits past the web client's 20 s timeout — which
     # rendered the league page as a 404 for the first one after every refresh.
-    run_step("7m/8 warm league + awards caches (web)",
-             [PY, "scripts/warm_api_caches.py"], optional=True, timeout=900)
+    if args.skip_web:
+        print("\n=== 7n, 7n2, 7m (web/API only) SKIPPED ===", flush=True)
+    else:
+        run_step("7m/8 warm league + awards caches (web)",
+                 [PY, "scripts/warm_api_caches.py"], optional=True, timeout=900)
 
     if args.full:
         run_step("8/8 deployed walk-forward cache (Resultados)",

@@ -1,0 +1,105 @@
+# Pre-kickoff lineup pass, in the cloud: re-price each Big Five match once both
+# starting XIs are out (scripts/log_lineup_pass.py). Until 2026-12-04 only the
+# PC ran it, as a watcher started by run_update.ps1, so with the PC off the
+# lineup logs stopped growing.
+#
+# GitHub's schedule cannot sleep until a kick-off, so this fires every 15
+# minutes through the window in which lineups appear (10:05-20:50 UTC covers
+# kick-offs from 11:30 to 21:00 with lineups ~60 min before), and each firing
+# first asks ESPN, with the standard library alone, whether any match kicks off
+# in the next 75 minutes without a lineup pass yet. Most firings stop there in
+# under a minute. GitHub can start a scheduled run late, so a match gets
+# several chances inside its window.
+#
+# Data: the daily run's Actions cache, restored read-only (never saved here,
+# so this cannot race the daily run's save). The three lineup logs are this
+# workflow's alone: they are taken from git, not from the cache, and only this
+# workflow commits them.
+
+name: Mundialytics alineaciones
+
+on:
+  schedule:
+    - cron: '5,20,35,50 10-20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: mundialytics-alineaciones
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  lineups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Alineaciones pendientes?
+        id: gate
+        run: python3 -I scripts/lineup_window.py >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.due == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        if: steps.gate.outputs.due == 'true'
+        run: |
+          pip install --quiet -r requirements.txt
+          pip install --quiet -e .
+
+      # Same paths and keys as daily_refresh.yml; restore only.
+      - name: Restaurar datos
+        if: steps.gate.outputs.due == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw/football_data
+            data/external/advanced
+            data/external/clubelo
+            data/external/uefa
+            data/external/xg
+            data/processed
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Logs de alineaciones desde git
+        if: steps.gate.outputs.due == 'true'
+        run: |
+          git checkout HEAD -- \
+            data/processed/logs/lineup_pass_log.csv \
+            data/processed/logs/lineup_pass_players_log.csv \
+            data/processed/logs/lineup_pass_team_log.csv
+
+      - name: Pasada de alineaciones
+        if: steps.gate.outputs.due == 'true'
+        run: python scripts/log_lineup_pass.py
+
+      - name: Publicar logs de alineaciones
+        if: steps.gate.outputs.due == 'true' && github.ref == 'refs/heads/master'
+        run: |
+          git config user.name  "mundialytics-bot"
+          git config user.email "mundialytics-bot@users.noreply.github.com"
+          git add data/processed/logs/lineup_pass_log.csv \
+                  data/processed/logs/lineup_pass_players_log.csv \
+                  data/processed/logs/lineup_pass_team_log.csv
+          if git diff --cached --quiet; then
+            echo "sin alineaciones nuevas"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -q -m "Lineup pass: $(date -u +%Y-%m-%dT%H:%MZ)"
+          # the daily run pushes too: on a race, rebase and try again
+          for i in 1 2 3; do
+            if git pull --rebase --autostash --quiet origin master && git push --quiet; then
+              echo "publicado"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::lineup logs not pushed after 3 tries"; exit 1
