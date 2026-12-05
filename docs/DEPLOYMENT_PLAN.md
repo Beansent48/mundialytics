@@ -217,9 +217,10 @@ Three things the Windows version did not have to solve:
 - **it wakes every minute** instead of sleeping the whole gap, so a suspended
   host or a clock change cannot leave it asleep past its slot, and a
   `docker compose down` is not waited out;
-- **`REVALIDATE_SECRET` is effectively required.** `/api/revalidate` accepts an
-  unauthorised call only from a localhost `Host` header, and from the refresh
-  container the Host is `web`. Without the secret the post-refresh invalidation
+- **`REVALIDATE_SECRET` is required.** A production build answers 401 on
+  `/api/revalidate` and `/api/seed-achievements` to everyone when no secret is
+  set (since 2026-12-04; before, it trusted a localhost `Host` header, which the
+  client writes). Without the secret the post-refresh invalidation
   answers 401 and the new matchday waits out each page's own revalidate window.
   The container says so in its log at startup rather than leaving it to be found.
 

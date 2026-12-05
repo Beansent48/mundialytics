@@ -32,6 +32,7 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from api import catalogue as cat  # noqa: E402
+from api.team_names import display_team  # noqa: E402
 from api.engine import (  # noqa: E402
     _club_engine, _props_models, club_engine, data_version, props_models,
 )
@@ -235,8 +236,8 @@ def _fixture_payload(row, comp_slug: str, season: str, with_probs: bool) -> dict
         "season": season,
         "matchday": int(row.matchday) if pd.notna(row.matchday) else None,
         "kickoff": row.date.date().isoformat() if pd.notna(row.date) else None,
-        "home": str(row.home_team).title(),
-        "away": str(row.away_team).title(),
+        "home": display_team(row.home_team),
+        "away": display_team(row.away_team),
         "homeSlug": cat.slugify(row.home_team),
         "awaySlug": cat.slugify(row.away_team),
         "played": bool(played),
@@ -1225,7 +1226,7 @@ def _shape_league(snap: dict, competition: str, meta: dict, season: str) -> dict
         p = probs.get(team, {})
         standings.append({
             "rank": int(row["rank"]),
-            "team": str(team).title(),
+            "team": display_team(team),
             "played": int(row["played"]),
             "won": int(row["won"]),
             "drawn": int(row["drawn"]),
@@ -1250,14 +1251,14 @@ def _shape_league(snap: dict, competition: str, meta: dict, season: str) -> dict
         "remaining": snap.get("n_remaining", 0),
         "standings": standings,
         "positionMatrix": {
-            "teams": [str(t).title() for t in pm["teams"]],
+            "teams": [display_team(t) for t in pm["teams"]],
             "positions": pm["positions"],
             "values": pm["values"],
         },
         "upcoming": [
             {
-                "home": str(f["home_team"]).title(),
-                "away": str(f["away_team"]).title(),
+                "home": display_team(f["home_team"]),
+                "away": display_team(f["away_team"]),
                 "date": str(f.get("date", ""))[:10],
                 "pHome": f.get("p_home"),
                 "pDraw": f.get("p_draw"),
@@ -1304,7 +1305,7 @@ def leagues() -> list[dict]:
                     e[2] += gf
             if table:
                 best = max(table.items(), key=lambda kv: tuple(kv[1]))
-                leader = {"team": str(best[0]).title(), "points": best[1][0]}
+                leader = {"team": display_team(best[0]), "points": best[1][0]}
 
         cached = _league_cache_path(meta["id"], season)
         if cached.exists():
@@ -1313,7 +1314,7 @@ def leagues() -> list[dict]:
                 probs = snap.get("forecast", {}).get("team_probs", [])
                 if probs:
                     top = max(probs, key=lambda p: p.get("p_champion", 0))
-                    favourite = str(top["team"]).title()
+                    favourite = display_team(top["team"])
                     p_title = top.get("p_champion")
             except Exception:
                 pass
@@ -1471,7 +1472,7 @@ def awards(competition: str) -> dict:
         "players": [
             {
                 "player": str(r.player),
-                "team": str(r.team).title(),
+                "team": display_team(r.team),
                 "goals": int(r.goals),
                 "expected": float(r.expected),
                 "p": float(r.pTopScorer),

@@ -64,7 +64,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-lg px-3 py-2 text-[0.855rem] font-medium transition-colors duration-200",
+                  "relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.855rem] font-medium transition-colors duration-200",
                   active ? "text-text" : "text-muted hover:text-text",
                 )}
               >
@@ -78,9 +78,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          {/* Hidden from lg to xl: there the full nav is shown, already opens
+              with "Matchday", and with this button too the header was 1,056 px
+              wide at 1,024 (or "Track record" broke onto two lines). */}
           <Link
             href="/matchday"
-            className={cn(buttonStyles("primary", "sm"), "hidden sm:inline-flex")}
+            className={cn(buttonStyles("primary", "sm"), "hidden sm:inline-flex lg:hidden xl:inline-flex")}
           >
             {t("openApp")}
           </Link>

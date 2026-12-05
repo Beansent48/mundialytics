@@ -54,9 +54,19 @@ export type RunInput = {
    */
   squad: Record<string, SquadPlayer>;
   rerolls: Record<string, number>;
-  status: "in_progress" | "finished";
-  result: unknown | null;
+  /** A draft. Finishing goes through `finishRun`, which the server plays. */
+  status: "in_progress";
   competition: string | null;
+};
+
+/**
+ * Finishing a run: the server plays the season from this lineup and keeps what
+ * it played. The browser never sends a result, because XP and achievements are
+ * awarded on it.
+ */
+export type FinishInput = Omit<RunInput, "status"> & {
+  lineup: { xi: string[]; bench: string[] };
+  replaced?: string;
 };
 
 const ENDPOINT = "/api/user/squadlab/runs";
@@ -121,6 +131,35 @@ export async function saveRun(input: RunInput): Promise<SaveRunResult> {
     return { ok: true, gamification: body.gamification ?? null };
   } catch {
     return { ok: false, gamification: null };
+  }
+}
+
+export type FinishRunResult<R> = {
+  ok: boolean;
+  result: R | null;
+  gamification: GamificationResult;
+};
+
+/**
+ * Play the season on the server and save it, in one request.
+ *
+ * `ok: false` means nothing was played or saved here; the caller can still
+ * play the season directly, unsaved, so a database outage never stops the game.
+ */
+export async function finishRun<R>(input: FinishInput): Promise<FinishRunResult<R>> {
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...input, status: "finished" }),
+      cache: "no-store",
+    });
+    if (!res.ok) return { ok: false, result: null, gamification: null };
+    const body = await res.json();
+    if (!body.result) return { ok: false, result: null, gamification: null };
+    return { ok: true, result: body.result as R, gamification: body.gamification ?? null };
+  } catch {
+    return { ok: false, result: null, gamification: null };
   }
 }
 
