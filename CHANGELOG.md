@@ -129,6 +129,24 @@
   parses each date once instead of per row and per candidate. The row loops
   no longer read their text through pyarrow one value at a time.
 
+### Fixed (2026-12-06)
+- **ESPN missed players whose name it spells differently from the log**, and
+  only FBref settled them: "Yeray" for "Yeray Álvarez", "Javi Guerra" for
+  "Javier Guerra", "Jeff Chabot" for "Julian Chabot". Settlement now also
+  accepts, inside one team's players in one match and only when exactly one
+  player fits:
+  - a mononym, if that first name belongs to one player only in everything
+    the club has on file;
+  - the same surname with a shortened first name or a dropped name;
+  - a nickname from the new `data/curated/player_name_aliases.csv`, per club.
+
+  ESPN alone now settles 47,850 player predictions, against 47,664 with FBref
+  before, and none depends on FBref any more. The hit rate is 0.8963 either
+  way, and team markets don't change. Of the 51 player-matches the rules add,
+  46 have identical stats in FBref. Two differ in the data, not in the match:
+  Reinildo, 0 yellow cards in ESPN and 2 in FBref, and Udogie, whose shots
+  FBref leaves blank. Three have no FBref row.
+
 ## v0.75.0 — European event markets, referee effect, xG-rate blend 0.70 (2026-11-25 → 11-28)
 
 ### Changed

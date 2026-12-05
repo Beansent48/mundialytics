@@ -295,12 +295,31 @@ def _player_finder(plk: dict):
     Mbappé", "Pape Alassane Gueye" is "Pape Gueye". Exact keys alone left those
     unsettled -- 112 player-matches of 2026/27 by 2026-09-29. Confining the
     search to one team-match's players is what keeps a short-key match safe."""
-    from mundialytics.identity.current_squads import NameIndex
+    from mundialytics.identity.current_squads import NameIndex, full_key, name_parts
 
     by_match: dict = {}
-    for (fecha, team, _), row in plk.items():
+    # team -> first name -> every distinct name it starts, over all dates: how
+    # `_name_variant` tells "Yeray", the only Yeray Athletic ever had, from
+    # "Gabriel", who at Arsenal is three different men.
+    firsts: dict = {}
+    for (fecha, team, name), row in plk.items():
         by_match.setdefault((fecha, team), []).append(row)
+        parts = name_parts(name)
+        if parts:
+            firsts.setdefault(team, {}).setdefault(parts[0], set()).add(parts)
     indexes: dict = {}
+    aliases = _player_aliases()
+
+    def lookup(fecha, team, name, rows):
+        row = plk.get((fecha, team, name))
+        if row is not None:
+            return row
+        if (fecha, team) not in indexes:
+            idx = NameIndex()
+            for x in rows:
+                idx.add(x.player, x)
+            indexes[(fecha, team)] = idx
+        return indexes[(fecha, team)].lookup(name)
 
     def find(fecha, team, name):
         row = plk.get((fecha, team, name))
@@ -309,14 +328,93 @@ def _player_finder(plk: dict):
         rows = by_match.get((fecha, team))
         if not rows:
             return None
-        if (fecha, team) not in indexes:
-            idx = NameIndex()
-            for x in rows:
-                idx.add(x.player, x)
-            indexes[(fecha, team)] = idx
-        return indexes[(fecha, team)].lookup(name)
+        hit = lookup(fecha, team, name, rows)
+        if hit is not None:
+            return hit
+        for other in aliases.get((team, full_key(name)), ()):
+            hit = lookup(fecha, team, other, rows)
+            if hit is not None:
+                return hit
+        return _name_variant(name, rows, firsts.get(team, {}))
 
     return find
+
+
+# A nickname no rule can derive from the other spelling, per club: the log
+# writes "Kike Salas" and ESPN "Enrique Salas". Each line is one player.
+PLAYER_ALIASES = ROOT / "data/curated/player_name_aliases.csv"
+
+
+def _player_aliases() -> dict[tuple[str, str], list[str]]:
+    """(team, folded name) -> the other spellings of that player, both ways."""
+    from mundialytics.identity.current_squads import full_key
+
+    out: dict[tuple[str, str], list[str]] = {}
+    if not PLAYER_ALIASES.exists():
+        return out
+    try:
+        table = pd.read_csv(PLAYER_ALIASES, comment="#")
+    except Exception:
+        return out
+    for r in table.itertuples(index=False):
+        team, a, b = str(r.team), str(r.name), str(r.alias)
+        out.setdefault((team, full_key(a)), []).append(b)
+        out.setdefault((team, full_key(b)), []).append(a)
+    return out
+
+
+def _name_variant(name: str, rows: list, team_firsts: dict | None = None):
+    """The one player in this team-match whose name is a variant of `name`.
+
+    For the spellings NameIndex leaves apart, and only inside one team's
+    players in one match (about sixteen), where the variants seen between the
+    log and ESPN are:
+
+    - a mononym for the full name: "Yeray" for "Yeray Álvarez", "Alisson" for
+      "Alisson Becker". The single name must be the other's first name, and
+      that first name must belong to one player only in everything the club
+      has on file (`team_firsts`, first name -> the names it starts). Inside
+      one match is not enough: "Gabriel" would read as Gabriel Magalhães on a
+      day Gabriel Martinelli did not play.
+    - the same surname with a shortened or misspelled first name: "Javi" for
+      "Javier Guerra", "Orio" for "Oriol Rey". One first name must begin with
+      the other, three letters at least.
+    - the same surname with a name dropped: "Junior Kroupi" for "Eli Junior
+      Kroupi".
+
+    Exactly one player has to fit, or nothing is returned: two teammates who
+    share a surname (the Williams brothers) settle nobody. Different first
+    names never match ("Iñaki" and "Nico"); nicknames go in
+    data/curated/player_name_aliases.csv instead.
+    """
+    from mundialytics.identity.current_squads import name_parts
+
+    q = name_parts(name)
+    if not q:
+        return None
+    found = {}
+    for x in rows:
+        p = name_parts(x.player)
+        if not p or p == q:
+            continue
+        if len(q) == 1 or len(p) == 1:
+            single, full = (q, p) if len(q) == 1 else (p, q)
+            ok = len(single[0]) >= 4 and len(full) >= 2 and single[0] == full[0]
+            if ok:
+                # the full spellings this first name starts at this club, the
+                # mononym itself aside; the one we are matching is allowed
+                others = {s for s in (team_firsts or {}).get(single[0], set())
+                          if len(s) > 1} | {full}
+                ok = len(others) == 1
+        elif q[-1] == p[-1]:
+            a, b = q[0], p[0]
+            prefix = min(len(a), len(b)) >= 3 and (a.startswith(b) or b.startswith(a))
+            ok = prefix or set(p) <= set(q) or set(q) <= set(p)
+        else:
+            ok = False
+        if ok:
+            found[p] = x
+    return next(iter(found.values())) if len(found) == 1 else None
 
 
 def _fill_near_date(m: pd.DataFrame, res: pd.DataFrame,

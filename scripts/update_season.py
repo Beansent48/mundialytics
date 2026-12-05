@@ -446,7 +446,9 @@ def main() -> None:
         # with it and without it. Settlement reads the season-long file when
         # the track record is evaluated, so a weekly download delays those rows
         # by a few days and loses none. The public track-record page leaves
-        # player markets out anyway.
+        # player markets out anyway. Since 2026-12-06 ESPN settles those
+        # players too (see `_name_variant` in serving/track_record.py), so no
+        # settlement depends on FBref; it stays weekly as a second source.
         if args.full:
             run_step("7e/8 FBref player stats (segunda fuente, semanal, puede fallar)",
                      [PY, "scripts/fetch_fbref_player_stats.py"],
