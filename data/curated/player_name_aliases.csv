@@ -1,0 +1,8 @@
+# Same player, two spellings no rule can derive: a nickname or a different given name.
+# Read by src/mundialytics/serving/track_record.py to settle player markets from ESPN.
+# team is the football-data name used in the prediction log; each line works both ways.
+team,name,alias
+stuttgart,Julian Chabot,Jeff Chabot
+sevilla,Kike Salas,Enrique Salas
+elche,Tete Morente,José Antonio Morente
+celta,Ionut Radu,Andrei Radu
