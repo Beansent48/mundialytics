@@ -66,12 +66,19 @@ def test_the_ratings_chain_is_weekly_not_daily():
         assert any(script in s for s in behind_full), f"{script} no cuelga de --full"
 
 
+def test_the_fbref_current_season_fetch_is_weekly():
+    # 436 s of a 22-minute daily run, for 0.22% of player settlements that a
+    # weekly download still catches up on (see the comment at step 7e).
+    assert any("fetch_fbref_player_stats" in s for s in _scripts_behind_full())
+
+
 def test_the_daily_steps_are_not_behind_full():
     # Without this, the test above would pass just as happily if
     # _scripts_behind_full() returned every string in the file.
     behind_full = _scripts_behind_full()
     for daily in ("fetch_espn_referees", "build_squad_values",
-                  "build_local_clubelo", "log_upcoming_round"):
+                  "build_local_clubelo", "log_upcoming_round",
+                  "fetch_espn_match_events"):
         assert not any(daily in s for s in behind_full), f"{daily} no es semanal"
 
 

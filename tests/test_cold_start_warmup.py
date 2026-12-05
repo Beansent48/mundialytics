@@ -140,6 +140,9 @@ def ready(monkeypatch):
     monkeypatch.setattr(m, "club_engine",
                         lambda: loads.append("engine") or (1, 2, frame))
     monkeypatch.setattr(m, "props_models", lambda: loads.append("props") or (4, 5))
+    # A reload re-warms the payloads from a thread. Stubbed, so that no test
+    # reaches the real endpoints from a thread that outlives its monkeypatches.
+    monkeypatch.setattr(m, "_warm_payloads", lambda: None)
     return m, loads
 
 
@@ -173,6 +176,20 @@ def test_a_refresh_reloads_rather_than_serving_the_old_fit(ready, monkeypatch):
     monkeypatch.setattr(m, "data_version", lambda: 2.0)       # a refresh landed
     m._ready()
     assert loads == ["engine", "props", "engine", "props"]
+
+
+def test_a_reload_warms_the_payloads_again_but_the_first_load_does_not(ready, monkeypatch):
+    """New data means new cache keys: without a second warm-up, the first
+    visitors after each daily refresh paid every cold build the start-up had
+    already paid once. The first load is the lifespan's to warm."""
+    m, _ = ready
+    warmed = threading.Event()
+    monkeypatch.setattr(m, "_warm_payloads", warmed.set)
+    m._ready()
+    assert not warmed.wait(0.2), "the first load warmed; that is the lifespan's job"
+    monkeypatch.setattr(m, "data_version", lambda: 2.0)
+    m._ready()
+    assert warmed.wait(5), "a reload did not warm the payloads"
 
 
 def test_the_lifespan_loads_the_models_before_it_yields(monkeypatch):
@@ -317,3 +334,77 @@ def test_cache_locks_are_pruned_when_they_accumulate(monkeypatch):
     m._CACHE.clear()
     m._cached(("trigger-prune",), lambda: {"v": 99})
     assert len(m._CACHE_LOCKS) <= m._MAX_LOCKS + 1
+
+
+# ── expired entries: serve the old copy while one thread rebuilds ────────────
+@pytest.fixture
+def cache(monkeypatch):
+    """api.main's payload cache, empty, with a clock the test moves."""
+    import api.main as m
+
+    now = [1_000_000.0]
+    monkeypatch.setattr(m, "_CACHE", {})
+    monkeypatch.setattr(m, "_CACHE_LOCKS", {})
+    monkeypatch.setattr(m, "_CACHE_GUARD", threading.Lock())
+    monkeypatch.setattr(m.time, "time", lambda: now[0])
+    return m, now
+
+
+def _wait_for(predicate, timeout=5.0):
+    import time as _t
+    end = _t.monotonic() + timeout
+    while _t.monotonic() < end:
+        if predicate():
+            return True
+        _t.sleep(0.01)
+    return False
+
+
+def test_a_fresh_entry_is_served_without_a_build(cache):
+    m, now = cache
+    builds = []
+    m._cached(("k",), lambda: builds.append(1) or {"v": 1})
+    now[0] += m._TTL_SECONDS - 1
+    assert m._cached(("k",), lambda: builds.append(2) or {"v": 2}) == {"v": 1}
+    assert builds == [1]
+
+
+def test_an_expired_entry_is_served_while_a_thread_rebuilds_it(cache):
+    """The visitor after each ten-minute expiry used to pay the whole build,
+    22 s for /track-record. Now that visitor gets the old copy at once."""
+    m, now = cache
+    m._cached(("k",), lambda: {"v": 1})
+    now[0] += m._TTL_SECONDS + 1
+    release = threading.Event()
+
+    def slow_build():
+        release.wait(5)
+        return {"v": 2}
+
+    assert m._cached(("k",), slow_build) == {"v": 1}, "the request waited for the build"
+    # a second request during the rebuild neither waits nor starts another one
+    assert m._cached(("k",), lambda: pytest.fail("a second rebuild started")) == {"v": 1}
+    release.set()
+    assert _wait_for(lambda: m._CACHE[("k",)][1] == {"v": 2}), "the rebuild never landed"
+
+
+def test_a_failed_background_rebuild_keeps_the_old_copy(cache):
+    m, now = cache
+    m._cached(("k",), lambda: {"v": 1})
+    now[0] += m._TTL_SECONDS + 1
+
+    def broken():
+        raise RuntimeError("source down")
+
+    assert m._cached(("k",), broken) == {"v": 1}
+    lock = m._cache_lock(("k",))
+    assert _wait_for(lambda: not lock.locked()), "the failed rebuild kept its lock"
+    assert m._CACHE[("k",)][1] == {"v": 1}
+
+
+def test_an_entry_past_the_stale_limit_is_rebuilt_before_answering(cache):
+    """A page nobody opened for hours must not show hours-old numbers."""
+    m, now = cache
+    m._cached(("k",), lambda: {"v": 1})
+    now[0] += m._STALE_MAX_SECONDS + 1
+    assert m._cached(("k",), lambda: {"v": 2}) == {"v": 2}

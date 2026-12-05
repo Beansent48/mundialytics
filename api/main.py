@@ -72,6 +72,7 @@ def _ready(version: float | None = None) -> float:
             503, "The model is still loading. Try again in a few seconds.",
             headers={"Retry-After": "5"},
         )
+    reload = _READY is not None
     try:
         _, _, df = club_engine()
         props_models()
@@ -79,6 +80,11 @@ def _ready(version: float | None = None) -> float:
         _READY = version
     finally:
         _LOAD.release()
+    # New data means new cache keys, so every payload the start-up warmed is
+    # cold again. Warm them once more instead of leaving that to the next
+    # visitors. The first load is warmed by the lifespan.
+    if reload:
+        threading.Thread(target=_warm_payloads, daemon=True, name="warm-payloads").start()
     return version
 
 
@@ -317,22 +323,54 @@ def catalogue() -> list[dict]:
 # carries the dataset's last date, so a refresh invalidates it without a deploy.
 _CACHE: dict[tuple, tuple[float, dict]] = {}
 _TTL_SECONDS = 600
+# Past the TTL and up to this age, an entry is still served while a background
+# thread rebuilds it. Without that, whoever arrived first after each ten-minute
+# expiry paid the whole build: 22 s for /track-record, and 61 s while ClubElo was
+# timing out. Older than this, the request waits for a fresh build as before, so
+# a page nobody opened for hours does not show hours-old numbers.
+_STALE_MAX_SECONDS = 3600
 _CACHE_LOCKS: dict[tuple, threading.Lock] = {}
 _CACHE_GUARD = threading.Lock()
 _MAX_LOCKS = 128
 
 
-def _cached(key: tuple, build):
-    hit = _CACHE.get(key)
-    if hit and time.time() - hit[0] < _TTL_SECONDS:
-        return hit[1]
+def _cache_lock(key: tuple) -> threading.Lock:
     with _CACHE_GUARD:
         if len(_CACHE_LOCKS) > _MAX_LOCKS:
             live = set(_CACHE)
             for k in list(_CACHE_LOCKS):
                 if k not in live:
                     del _CACHE_LOCKS[k]
-        lock = _CACHE_LOCKS.setdefault(key, threading.Lock())
+        return _CACHE_LOCKS.setdefault(key, threading.Lock())
+
+
+def _refresh_in_background(key: tuple, build, lock: threading.Lock) -> None:
+    """Rebuild one entry off the request path; the caller already holds `lock`."""
+    def run() -> None:
+        try:
+            _CACHE[key] = (time.time(), build())
+        except Exception as exc:     # the stale entry stays; the next expiry tries again
+            print(f"background refresh of {key[0]} failed: {type(exc).__name__}: "
+                  f"{str(exc)[:120]}", flush=True)
+        finally:
+            lock.release()
+
+    threading.Thread(target=run, daemon=True, name=f"refresh-{key[0]}").start()
+
+
+def _cached(key: tuple, build):
+    hit = _CACHE.get(key)
+    if hit:
+        age = time.time() - hit[0]
+        if age < _TTL_SECONDS:
+            return hit[1]
+        if age < _STALE_MAX_SECONDS:
+            lock = _cache_lock(key)
+            # Busy means a rebuild is already running: serve the stale copy too.
+            if lock.acquire(blocking=False):
+                _refresh_in_background(key, build, lock)
+            return hit[1]
+    lock = _cache_lock(key)
     with lock:
         hit = _CACHE.get(key)
         if hit and time.time() - hit[0] < _TTL_SECONDS:
