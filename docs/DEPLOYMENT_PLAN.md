@@ -203,7 +203,11 @@ contract, since a container has no Task Scheduler:
   failed;
 - `last_run.json` in the same place and the same shape, so anything that reads
   it on the PC reads it here;
-- `/api/revalidate` afterwards, then the lineup watcher;
+- `/api/revalidate` afterwards;
+- `--skip-logging`, and no lineup watcher, by default (since 2026-12-06): the
+  GitHub Actions run writes the track record and `lineup_pass.yml` the lineup
+  pass, so the stack only refreshes the data it serves. `REFRESH_LOGGING=1` and
+  `REFRESH_LINEUP_WATCHER=1` bring them back for a stack with no cloud run;
 - 30 runs of logs kept.
 
 Its own image stage, because soccerdata brings Selenium along and the serving

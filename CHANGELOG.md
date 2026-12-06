@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — one local refresh, and it does not log (2026-12-06)
+
+### Fixed
+- **The PC refreshed twice a day and the container still wrote the track
+  record.** The `MundialyticsDailyUpdate` scheduled task (09:00) and the stack's
+  `refresh` container (10:00) both ran `update_season.py`, and the container ran
+  it without `--skip-logging` and started the lineup watcher, so it kept a
+  second prediction log and lineup log on the data volume next to the ones the
+  cloud run commits. `scripts/refresh_loop.py` now always passes
+  `--skip-logging` and leaves the watcher off; `REFRESH_LOGGING=1` and
+  `REFRESH_LINEUP_WATCHER=1` turn them back on. The container is the PC's one
+  local refresh; the scheduled task is disabled.
+
 ## Unreleased — `predictions_latest.json` reduced to predictions and results (2026-12-03)
 
 ### Changed
