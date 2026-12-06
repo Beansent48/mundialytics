@@ -1,8 +1,8 @@
 """The daily refresh as a long-lived process, for the container that runs it.
 
 `scripts/run_update.ps1` is the Windows Task Scheduler version of this: it runs
-`update_season.py`, writes `last_run.json`, invalidates the web's cache and
-starts the lineup watcher. This is the same contract expressed as a process that
+`update_season.py --skip-logging`, writes `last_run.json` and invalidates the
+web's cache. This is the same contract expressed as a process that
 sleeps until the next run, because a container has no Task Scheduler and option
 (b) of docs/DEPLOYMENT_PLAN.md -- the user's choice on 2026-11-02 -- puts the
 refresh inside the stack.
@@ -21,16 +21,16 @@ What it keeps from the PowerShell wrapper, deliberately:
   here too;
 - **the cache invalidation** after a successful run, so the new matchday appears
   on the site at once instead of waiting out each page's revalidate window;
-- **the lineup watcher**, which re-prices each Big Five match once both XIs are
-  out and exits after the last one.
+- **`--skip-logging`**: since 2026-12-04 the track record (pre-match log, morning
+  pass, drift report) is written by the GitHub Actions run alone
+  (.github/workflows/daily_refresh.yml), and the lineup pass by lineup_pass.yml.
+  A local refresh only refreshes the data the stack serves; logging here too
+  would put a second, diverging copy of the track record on the data volume.
+  REFRESH_LOGGING=1 turns logging back on, for a stack where no cloud run exists.
 
-What it does NOT do, and what that costs: `scripts/commit_track_record.py`.
-The prediction log and the drift report are the two refreshed files that live in
-git, and the container has no checkout and no credentials -- by design, since
-nothing in this project pushes unattended. In the stack they accumulate on the
-data volume; getting them into git stays a job for the machine that holds the
-repository. docs/DEPLOYMENT_PLAN.md records this as the one piece of the daily
-pass that option (b) does not move.
+The lineup watcher (scripts/log_lineup_pass.py --watch) is off by default for
+the same reason: lineup_pass.yml owns the lineup pass log. REFRESH_LINEUP_WATCHER=1
+starts it after each run, as the container used to.
 
 Configured entirely by environment, because that is what a compose file can set:
 
@@ -38,8 +38,9 @@ Configured entirely by environment, because that is what a compose file can set:
     REFRESH_FULL_DAY=Monday       weekday that also passes --full ("never" to disable)
     REFRESH_ON_START=0            1 runs once at startup instead of waiting
     REFRESH_ARGS=                 extra arguments for update_season.py
+    REFRESH_LOGGING=0             1 drops --skip-logging and logs the track record here
     REFRESH_KEEP_LOGS=30          how many run logs to keep
-    REFRESH_LINEUP_WATCHER=1      start the lineup watcher after each run
+    REFRESH_LINEUP_WATCHER=0      1 starts the lineup watcher after each run
     REVALIDATE_URL=http://web:3000/api/revalidate
     REVALIDATE_SECRET=            if the web app requires one
 
@@ -118,6 +119,22 @@ def _pump(stream, log_handle, echo: bool) -> None:
     log_handle.flush()
 
 
+def update_argv(full: bool) -> list[str]:
+    """The update_season.py command line for one run.
+
+    `--skip-logging` unless REFRESH_LOGGING=1: the cloud run owns the track
+    record (see the module docstring). Never passed twice, so a REFRESH_ARGS
+    that already carries it is harmless.
+    """
+    argv = [sys.executable, str(ROOT / "scripts/update_season.py")]
+    if full:
+        argv.append("--full")
+    extra = [a for a in env("REFRESH_ARGS").split() if a]
+    if env("REFRESH_LOGGING", "0") != "1" and "--skip-logging" not in extra:
+        argv.append("--skip-logging")
+    return argv + extra
+
+
 def run_update(full: bool) -> tuple[int, Path, str]:
     """Run update_season.py. Returns (exit code, log path, stdout tail)."""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -125,10 +142,7 @@ def run_update(full: bool) -> tuple[int, Path, str]:
     log = LOG_DIR / f"update_{stamp}.log"
     errlog = LOG_DIR / f"update_{stamp}.log.stderr"
 
-    argv = [sys.executable, str(ROOT / "scripts/update_season.py")]
-    if full:
-        argv.append("--full")
-    argv += [a for a in env("REFRESH_ARGS").split() if a]
+    argv = update_argv(full)
 
     say(f"starting {'--full ' if full else ''}refresh -> {log.name}")
     started = time.perf_counter()
@@ -213,11 +227,12 @@ def revalidate() -> None:
 def start_lineup_watcher() -> None:
     """Sleep-until-kickoff watcher that re-prices each match once the XIs are out.
 
-    Detached and fire-and-forget, exactly as on Windows: it exits by itself after
-    the day's last kick-off (immediately on a day with no matches) and a second
-    start is a no-op because it holds a lock.
+    Off unless REFRESH_LINEUP_WATCHER=1: lineup_pass.yml writes the lineup pass
+    log in the cloud. When on, it is detached and fire-and-forget: it exits by
+    itself after the day's last kick-off (immediately on a day with no matches)
+    and a second start is a no-op because it holds a lock.
     """
-    if env("REFRESH_LINEUP_WATCHER", "1") != "1":
+    if env("REFRESH_LINEUP_WATCHER", "0") != "1":
         return
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")

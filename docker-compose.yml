@@ -236,9 +236,12 @@ services:
         condition: service_started
 
   # The daily refresh, inside the stack. Asleep until REFRESH_AT, then it runs
-  # scripts/update_season.py exactly as the Windows scheduled task does and
-  # invalidates the web cache; the API picks the new data up by itself, because
-  # its model cache is keyed on the foundation's mtime.
+  # scripts/update_season.py --skip-logging and invalidates the web cache; the
+  # API picks the new data up by itself, because its model cache is keyed on
+  # the foundation's mtime. It is the PC's only local refresh: the
+  # MundialyticsDailyUpdate scheduled task is disabled. The track record and the
+  # lineup pass are the cloud run's (REFRESH_LOGGING / REFRESH_LINEUP_WATCHER
+  # turn them back on here, for a stack with no cloud run).
   #
   # Its own image stage: soccerdata brings Selenium along, and the serving image
   # has no business carrying a browser driver.
@@ -258,6 +261,8 @@ services:
       REFRESH_FULL_DAY: ${REFRESH_FULL_DAY:-Monday}
       REFRESH_ON_START: ${REFRESH_ON_START:-0}
       REFRESH_ARGS: ${REFRESH_ARGS:-}
+      REFRESH_LOGGING: ${REFRESH_LOGGING:-0}
+      REFRESH_LINEUP_WATCHER: ${REFRESH_LINEUP_WATCHER:-0}
       REVALIDATE_URL: http://web:3000/api/revalidate
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
     volumes:

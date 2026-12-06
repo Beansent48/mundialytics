@@ -77,3 +77,41 @@ def test_a_previous_runs_step_file_is_not_reported_as_this_runs(tmp_path, monkey
 
     assert rl.read_failed_steps("2026-11-03T10:00:00") == ([], [])
     assert rl.read_failed_steps("2026-11-01T10:00:00") == (["step 4"], [])
+
+
+# The cloud run owns the track record since 2026-12-04; a container that logs too
+# writes a second, diverging prediction log onto the data volume.
+def _clear_refresh_env(monkeypatch):
+    for name in ("REFRESH_ARGS", "REFRESH_LOGGING", "REFRESH_LINEUP_WATCHER"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_the_container_refresh_does_not_log_the_track_record(monkeypatch):
+    _clear_refresh_env(monkeypatch)
+    argv = rl.update_argv(full=False)
+    assert argv[1].endswith("update_season.py")
+    assert argv[2:] == ["--skip-logging"]
+
+
+def test_extra_args_keep_skip_logging_and_never_repeat_it(monkeypatch):
+    _clear_refresh_env(monkeypatch)
+    monkeypatch.setenv("REFRESH_ARGS", "--skip-understat --skip-logging")
+    assert rl.update_argv(full=True)[2:] == ["--full", "--skip-understat", "--skip-logging"]
+
+
+def test_logging_comes_back_only_when_asked_for(monkeypatch):
+    _clear_refresh_env(monkeypatch)
+    monkeypatch.setenv("REFRESH_LOGGING", "1")
+    assert "--skip-logging" not in rl.update_argv(full=False)
+
+
+def test_the_lineup_watcher_is_off_unless_asked_for(monkeypatch, tmp_path):
+    _clear_refresh_env(monkeypatch)
+    started = []
+    monkeypatch.setattr(rl, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(rl.subprocess, "Popen", lambda *a, **k: started.append(a))
+    rl.start_lineup_watcher()
+    assert started == []
+    monkeypatch.setenv("REFRESH_LINEUP_WATCHER", "1")
+    rl.start_lineup_watcher()
+    assert len(started) == 1
