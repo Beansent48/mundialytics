@@ -78,3 +78,8 @@ scripts/european_form/*.csv
 data/processed/logs/wf_totals_from_shots.csv
 data/processed/logs/validate_expected_stats_source.csv
 data/processed/logs/ou25_book_prices.csv
+
+# Formal TFG deliverables (Word/PDF with the author's name): kept local, not
+# published. The working docs in docs/tfg/ stay tracked.
+docs/tfg/Entrega_*.docx
+docs/tfg/Entrega_*.pdf
