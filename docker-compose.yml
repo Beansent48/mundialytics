@@ -263,6 +263,8 @@ services:
       REFRESH_ARGS: ${REFRESH_ARGS:-}
       REFRESH_LOGGING: ${REFRESH_LOGGING:-0}
       REFRESH_LINEUP_WATCHER: ${REFRESH_LINEUP_WATCHER:-0}
+      # No colon: set-but-empty in .env turns the cloud track-record sync off.
+      REFRESH_TRACK_RECORD_URL: ${REFRESH_TRACK_RECORD_URL-https://raw.githubusercontent.com/Beansent48/mundialytics/master/}
       REVALIDATE_URL: http://web:3000/api/revalidate
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
     volumes:

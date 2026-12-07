@@ -208,6 +208,9 @@ contract, since a container has no Task Scheduler:
   GitHub Actions run writes the track record and `lineup_pass.yml` the lineup
   pass, so the stack only refreshes the data it serves. `REFRESH_LOGGING=1` and
   `REFRESH_LINEUP_WATCHER=1` bring them back for a stack with no cloud run;
+- before each run, the cloud's track record (the files the workflows commit)
+  downloaded from GitHub over the local copies, each swapped in only once it
+  arrived whole (since 2026-12-07). `REFRESH_TRACK_RECORD_URL=` turns it off;
 - 30 runs of logs kept.
 
 Its own image stage, because soccerdata brings Selenium along and the serving

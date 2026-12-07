@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — the local stack reads the cloud's track record (2026-12-07)
+
+### Fixed
+- **The local site's track record stopped at the last `git pull`.** Since the
+  refresh container stopped logging (#54), nothing brought the prediction log
+  the cloud commits onto the PC's data volume, so the track record, a played
+  match's pre-match prediction and the market goals level went stale.
+  `refresh_loop.py` now downloads the files the workflows commit from GitHub
+  before each run and swaps each in only if it arrived whole and parses.
+
 ## Unreleased — one local refresh, and it does not log (2026-12-06)
 
 ### Fixed
