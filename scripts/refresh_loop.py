@@ -28,6 +28,17 @@ What it keeps from the PowerShell wrapper, deliberately:
   would put a second, diverging copy of the track record on the data volume.
   REFRESH_LOGGING=1 turns logging back on, for a stack where no cloud run exists.
 
+So the track record comes the other way: before each run the container
+downloads the files the cloud commits (TRACK_RECORD_FILES) from GitHub and
+replaces its copies on the data volume. Without that, the pages that read the
+pre-match log -- the track record, a played match's "what we predicted", the
+market goals level -- would stay wherever the last `git pull` left them. A file
+is replaced only once it downloaded whole and parses; on any failure the local
+copy stays and the run goes on. REFRESH_TRACK_RECORD_URL= (empty) turns it off.
+In the main checkout these files are tracked, so after a sync they may differ
+from HEAD until the next pull; they always equal a commit on master, so
+`git checkout -- data/processed/logs` before pulling loses nothing.
+
 The lineup watcher (scripts/log_lineup_pass.py --watch) is off by default for
 the same reason: lineup_pass.yml owns the lineup pass log. REFRESH_LINEUP_WATCHER=1
 starts it after each run, as the container used to.
@@ -39,6 +50,8 @@ Configured entirely by environment, because that is what a compose file can set:
     REFRESH_ON_START=0            1 runs once at startup instead of waiting
     REFRESH_ARGS=                 extra arguments for update_season.py
     REFRESH_LOGGING=0             1 drops --skip-logging and logs the track record here
+    REFRESH_TRACK_RECORD_URL=...  where the cloud's track record is read from
+                                  (raw GitHub, master); empty turns the sync off
     REFRESH_KEEP_LOGS=30          how many run logs to keep
     REFRESH_LINEUP_WATCHER=0      1 starts the lineup watcher after each run
     REVALIDATE_URL=http://web:3000/api/revalidate
@@ -71,6 +84,19 @@ for entry in (str(ROOT), str(ROOT / "src")):
 LOG_DIR = ROOT / "data/processed/logs/runs"
 LAST_RUN = ROOT / "data/processed/logs/last_run.json"
 LAST_STEPS = ROOT / "data/processed/logs/last_steps.json"
+
+# What the cloud runs commit (.github/workflows/daily_refresh.yml and
+# lineup_pass.yml), relative to the repository root.
+TRACK_RECORD_FILES = (
+    "data/processed/logs/predictions_log.csv",
+    "data/processed/logs/predictions_latest.json",
+    "data/processed/logs/market_drift.json",
+    "data/processed/logs/morning_pass_log.csv",
+    "data/processed/logs/lineup_pass_log.csv",
+    "data/processed/logs/lineup_pass_players_log.csv",
+    "data/processed/logs/lineup_pass_team_log.csv",
+)
+TRACK_RECORD_URL = "https://raw.githubusercontent.com/Beansent48/mundialytics/master/"
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
@@ -260,8 +286,68 @@ def prune_logs(keep: int) -> None:
                 pass
 
 
+def _looks_whole(rel: str, body: bytes) -> bool:
+    """A download worth swapping in: non-empty and parseable as what it claims."""
+    if not body.strip():
+        return False
+    if rel.endswith(".json"):
+        try:
+            json.loads(body)
+        except ValueError:
+            return False
+        return True
+    # a CSV: ends on a line break, so it was not cut mid-row
+    return body.endswith(b"\n")
+
+
+def _fetch(url: str, timeout: float = 120) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "mundialytics-refresh"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        expected = resp.headers.get("Content-Length")
+        body = resp.read()
+    if expected is not None and expected.isdigit() and len(body) != int(expected):
+        raise OSError(f"short read: {len(body)} of {expected} bytes")
+    return body
+
+
+def sync_track_record(fetch=_fetch) -> tuple[int, int]:
+    """Replace the local track record with the cloud's. Returns (updated, failed).
+
+    Each file goes to a temp sibling first and is renamed over the old one, so a
+    reader never sees half a file and a failed download leaves the old copy.
+    """
+    # set but empty means off; unset means the default (env() cannot tell them apart)
+    base = os.environ.get("REFRESH_TRACK_RECORD_URL", TRACK_RECORD_URL).strip()
+    if not base:
+        return 0, 0
+    if not base.endswith("/"):
+        base += "/"
+    updated = failed = 0
+    for rel in TRACK_RECORD_FILES:
+        dest = ROOT / rel
+        try:
+            body = fetch(base + rel)
+            if not _looks_whole(rel, body):
+                raise ValueError("empty or unparseable download")
+            if dest.exists() and dest.read_bytes() == body:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dest.with_name(dest.name + ".sync-tmp")
+            tmp.write_bytes(body)
+            os.replace(tmp, dest)
+            updated += 1
+        except (OSError, ValueError, urllib.error.URLError) as exc:
+            failed += 1
+            say(f"track record sync: kept the local {Path(rel).name} ({type(exc).__name__}: {str(exc)[:100]})")
+    say(f"track record synced from the cloud: {updated} updated, {failed} failed, "
+        f"{len(TRACK_RECORD_FILES) - updated - failed} already current")
+    return updated, failed
+
+
 def one_pass(full: bool) -> int:
     started = datetime.now()
+    # Before the run: the market goals level reads the pre-match log during it.
+    sync_track_record()
     code, log, tail = run_update(full)
     write_last_run(started, full, code, log, tail)
     # Exit 1 rolled the foundation back, so there is nothing new to show; exit 2

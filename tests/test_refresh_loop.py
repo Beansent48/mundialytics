@@ -115,3 +115,54 @@ def test_the_lineup_watcher_is_off_unless_asked_for(monkeypatch, tmp_path):
     monkeypatch.setenv("REFRESH_LINEUP_WATCHER", "1")
     rl.start_lineup_watcher()
     assert len(started) == 1
+
+
+# The PC no longer logs the track record, so it reads the cloud's: a sync that
+# half-wrote a 30 MB log, or replaced it with an error page, would break the
+# track record page instead of leaving it a day old.
+def _point_root_at(tmp_path, monkeypatch):
+    monkeypatch.setattr(rl, "ROOT", tmp_path)
+    monkeypatch.delenv("REFRESH_TRACK_RECORD_URL", raising=False)
+
+
+def _good(rel):
+    return b'{"ok": true}' if rel.endswith(".json") else b"a,b\n1,2\n"
+
+
+def test_the_sync_writes_every_cloud_file(tmp_path, monkeypatch):
+    _point_root_at(tmp_path, monkeypatch)
+    seen = []
+    def fetch(url):
+        seen.append(url)
+        return _good(url)
+    assert rl.sync_track_record(fetch) == (len(rl.TRACK_RECORD_FILES), 0)
+    assert all(u.startswith(rl.TRACK_RECORD_URL) for u in seen)
+    for rel in rl.TRACK_RECORD_FILES:
+        assert (tmp_path / rel).read_bytes() == _good(rel)
+    # a second sync with the same content changes nothing
+    assert rl.sync_track_record(fetch) == (0, 0)
+
+
+def test_a_bad_download_keeps_the_local_copy(tmp_path, monkeypatch):
+    _point_root_at(tmp_path, monkeypatch)
+    log = tmp_path / "data/processed/logs/predictions_log.csv"
+    log.parent.mkdir(parents=True)
+    log.write_bytes(b"a,b\n0,0\n")
+    def fetch(url):
+        if url.endswith("predictions_log.csv"):
+            return b"a,b\n1,"            # cut mid-row
+        if url.endswith("market_drift.json"):
+            return b"<html>rate limited"  # not JSON
+        if url.endswith("morning_pass_log.csv"):
+            raise rl.urllib.error.URLError("offline")
+        return _good(url)
+    updated, failed = rl.sync_track_record(fetch)
+    assert failed == 3 and updated == len(rl.TRACK_RECORD_FILES) - 3
+    assert log.read_bytes() == b"a,b\n0,0\n"
+    assert not list(log.parent.glob("*.sync-tmp"))
+
+
+def test_an_empty_url_turns_the_sync_off(tmp_path, monkeypatch):
+    _point_root_at(tmp_path, monkeypatch)
+    monkeypatch.setenv("REFRESH_TRACK_RECORD_URL", "")
+    assert rl.sync_track_record(lambda url: 1 / 0) == (0, 0)
