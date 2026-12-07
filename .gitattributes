@@ -11,3 +11,15 @@ Dockerfile text eol=lf
 docker/Caddyfile text eol=lf
 docker-compose.yml text eol=lf
 .dockerignore text eol=lf
+
+# The cloud's track record. The GitHub Actions runs write it with LF, and the
+# refresh container downloads it over the local copies (scripts/refresh_loop.py,
+# sync_track_record) byte for byte, so a CRLF checkout would show every synced
+# file as modified and block the next `git pull`.
+data/processed/logs/predictions_log.csv text eol=lf
+data/processed/logs/predictions_latest.json text eol=lf
+data/processed/logs/market_drift.json text eol=lf
+data/processed/logs/morning_pass_log.csv text eol=lf
+data/processed/logs/lineup_pass_log.csv text eol=lf
+data/processed/logs/lineup_pass_players_log.csv text eol=lf
+data/processed/logs/lineup_pass_team_log.csv text eol=lf
