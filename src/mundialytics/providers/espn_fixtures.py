@@ -37,6 +37,9 @@ ESPN_LEAGUE_CODES = {
     "Bundesliga": "ger.1",
     "Serie A": "ita.1",
     "Ligue 1": "fra.1",
+    "Champions League": "uefa.champions",
+    "Europa League": "uefa.europa",
+    "Conference League": "uefa.europa.conf",
 }
 _BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard"
 _ALIASES = Path("data/curated/fixture_team_aliases.csv")

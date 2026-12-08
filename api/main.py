@@ -20,7 +20,7 @@ import sys
 import threading
 import time
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -382,21 +382,31 @@ def _cached(key: tuple, build):
 
 @app.get("/fixtures/upcoming")
 def upcoming(days: int = Query(8, ge=1, le=30)) -> dict:
-    """What is about to be played across every covered league, by day."""
+    """What is about to be played across every covered league and UEFA, by day."""
+    from api import european as eu
+
     _, _, df = _models()
-    key = ("upcoming", days, str(df["date"].max())[:10], date.today().isoformat())
+    key = ("upcoming", days, str(df["date"].max())[:10], date.today().isoformat(),
+           eu.fixtures_fingerprint())
     return _cached(key, lambda: _build_upcoming(df, days))
 
 
 def _build_upcoming(df, days: int) -> dict:
-    window = cat.upcoming_window(df, days=days)
-    if window.empty:
-        return {"days": [], "count": 0}
+    from api import european as eu
 
+    window = cat.upcoming_window(df, days=days)
     fixtures = [
         _fixture_payload(r, r.competition, r.season, with_probs=True)
         for r in window.itertuples()
-    ]
+    ] if not window.empty else []
+
+    today = date.today()
+    for d in range(-1, days):
+        fixtures.extend(eu.day_fixtures(today + timedelta(days=d)))
+
+    if not fixtures:
+        return {"days": [], "count": 0}
+
     by_day: dict[str, list[dict]] = {}
     for f in fixtures:
         by_day.setdefault(f["kickoff"] or "", []).append(f)
