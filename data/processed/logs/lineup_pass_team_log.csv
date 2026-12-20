@@ -3689,3 +3689,44 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma,juventus,,booking_pts,Total,30.5,0.5574
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma,juventus,,booking_pts,Total,40.5,0.3953
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma,juventus,,booking_pts,Total,50.5,0.261
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Total,7.5,0.7339
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Total,8.5,0.6208
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Total,9.5,0.4982
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Total,10.5,0.3777
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Total,11.5,0.2702
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Local,3.5,0.8038
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Local,4.5,0.6745
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Local,5.5,0.5352
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Visitante,3.5,0.4594
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Visitante,4.5,0.3006
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,corners,Visitante,5.5,0.1874
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Total,2.5,0.7217
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Total,3.5,0.5267
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Total,4.5,0.3349
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Total,5.5,0.1888
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Total,6.5,0.0937
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Local,1.5,0.4204
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Local,2.5,0.1675
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Visitante,1.5,0.713
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,yellows,Visitante,2.5,0.4236
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,fouls,Total,19.5,0.6898
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,fouls,Total,21.5,0.5398
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,fouls,Total,23.5,0.3903
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,fouls,Total,25.5,0.2585
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Total,20.5,0.9276
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Total,22.5,0.864
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Total,24.5,0.7636
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Total,26.5,0.6331
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Local,9.5,0.9105
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Local,11.5,0.8065
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Local,13.5,0.6652
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Visitante,9.5,0.8254
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Visitante,11.5,0.6739
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,shots,Visitante,13.5,0.502
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,sot,Total,6.5,0.8245
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,sot,Total,7.5,0.7168
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,sot,Total,8.5,0.5924
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,sot,Total,9.5,0.4639
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,30.5,0.57
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,40.5,0.3983
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,50.5,0.2568

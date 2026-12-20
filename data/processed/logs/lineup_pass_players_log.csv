@@ -22997,3 +22997,237 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma vs juventus,juventus,away,Guglielmo Vicario,True,90,jug_tiros,2.5,0.0
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma vs juventus,juventus,away,Guglielmo Vicario,True,90,jug_asistencia,,0.0003
 2026-12-19T19:14:58,401874813,2026-12-19T19:45:00,Serie A,roma vs juventus,juventus,away,Guglielmo Vicario,True,90,jug_amarilla,,0.0403
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_goleador,,0.2669
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_2goles,,0.0393
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_tiros,1.5,0.5408
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_tiros,2.5,0.3053
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_asistencia,,0.1417
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kai Havertz,True,78,jug_amarilla,,0.1284
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_goleador,,0.2344
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_2goles,,0.0299
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_tiros,1.5,0.6891
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_tiros,2.5,0.4591
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_asistencia,,0.1344
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Noni Madueke,True,83,jug_amarilla,,0.1059
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_goleador,,0.1631
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_2goles,,0.0141
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_tiros,1.5,0.5114
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_tiros,2.5,0.279
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_asistencia,,0.2103
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martin Ødegaard,True,84,jug_amarilla,,0.0832
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_goleador,,0.1449
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_2goles,,0.011
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_tiros,1.5,0.3218
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_tiros,2.5,0.1371
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_asistencia,,0.1331
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Bruno Guimarães,True,79,jug_amarilla,,0.1737
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_goleador,,0.1288
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_2goles,,0.0087
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_tiros,1.5,0.1529
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_tiros,2.5,0.048
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_asistencia,,0.0333
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Viktor Gyökeres,False,17,jug_amarilla,,0.0656
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_goleador,,0.1122
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_2goles,,0.0065
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_tiros,1.5,0.4462
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_tiros,2.5,0.225
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_asistencia,,0.1613
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Christos Tzolis,True,79,jug_amarilla,,0.1339
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_goleador,,0.0874
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_2goles,,0.0039
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_tiros,1.5,0.1998
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_tiros,2.5,0.0693
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_asistencia,,0.0417
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Gabriel Magalhães,True,89,jug_amarilla,,0.1359
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_goleador,,0.081
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_2goles,,0.0034
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_tiros,1.5,0.1747
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_tiros,2.5,0.0575
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_asistencia,,0.0571
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Eberechi Eze,False,18,jug_amarilla,,0.0305
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_goleador,,0.0642
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_2goles,,0.0021
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_tiros,1.5,0.1071
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_tiros,2.5,0.0299
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_asistencia,,0.0528
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Max Dowman,False,14,jug_amarilla,,0.0388
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_goleador,,0.0564
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_2goles,,0.0016
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_tiros,1.5,0.2659
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_tiros,2.5,0.1038
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_asistencia,,0.0989
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Declan Rice,True,85,jug_amarilla,,0.1157
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_goleador,,0.0483
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_2goles,,0.0012
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_tiros,1.5,0.0829
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_tiros,2.5,0.0214
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_asistencia,,0.034
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Mikel Merino,False,14,jug_amarilla,,0.0735
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_goleador,,0.0481
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_2goles,,0.0012
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_tiros,1.5,0.125
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_tiros,2.5,0.0366
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_asistencia,,0.0665
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Piero Hincapié,True,87,jug_amarilla,,0.171
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_goleador,,0.0478
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_2goles,,0.0012
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_tiros,1.5,0.0989
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_tiros,2.5,0.0269
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_asistencia,,0.03
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Kepa Arrizabalaga,False,13,jug_amarilla,,0.1084
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_goleador,,0.0469
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_2goles,,0.0011
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_tiros,1.5,0.0797
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_tiros,2.5,0.0204
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_asistencia,,0.0174
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ezri Konsa,True,89,jug_amarilla,,0.0896
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_goleador,,0.0394
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_2goles,,0.0008
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_tiros,1.5,0.038
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_tiros,2.5,0.0081
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_asistencia,,0.0292
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Jurriën Timber,False,22,jug_amarilla,,0.093
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_goleador,,0.0279
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_2goles,,0.0004
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_tiros,1.5,0.0459
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_tiros,2.5,0.0102
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_asistencia,,0.0271
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Riccardo Calafiori,False,19,jug_amarilla,,0.0848
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_goleador,,0.023
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_2goles,,0.0003
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_tiros,1.5,0.0277
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_tiros,2.5,0.0056
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_asistencia,,0.0122
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Martín Zubimendi,False,14,jug_amarilla,,0.0642
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_goleador,,0.0227
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_2goles,,0.0003
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_tiros,1.5,0.0485
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_tiros,2.5,0.011
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_asistencia,,0.0778
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,Ben White,True,79,jug_amarilla,,0.1071
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_goleador,,0.0209
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_2goles,,0.0002
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_tiros,1.5,0.0104
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_tiros,2.5,0.0018
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_asistencia,,0.0062
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,William Saliba,False,19,jug_amarilla,,0.0371
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_goleador,,0.0002
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_2goles,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_tiros,1.5,0.0004
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_tiros,2.5,0.0001
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_asistencia,,0.0018
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,arsenal,home,David Raya,True,90,jug_amarilla,,0.0443
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_goleador,,0.1976
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_2goles,,0.021
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_tiros,1.5,0.4871
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_tiros,2.5,0.2582
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_asistencia,,0.0986
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Marcus Rashford,True,82,jug_amarilla,,0.0923
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_goleador,,0.1927
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_2goles,,0.0199
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_tiros,1.5,0.4439
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_tiros,2.5,0.2232
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_asistencia,,0.1083
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bryan Mbeumo,True,80,jug_amarilla,,0.1033
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_goleador,,0.17
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_2goles,,0.0153
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_tiros,1.5,0.5446
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_tiros,2.5,0.3089
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_asistencia,,0.1725
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Bruno Fernandes,True,87,jug_amarilla,,0.162
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_goleador,,0.1197
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_2goles,,0.0075
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_tiros,1.5,0.4396
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_tiros,2.5,0.2198
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_asistencia,,0.1088
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Mason Mount,True,85,jug_amarilla,,0.123
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_goleador,,0.0806
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_2goles,,0.0033
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_tiros,1.5,0.1525
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_tiros,2.5,0.0478
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_asistencia,,0.045
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Andrey Santos,True,82,jug_amarilla,,0.2234
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_goleador,,0.0761
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_2goles,,0.003
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_tiros,1.5,0.1491
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_tiros,2.5,0.0464
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_asistencia,,0.039
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Matheus Cunha,False,22,jug_amarilla,,0.0798
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_goleador,,0.0736
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_2goles,,0.0028
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_tiros,1.5,0.1267
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_tiros,2.5,0.0373
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_asistencia,,0.0306
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Joshua Zirkzee,False,19,jug_amarilla,,0.0764
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_goleador,,0.0442
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_2goles,,0.001
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_tiros,1.5,0.1736
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_tiros,2.5,0.0571
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_asistencia,,0.0242
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Harry Maguire,True,85,jug_amarilla,,0.1951
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_goleador,,0.0397
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_2goles,,0.0008
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_tiros,1.5,0.1057
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_tiros,2.5,0.0294
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_asistencia,,0.0182
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Shea Lacey,False,14,jug_amarilla,,0.1046
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_goleador,,0.0376
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_2goles,,0.0007
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_tiros,1.5,0.0539
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_tiros,2.5,0.0125
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_asistencia,,0.0217
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Patrick Dorgu,False,17,jug_amarilla,,0.0838
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_goleador,,0.0337
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_2goles,,0.0006
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_tiros,1.5,0.0631
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_tiros,2.5,0.0152
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_asistencia,,0.0356
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Amad Diallo,False,14,jug_amarilla,,0.0464
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_goleador,,0.0325
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_2goles,,0.0005
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_tiros,1.5,0.1262
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_tiros,2.5,0.0371
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_asistencia,,0.0426
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Kobbie Mainoo,True,87,jug_amarilla,,0.142
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_goleador,,0.0306
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_2goles,,0.0005
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_tiros,1.5,0.1252
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_tiros,2.5,0.0367
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_asistencia,,0.0538
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Diogo Dalot,True,87,jug_amarilla,,0.1613
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_goleador,,0.0242
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_2goles,,0.0003
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_tiros,1.5,0.0565
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_tiros,2.5,0.0132
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_asistencia,,0.0628
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Luke Shaw,True,83,jug_amarilla,,0.2295
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_goleador,,0.0197
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_2goles,,0.0002
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_tiros,1.5,0.0612
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_tiros,2.5,0.0146
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_asistencia,,0.0672
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Noussair Mazraoui,True,87,jug_amarilla,,0.1155
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_goleador,,0.0183
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_2goles,,0.0002
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_tiros,1.5,0.0438
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_tiros,2.5,0.0097
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_asistencia,,0.0304
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Youri Tielemans,False,18,jug_amarilla,,0.0432
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_goleador,,0.0065
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_2goles,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_tiros,1.5,0.0118
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_tiros,2.5,0.0021
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_asistencia,,0.0105
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Ayden Heaven,False,22,jug_amarilla,,0.102
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_goleador,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_2goles,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_tiros,1.5,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_tiros,2.5,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_asistencia,,0.0002
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Senne Lammens,True,90,jug_amarilla,,0.0079
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_goleador,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_2goles,,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_tiros,1.5,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_tiros,2.5,0.0
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_asistencia,,0.0001
+2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal vs man united,man united,away,Karl Darlow,False,40,jug_amarilla,,0.0298
