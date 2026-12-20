@@ -3730,3 +3730,85 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,30.5,0.57
 2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,40.5,0.3983
 2026-12-20T15:36:44,401879204,2026-12-20T16:30:00,Premier League,arsenal,man united,,booking_pts,Total,50.5,0.2568
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Total,7.5,0.8399
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Total,8.5,0.7551
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Total,9.5,0.6399
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Total,10.5,0.5202
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Total,11.5,0.4029
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Local,3.5,0.5511
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Local,4.5,0.386
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Local,5.5,0.2559
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Visitante,3.5,0.8695
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Visitante,4.5,0.7669
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,corners,Visitante,5.5,0.6436
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Total,2.5,0.7827
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Total,3.5,0.6057
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Total,4.5,0.4116
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Total,5.5,0.2478
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Total,6.5,0.1328
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Local,1.5,0.6923
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Local,2.5,0.3999
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Visitante,1.5,0.5879
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,yellows,Visitante,2.5,0.2953
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,fouls,Total,19.5,0.7223
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,fouls,Total,21.5,0.5775
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,fouls,Total,23.5,0.4267
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,fouls,Total,25.5,0.2895
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Total,20.5,0.9286
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Total,22.5,0.8657
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Total,24.5,0.7659
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Total,26.5,0.6359
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Local,9.5,0.5506
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Local,11.5,0.36
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Local,13.5,0.2114
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Visitante,9.5,0.9761
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Visitante,11.5,0.9346
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,shots,Visitante,13.5,0.8618
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,sot,Total,6.5,0.8491
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,sot,Total,7.5,0.7493
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,sot,Total,8.5,0.6299
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,sot,Total,9.5,0.5029
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,booking_pts,Total,30.5,0.672
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,booking_pts,Total,40.5,0.5135
+2026-12-20T19:37:16,401882763,2026-12-20T20:00:00,LaLiga,la coruna,real madrid,,booking_pts,Total,50.5,0.3666
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Total,7.5,0.7043
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Total,8.5,0.5908
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Total,9.5,0.4738
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Total,10.5,0.3593
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Total,11.5,0.2579
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Local,3.5,0.6314
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Local,4.5,0.4683
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Local,5.5,0.3277
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Visitante,3.5,0.661
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Visitante,4.5,0.5007
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,corners,Visitante,5.5,0.3576
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Total,2.5,0.5739
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Total,3.5,0.3494
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Total,4.5,0.1788
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Total,5.5,0.0797
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Total,6.5,0.0293
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Local,1.5,0.4645
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Local,2.5,0.1972
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Visitante,1.5,0.4247
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,yellows,Visitante,2.5,0.1703
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,fouls,Total,19.5,0.5058
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,fouls,Total,21.5,0.339
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,fouls,Total,23.5,0.2085
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,fouls,Total,25.5,0.1142
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Total,20.5,0.9346
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Total,22.5,0.8754
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Total,24.5,0.7796
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Total,26.5,0.6527
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Local,9.5,0.8888
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Local,11.5,0.77
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Local,13.5,0.6171
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Visitante,9.5,0.8744
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Visitante,11.5,0.747
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,shots,Visitante,13.5,0.5881
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,sot,Total,6.5,0.8581
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,sot,Total,7.5,0.7614
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,sot,Total,8.5,0.6442
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,sot,Total,9.5,0.5181
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,booking_pts,Total,30.5,0.477
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,booking_pts,Total,40.5,0.3216
+2026-12-20T19:37:16,401874777,2026-12-20T19:45:00,Serie A,atalanta,napoli,,booking_pts,Total,50.5,0.2014
