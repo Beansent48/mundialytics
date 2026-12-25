@@ -19,8 +19,8 @@ import { Client } from "pg";
  *   npm --prefix web run db:migrate
  *   node --test --test-reporter=spec web/tests/account-cascade.test.mjs
  *
- * Without `DATABASE_URL` it skips rather than fails, because `npm run lint`
- * and `tsc` are what CI runs and CI has no database.
+ * Without `DATABASE_URL` it skips, so `npm test` works on a bare checkout. In CI,
+ * which has a Postgres, that is a failure.
  */
 function databaseUrl() {
   if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
@@ -42,6 +42,7 @@ const tag = `cascade-test-${Date.now()}`;
 
 test("deleting a user takes its sessions and provider links with it", async (t) => {
   if (!url) {
+    assert.ok(!process.env.CI, "CI must set DATABASE_URL");
     t.skip("DATABASE_URL is not set; start Postgres and run the migrations");
     return;
   }

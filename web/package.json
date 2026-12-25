@@ -8,6 +8,7 @@
     "start": "next start",
     "prod": "node scripts/require-api.mjs && next build && next start",
     "lint": "eslint",
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
     "db:schema": "auth generate --config lib/auth.ts --output lib/db/schema.ts -y",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
