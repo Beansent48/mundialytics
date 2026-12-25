@@ -19,9 +19,14 @@ import { test } from "node:test";
  *   npm --prefix web run prod
  *   node --test --test-reporter=spec web/tests/user-data.test.mjs
  *
- * Skips rather than fails when nothing is listening, because CI runs lint and
- * tsc and has neither a server nor a database.
+ * Skips when nothing is listening, so `npm test` works on a bare checkout. In CI
+ * that is a failure: the job starts the app, a Postgres and a stand-in for the
+ * model API (`model-api-stub.mjs`), and a skip would read as a pass.
  */
+const skipUnlessCI = (t, why) => {
+  if (process.env.CI) assert.fail(why);
+  t.skip(why);
+};
 const BASE = process.env.WEB_URL ?? "http://localhost:3000";
 
 async function reachable() {
@@ -104,7 +109,7 @@ class RateLimited extends Error {}
 
 test("the account layer keeps each account to its own rows", async (t) => {
   if (!(await reachable())) {
-    t.skip(`nothing answering at ${BASE}; start the web app first`);
+    skipUnlessCI(t, `nothing answering at ${BASE}; start the web app first`);
     return;
   }
 
@@ -115,7 +120,7 @@ test("the account layer keeps each account to its own rows", async (t) => {
     b = await signUp();
   } catch (error) {
     if (error instanceof RateLimited) {
-      t.skip("Better Auth is rate-limiting sign-up; wait a minute and re-run");
+      skipUnlessCI(t, "Better Auth is rate-limiting sign-up; wait a minute and re-run");
       return;
     }
     throw error;

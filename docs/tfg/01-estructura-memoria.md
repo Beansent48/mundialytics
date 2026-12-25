@@ -54,7 +54,7 @@ Los seis ya están presentados (O1 a O6). Estado a 25 de diciembre de 2026:
 | O3. Monitorización de la deriva | **ver el aviso** | `market_drift.json`, `scripts/report_market_drift.py` |
 | O4. Evaluación en vivo por eras | en marcha, se acumula sola | ficha del 11 de noviembre y su actualización |
 | O5. Experimento pre-registrado | **sin empezar**: falta fijar hipótesis y criterio | *(generar)* |
-| O6. Tests en integración continua | en marcha: la CI no ejecuta los tests de la web | `.github/workflows/tests.yml` |
+| O6. Tests en integración continua | Python (3.10 y 3.12), tipos y lint de la web, build y cuentas contra un Postgres real, imágenes | `.github/workflows/tests.yml`, ficha del 25 de diciembre |
 
 **Aviso sobre O3 y la introducción presentada.** El texto entregado dice que el
 sistema de partida no tenía monitorización de deriva ni registro verificable de
@@ -145,7 +145,7 @@ portátil a servicio multiusuario reproducible y publicado. No como «hacer la w
 
 El 6.0 es el apartado que **justifica el capítulo entero**, y conviene abrirlo con
 él. Sin el catálogo, industrializar parece una decisión de gusto; con él, es la
-respuesta a 25 defectos corregidos y fechados, de los cuales **ninguno avisó a
+respuesta a 26 defectos corregidos y fechados, de los cuales **ninguno avisó a
 quien podía arreglarlo**: el sistema seguía respondiendo con algo creíble. Ese es el argumento, y la tabla está montada en
 `00-punto-de-partida.md`. Cada defecto nuevo que aparezca mientras trabajas suma
 una fila, así que no lo dejes para el final: ve añadiéndolo.
@@ -242,7 +242,7 @@ experimentos previos y sus veredictos sostiene el argumento del techo informativ
 de la discusión (capítulo 10) sin reclamarlos como trabajo propio del TFG.
 
 El anexo H es el que sostiene la tesis. La columna que importa no es la
-corrección, es la última: **por qué no saltó ninguna alarma**. Son 25 defectos y
+corrección, es la última: **por qué no saltó ninguna alarma**. Son 26 defectos y
 ninguno avisó a quien podía arreglarlo, porque el sistema seguía respondiendo con
 algo creíble. Eso es lo que justifica todo el capítulo 6, y es un
 argumento que casi ningún TFG puede hacer con datos propios.

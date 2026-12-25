@@ -246,8 +246,9 @@ con su medición:
 | Pronósticos de equipo y jugador caídos del 25-nov al 4-dic | fichas sin esos pronósticos y registro sin ellos | la API capturaba el error y servía el resto |
 | La nube no pronosticaba partidos europeos | ninguna fila europea en su pasada | la ejecución salía en verde |
 | El draft de liga de SquadLab solo repartía leyendas | 60 de 60 cartas sin un jugador actual | siempre había cinco cartas que elegir |
+| La fuerza de los clubes restaba la defensa en vez de sumarla | el Atlético salía 15.º de LaLiga y se sustituía por defecto a un club que no era el más débil | la lista estaba completa y ordenada, solo que mal |
 
-Son 25 defectos **corregidos**. Los cinco que siguen al de los partidos duplicados
+Son 26 defectos **corregidos**. Los cinco que siguen al de los partidos duplicados
 se catalogaron el 4 de noviembre en
 [`registro/2026-11-04-hallazgos-sin-arreglar.md`](registro/2026-11-04-hallazgos-sin-arreglar.md)
 y se corrigieron el 11 (`ed1fcd6`), junto con dos de puro desperdicio que no se

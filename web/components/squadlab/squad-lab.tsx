@@ -446,6 +446,7 @@ export function SquadLab() {
   async function runMonteCarlo() {
     if (!lineup) return;
     setMcRunning(true);
+    setSeasonError(null);
     try {
       const result = await api.monteCarlo(
         lineup.xi.map((p) => p.player),
@@ -608,11 +609,15 @@ export function SquadLab() {
         <button
           type="button"
           onClick={playLeague}
-          disabled={!replaced}
+          disabled={!replaced || playing}
           className="mt-8 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand px-6 text-[0.95rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover disabled:opacity-40"
         >
-          {t("playLeague")}
-          <ChevronRight className="size-4" />
+          {t(playing ? "playingLeague" : "playLeague")}
+          {playing ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <ChevronRight className="size-4" />
+          )}
         </button>
         {seasonError ? <p className="mt-4 text-[0.85rem] text-negative">{seasonError}</p> : null}
       </div>
@@ -633,12 +638,15 @@ export function SquadLab() {
     return (
       <>
         {unsavedNotice}
+        {seasonError ? <p className="mb-4 text-[0.85rem] text-negative">{seasonError}</p> : null}
         <LeagueSeasonView
           season={leagueSeason}
           squad={lineup?.xi ?? []}
           revealed={revealed}
           setRevealed={setRevealed}
           onReset={reset}
+          onMonteCarlo={runMonteCarlo}
+          mcRunning={mcRunning}
           gamification={gamification}
         />
       </>
@@ -649,6 +657,7 @@ export function SquadLab() {
     return (
       <>
         {unsavedNotice}
+        {seasonError ? <p className="mb-4 text-[0.85rem] text-negative">{seasonError}</p> : null}
         <SeasonView
           season={season}
           squad={lineup?.xi ?? []}
@@ -733,6 +742,8 @@ export function SquadLab() {
         substatLabels={pool.substatLabels}
         onBack={() => setPhase("building")}
         onPlay={mode === "league" ? () => toReplace() : playChampions}
+        title={t(mode === "league" ? "lineupTitleLeague" : "lineupTitle")}
+        playLabel={t(mode === "league" ? "toReplace" : "play")}
         error={seasonError}
       />
     );
@@ -988,6 +999,8 @@ function LineupEditor({
   substatLabels,
   onBack,
   onPlay,
+  title,
+  playLabel,
   error,
 }: {
   lineup: Lineup;
@@ -997,6 +1010,8 @@ function LineupEditor({
   substatLabels: SquadPool["substatLabels"];
   onBack: () => void;
   onPlay: () => void;
+  title: string;
+  playLabel: string;
   error: string | null;
 }) {
   const t = useTranslations("squadlab");
@@ -1059,7 +1074,7 @@ function LineupEditor({
       </div>
 
       <div className="mt-5 max-w-2xl">
-        <p className="font-display text-[1.5rem] leading-tight">{t("lineupTitle")}</p>
+        <p className="font-display text-[1.5rem] leading-tight">{title}</p>
         <p className="mt-1.5 flex items-start gap-2 text-[0.85rem] leading-relaxed text-muted">
           <ArrowLeftRight className="mt-0.5 size-4 shrink-0 text-brand" />
           {t("lineupLead")}
@@ -1110,7 +1125,7 @@ function LineupEditor({
           onClick={onPlay}
           className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand px-6 text-[0.95rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover"
         >
-          {t("play")}
+          {playLabel}
           <ChevronRight className="size-4" />
         </button>
       </div>
