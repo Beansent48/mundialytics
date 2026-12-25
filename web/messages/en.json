@@ -450,6 +450,7 @@
     "noSaveWarning": "Nothing is saved. Reloading the page loses the team — which is also how you start again if you do not like it.",
     "autoSaveNote": "Saved to your account as you pick, so you can leave and come back to it.",
     "poolFailed": "Could not load the player pool.",
+    "mcBusy": "Another simulation is running. Try again in a few seconds.",
     "seasonFailed": "Could not play the season. Try again in a moment.",
     "saveFailed": "This season was played without saving: it is not in your account and earns no XP.",
     "newTeam": "Build another team",

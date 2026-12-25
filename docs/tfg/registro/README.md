@@ -43,9 +43,12 @@ registro existe para que la memoria no herede ese problema.
 | Fecha | Ficha | Veredicto |
 |---|---|---|
 | 2026-10-21 | [Arranque en frío](2026-10-21-arranque-en-frio.md) | desplegado |
+| 2026-11-03 | [Dockerización: el sitio como una pila de compose](2026-11-03-dockerizacion-despliegue.md) | desplegado en local |
 | 2026-11-03 | [Liquidación de predicciones y su auditoría](2026-11-03-liquidacion-predicciones.md) | desplegado |
-| 2026-11-04 | [Siete hallazgos anotados y no corregidos](2026-11-04-hallazgos-sin-arreglar.md) | anotado, sin tocar |
-| 2026-11-11 | [Evaluación en vivo 2026/27 por era de modelo](2026-11-11-track-record-eras.md) | material listo |
+| 2026-11-04 | [Siete hallazgos anotados y no corregidos](2026-11-04-hallazgos-sin-arreglar.md) | corregidos el 2026-11-11 (`ed1fcd6`) |
+| 2026-11-11 | [Evaluación en vivo 2026/27 por era de modelo](2026-11-11-track-record-eras.md) | actualizada el 2026-12-25; un criterio de tres no se cumple |
+| 2026-11-24 | [Ampliación de líneas de goles](2026-11-24-lineas-goles-ampliadas.md) | desplegado |
 | 2026-12-25 | [Cuentas: dependencias, logros y privacidad](2026-12-25-cuentas-logros-privacidad.md) | verificado en local |
+| 2026-12-25 | [Modo liga y Monte Carlo de SquadLab](2026-12-25-modo-liga-montecarlo.md) | verificado en local |
 
 Mantén la tabla al día: es el borrador del anexo A.

@@ -450,6 +450,7 @@
     "noSaveWarning": "No se guarda nada. Si recargas la página pierdes el equipo — que es también como empezar de nuevo si no te convence.",
     "autoSaveNote": "Se guarda en tu cuenta según eliges, así que puedes irte y volver.",
     "poolFailed": "No se ha podido cargar el pool de jugadores.",
+    "mcBusy": "Hay otra simulación en marcha. Prueba de nuevo en unos segundos.",
     "seasonFailed": "No se ha podido jugar la temporada. Inténtalo en un momento.",
     "saveFailed": "Esta temporada se ha jugado sin guardar: no está en tu cuenta y no suma XP.",
     "newTeam": "Montar otro equipo",

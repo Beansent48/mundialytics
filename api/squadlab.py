@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import random
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -421,8 +422,10 @@ def deal_slot(seed: int, position: str, index: int = 0, reroll: int = 0,
         return {"candidates": []}
 
     if competition:
-        comp = PLAYER_COMP.get(competition, competition)
-        df = df[(df["kind"] != "actual") | (df["league"].isin({comp, competition}))]
+        # The site sends the slug. Matching it raw against the catalogue's names
+        # left no current player in, so a league draft dealt only legends.
+        league = LEAGUE_COMP_SLUG.get(competition, competition)
+        df = df[(df["kind"] != "actual") | (df["league"] == league)]
 
     pool = DraftPool(df, _deal_rng(seed, position, index, reroll))
     names = card_player_names()
@@ -705,11 +708,28 @@ def _analyze_squad(xi_cards, bench_cards, scale, shape=None) -> dict:
     }
 
 
+# Below this many tournaments the probabilities are noise, so the budget waits.
+MC_MIN_RUNS = 20
+
+
+def _out_of_time(played: int, started: float, budget_s: float | None) -> bool:
+    """Whether a Monte Carlo should stop here and report what it has.
+
+    A tournament costs ~0.12 s on a fast desktop, so the 200 the site asks for
+    are ~24 s there and more on a small server, and nobody waits for that. The
+    runs are independent: stopping on the clock leaves fewer of them, not a
+    different answer.
+    """
+    return (budget_s is not None and played >= MC_MIN_RUNS
+            and time.monotonic() - started >= budget_s)
+
+
 def monte_carlo_champions(
     squad_names: list[str],
     bench_names: list[str] | None = None,
     n: int = 200,
     narrative_seed: int | None = None,
+    budget_s: float | None = None,
 ) -> dict:
     """Run the Champions League N times and return aggregate probabilities,
     per-player performance, and squad-composition analysis.
@@ -747,11 +767,17 @@ def monte_carlo_champions(
     player_rating_sum: defaultdict[str, float] = defaultdict(float)
     player_rating_apps: Counter[str] = Counter()
 
+    sides_cache: dict[str, tuple] = {}
+    started = time.monotonic()
     for i in range(n):
+        if _out_of_time(i, started, budget_s):
+            n = i           # every figure below divides by what was played
+            break
         seed_i = narrative_seed if i == 0 else random.randrange(2 ** 32)
         rng = np.random.default_rng(int(seed_i))
         run = ChampionsRun(SQUAD_TEAM_NAME, xi, squad_elo, field, rng=rng,
-                           bench=bench, scale=scale, shape=shape, cards_df=cards)
+                           bench=bench, scale=scale, shape=shape, cards_df=cards,
+                           sides_cache=sides_cache)
         res = run.play()
 
         stage_counts[res.squad_stage] += 1
@@ -844,6 +870,7 @@ def monte_carlo_league(
     replaced: str | None = None,
     n: int = 200,
     narrative_seed: int | None = None,
+    budget_s: float | None = None,
 ) -> dict:
     """Run a domestic league N times and return aggregate probabilities."""
     import numpy as np
@@ -851,22 +878,12 @@ def monte_carlo_league(
 
     from mundialytics.statistical_core.squadlab.cards import load_cards
     from mundialytics.statistical_core.squadlab.lambda_source import (
-        RealTeamLambdaSource, SeasonLambdaSource,
+        SeasonLambdaSource,
     )
     from mundialytics.statistical_core.squadlab.squad_lambda_model import SquadLambdaModel
 
-    from api.engine import club_engine
-
-    comp = LEAGUE_COMP_SLUG.get(competition_slug)
-    if comp is None:
-        raise ValueError(f"Unknown competition: {competition_slug}")
-
-    engine, _, _ = club_engine()
+    engine, comp, teams = _league_field(competition_slug)
     ad = engine.ad_model_
-
-    teams = [t for t in ad.teams_ if ad.team_competition_.get(t) == comp]
-    if len(teams) < 18:
-        raise ValueError(f"Not enough teams for {comp}: only {len(teams)}")
 
     if replaced is None:
         def _team_strength(t):
@@ -886,7 +903,7 @@ def monte_carlo_league(
                    if c.card_id not in {x.card_id for x in xi}]
 
     squad_profiles = resolve_squad(strength_model().profiles_, squad_names)
-    real_source = RealTeamLambdaSource(engine)
+    real_source = _real_source(engine)
     squad_bridge = SquadLambdaModel(strength_model())
 
     cards_df = load_cards()
@@ -913,22 +930,28 @@ def monte_carlo_league(
 
     squad_canon = canonical_name(SQUAD_TEAM_NAME)
 
+    lambda_source = SeasonLambdaSource(
+        squad_team_name=SQUAD_TEAM_NAME,
+        squad=squad_profiles,
+        squad_bridge=squad_bridge,
+        real_source=real_source,
+        ad_model=ad,
+    )
+    sides_cache: dict[str, tuple] = {}
+    started = time.monotonic()
     for i in range(n):
+        if _out_of_time(i, started, budget_s):
+            n = i           # every figure below divides by what was played
+            break
         seed_i = narrative_seed if i == 0 else random.randrange(2 ** 32)
         rng = np.random.default_rng(int(seed_i))
 
-        lambda_source = SeasonLambdaSource(
-            squad_team_name=SQUAD_TEAM_NAME,
-            squad=squad_profiles,
-            squad_bridge=squad_bridge,
-            real_source=real_source,
-            ad_model=ad,
-        )
         run = LeagueRun(
             squad_name=SQUAD_TEAM_NAME, squad=xi, bench=bench_cards,
             competition=comp, teams=teams, replaced=replaced,
             lambda_source=lambda_source,
             cards_df=cards_df if not cards_df.empty else None, rng=rng,
+            sides_cache=sides_cache,
         )
         res = run.play()
 
@@ -945,7 +968,7 @@ def monte_carlo_league(
             champion_count += 1
         if res.squad_position <= 4:
             top4_count += 1
-        if res.squad_position >= 18:
+        if res.squad_position > len(teams) - 3:
             relegation_count += 1
 
         for name, t in (res.squad_totals or {}).items():
@@ -1261,7 +1284,7 @@ def _champ_bracket(rounds: dict) -> dict:
 # ── liga doméstica ────────────────────────────────────────────────────────────
 
 LEAGUE_COMP_SLUG = {
-    "laliga": "La Liga",
+    "laliga": "LaLiga",
     "premier-league": "Premier League",
     "serie-a": "Serie A",
     "bundesliga": "Bundesliga",
@@ -1269,7 +1292,7 @@ LEAGUE_COMP_SLUG = {
 }
 
 LEAGUE_COMP_NAME = {
-    "La Liga": "La Liga",
+    "LaLiga": "LaLiga",
     "Premier League": "Premier League",
     "Serie A": "Serie A",
     "Bundesliga": "Bundesliga",
@@ -1277,22 +1300,65 @@ LEAGUE_COMP_NAME = {
 }
 
 
-def league_teams(competition_slug: str) -> list[dict]:
-    """The 20 teams in a domestic league with their AD-model strength ranking."""
+def _league_field(competition_slug: str):
+    """(engine, competition, its clubs this season, as the engine names them).
+
+    The clubs come from the results the engine was fitted on: the fitted model
+    knows every club since 2000 and does not say which league each is in. In
+    the first week, before every club has played, last season's field stands in.
+    """
     from api.engine import club_engine
+    from mundialytics.statistical_core.schemas import canonical_name
 
     comp = LEAGUE_COMP_SLUG.get(competition_slug)
     if comp is None:
         raise ValueError(f"Unknown competition: {competition_slug}")
 
-    engine, _, _ = club_engine()
+    engine, _, df = club_engine()
+    known = engine.ad_model_.team_index_
+    played = df[df["competition"] == comp]
+    for season in sorted(played["season"].dropna().unique(), reverse=True):
+        rows = played[played["season"] == season]
+        teams = sorted({canonical_name(t) for t in
+                        set(rows["home_team"]) | set(rows["away_team"])} & set(known))
+        if len(teams) >= 18:
+            return engine, comp, teams
+    raise ValueError(f"Not enough teams for {comp}")
+
+
+@lru_cache(maxsize=1)
+def _real_source(engine):
+    """Goal lambdas between real clubs, kept for as long as the engine is.
+
+    They are the same in every season played, and most of what one costs.
+    """
+    from mundialytics.statistical_core.squadlab.lambda_source import RealTeamLambdaSource
+
+    return RealTeamLambdaSource(engine)
+
+
+def warm() -> None:
+    """Pay what the first tournament or league of the process would pay."""
+    from mundialytics.statistical_core.squadlab.champions import typical_gap_cached
+
+    strength_model()
+    typical_gap_cached(_champions_resources()[3])
+    for slug in LEAGUE_COMP_SLUG:
+        engine, comp, teams = _league_field(slug)
+        source = _real_source(engine)
+        for home in teams:
+            for away in teams:
+                if home != away:
+                    source.match_lambdas(home, away, competition=comp, neutral=False)
+
+
+def league_teams(competition_slug: str) -> list[dict]:
+    """The 20 teams in a domestic league with their AD-model strength ranking."""
+    engine, _, field = _league_field(competition_slug)
     ad = engine.ad_model_
 
     league_teams_list = []
-    for team in ad.teams_:
-        comp_for = ad.team_competition_.get(team)
-        if comp_for != comp:
-            continue
+    for team in field:
         idx = ad.team_index_[team]
         att = float(ad.attack_[idx])
         defe = float(ad.defense_[idx])
@@ -1322,25 +1388,14 @@ def play_league(
 
     from mundialytics.statistical_core.squadlab.cards import load_cards
     from mundialytics.statistical_core.squadlab.lambda_source import (
-        RealTeamLambdaSource,
         SeasonLambdaSource,
     )
     from mundialytics.statistical_core.squadlab.squad_lambda_model import (
         SquadLambdaModel,
     )
 
-    from api.engine import club_engine
-
-    comp = LEAGUE_COMP_SLUG.get(competition_slug)
-    if comp is None:
-        raise ValueError(f"Unknown competition: {competition_slug}")
-
-    engine, _, _ = club_engine()
+    engine, comp, teams = _league_field(competition_slug)
     ad = engine.ad_model_
-
-    teams = [t for t in ad.teams_ if ad.team_competition_.get(t) == comp]
-    if len(teams) < 18:
-        raise ValueError(f"Not enough teams for {comp}: only {len(teams)}")
 
     if replaced is None:
         def _team_strength(t):
@@ -1361,7 +1416,7 @@ def play_league(
 
     squad_profiles = resolve_squad(strength_model().profiles_, squad_names)
 
-    real_source = RealTeamLambdaSource(engine)
+    real_source = _real_source(engine)
     squad_bridge = SquadLambdaModel(strength_model())
     lambda_source = SeasonLambdaSource(
         squad_team_name=SQUAD_TEAM_NAME,

@@ -115,13 +115,16 @@ def _warm_payloads() -> None:
     process, and fetched from the BROWSER by the matchday screen, where the
     client's 20 s abort applies. Runs in a thread once the server is ready, so
     nothing waits for it, and a failure is shrugged off: a cold cache is slow,
-    not broken.
+    not broken. SquadLab goes last: only its simulations need it.
     """
+    from api import squadlab as sl
+
     today = date.today().isoformat()
     for name, call in (("calendar", lambda: fixtures_calendar(days_back=14, days_forward=21)),
                        ("day", lambda: fixtures_day(day=today)),
                        ("upcoming", lambda: upcoming(days=21)),
-                       ("track record", track_record)):
+                       ("track record", track_record),
+                       ("squadlab", sl.warm)):
         t0 = time.perf_counter()
         try:
             call()
@@ -1583,9 +1586,7 @@ def squadlab_pool(competition: str | None = None) -> dict:
         comp_name = sl.LEAGUE_COMP_SLUG.get(competition)
         if comp_name is None:
             raise HTTPException(400, f"Unknown competition: {competition}")
-        comp_id = next(
-            (k for k, v in sl.PLAYER_COMP.items() if v == comp_name), competition)
-        data = sl.pool(comp_id)
+        data = sl.pool(comp_name)
         if not any(data["players"].values()):
             raise HTTPException(503, "No player profiles available")
         return {"competition": competition, "competitionName": comp_name,
@@ -1717,15 +1718,29 @@ class MonteCarloRequest(BaseModel):
     replaced: str | None = None
 
 
+# One Monte Carlo at a time, and no more than this long: it is pure CPU under the
+# GIL, so three at once would each take three times as long and slow every other
+# endpoint with them.
+MC_BUDGET_S = 12.0
+MC_QUEUE_S = 10.0
+_MC_SLOT = threading.Semaphore(1)
+
+
 @app.post("/squadlab/montecarlo")
 def squadlab_montecarlo(req: MonteCarloRequest) -> dict:
-    """Run N simulations and return probability distributions.
+    """Run up to N simulations and return probability distributions.
+
+    `n` in the answer is how many were played before the time budget ran out.
+    With another one running this waits its turn briefly, then answers 429.
 
     Without `competition` it runs the Champions League; with one it runs a
     domestic league season.
     """
     from api import squadlab as sl
 
+    if not _MC_SLOT.acquire(timeout=MC_QUEUE_S):
+        raise HTTPException(429, "Another simulation is running; try again shortly",
+                            headers={"Retry-After": "15"})
     try:
         if req.competition:
             return sl.monte_carlo_league(
@@ -1735,17 +1750,21 @@ def squadlab_montecarlo(req: MonteCarloRequest) -> dict:
                 replaced=req.replaced,
                 n=req.n,
                 narrative_seed=req.seed,
+                budget_s=MC_BUDGET_S,
             )
         return sl.monte_carlo_champions(
             req.squad,
             bench_names=req.bench,
             n=req.n,
             narrative_seed=req.seed,
+            budget_s=MC_BUDGET_S,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     except Exception as exc:
         raise HTTPException(503, f"Monte Carlo failed: {str(exc)[:180]}") from exc
+    finally:
+        _MC_SLOT.release()
 
 
 @app.get("/fixtures/day")

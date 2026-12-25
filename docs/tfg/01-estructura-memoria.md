@@ -7,9 +7,29 @@ Convención: *(listo)* el material existe y solo hay que contarlo; *(generar)* h
 que producir una tabla, figura o medición; *(tuyo)* depende de información que
 solo tienes tú.
 
-Peso orientativo con el corte del 20 de octubre: los capítulos 3, 5, 6 y 7 son el
-cuerpo del trabajo. El 3 es largo porque ahí está la computación de datos; los
+Peso orientativo con el corte del 20 de octubre: los capítulos 5, 6, 7 y 8 son el
+cuerpo del trabajo. El 5 es largo porque ahí está la computación de datos; los
 otros tres son la aportación.
+
+---
+
+## Numeración
+
+Sigue el índice de la entrega inicial (14 apartados). Las fichas del registro
+anteriores al 25 de diciembre usan la numeración antigua de este documento:
+
+| Antes | Ahora |
+|---|---|
+| 1.4 Objetivos | 2 |
+| 2 Estado del arte | 3 Marco teórico |
+| 3 Sistema de partida | 5 |
+| 4 Metodología | 4 |
+| 5 Industrialización | 6 |
+| 6 Monitorización | 7 |
+| 7 Evaluación en vivo | 8 |
+| 8 Intento de mejora | 9 |
+| 9 Resultados y 10 Discusión | 10 |
+| 11 Conclusiones | 12 |
 
 ---
 
@@ -20,53 +40,56 @@ otros tres son la aportación.
 | 1.1 | Motivación personal: Erasmus en Dortmund, convención de estadística deportiva en Brescia | *(tuyo)* |
 | 1.2 | Contexto: analítica deportiva y la probabilidad de cierre de Bet365 como referencia de calidad | bibliografía |
 | 1.3 | Punto de partida: el proyecto previo, con commit y fecha | `00-punto-de-partida.md` *(listo)* |
-| 1.4 | Objetivos: uno general y cinco o seis específicos, medibles | *(generar)* |
-| 1.5 | Alcance y exclusiones | `00-punto-de-partida.md` |
-| 1.6 | Estructura de la memoria | este documento |
+| 1.4 | Alcance y exclusiones | `00-punto-de-partida.md` |
+| 1.5 | Estructura de la memoria | este documento |
 
-**El 1.4 es el apartado crítico con este corte.** Enuncia los objetivos sobre lo
+## 2. Objetivos
+
+Los seis ya están presentados (O1 a O6). Estado a 25 de diciembre de 2026:
+
+| Objetivo | Estado | Material |
+|---|---|---|
+| O1. Catálogo de defectos | en marcha | tabla de `00-punto-de-partida.md` y fichas |
+| O2. Contenerización | construida (v0.67.0) y en `master` | ficha del 3 de noviembre |
+| O3. Monitorización de la deriva | **ver el aviso** | `market_drift.json`, `scripts/report_market_drift.py` |
+| O4. Evaluación en vivo por eras | en marcha, se acumula sola | ficha del 11 de noviembre y su actualización |
+| O5. Experimento pre-registrado | **sin empezar**: falta fijar hipótesis y criterio | *(generar)* |
+| O6. Tests en integración continua | en marcha: la CI no ejecuta los tests de la web | `.github/workflows/tests.yml` |
+
+**Aviso sobre O3 y la introducción presentada.** El texto entregado dice que el
+sistema de partida no tenía monitorización de deriva ni registro verificable de
+predicciones. En `tfg-baseline` ya estaban las dos cosas:
+
+| Qué | Desde | Cómo se comprueba |
+|---|---|---|
+| Registro previo al partido, con huella de modelo | antes del corte | `git show tfg-baseline:data/processed/logs/predictions_log.csv` (columna `model_fp`) |
+| Informe diario de deriva | 2026-09-29, v0.59.0 (`eccb56e`) | `git show tfg-baseline:data/processed/logs/market_drift.json` |
+
+Un tribunal lo ve en un minuto. Lo defendible es que el TFG **amplía** esa
+monitorización: liquidación auditada, publicación desde la nube, criterio de
+reajuste y alertas. Coméntalo con el tutor.
+
+**Es el capítulo crítico con este corte.** Enuncia los objetivos sobre lo
 que puedes garantizar —industrializar el sistema, evaluarlo en vivo, monitorizar
 su deriva, ejecutar un experimento de mejora con resultado publicable sea cual
 sea— y **no** sobre una mejora de RPS que todavía no existe. Si prometes la
-mejora en el 1.4, el capítulo 9 tendrá que explicar por qué no está.
+mejora en el capítulo 2, el 9 tendrá que explicar por qué no está.
 
-## 2. Estado del arte
+## 3. Marco teórico
 
 | Apartado | Contenido |
 |---|---|
-| 2.1 | Modelos de goles: Poisson independiente, Maher, Dixon-Coles, Poisson bivariante |
-| 2.2 | Valoración de fuerza: Elo y variantes en fútbol |
-| 2.3 | xG: construcción, usos y límites |
-| 2.4 | Pronósticos de referencia: por qué la probabilidad de cierre de Bet365 es el listón de comparación |
-| 2.5 | Evaluación de pronósticos probabilísticos: RPS, log loss, Brier, calibración |
-| 2.6 | Buenas prácticas y MLOps: validación temporal, trazabilidad, deriva, reproducibilidad |
-| 2.7 | El hueco que ocupa este trabajo |
+| 3.1 | Modelos de goles: Poisson independiente, Maher, Dixon-Coles, Poisson bivariante |
+| 3.2 | Valoración de fuerza: Elo y variantes en fútbol |
+| 3.3 | xG: construcción, usos y límites |
+| 3.4 | Pronósticos de referencia: por qué la probabilidad de cierre de Bet365 es el listón de comparación |
+| 3.5 | Evaluación de pronósticos probabilísticos: RPS, log loss, Brier, calibración |
+| 3.6 | Buenas prácticas y MLOps: validación temporal, trazabilidad, deriva, reproducibilidad |
+| 3.7 | El hueco que ocupa este trabajo |
 
-El 2.6 es el que justifica el corte: si el estado del arte dice que un modelo sin
+El 3.6 es el que justifica el corte: si el estado del arte dice que un modelo sin
 monitorización ni trazabilidad no es un sistema, el TFG tiene su tesis servida.
 *(generar bibliografía)*
-
-## 3. El sistema de partida y su cadena de datos
-
-Capítulo largo y descriptivo. Aquí está «la chicha», y no se reclama como
-aportación. Estructúralo como el recorrido del dato, no como un catálogo:
-
-| Apartado | Contenido | Material |
-|---|---|---|
-| 3.1 | Fuentes: qué da cada proveedor, cobertura y licencia | *(listo)*, anexo B |
-| 3.2 | Degradación de proveedores: Understat muerta, FBref y Sofascore con 403, fixturedownload caída, y las respuestas construidas (ESPN como eje, Kaggle, xG desde comentario de texto) | *(listo)* |
-| 3.3 | Ingesta y normalización: resolución de nombres de equipo y jugador, alias, deduplicación | *(listo)* |
-| 3.4 | La fundación: esquema, claves, validación cruzada entre fuentes | *(listo)*, anexo C |
-| 3.5 | Variables: fuerza ataque-defensa, Elo, xG, forma *walk-forward*, nivel de goles externo (variable exógena: tasa de goles por liga y temporada implícita en Bet365, solo de partidos ya jugados) | *(listo)* |
-| 3.6 | El motor: doble Poisson por máxima verosimilitud, matriz de marcador, coherencia entre pronósticos | *(listo)* |
-| 3.7 | Capa de pronósticos de equipo y de jugador, con calibración | *(listo)* |
-| 3.8 | Capa de competiciones y simulación Monte Carlo | *(listo)* |
-| 3.9 | SquadLab: valoración por rol, cartas, draft, minuto a minuto | *(listo)* |
-| 3.10 | Producto web, API y operación diaria | `docs/img/` *(listo)* |
-| 3.11 | Estado medido en el corte | tabla de `00-punto-de-partida.md` |
-
-El 3.2 es el apartado más interesante del capítulo y el más fácil de contar: es
-una historia real de robustez frente a fuentes que se caen.
 
 ## 4. Metodología y protocolo de evaluación
 
@@ -84,92 +107,124 @@ Ya practicas todo esto; aquí solo hay que enunciarlo como protocolo y citarlo.
 El 4.4 es lo que convierte el capítulo 9 en ciencia y no en búsqueda de un
 resultado bonito.
 
-## 5. Industrialización
+## 5. El sistema de partida y su cadena de datos
+
+Capítulo largo y descriptivo. Aquí está «la chicha», y no se reclama como
+aportación. Estructúralo como el recorrido del dato, no como un catálogo:
 
 | Apartado | Contenido | Material |
 |---|---|---|
-| 5.0 | **Catálogo de defectos**: qué tenía de prototipo el sistema de partida, con el síntoma y la causa de cada fallo | tabla en `00-punto-de-partida.md` y las fichas de `registro/` *(se llena solo)* |
-| 5.1 | Diagnóstico y corrección del arranque en frío, con medición antes y después | `docs/COLD_START_DIAGNOSIS.md` *(listo)* |
-| 5.2 | Capa de cuentas: modelo de datos, autenticación, aislamiento por usuario, borrado en cascada | `docs/USER_ACCOUNTS_DESIGN.md` *(listo)* |
-| 5.3 | Contenerización: composición reproducible de API, web y base de datos | PR #35 *(construido y verificado en contenedor, pendiente de merge)* |
-| 5.4 | Despliegue: VPS, dominio, TLS, secretos, copias de seguridad, despliegue repetible | *(por hacer, depende de 5.3)* |
-| 5.5 | Integración continua y la suite de tests como verja | *(generar cifras en checkout limpio)* |
+| 5.1 | Fuentes: qué da cada proveedor, cobertura y licencia | *(listo)*, anexo B |
+| 5.2 | Degradación de proveedores: Understat muerta, FBref y Sofascore con 403, fixturedownload caída, y las respuestas construidas (ESPN como eje, Kaggle, xG desde comentario de texto) | *(listo)* |
+| 5.3 | Ingesta y normalización: resolución de nombres de equipo y jugador, alias, deduplicación | *(listo)* |
+| 5.4 | La fundación: esquema, claves, validación cruzada entre fuentes | *(listo)*, anexo C |
+| 5.5 | Variables: fuerza ataque-defensa, Elo, xG, forma *walk-forward*, nivel de goles externo (variable exógena: tasa de goles por liga y temporada implícita en Bet365, solo de partidos ya jugados) | *(listo)* |
+| 5.6 | El motor: doble Poisson por máxima verosimilitud, matriz de marcador, coherencia entre pronósticos | *(listo)* |
+| 5.7 | Capa de pronósticos de equipo y de jugador, con calibración | *(listo)* |
+| 5.8 | Capa de competiciones y simulación Monte Carlo | *(listo)* |
+| 5.9 | SquadLab: valoración por rol, cartas, draft, minuto a minuto | *(listo)* |
+| 5.10 | Producto web, API y operación diaria | `docs/img/` *(listo)* |
+| 5.11 | Estado medido en el corte | tabla de `00-punto-de-partida.md` |
+
+El 5.2 es el apartado más interesante del capítulo y el más fácil de contar: es
+una historia real de robustez frente a fuentes que se caen.
+
+## 6. Industrialización
+
+| Apartado | Contenido | Material |
+|---|---|---|
+| 6.0 | **Catálogo de defectos**: qué tenía de prototipo el sistema de partida, con el síntoma y la causa de cada fallo | tabla en `00-punto-de-partida.md` y las fichas de `registro/` *(se llena solo)* |
+| 6.1 | Diagnóstico y corrección del arranque en frío, con medición antes y después | `docs/COLD_START_DIAGNOSIS.md` *(listo)* |
+| 6.2 | Capa de cuentas: modelo de datos, autenticación, aislamiento por usuario, borrado en cascada | `docs/USER_ACCOUNTS_DESIGN.md` *(listo)* |
+| 6.3 | Contenerización: composición reproducible de API, web y base de datos | ficha del 3 de noviembre; en `master` desde el 11 de noviembre (#35) *(listo)* |
+| 6.4 | Despliegue: VPS, dominio, TLS, secretos, copias de seguridad, despliegue repetible | *(por hacer, depende de 6.3)* |
+| 6.5 | Integración continua y la suite de tests como verja | *(generar cifras en checkout limpio)* |
 
 Encuádralo como ingeniería de datos y MLOps: de prototipo de un usuario en un
 portátil a servicio multiusuario reproducible y publicado. No como «hacer la web».
 
-El 5.0 es el apartado que **justifica el capítulo entero**, y conviene abrirlo con
+El 6.0 es el apartado que **justifica el capítulo entero**, y conviene abrirlo con
 él. Sin el catálogo, industrializar parece una decisión de gusto; con él, es la
-respuesta a diecisiete defectos corregidos más siete vivos, fechados y medidos,
-de los cuales **ninguno levantaba una excepción**: todos dejaban el sistema
-respondiendo con una cifra creíble. Ese es el argumento, y la tabla está montada en
+respuesta a 25 defectos corregidos y fechados, de los cuales **ninguno avisó a
+quien podía arreglarlo**: el sistema seguía respondiendo con algo creíble. Ese es el argumento, y la tabla está montada en
 `00-punto-de-partida.md`. Cada defecto nuevo que aparezca mientras trabajas suma
 una fila, así que no lo dejes para el final: ve añadiéndolo.
 
-## 6. Monitorización del modelo en producción
+## 7. Monitorización del modelo en producción
 
 | Apartado | Contenido | Material |
 |---|---|---|
-| 6.1 | Qué se registra de cada predicción: huella de modelo, lambdas, cutoff, provenance | *(listo)* |
-| 6.2 | Garantía de cobertura: por qué un hueco silencioso es peor que un fallo ruidoso | *(listo)* |
-| 6.3 | Informe de deriva: recuentos por partido y calibración de la línea | *(listo)* |
-| 6.4 | Criterio de reajuste y alertas | *(generar)* |
-| 6.5 | Incidentes reales y lo que se aprendió de ellos | *(listo)* |
+| 7.1 | Qué se registra de cada predicción: huella de modelo, lambdas, cutoff, provenance | *(listo)* |
+| 7.2 | Garantía de cobertura: por qué un hueco silencioso es peor que un fallo ruidoso | *(listo)* |
+| 7.3 | Informe de deriva: recuentos por partido y calibración de la línea | *(listo)* |
+| 7.4 | Criterio de reajuste y alertas | *(generar)* |
+| 7.5 | Incidentes reales y lo que se aprendió de ellos | *(listo)* |
 
-El 6.5 tiene material contado y fechado: la contaminación de plantillas al
+El 7.5 tiene material contado y fechado: la contaminación de plantillas al
 rellenar un fichero de producción, la caché que se auto-invalidaba, los diez días
 en que los pronósticos de jugador no se registraron. Un capítulo de incidentes y
 guardarraíles se defiende muy bien.
 
-## 7. Evaluación en vivo de la temporada 2026/27
+## 8. Evaluación en vivo de la temporada 2026/27
 
 El capítulo con más valor y el que hay que generar entero. *(generar)*
 
 | Apartado | Contenido |
 |---|---|
-| 7.1 | Diseño: predicciones registradas antes del pitido inicial, sin posibilidad de reajuste posterior |
-| 7.2 | RPS y log loss en vivo, **agregados por eras de modelo** |
-| 7.3 | Calibración: diagramas de fiabilidad y error esperado de calibración |
-| 7.4 | En vivo contra backtest: ¿se sostiene el 0.1998 fuera del periodo de ajuste? |
-| 7.5 | Desglose por liga y por tipo de pronóstico |
-| 7.6 | Cobertura: cuántos partidos se predijeron de los que se jugaron, y por qué faltó alguno |
+| 8.1 | Diseño: predicciones registradas antes del pitido inicial, sin posibilidad de reajuste posterior |
+| 8.2 | RPS y log loss en vivo, **agregados por eras de modelo** |
+| 8.3 | Calibración: diagramas de fiabilidad y error esperado de calibración |
+| 8.4 | En vivo contra backtest: ¿se sostiene el RPS del backtest (0.1998 en el corte, 0.1993 hoy) fuera del periodo de ajuste? |
+| 8.5 | Desglose por liga y por tipo de pronóstico |
+| 8.6 | Cobertura: cuántos partidos se predijeron de los que se jugaron, y por qué faltó alguno |
 
-Fuente: `data/processed/logs/predictions_log.csv`. La separación por eras es
+Fuente: `data/processed/logs/predictions_log.csv`, con
+`scripts/tfg/score_live_track_record.py`. El guion agrupa por huella y también por
+despliegue, porque la huella cambia en cada reajuste y deja muestras muy pequeñas. La separación por eras es
 obligatoria: la huella del modelo cambió al desplegar el nivel de goles externo y el
 afilado al contraste, y mezclarlas haría la cifra ilegible.
 
-## 8. Intento de mejora del modelo
+## 9. Intento de mejora del modelo
 
 Un experimento, pre-registrado, con el resultado que salga. *(generar)*
 
 | Apartado | Contenido |
 |---|---|
-| 8.1 | Hipótesis, variable propuesta y de dónde viene la información |
-| 8.2 | Criterio de éxito declarado antes: delta mínima y número de folds |
-| 8.3 | Diseño y datos |
-| 8.4 | Resultado |
-| 8.5 | Veredicto y qué dice sobre el techo informativo |
+| 9.1 | Hipótesis, variable propuesta y de dónde viene la información |
+| 9.2 | Criterio de éxito declarado antes: delta mínima y número de folds |
+| 9.3 | Diseño y datos |
+| 9.4 | Resultado |
+| 9.5 | Veredicto y qué dice sobre el techo informativo |
 
-## 9. Resultados
+## 10. Resultados y discusión
 
 | Apartado | Contenido | Estado |
 |---|---|---|
-| 9.1 | Rendimiento del sistema antes y después | *(listo)* |
-| 9.2 | Capacidades nuevas: multiusuario, reproducible, publicado | *(listo / por hacer)* |
-| 9.3 | Resultado de la evaluación en vivo | *(generar)* |
-| 9.4 | Resultado del experimento de mejora | *(generar)* |
-| 9.5 | Cumplimiento de los objetivos del 1.4, uno por uno | *(generar)* |
+| 10.1 | Rendimiento del sistema antes y después | *(listo)* |
+| 10.2 | Capacidades nuevas: multiusuario, reproducible, publicado | *(listo / por hacer)* |
+| 10.3 | Resultado de la evaluación en vivo | *(generar)* |
+| 10.4 | Resultado del experimento de mejora | *(generar)* |
+| 10.5 | Cumplimiento de los objetivos O1 a O6, uno por uno | *(generar)* |
 
-## 10. Discusión
+### Discusión
 
 Por qué el techo es informativo y no algorítmico, y qué implica para cualquier
 modelo construido solo con datos públicos de partido. Limitaciones: una sola
 referencia externa, cinco ligas, Poisson independiente como base. La licencia
 no comercial.
 
-## 11. Conclusiones y trabajo futuro
+## 11. Objetivos de Desarrollo Sostenible
 
-## Anexos
+Apartado del índice presentado que esta estructura no recogía. *(tuyo)*: qué ODS
+eliges y qué extensión pide la normativa.
+
+## 12. Conclusiones y trabajo futuro
+
+## 13. Referencias
+
+Las cinco de la entrega inicial y la lista del final de este documento.
+
+## 14. Anexos
 
 | Anexo | Contenido | Estado |
 |---|---|---|
@@ -184,12 +239,12 @@ no comercial.
 
 El anexo G merece la pena aunque sea de antecedentes: una tabla con los
 experimentos previos y sus veredictos sostiene el argumento del techo informativo
-del capítulo 10 sin reclamarlos como trabajo propio del TFG.
+de la discusión (capítulo 10) sin reclamarlos como trabajo propio del TFG.
 
 El anexo H es el que sostiene la tesis. La columna que importa no es la
-corrección, es la última: **por qué no saltó ninguna alarma**. Diecisiete defectos y
-ninguno levantaba una excepción, porque todos dejaban el sistema respondiendo
-con una cifra creíble. Eso es lo que justifica todo el capítulo 5, y es un
+corrección, es la última: **por qué no saltó ninguna alarma**. Son 25 defectos y
+ninguno avisó a quien podía arreglarlo, porque el sistema seguía respondiendo con
+algo creíble. Eso es lo que justifica todo el capítulo 6, y es un
 argumento que casi ningún TFG puede hacer con datos propios.
 
 ---
@@ -210,7 +265,7 @@ argumento que casi ningún TFG puede hacer con datos propios.
    entre comillas— y sé consistente.
 7. **Figuras**: numeradas, con pie que diga la conclusión, no el contenido.
 8. **Cifras de tests**: siempre las de un checkout limpio, nunca las locales.
-9. **Extensión orientativa**: 60–90 páginas sin anexos, con los capítulos 3 y 5-8
+9. **Extensión orientativa**: 60–90 páginas sin anexos, con los capítulos 5 a 8
    ocupando más de la mitad.
 
 ### Bibliografía de arranque, por verificar y completar
@@ -222,7 +277,7 @@ argumento que casi ningún TFG puede hacer con datos propios.
 - Constantinou y Fenton (2012), por qué el RPS es la regla adecuada aquí.
 - Hvattum y Arntzen (2010), valoraciones Elo como predictor.
 
-Para el 2.6 necesitarás además referencias de MLOps y de validación temporal en
+Para el 3.6 necesitarás además referencias de MLOps y de validación temporal en
 series; pregunta a tu tutor qué línea prefiere. Comprueba títulos y años antes de
 citar.
 
