@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased — accounts: vulnerable packages, forgeable achievements, false privacy text (2026-12-25)
+
+### Security
+- `next` 16.3.4 -> 16.5.3 and `better-auth` 1.7.12 -> 1.7.32, plus the
+  transitive fixes `npm audit fix` allows. `npm audit` went from 10 findings
+  (1 critical, 4 high) to 4 moderate, all `esbuild` under `drizzle-kit`, a
+  development tool.
+
+### Fixed
+- **Achievements and the album trusted the browser's cards.** The season was
+  played on the server, but rating, kind and league came from the request. They
+  now come from the catalogue, through the new `POST /squadlab/cards`; an
+  unknown or repeated card is a 400.
+- **Finishing one run twice at once scored it twice.** The upsert now decides
+  which request finished it, and only that one awards XP.
+- **A new database could not award anything** until somebody called
+  `/api/seed-achievements`. The catalogue now seeds itself.
+- **"10 runs" was awarded on the ninth** (also 50 and 100): the run just
+  finished was counted twice.
+- A best result of "Eliminado en la fase liga" was never shown in the profile.
+- **The privacy text was wrong.** It denied storing device data while each
+  session kept the IP and browser, denied backups that last 14 days, and named
+  a contact that did not exist. Sessions no longer store either field, migration
+  `0005` clears the old ones, and the text describes what the code does.
+
+### Added
+- `/privacy`, readable signed out and linked from the footer and the sign-up
+  form. Its contact is `PRIVACY_CONTACT_EMAIL`; empty leaves the line out.
+
 ## Unreleased — the local stack reads the cloud's track record (2026-12-07)
 
 ### Fixed
