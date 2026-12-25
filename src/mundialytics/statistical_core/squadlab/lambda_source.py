@@ -12,6 +12,7 @@ attack_/defense_ arrays, read-only.
 """
 from __future__ import annotations
 
+import copy
 import math
 from typing import Protocol
 
@@ -55,10 +56,19 @@ class RealTeamLambdaSource:
 
     def __init__(self, engine: PredictionEngine):
         self.engine = engine
+        # The same fitted engine without its event models. A season needs the
+        # goals of 342 fixtures between real clubs, and predict_match also priced
+        # their shots, corners, fouls and cards, 85% of its time, to discard them.
+        self._goals_only = copy.copy(engine)
+        self._goals_only.event_models_ = {}
+        self._lams: dict[tuple, tuple[float, float]] = {}
 
     def match_lambdas(self, home: str, away: str, *, competition: str, neutral: bool) -> tuple[float, float]:
-        pred = self.engine.predict_match(home, away, competition=competition, neutral=neutral)
-        return pred.lambda_home, pred.lambda_away
+        key = (home, away, competition, neutral)
+        if key not in self._lams:
+            pred = self._goals_only.predict_match(home, away, competition=competition, neutral=neutral)
+            self._lams[key] = (pred.lambda_home, pred.lambda_away)
+        return self._lams[key]
 
     def event_lambdas(self, home: str, away: str, *, competition: str) -> dict[str, tuple[float, float]]:
         pred = self.engine.predict_match(home, away, competition=competition, neutral=False)
@@ -90,6 +100,7 @@ class SeasonLambdaSource:
         # Computed once at season-build time, not per-fixture.
         self.squad_params: SquadAttackDefenseParams = squad_bridge.fit_squad(squad)
         self.squad_event_lambdas: dict[str, float] = squad_bridge.event_lambdas(squad)
+        self._events: dict[tuple[str, str, str], dict[str, tuple[float, float]]] = {}
 
     def _league_context(self, competition: str, neutral: bool) -> tuple[float, float]:
         ad = self.ad_model
@@ -136,6 +147,9 @@ class SeasonLambdaSource:
         if home != self.squad_team_name and away != self.squad_team_name:
             return self.real_source.event_lambdas(home, away, competition=competition)
 
+        key = (home, away, competition)
+        if key in self._events:
+            return dict(self._events[key])
         squad_is_home = home == self.squad_team_name
         opponent = away if squad_is_home else home
         engine = self.real_source.engine
@@ -148,4 +162,5 @@ class SeasonLambdaSource:
             opp_lam = float(em.predict_lambda(opp_row)[0]) if not opp_row.empty else em.mean_
             squad_lam = self.squad_event_lambdas.get(MARKET_KEY_MAP.get(full_market, full_market), em.mean_)
             out[full_market] = (squad_lam, opp_lam) if squad_is_home else (opp_lam, squad_lam)
-        return out
+        self._events[key] = out
+        return dict(out)

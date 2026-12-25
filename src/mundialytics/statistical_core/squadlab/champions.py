@@ -444,7 +444,8 @@ class ChampionsRun:
     def __init__(self, squad_name: str, squad, squad_elo: float, field_: dict,
                  calib: dict | None = None, rng: np.random.Generator | None = None,
                  *, bench=(), scale: SquadEloScale | None = None,
-                 shape: SquadShape | None = None, cards_df: pd.DataFrame | None = None):
+                 shape: SquadShape | None = None, cards_df: pd.DataFrame | None = None,
+                 sides_cache: dict[str, tuple] | None = None):
         from mundialytics.statistical_core.squadlab.match_engine import load_dynamics
 
         self.squad_name = squad_name
@@ -478,7 +479,9 @@ class ChampionsRun:
                 [t for t in self.elo if t != squad_name]).items()
         }
         self.cards_df = cards_df
-        self._sides_cache: dict[str, tuple] = {}
+        # Rival elevens by club. They depend only on the club and on who was
+        # drafted, so a Monte Carlo passes one dict to every run of a squad.
+        self._sides_cache = {} if sides_cache is None else sides_cache
         self.state = SquadState(self.squad, self.bench, self.dyn)
         self.gap = typical_gap_cached(cards_df) if cards_df is not None else {}
 
