@@ -1475,7 +1475,7 @@
      "market": "corners",
      "scope": "Serie A",
      "n": 40,
-     "expected": 9.447,
+     "expected": 9.448,
      "actual": 10.25,
      "z": 1.94,
      "alert": false
