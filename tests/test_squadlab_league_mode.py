@@ -128,3 +128,14 @@ def test_a_league_draft_deals_from_that_leagues_current_players(monkeypatch, slu
     sl.deal_slot(1, "Forward", 0, 0, [], competition=slug)
     assert list(seen["df"]["league"]) == [name, "Eredivisie"]
     assert list(seen["df"]["kind"]) == ["actual", "icono"]
+
+
+def test_a_solid_defence_makes_a_club_stronger_not_weaker(engine, monkeypatch):
+    names = [f"club {i}" for i in range(20)]
+    ad = SimpleNamespace(team_index_={t: i for i, t in enumerate(names)},
+                         attack_=[0.0] * 20, defense_=[i / 10 for i in range(20)])
+    monkeypatch.setattr(sl, "_league_field",
+                        lambda slug: (SimpleNamespace(ad_model_=ad), "LaLiga", names))
+    ranked = [t["teamId"] for t in sl.league_teams("laliga")]
+    assert ranked[0] == "club 19"           # concedes least
+    assert ranked[-1] == "club 0"           # the one replaced by default
