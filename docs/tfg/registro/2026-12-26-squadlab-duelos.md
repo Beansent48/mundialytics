@@ -1,8 +1,8 @@
-# SquadLab: cartas especiales, dificultad y duelos
+# SquadLab: cartas especiales, modificadores y duelos
 
 - **Fecha:** 2026-12-26
 - **Tipo:** componente
-- **Commits:** `083ea92`
+- **Commits:** `083ea92`, `48abe9e`
 - **Capítulo de la memoria:** 6 (plataforma web)
 - **Veredicto:** verificado en local
 
@@ -24,15 +24,31 @@ entre dos personas, sin que el navegador decida nada que puntúe.
   Goles, asistencias y partidos salen de Understat, de 2014/15 a 2025/26. Los porteros son
   el Trofeo Zamora y el Guante de Oro de la Premier, transcritos a mano en
   `data/curated/award_winners.csv`.
-- **Dificultad:** un tope de media de 82 (doble de XP) o de 79 (triple). Se exige al once y
-  a la plantilla entera. Los topes salen de simular la Champions con plantillas al azar:
+- **Rareza:** dentro de cada tipo, unas cartas pesan más que otras en el sorteo. Con 90
+  cartas por draft, de media sale un máximo asistente cada 4 drafts, un máximo goleador
+  cada 18, un portero cada 25, un Balón de Oro cada 40 y un partido de cuatro goles cada 3.
+- **Modificadores:** reglas que se eligen a cambio de más XP. Sustituyen a una primera
+  versión con tres niveles de dificultad. Cada bonus se fijó simulando 45 drafts por regla,
+  con el mejor equipo permitido y tres Champions cada uno (135 partidas por fila):
 
-| Media | Llega a cuartos | Campeón |
-|---|---|---|
-| 79 | 5 % | 0 % |
-| 82 | 32 % | 2 % |
-| 85 | 65 % | 17 % |
+| Regla | Media del once | XP medio | Campeón | Bonus |
+|---|---|---|---|---|
+| Ninguna | 84,9 | 203 | 24 % | |
+| Sin iconos | 83,9 | 166 | 13 % | 25 % |
+| Uno por club | 83,8 | 170 | 14 % | 25 % |
+| Banquillo de 70 como mucho | 84,9 | 145 | 7 % | 40 % |
+| Media máxima de 82 | 81,7 | 127 | 0 % | 75 % |
+| Ninguna carta por encima de 88 | 79,8 | 103 | 1 % | 100 % |
+| Media máxima de 79 | 78,7 | 94 | 1 % | 150 % |
+| Solo cartas actuales | 78,8 | 93 | 0 % | 150 % |
 
+  Las cuatro últimas limitan lo mismo, así que solo se puede elegir una. El bonus se acerca
+  a lo que cada regla quita; no es una compensación exacta. «Uno por club» y «banquillo» se
+  simularon con una elección sencilla, no con la óptima, así que su efecto real es algo menor.
+- **Reto diario:** dos modificadores al día, sacados de la fecha y comprobados con las cartas
+  de ese día: solo se ofrece una pareja si existe un equipo que la cumple. En 90 días salieron
+  11 parejas distintas y ningún día sin reglas. Clasificación pública de hoy y de ayer, solo
+  con el apodo que cada persona elija, y 10 XP más por día seguido, hasta 70.
 - **Duelo:** una fila por duelo, con tres semillas que no salen del servidor: las cartas de
   cada jugador y el partido. Cada elección se comprueba contra la mano repartida. Del rival
   solo se envía cuántas cartas lleva. Si se acaba el tiempo, los huecos se llenan con la
@@ -41,15 +57,15 @@ entre dos personas, sin que el navegador decida nada que puntúe.
   elegido al menos 11 cartas.
 
 Código: `scripts/build_squadlab_special_cards.py`, `api/squadlab.py`, `web/lib/duels.ts`,
-`web/lib/duels-data.ts`, `web/lib/gamification.ts`. Migración `0007`.
+`web/lib/duels-data.ts`, `web/lib/modifiers.ts`, `web/lib/challenge-data.ts`. Migración `0007`.
 
 ## Resultado
 
-- Tests de la web: 46 pasados, 0 saltados, con PGlite en lugar de Postgres y un doble de la
+- Tests de la web: 51 pasados, 0 saltados, con PGlite en lugar de Postgres y un doble de la
   API de modelos. Seis lecturas simultáneas de un duelo terminado lo pagan una sola vez.
-- Suite de Python: 869 pasados, 3 saltados.
-- En el navegador, con la API real: un duelo entero entre dos cuentas y una partida en
-  «leyenda», con el tope bloqueando el botón. En 375 px y en 1024 px.
+- Suite de Python: 871 pasados, 3 saltados.
+- En el navegador, con la API real: un duelo entero entre dos cuentas y un reto
+  diario entero con sus dos reglas, hasta salir en la clasificación. En 375 px y en escritorio.
 
 ## Qué quedó fuera
 
@@ -63,6 +79,8 @@ Código: `scripts/build_squadlab_special_cards.py`, `api/squadlab.py`, `web/lib/
   moneda al aire. Cada jugador recibe las suyas.
 - El Sandbox solo ofrecía las mejores cartas: la peor de medio tenía 85, así que con un tope
   de 82 o de 79 no se podía montar un equipo. Se vio al jugarlo, no en los tests.
-- Al reabrir una partida guardada se perdía la dificultad.
+- Con la media ya resuelta, en el Sandbox seguía siendo imposible un banquillo de 70.
+- El catálogo escribía algunos clubes de dos formas («Man City» y «Manchester City»), y eso
+  permitía saltarse «uno por club».
 - PGlite atiende a todas las conexiones con una sola sesión y mezcla sus consultas («bind
   message supplies…»). Con una única conexión no ocurre, y en la CI, con Postgres, tampoco.

@@ -1,27 +1,34 @@
 # Changelog
 
-## Unreleased — Special cards, difficulty and duels in SquadLab (2026-12-26)
+## Unreleased — Special cards, modifiers and duels in SquadLab (2026-12-26)
 
 ### Added
 - **Special cards**: 247 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
   top scorer, top assister and best keeper of the big five at 99) and matches of four goals
-  or more. Each says why it exists. The album lists them all, owned or not.
-- **Difficulty** in draft, sandbox and league: an average of at most 82 for double XP, or 79
-  for triple. It applies to the eleven and to the whole squad.
+  or more. Each says why it exists. The album lists them all, owned or not. They come in
+  three rarities: on average a top assister every 4 drafts, a top scorer every 18, a
+  keeper every 25, a Ballon d'Or every 40.
+- **Modifiers** in draft, sandbox and league: seven rules (no icons, one player per club, an
+  average of at most 82 or 79, ...) that add between 25% and 150% to the run's XP. They
+  combine, except the four that limit how good the cards are. The server checks them.
+- **The daily challenge has rules and a leaderboard**: two modifiers a day, the same for
+  everyone, always possible with that day's cards; today's and yesterday's top twenty; and
+  10 more XP for each day in a row, up to 70. Only a nickname chosen for it is public.
 - **Duels** (`/squadlab/duels`): a private room by code, both drafting at once with eight
   minutes and three re-rolls each, then one match with extra time and penalties. The server
   deals, checks and plays; neither player can see the other's cards before the match.
-- Eight achievements for the three.
+- Eleven achievements for all of it.
 
 ### Changed
 - The sandbox also offers ordinary cards: with only the best, no squad fitted a cap.
+- Prime, icon and special cards name the club as this season's do (Man City, Paris SG).
 
 ### Fixed
 - The same man under two spellings (Messi's short and full name) could be drafted twice.
 - The match statistics had no label for possession.
 
 ### Deploying
-Migration `0007`. `data/curated/special_cards.csv` travels with the data directory; without
+Migration `0007` (duels, a run's modifiers, nicknames). `data/curated/special_cards.csv` travels with the data directory; without
 it SquadLab works as before, with no special cards.
 
 ## Unreleased — Daily predictions, a daily challenge and private leagues (2026-12-26)
