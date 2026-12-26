@@ -9,7 +9,7 @@ from mundialytics.statistical_core.squadlab.cards import load_cards, person_key
 
 @pytest.fixture(scope="module")
 def hands() -> dict:
-    if not (load_cards()["kind"] == "actual").any():
+    if load_cards().empty:
         pytest.skip("squadlab_cards.csv not built")
     return {slot: v[0] for slot, v in sl.duel_hands(7)["hands"].items()}
 

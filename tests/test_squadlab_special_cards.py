@@ -46,7 +46,7 @@ def test_one_man_whatever_name_his_card_uses():
 
 def test_an_award_is_the_rarest_deal_and_still_happens():
     df = C.load_cards()
-    if not (df["kind"] == "actual").any():
+    if df.empty:
         pytest.skip("squadlab_cards.csv not built")
     pool = C.DraftPool(df, np.random.default_rng(5))
     kinds = pd.Series([c.kind for _ in range(1200) for c in pool.deal("Forward", 5)])
@@ -59,6 +59,8 @@ def test_the_sandbox_can_fit_every_difficulty():
     """web/lib/gamification.ts caps the average at 79 on legend."""
     from api import squadlab as sl
 
+    if C.load_cards().empty:
+        pytest.skip("squadlab_cards.csv not built")
     pool = sl.champions_pool()
     cheapest = []
     for pos, cards in pool["players"].items():
