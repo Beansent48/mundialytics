@@ -10,6 +10,10 @@
   remembered by, and their panel tells the story. Each card says why it exists. The album lists them all, owned or not. They come in
   three rarities: on average a historic performance every 11 drafts, a top assister every 4 drafts, a top scorer every 18, a
   keeper every 25, a Ballon d'Or every 40.
+- **Card redesign**: one trait per kind (matte bronze, brushed silver, polished gold, a cut
+  gem for 90+, year rings for primes, framed marble for icons, black and gold for awards,
+  solid gold for the Ballon d'Or). A good card is dealt with a flash of light, and the
+  rarest with rays behind it. The ATT/DEF/CRE row moved to the card's panel.
 - **Modifiers** in draft, sandbox and league: seven rules (no icons, one player per club, an
   average of at most 82 or 79, ...) that add between 25% and 150% to the run's XP. They
   combine, except the four that limit how good the cards are. The server checks them.

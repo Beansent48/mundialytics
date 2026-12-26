@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-26
 - **Tipo:** componente
-- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`
+- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`, `187c488`
 - **Capítulo de la memoria:** 6 (plataforma web)
 - **Veredicto:** verificado en local
 
@@ -32,6 +32,9 @@ entre dos personas, sin que el navegador decida nada que puntúe.
   de asistencias de Xavi en el 2-6.
   Tienen diseño propio (un partido de noche y la cifra por la que se recuerda cada una) y su
   ficha cuenta el momento, en español y en inglés. Un test exige todos los textos.
+- **Diseño de las cartas:** un solo rasgo por tipo y un destello al repartir una buena, con
+  rayos en las más raras. En un draft de prueba de 85 cartas brillaron 9 y 2 llevaron rayos.
+  La animación respeta la opción del sistema de reducir el movimiento.
 - **Rareza:** dentro de cada tipo, unas cartas pesan más que otras en el sorteo. Con 90
   cartas por draft, de media sale un máximo asistente cada 4 drafts, un máximo goleador
   cada 18, un portero cada 25, un Balón de Oro cada 40 y una actuación histórica cada 11.
