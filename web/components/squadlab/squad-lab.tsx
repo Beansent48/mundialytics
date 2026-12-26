@@ -940,6 +940,7 @@ export function SquadLab() {
                       <PlayerCard
                         player={p}
                         delay={i * 70}
+                        dealt={mode !== "sandbox"}
                         roleWeights={pool.roleWeights}
                         substatLabels={pool.substatLabels}
                         onClick={allowed ? () => pick(openSlotObj.key, p) : undefined}

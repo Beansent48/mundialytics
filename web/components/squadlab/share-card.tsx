@@ -18,16 +18,17 @@ const SIZE = 1080;
 
 /** The card gradients, kept in step with the ones in globals.css. */
 const TIER_COLORS: Record<string, [string, string, string, string]> = {
-  elite: ["#b79bff", "#6d3fff", "#3c1d9e", "#ffffff"],
-  gold: ["#ffe08a", "#e0a52e", "#a97016", "#12141c"],
-  silver: ["#eef1f6", "#b8c0cf", "#8a93a5", "#12141c"],
-  bronze: ["#e6b98d", "#b9793f", "#8a5424", "#12141c"],
+  elite: ["#9a76ff", "#5a2fe0", "#3f1da8", "#ffffff"],
+  gold: ["#ffd970", "#e9b84d", "#d3962a", "#12141c"],
+  silver: ["#e9edf4", "#c8d0dc", "#a7b0c0", "#12141c"],
+  bronze: ["#cf9462", "#ba7e4e", "#a5693a", "#12141c"],
   // Special editions wear their own design, not the colour of their rating
   // (.mv-card-prime / .mv-card-icono). The share card is the thing people
   // post, so a drafted icon has to be recognisable in it as an icon.
-  prime: ["#7ff0dd", "#17a892", "#0c5f56", "#04201d"],
-  icono: ["#ffffff", "#dfe6f2", "#b3bed6", "#14161c"],
-  premio: ["#fff3b8", "#f2b705", "#7a4a00", "#2a1800"],
+  prime: ["#5fe3cd", "#3fc5af", "#1fa892", "#04201d"],
+  icono: ["#ffffff", "#f1f3f7", "#e3e7ef", "#1a1c24"],
+  premio: ["#4a390f", "#17130a", "#0d0b06", "#f8dc8a"],
+  bd: ["#fff3bd", "#f2c230", "#d79c1c", "#2a1800"],
   partido: ["#22336f", "#0c1433", "#14774a", "#ffffff"],
 };
 
@@ -231,7 +232,7 @@ export function ShareCard({
     let cx = (SIZE - (cw * 3 + cgap * 2)) / 2;
     for (const p of top) {
       const rounded = Math.round(p.overall);
-      const design = p.kind !== "actual" ? p.kind : tierOf(rounded);
+      const design = p.special?.tag === "BD" ? "bd" : p.kind !== "actual" ? p.kind : tierOf(rounded);
       const [c1, c2, c3, ink] = TIER_COLORS[design] ?? TIER_COLORS.bronze;
 
       const grad = ctx.createLinearGradient(cx, 690, cx + cw, 690 + ch);

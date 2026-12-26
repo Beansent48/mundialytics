@@ -336,7 +336,7 @@ function Drafting({ view, hands, closesAt, move }: {
             className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
             {(hands[slot.key] ?? []).map((card, i) => (
               <PlayerCard
-                key={card.player} player={card} delay={i * 70}
+                key={card.player} player={card} delay={i * 70} dealt
                 selected={picks[slot.key]?.player === card.player}
                 roleWeights={pool.roleWeights} substatLabels={pool.substatLabels}
                 onClick={() => {

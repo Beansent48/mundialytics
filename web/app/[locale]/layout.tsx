@@ -100,7 +100,7 @@ export default async function LocaleLayout({
             <FavoritesSync />
             <SettingsSync />
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main className="overflow-x-clip flex-1">{children}</main>
             <SiteFooter />
           </NextIntlClientProvider>
         </ThemeProvider>

@@ -336,41 +336,90 @@
     z-index: -1;
   }
 
+  /* One trait per kind, and nothing else on the card: the material says how rare
+     it is before the number is read. The ladder goes from matte to cut stone. */
+
+  /* Bronze: matte. The only card with no light on it. */
+  .mv-card-bronze {
+    background: linear-gradient(170deg, #cf9462, #a5693a);
+  }
+  .mv-card-bronze::after {
+    display: none;
+  }
+  /* Silver: brushed metal. */
+  .mv-card-silver {
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 3px),
+      linear-gradient(170deg, #e9edf4, #a7b0c0);
+  }
+  /* Gold: polished, with one wide band of light. */
+  .mv-card-gold {
+    background:
+      linear-gradient(118deg, transparent 44%, rgba(255, 255, 255, 0.34) 44% 66%, transparent 66%),
+      linear-gradient(170deg, #ffd970, #d3962a);
+  }
+  /* Elite: a cut gem. */
   .mv-card-elite {
-    background: linear-gradient(160deg, #b79bff, #6d3fff 58%, #3c1d9e);
+    background:
+      conic-gradient(
+        from 20deg at 58% 40%,
+        #7c4dff 0 48deg, #5a2fe0 48deg 104deg, #4420b4 104deg 160deg, #5f35e6 160deg 205deg,
+        #3f1da8 205deg 262deg, #7546f8 262deg 310deg, #9a76ff 310deg
+      );
     color: #ffffff;
   }
-  .mv-card-gold {
-    background: linear-gradient(160deg, #ffe08a, #e0a52e 58%, #a97016);
-  }
-  .mv-card-silver {
-    background: linear-gradient(160deg, #eef1f6, #b8c0cf 58%, #8a93a5);
-  }
-  .mv-card-bronze {
-    background: linear-gradient(160deg, #e6b98d, #b9793f 58%, #8a5424);
-  }
-  /* Special editions have their OWN identity, not the tier colour, so a prime or
-     an icon never reads as an ordinary current card. Prime = teal ("verde
-     azulado"); icon = the only light/platinum card in a dark app, which nothing
-     else can approach by accident, so the rarest card looks the rarest. */
+
+  /* Prime: his best year. Rings, like the ones that date a tree. */
   .mv-card-prime {
-    background: linear-gradient(160deg, #7ff0dd, #17a892 55%, #0c5f56);
+    background:
+      repeating-radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 11px),
+      linear-gradient(170deg, #5fe3cd, #1fa892);
     color: #04201d;
   }
+  /* Icon: white marble in a gold frame, the only light card there is. */
   .mv-card-icono {
-    background: linear-gradient(160deg, #ffffff, #dfe6f2 52%, #b3bed6);
-    color: #14161c;
-  }
-
-  /* An award is trophy gold over black, with a second sheen no tier has. It cannot
-     be mistaken for the gold tier: that one is flat, and this carries its icon
-     and tag. */
-  .mv-card-premio {
+    --frame: #b8892b;
     background:
-      repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 9px),
-      linear-gradient(160deg, #fff3b8, #f2b705 42%, #7a4a00);
+      linear-gradient(112deg, transparent 30%, rgba(120, 132, 158, 0.28) 31%, transparent 34%),
+      linear-gradient(128deg, transparent 56%, rgba(120, 132, 158, 0.22) 57%, transparent 62%),
+      linear-gradient(74deg, transparent 66%, rgba(120, 132, 158, 0.18) 67%, transparent 69%),
+      linear-gradient(170deg, #ffffff, #e3e7ef);
+    color: #1a1c24;
+  }
+  /* An award: black, with everything on it in gold. */
+  .mv-card-premio {
+    --frame: #d9ab3c;
+    background: radial-gradient(90% 60% at 50% 0, #4a390f, #17130a 70%, #0d0b06);
+    color: #f8dc8a;
+  }
+  .mv-card-premio::after {
+    background: linear-gradient(145deg, rgba(255, 236, 170, 0.16), transparent 42%);
+  }
+  /* The Ballon d'Or: the same card turned inside out, solid gold. */
+  .mv-card-bd {
+    --frame: #7a4e06;
+    background: linear-gradient(
+      128deg, #fff3bd, #f2c230 24%, #cf9216 40%, #ffe992 54%, #eab52a 72%, #d79c1c
+    );
     color: #2a1800;
   }
+
+  /* The frame follows the shield, corners cut. It takes the place of the rim. */
+  .mv-card-icono::before,
+  .mv-card-premio::before,
+  .mv-card-bd::before {
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--frame);
+    clip-path: polygon(
+      evenodd,
+      13px 4px, calc(100% - 13px) 4px, calc(100% - 4px) 13px, calc(100% - 4px) calc(100% - 20px),
+      50% calc(100% - 5px), 4px calc(100% - 20px), 4px 13px, 13px 4px,
+      13px 5px, calc(100% - 13px) 5px, calc(100% - 5px) 13px, calc(100% - 5px) calc(100% - 20.6px),
+      50% calc(100% - 6.1px), 5px calc(100% - 20.6px), 5px 13px, 13px 5px
+    );
+  }
+
   /* A historic performance is the only card with a scene: a night match. Light
      falls from above on the stand, and the mown pitch runs away from the reader.
      The panel that tells its story opens with the same picture. */
@@ -428,7 +477,6 @@
     position: absolute;
     inset: -22%;
     z-index: 0;
-    --aura: #8b5cff;
     border-radius: 50%;
     background: radial-gradient(
       circle,
@@ -443,6 +491,69 @@
     animation:
       mv-burst 0.8s var(--ease-out-quint) var(--deal-delay, 0ms) backwards,
       mv-breathe 3.8s ease-in-out calc(var(--deal-delay, 0ms) + 0.8s) infinite;
+  }
+}
+
+/* ── The moment a good card is dealt ─────────────────────────────────────── */
+/* A band of light crosses the card once it has landed. The rarest also open a
+   fan of rays behind them. Both play once and leave nothing on the card. */
+@layer components {
+  .mv-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 62%
+    );
+    opacity: 0;
+    animation: mv-shine 0.9s ease-in-out calc(var(--deal-delay, 0ms) + 0.35s);
+  }
+  .mv-rays {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 235%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    z-index: 0;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+      color-mix(in srgb, var(--aura) 85%, transparent) 0 7deg,
+      transparent 11deg 26deg,
+      color-mix(in srgb, var(--aura) 85%, transparent) 30deg
+    );
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    opacity: 0;
+    animation: mv-rays 1.9s var(--ease-out-quint) calc(var(--deal-delay, 0ms) + 0.2s);
+  }
+}
+
+@keyframes mv-shine {
+  0% {
+    opacity: 1;
+    transform: translateX(-75%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(75%);
+  }
+}
+
+@keyframes mv-rays {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(0deg);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) rotate(38deg);
   }
 }
 
