@@ -55,7 +55,21 @@ B tiene dos fases:
   predice entero antes de aprender de él; un debutante hereda la media de los descendidos.
   **Configuración congelada: paso 0,02, sin retroceso** (log loss 0,97834 en 2017/18 a
   2019/20), fijada antes de puntuar ninguna temporada de evaluación.
-- Guiones: `scripts/o5/refit_reds.py`, `scripts/o5/dynamic.py`, `scripts/o5/score.py`.
+- Guiones: `scripts/o5/refit_ad.py`, `scripts/o5/dynamic.py`, `scripts/o5/score.py`.
+
+## Enmienda del 2026-12-26, antes de tener un resultado de A
+
+- **Error de código en A.** La primera ejecución dio una diferencia de exactamente cero en
+  los 10.403 partidos: el peso no llegaba al ajuste. No es un resultado y no se cuenta.
+- **Causa: el motor desplegado no tiene decaimiento.** `ad_time_decay` vale `None`, y
+  todos los partidos pasados pesan igual. Los «365 días» de este registro eran
+  un supuesto falso; la línea base sí era la desplegada.
+- **Corrección:** el peso de A es solo la fracción once contra once. Hipótesis y
+  criterio no cambian. `score.py` ahora se detiene si un brazo es idéntico a la base.
+- **B ya se había puntuado** en su fase histórica, que era exploratoria: −0,00078, 6/6.
+- **Brazo nuevo, exploratorio:** ajuste semanal con vida media de 730 días, para saber si
+  B gana por su estructura o solo por olvidar. 730 fue el mejor valor de un barrido
+  anterior sobre estas mismas temporadas, lo que favorece a este brazo.
 
 ## Resultado
 

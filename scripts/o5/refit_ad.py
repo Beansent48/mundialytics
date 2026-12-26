@@ -1,6 +1,6 @@
-"""O5-A: weekly walk-forward of the attack/defence fit, with and without the red-card weight.
+"""O5: weekly walk-forward of the attack/defence fit, one arm at a time.
 
-    python scripts/o5/refit_reds.py SEASON
+    python scripts/o5/refit_ad.py SEASON base|reds|hl730
 """
 import os
 import sys
@@ -16,28 +16,34 @@ from mundialytics.serving.debutants import relegated_last_season  # noqa: E402
 from mundialytics.statistical_core import attack_defense_model as adm  # noqa: E402
 from mundialytics.statistical_core.prediction_engine import DEPLOYED_CLUB_ENGINE_KWARGS as K, PredictionEngine  # noqa: E402
 
-season = sys.argv[1]
+season, arm = sys.argv[1], sys.argv[2]
 df = load_matches()
 share = pd.Series(eleven_v_eleven(df), index=df.index)
 probe = PredictionEngine(**K)
 decay = adm.recency_weights
+assert probe.ad_time_decay is None, "the deployed fit now has a half-life: the red weight must multiply it"
 
 
-def fit(train, weighted):
-    # the model reads its weights through this name; the frame keeps our index
-    adm.recency_weights = ((lambda dates, half_life_days: decay(dates, half_life_days) * share.loc[dates.index].values)
-                           if weighted else decay)
-    try:
-        return adm.AttackDefenseModel(dixon_coles_rho=probe.ad_rho, time_decay_half_life=probe.ad_time_decay).fit(train)
-    finally:
-        adm.recency_weights = decay
+def fit(train):
+    """base: the deployed fit, every past match alike. reds: weight = share played eleven
+    against eleven. hlN: a half-life of N days, exploratory.
+
+    The model only calls recency_weights when it has a half-life, and the deployed one has
+    none, so the red-card arm needs a dummy value to reach the function it replaces.
+    """
+    half_life = {"base": None, "reds": 1.0}.get(arm) if arm in ("base", "reds") else float(arm[2:])
+    if arm == "reds":
+        adm.recency_weights = lambda dates, half_life_days: share.loc[dates.index].values
+    m = adm.AttackDefenseModel(dixon_coles_rho=probe.ad_rho, time_decay_half_life=half_life).fit(train)
+    adm.recency_weights = decay
+    return m
 
 
 test = df[df.season == season]
 rows, t0 = [], time.time()
 for wk, blk in test.groupby(test.date.dt.to_period("W-SUN"), sort=True):
     train = df[df.date < blk.date.min()]
-    models = {"base": fit(train, False), "reds": fit(train, True)}
+    models = {arm: fit(train)}
     known = set(train.home_team) | set(train.away_team)
     for r in blk.itertuples(index=False):
         cur = set(test.loc[test.competition == r.competition, "home_team"])
@@ -50,5 +56,5 @@ for wk, blk in test.groupby(test.date.dt.to_period("W-SUN"), sort=True):
             row[f"lh_{name}"], row[f"la_{name}"] = np.mean(np.array(ls), axis=0)
         rows.append(row)
 os.makedirs(OUT, exist_ok=True)
-pd.DataFrame(rows).to_csv(OUT + f"reds_{season}.csv", index=False)
-print(f"DONE {season} n={len(rows)} {time.time() - t0:.0f}s", flush=True)
+pd.DataFrame(rows).to_csv(OUT + f"ad_{arm}_{season}.csv", index=False)
+print(f"DONE {arm} {season} n={len(rows)} {time.time() - t0:.0f}s", flush=True)

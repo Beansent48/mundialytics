@@ -1,6 +1,6 @@
 """O5: score an arm against the deployed chain with the registered criterion.
 
-    python scripts/o5/score.py reds|dynamic
+    python scripts/o5/score.py reds|dynamic|hl730
 """
 import glob
 import json
@@ -17,16 +17,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import OUT  # noqa: E402
 
 SV = K["squad_value_shift"]
-reds = pd.concat(map(pd.read_csv, sorted(glob.glob(OUT + "reds_*.csv")))).set_index("match_id")
-assert len(reds) == len(d) and reds.index.is_unique, (len(reds), len(d))
-reds = reds.loc[d.match_id]
-gap = np.abs(np.log(reds.lh_base.values / d.lh_ad.values))
+
+
+def fits(name):
+    x = pd.concat(map(pd.read_csv, sorted(glob.glob(OUT + f"ad_{name}_*.csv")))).set_index("match_id")
+    assert len(x) == len(d) and x.index.is_unique, (name, len(x), len(d))
+    return x.loc[d.match_id]
+
+
+base = fits("base")
+gap = np.abs(np.log(base.lh_base.values / d.lh_ad.values))
 print(f"baseline refit vs stored components: median |log ratio| {np.median(gap):.6f}, max {gap.max():.4f}")
-if arm == "reds":
-    new_h, new_a = reds.lh_reds.values, reds.la_reds.values
-else:
-    dyn = pd.read_csv(OUT + "dynamic.csv").set_index("match_id").loc[d.match_id]
-    new_h, new_a = dyn.lh_dyn.values, dyn.la_dyn.values
+new = pd.read_csv(OUT + "dynamic.csv").set_index("match_id").loc[d.match_id] if arm == "dynamic" else fits(arm)
+tag = "dyn" if arm == "dynamic" else arm
+new_h, new_a = new[f"lh_{tag}"].values, new[f"la_{tag}"].values
+moved = np.abs(np.log(new_h / base.lh_base.values))
+assert moved.max() > 1e-6, "this arm is the baseline: its change never reached the fit"
+print(f"arm vs baseline, attack/defence layer: median |log ratio| {np.median(moved):.4f}")
 
 
 def chain(ad_h, ad_a):
@@ -37,7 +44,7 @@ def chain(ad_h, ad_a):
 
 
 ALL = np.ones(len(d), bool)
-(P0, O0), (P1, O1) = chain(reds.lh_base.values, reds.la_base.values), chain(new_h, new_a)
+(P0, O0), (P1, O1) = chain(base.lh_base.values, base.la_base.values), chain(new_h, new_a)
 rps0, rps1 = rps_of(P0, ALL), rps_of(P1, ALL)
 delta = rps1 - rps0
 ll = lambda p: -(over * np.log(p) + (1 - over) * np.log(1 - p))  # noqa: E731
