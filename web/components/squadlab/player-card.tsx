@@ -1,10 +1,11 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { Info, Star, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { PlayerStatsPanel } from "@/components/squadlab/player-stats-popover";
+import { isSpecialEdition, useSpecialReason } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -79,16 +80,23 @@ export function PlayerCard({
   // reads as an ordinary current card. Primes also show their season on the face.
   const isPrime = player.kind === "prime";
   const isIcono = player.kind === "icono";
+  // An award (trophy) or a match (star), with the tag that says which one.
+  const special = isSpecialEdition(player.kind) ? player.special ?? null : null;
+  const reason = useSpecialReason()(player);
+  const SpecialIcon = player.kind === "premio" ? Trophy : Star;
   const kindClass = isPrime
     ? "mv-card-prime"
     : isIcono
       ? "mv-card-icono"
-      : `mv-card-${tier}`;
+      : special
+        ? `mv-card-${player.kind}`
+        : `mv-card-${tier}`;
   const kindLabel = isPrime ? "PRIME" : isIcono ? "ICONO" : null;
   const aura = isIcono
     ? "#dfe6f2"
     : isPrime
       ? "#2fe0c6"
+      : special ? (player.kind === "premio" ? "#ffcf4a" : "#ff6b57")
       : tier === "elite"
         ? "#8b5cff"
         : null;
@@ -163,12 +171,19 @@ export function PlayerCard({
         )}
       >
         <span className="flex items-start justify-between gap-1.5">
-          <span className={cn("font-semibold leading-none", s.ovr)}>{overall}</span>
+          <span className={cn("font-semibold leading-none", s.ovr, overall > 99 && "max-sm:text-[1.05rem] max-sm:tracking-tighter")}>{overall}</span>
           <span className="flex flex-col items-end gap-0.5">
             <span className="rounded-[5px] bg-black/15 px-1.5 py-0.5 text-[0.55rem] font-bold tracking-[0.06em]">
               {POSITION_ABBR[player.position] ??
                 player.position.slice(0, 2).toUpperCase()}
             </span>
+            {special ? (
+              <span className="flex items-center gap-0.5 whitespace-nowrap rounded-[5px] bg-black/25 px-1 py-0.5 text-[0.5rem] font-bold sm:px-1.5">
+                <SpecialIcon className="size-2.5" fill="currentColor" aria-hidden />
+                <abbr title={reason?.name} className="no-underline">{special.tag}</abbr>
+                <span className="hidden sm:inline">{player.season}</span>
+              </span>
+            ) : null}
             {kindLabel ? (
               <span className="whitespace-nowrap rounded-[5px] bg-black/20 px-1 py-0.5 text-[0.5rem] font-bold tracking-[0.02em] sm:px-1.5 sm:tracking-[0.08em]">
                 {/* On a phone the season alone: the word does not fit, and the

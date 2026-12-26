@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, like, ne, sql } from "drizzle-orm";
 
 import {
   achievement,
@@ -19,6 +19,8 @@ import {
   xpProgress,
   ACHIEVEMENT_CATALOGUE,
   CHALLENGE_XP,
+  DIFFICULTIES,
+  type Difficulty,
   type Rewards,
 } from "@/lib/gamification";
 
@@ -199,6 +201,8 @@ export async function albumStats(userId: string): Promise<{
   actual: number;
   prime: number;
   icono: number;
+  partido: number;
+  premio: number;
 }> {
   const [row] = await getDb()
     .select({
@@ -206,6 +210,8 @@ export async function albumStats(userId: string): Promise<{
       actual: sql<number>`count(*) filter (where ${userCard.kind} = 'actual')`,
       prime: sql<number>`count(*) filter (where ${userCard.kind} = 'prime')`,
       icono: sql<number>`count(*) filter (where ${userCard.kind} = 'icono')`,
+      partido: sql<number>`count(*) filter (where ${userCard.kind} = 'partido')`,
+      premio: sql<number>`count(*) filter (where ${userCard.kind} = 'premio')`,
     })
     .from(userCard)
     .where(eq(userCard.userId, userId));
@@ -215,10 +221,26 @@ export async function albumStats(userId: string): Promise<{
     actual: Number(row?.actual ?? 0),
     prime: Number(row?.prime ?? 0),
     icono: Number(row?.icono ?? 0),
+    partido: Number(row?.partido ?? 0),
+    premio: Number(row?.premio ?? 0),
   };
 }
 
-async function collectCards(
+/** What an album has earned, special cards being its only goal. */
+export async function albumAchievements(userId: string): Promise<string[]> {
+  const { partido, premio } = await albumStats(userId);
+  const codes: string[] = [];
+  if (premio >= 1) codes.push("award_first");
+  if (partido + premio >= 25) codes.push("special_25");
+  // The catalogue's ids say what the award is; they are stable (see
+  // scripts/build_squadlab_special_cards.py).
+  const ballons = await getDb().$count(
+    userCard, and(eq(userCard.userId, userId), like(userCard.cardId, "pre\\_bd\\_%")));
+  if (ballons >= 1) codes.push("award_ballon");
+  return codes;
+}
+
+export async function collectCards(
   userId: string,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number }>,
 ): Promise<void> {
@@ -372,6 +394,7 @@ export async function processFinishedRun(
   mode: string,
   result: SquadSeason | LeagueSeason,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number; league?: string }>,
+  difficulty: Difficulty = "normal",
 ): Promise<PostRunResult> {
   const oldProgress = await readProgress(userId);
   // The run's own mode, as saved -- not a field inside the result.
@@ -410,10 +433,16 @@ export async function processFinishedRun(
     if (result.champion === result.teamName) detected.push("daily_champion");
     if ((await challengeStreak(userId)).best >= 7) detected.push("daily_streak_7");
   }
+  detected.push(...await albumAchievements(userId));
+  const won = isLeague
+    ? result.stage === "Campeón"
+    : result.champion === result.teamName;
+  if (won && difficulty !== "normal") detected.push("hard_champion");
+  if (won && difficulty === "legend") detected.push("legend_champion");
   const { newCodes, xpEarned: achievementXp } = await awardAchievements(userId, detected);
 
   // 4. Award XP (run + achievements)
-  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined)
+  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined) * DIFFICULTIES[difficulty].xp
     + (mode === "daily" ? CHALLENGE_XP : 0);
   const totalXp = runXp + achievementXp;
   const { level: newLevel } = await addXp(userId, totalXp);

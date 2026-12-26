@@ -27,6 +27,8 @@ const TIER_COLORS: Record<string, [string, string, string, string]> = {
   // post, so a drafted icon has to be recognisable in it as an icon.
   prime: ["#7ff0dd", "#17a892", "#0c5f56", "#04201d"],
   icono: ["#ffffff", "#dfe6f2", "#b3bed6", "#14161c"],
+  premio: ["#fff3b8", "#f2b705", "#7a4a00", "#2a1800"],
+  partido: ["#ff9a7a", "#d8322f", "#5c0f1e", "#ffffff"],
 };
 
 const mean = (xs: number[]) =>
@@ -229,7 +231,7 @@ export function ShareCard({
     let cx = (SIZE - (cw * 3 + cgap * 2)) / 2;
     for (const p of top) {
       const rounded = Math.round(p.overall);
-      const design = p.kind === "prime" || p.kind === "icono" ? p.kind : tierOf(rounded);
+      const design = p.kind !== "actual" ? p.kind : tierOf(rounded);
       const [c1, c2, c3, ink] = TIER_COLORS[design] ?? TIER_COLORS.bronze;
 
       const grad = ctx.createLinearGradient(cx, 690, cx + cw, 690 + ch);

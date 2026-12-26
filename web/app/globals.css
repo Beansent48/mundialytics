@@ -362,6 +362,20 @@
     color: #14161c;
   }
 
+  /* An award is trophy gold over black, with a second sheen no tier has; a match
+     card is floodlit red. Neither can be mistaken for the gold tier: that one is
+     flat, and these carry their icon and tag. */
+  .mv-card-premio {
+    background:
+      repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 9px),
+      linear-gradient(160deg, #fff3b8, #f2b705 42%, #7a4a00);
+    color: #2a1800;
+  }
+  .mv-card-partido {
+    background: linear-gradient(160deg, #ff9a7a, #d8322f 45%, #5c0f1e);
+    color: #ffffff;
+  }
+
   /* An empty slot keeps the silhouette so the pitch reads as eleven cards from
      the first frame — a ghost, not a dashed box. */
   .mv-card-empty {

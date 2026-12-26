@@ -119,6 +119,40 @@ export function xpForRun(stage: string, mode?: string): number {
   return STAGE_XP[stage] ?? 50;
 }
 
+export type Difficulty = "normal" | "hard" | "legend";
+
+/**
+ * How good a squad may be, and what holding back is worth.
+ *
+ * The caps come from playing elevens of each level through the Champions: at 85
+ * they won it 17% of the time, at 82 2% (a third reached the quarters) and at 79
+ * hardly ever (one in twenty reached them, a third fell in the league phase).
+ */
+export const DIFFICULTIES: Record<Difficulty, { cap: number | null; xp: number }> = {
+  normal: { cap: null, xp: 1 },
+  hard: { cap: 82, xp: 2 },
+  legend: { cap: 79, xp: 3 },
+};
+
+/** The modes a difficulty can be chosen in: the challenge is one for everybody. */
+export const DIFFICULTY_MODES = ["draft", "sandbox", "league"];
+
+export function averageOverall(cards: { overall: number }[]): number {
+  return cards.reduce((sum, card) => sum + card.overall, 0) / Math.max(cards.length, 1);
+}
+
+/**
+ * Whether a squad fits a difficulty. Both the eleven and the whole squad have to:
+ * with one of the two alone, the reserves would pay for the starters or would
+ * come on better than them.
+ */
+export function fitsDifficulty(
+  difficulty: Difficulty, xi: { overall: number }[], squad: { overall: number }[],
+): boolean {
+  const { cap } = DIFFICULTIES[difficulty];
+  return cap === null || (averageOverall(xi) <= cap && averageOverall(squad) <= cap);
+}
+
 /** On top of the run's own XP, for playing the day's challenge. */
 export const CHALLENGE_XP = 50;
 
@@ -434,7 +468,7 @@ function formationFromXi(
 // ── Achievement catalogue ───────────────────────────────────────────────────
 
 export const ACHIEVEMENT_CATEGORIES = [
-  "tournament", "match", "squad", "collection", "picks", "daily",
+  "tournament", "match", "squad", "collection", "picks", "daily", "duel",
 ] as const;
 export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number];
 
@@ -479,6 +513,19 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
   { code: "icons_10", nameEs: "Coleccionista", nameEn: "Collector", descEs: "Draftea 10 íconos distintos entre todas tus partidas", descEn: "Draft 10 different icons across all your runs", points: 200, category: "collection", icon: "library", hidden: 0 },
   { code: "formations_5", nameEs: "Camaleón", nameEn: "Chameleon", descEs: "Gana la Champions con 5 formaciones distintas", descEn: "Win the Champions League with 5 different formations", points: 300, category: "collection", icon: "layout-grid", hidden: 0 },
   { code: "leagues_10", nameEs: "Cosmopolita", nameEn: "Cosmopolitan", descEs: "Draftea jugadores de 10 ligas distintas", descEn: "Draft players from 10 different leagues", points: 150, category: "collection", icon: "globe", hidden: 0 },
+
+  { code: "award_first", nameEs: "Con premio", nameEn: "Prize Winner", descEs: "Consigue una carta de premio", descEn: "Collect an award card", points: 100, category: "collection", icon: "award", hidden: 0 },
+  { code: "award_ballon", nameEs: "Balón de Oro", nameEn: "Ballon d'Or", descEs: "Consigue una carta de Balón de Oro", descEn: "Collect a Ballon d'Or card", points: 300, category: "collection", icon: "trophy", hidden: 0 },
+  { code: "special_25", nameEs: "Vitrina", nameEn: "Trophy Cabinet", descEs: "Reúne 25 cartas especiales distintas", descEn: "Collect 25 different special cards", points: 300, category: "collection", icon: "library", hidden: 0 },
+
+  // ── Difficulty ──
+  { code: "hard_champion", nameEs: "Con lo puesto", nameEn: "Doing More With Less", descEs: "Gana la Champions o una liga en difícil", descEn: "Win the Champions League or a league on hard", points: 300, category: "tournament", icon: "flame", hidden: 0 },
+  { code: "legend_champion", nameEs: "Leyenda", nameEn: "Legend", descEs: "Gana la Champions o una liga en leyenda", descEn: "Win the Champions League or a league on legend", points: 750, category: "tournament", icon: "crown", hidden: 0 },
+
+  // ── Duels ──
+  { code: "duel_first", nameEs: "Primer duelo", nameEn: "First Duel", descEs: "Termina un duelo", descEn: "Finish a duel", points: 50, category: "duel", icon: "swords", hidden: 0 },
+  { code: "duel_win", nameEs: "Gana la amistad", nameEn: "Friends No More", descEs: "Gana un duelo", descEn: "Win a duel", points: 100, category: "duel", icon: "medal", hidden: 0 },
+  { code: "duel_wins_10", nameEs: "Invitación rechazada", nameEn: "Nobody Wants a Rematch", descEs: "Gana 10 duelos", descEn: "Win 10 duels", points: 300, category: "duel", icon: "trophy", hidden: 0 },
 
   // ── League mode ──
   { code: "league_champion", nameEs: "Campeón de liga", nameEn: "League Champion", descEs: "Gana una liga doméstica", descEn: "Win a domestic league", points: 300, category: "tournament", icon: "trophy", hidden: 0 },

@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from mundialytics.statistical_core.squadlab.cards import SPECIAL_CARDS_PATH
 from mundialytics.statistical_core.squadlab.match_engine import MatchPlayer
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -41,8 +42,13 @@ def _rates(path: str | None = None) -> dict[str, dict]:
     p = Path(path) if path else CARD_RATES
     if not p.exists():
         return {}
-    df = pd.read_csv(p)
-    return {str(r["card_id"]): r for r in df.to_dict("records")}
+    rates = {str(r["card_id"]): r for r in pd.read_csv(p).to_dict("records")}
+    # A top scorer's card scores like that season; see build_squadlab_special_cards.py.
+    if path is None and SPECIAL_CARDS_PATH.exists():
+        special = pd.read_csv(SPECIAL_CARDS_PATH).dropna(subset=["rate_g"])
+        for r in special.to_dict("records"):
+            rates[r["card_id"]] = {"g": r["rate_g"], "a": r["rate_a"], "sh": r["rate_sh"]}
+    return rates
 
 
 def from_card(card) -> MatchPlayer:
@@ -87,24 +93,23 @@ def typical_bench_gap(cards_df: pd.DataFrame) -> dict[str, float]:
 def club_side_from_cards(cards_df: pd.DataFrame, club: str,
                          drafted: set[str]) -> tuple[list[MatchPlayer], list[MatchPlayer]]:
     """A big-five club's best eleven and a seven-man bench, from its actual cards."""
-    from mundialytics.statistical_core.squadlab.cards import cards_from_frame
-    from mundialytics.identity.current_squads import short_key
+    from mundialytics.statistical_core.squadlab.cards import cards_from_frame, person_key
 
     grp = cards_df[(cards_df["kind"] == "actual") & (cards_df["club"] == club)]
-    grp = grp[~grp["player"].map(lambda n: short_key(str(n))).isin(drafted)]
+    grp = grp[~grp["player"].map(lambda n: person_key(str(n))).isin(drafted)]
     cards = sorted(cards_from_frame(grp), key=lambda c: -c.overall)
     return _split(cards, lambda c: c.position, from_card)
 
 
 def club_side_from_rows(rows: pd.DataFrame, drafted: set[str]) -> tuple[list[MatchPlayer], list[MatchPlayer]]:
     """A club with no cards: its ESPN squad, eleven by appearances this season."""
-    from mundialytics.identity.current_squads import short_key
+    from mundialytics.statistical_core.squadlab.cards import person_key
     from mundialytics.statistical_core.squadlab.rival_squads import (
         FALLBACK_ASSIST_RATE, FALLBACK_GOAL_RATE, SHRINK_APPS,
     )
 
     d = rows.copy()
-    d = d[~d["player"].map(lambda n: short_key(str(n))).isin(drafted)]
+    d = d[~d["player"].map(lambda n: person_key(str(n))).isin(drafted)]
     for col in ("apps", "goals", "assists", "yellow_cards", "starts",
                 "uefa_apps", "uefa_goals", "uefa_assists"):
         if col not in d.columns:

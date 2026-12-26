@@ -557,7 +557,8 @@
       "sot": "On target",
       "corners": "Corners",
       "fouls": "Fouls",
-      "cards": "Yellow cards"
+      "cards": "Yellow cards",
+      "possession": "Possession"
     },
     "sheetKeeper": "Keeper",
     "shareSeason": "Share your season",
@@ -712,6 +713,118 @@
       "streak": "{n} days in a row",
       "tomorrow": "Come back tomorrow",
       "saveNote": "It is saved when you play the Champions League. Leave before that and you pick again, from the same cards."
+    },
+    "difficulty": {
+      "title": "Difficulty",
+      "normal": "Normal",
+      "hard": "Hard",
+      "legend": "Legend",
+      "free": "No cap",
+      "cap": "Max avg {cap}",
+      "xp": "{n, plural, one {Standard XP} other {XP x{n}}}",
+      "normalLead": "Pick the best cards you are dealt.",
+      "hardLead": "Neither your eleven nor your whole squad may average more than {cap}. In return, the run pays double XP.",
+      "legendLead": "With a maximum average of {cap}, getting past the league phase is already something. The run pays triple XP.",
+      "xi": "Your eleven",
+      "squad": "The squad",
+      "over": "You are over the maximum average. Swap a card for a lower-rated one to be able to play."
+    },
+    "special": {
+      "why": "Why this card exists",
+      "BD": {
+        "name": "Ballon d’Or",
+        "stat": "Ballon d’Or {when}",
+        "note": "Won the award with: {team}."
+      },
+      "TS": {
+        "name": "Top scorer",
+        "stat": "{n} goals",
+        "note": "{league} top scorer in {when}."
+      },
+      "TA": {
+        "name": "Top assister",
+        "stat": "{n} assists",
+        "note": "{league} top assister in {when}, by Understat’s count."
+      },
+      "GG": {
+        "name": "Best keeper",
+        "stat": "{n} clean sheets",
+        "note": "{league} Golden Glove in {when}."
+      },
+      "ZM": {
+        "stat": "{n} goals conceded",
+        "note": "{league} Zamora Trophy in {when}.",
+        "name": "Zamora Trophy"
+      },
+      "MN": {
+        "name": "Great match",
+        "stat": "{n} goals in one match",
+        "note": "Against {rival}, {date} ({league})."
+      }
+    },
+    "duel": {
+      "title": "Duel a friend",
+      "teaser": "Open a private room, draft at the same time and play the match.",
+      "lead": "You and a friend draft at the same time, each with your own cards. When both are done your teams play one match, with extra time and penalties if needed.",
+      "back": "Back to SquadLab",
+      "signedOut": "A duel needs an account: it is how we know who is who.",
+      "signIn": "Sign in",
+      "create": {
+        "title": "Open a room",
+        "lead": "You get a code for your friend.",
+        "submit": "Open room"
+      },
+      "join": {
+        "title": "Join a room",
+        "main": "Code",
+        "submit": "Join and start",
+        "lead": "The clock starts for both as you join."
+      },
+      "alias": "Your nickname",
+      "aliasHint": "It is all your rival will see.",
+      "errors": {
+        "badCode": "There is no open room with that code.",
+        "aliasTaken": "Your rival already uses that nickname. Pick another.",
+        "full": "That room already has two players.",
+        "unknown": "That did not work. Try again."
+      },
+      "rules": "{minutes} minutes for 18 cards, and {rerolls} new hands in total. If time runs out, empty slots get the worst card of each hand. Winning pays {win} XP and losing {loss}, in your first {paid} duels of the day.",
+      "mine": "Your duels",
+      "status": {
+        "waiting": "Waiting for a rival · {code}",
+        "drafting": "Drafting against {rival}"
+      },
+      "won": "Won",
+      "lost": "Lost",
+      "versus": "against {rival}",
+      "open": "Open",
+      "waitingTitle": "Room open",
+      "waitingLead": "Send this code to your friend. Stay on this page: the draft starts as soon as they join.",
+      "copyCode": "Copy the code {code}",
+      "copyLink": "Copy link",
+      "copied": "Copied",
+      "close": "Close the room",
+      "gone": "This room no longer exists.",
+      "offline": "No connection to the server. We keep trying; the clock does not stop.",
+      "timeLeft": "Time",
+      "rivalPicks": "{rival}: {n}/18",
+      "rivalReady": "{rival} is done",
+      "rerolls": "New hand ({n})",
+      "rejected": "That move could not be saved.",
+      "lineupTitle": "Your eleven for the duel",
+      "ready": "Ready",
+      "readyNote": "Once you confirm, nothing can be changed.",
+      "waitRival": "Your team is ready. Waiting for {rival}.",
+      "settling": "Playing the match…",
+      "loading": "Opening the room…",
+      "matchLabel": "Duel",
+      "winTitle": "You won",
+      "loseTitle": "You lost",
+      "earned": "+{xp} XP",
+      "noXp": "No XP: you have already played your paid duels today, or the clock picked most of your team.",
+      "replay": "Watch the match again",
+      "again": "Another duel",
+      "squadOf": "{name}’s eleven"
     }
   },
   "profile": {
@@ -739,7 +852,8 @@
       "squad": "Squad",
       "collection": "Collection",
       "picks": "Predictions",
-      "daily": "Daily challenge"
+      "daily": "Daily challenge",
+      "duel": "Duels"
     },
     "hiddenHint": "Keep playing to discover this one",
     "levelRewards": "Level rewards",
@@ -761,6 +875,15 @@
       "gold": "gold frame",
       "emerald": "emerald frame",
       "diamond": "diamond frame"
+    },
+    "kinds": {
+      "premio": "Award",
+      "partido": "Match"
+    },
+    "special": {
+      "title": "Special collection",
+      "lead": "{have} of {total} award and match cards. Any draft can deal them, very rarely.",
+      "missing": "Missing: {name}"
     }
   },
   "settings": {
@@ -783,7 +906,7 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues and your progress (level, achievements and card album). The members of a league see your nickname and your points, never your name or your address. The site sets two cookies of its own: the session and the language.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements and card album). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. The site sets two cookies of its own: the session and the language.",
     "dataLogs": "Technical logs",
     "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account. Account emails (confirmation and password) may go out through an outside mail provider, which is given your address to deliver them.",
     "dataNotStored": "What is not stored",

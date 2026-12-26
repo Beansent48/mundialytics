@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowLeftRight,
   BarChart3,
   ChevronLeft,
   ChevronRight,
@@ -10,23 +9,31 @@ import {
   Play,
   RotateCcw,
   Share2,
+  Swords,
   Trophy,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { CapMeter, DifficultyPicker } from "@/components/squadlab/difficulty";
+import {
+  buildSlots, DraftBoard, LineupEditor, type Lineup, type Slot,
+} from "@/components/squadlab/draft-board";
 import { HistoricChampionsView } from "@/components/squadlab/historic-champions";
 import { LeagueSeasonView } from "@/components/squadlab/league-season-view";
 import { MonteCarloView } from "@/components/squadlab/monte-carlo-view";
 import { LiveMatch } from "@/components/squadlab/live-match";
-import { EmptyCard, PlayerCard } from "@/components/squadlab/player-card";
+import { PlayerCard } from "@/components/squadlab/player-card";
 import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
 import { FirstVisit } from "@/components/ui/first-visit";
+import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
-import { rewardsForLevel } from "@/lib/gamification";
+import {
+  DIFFICULTY_MODES, fitsDifficulty, rewardsForLevel, type Difficulty,
+} from "@/lib/gamification";
 import {
   finishRun,
   loadChallenge,
@@ -59,44 +66,8 @@ const COMPETITIONS = [
   { slug: "bundesliga", name: "Bundesliga", country: "Deutschland" },
   { slug: "ligue-1", name: "Ligue 1", country: "France" },
 ] as const;
-/** `bench` slots are the seven reserves; `dealIndex` seeds the server's deal
- *  (0-10 the eleven, 11-17 the bench) so no two slots are dealt alike. */
-type Slot = { position: string; index: number; key: string; bench: boolean; dealIndex: number };
-type Lineup = { xi: SquadPlayer[]; bench: SquadPlayer[] };
-
-/** Attack at the top, keeper at the bottom — the way a formation is written. */
-const PITCH_ROWS = ["Forward", "Midfielder", "Defender", "Goalkeeper"] as const;
 // Knockout rounds in the order a squad plays them.
 const ROUND_ORDER = ["playoff", "r16", "qf", "sf", "final"] as const;
-
-function buildSlots(
-  slots: Record<string, number>,
-  benchSlots: Record<string, number> = {},
-): Slot[] {
-  const out: Slot[] = [];
-  let n = 0;
-  for (const position of PITCH_ROWS) {
-    for (let i = 0; i < (slots[position] ?? 0); i++) {
-      out.push({ position, index: i, key: `${position}_${i}`, bench: false, dealIndex: n });
-      n += 1;
-    }
-  }
-  // the bench, keeper first, as a matchday sheet lists it
-  let b = 0;
-  for (const position of [...PITCH_ROWS].reverse()) {
-    for (let i = 0; i < (benchSlots[position] ?? 0); i++) {
-      out.push({ position, index: i, key: `B_${position}_${i}`, bench: true, dealIndex: 11 + b });
-      b += 1;
-    }
-  }
-  return out;
-}
-
-/** "4-3-3" for an eleven, keeper left out, the way a formation is written. */
-function formationOf(xi: SquadPlayer[]): string {
-  const n = (p: string) => xi.filter((x) => x.position === p).length;
-  return `${n("Defender")}-${n("Midfielder")}-${n("Forward")}`;
-}
 
 /** A fresh draft every time. The cards themselves are dealt by the server,
  *  which rolls card kind and then tier, so the rarities on the catalogue
@@ -132,6 +103,8 @@ export function SquadLab() {
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [mode, setMode] = useState<Mode>("draft");
+  const [chosenDifficulty, setDifficulty] = useState<Difficulty>("normal");
+  const difficulty = DIFFICULTY_MODES.includes(mode) ? chosenDifficulty : "normal";
 
   const [pool, setPool] = useState<SquadPool | null>(null);
   const [poolError, setPoolError] = useState(false);
@@ -220,10 +193,11 @@ export function SquadLab() {
         rerolls,
         status: "in_progress",
         competition: competition ?? null,
+        difficulty,
       });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition]);
+  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition, difficulty]);
 
   async function start() {
     if (mode === "historic") {
@@ -329,6 +303,7 @@ export function SquadLab() {
       squad: picks,
       rerolls,
       lineup: { xi, bench },
+      difficulty,
       ...extra,
     });
     if (!res.ok) return null;
@@ -520,6 +495,7 @@ export function SquadLab() {
     setDealt({});
     setRunId(saved.id);
     setMode(saved.mode as Mode);
+    setDifficulty(saved.difficulty);
     setSeed(saved.seed);
     // A league run is tied to its league: without it the pool below is the
     // all-competition one and the season never starts (it waits on
@@ -747,6 +723,10 @@ export function SquadLab() {
             ))}
           </div>
 
+          {DIFFICULTY_MODES.includes(mode) ? (
+            <DifficultyPicker value={difficulty} onChange={setDifficulty} />
+          ) : null}
+
           <p className="mt-6 flex items-start gap-2 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.83rem] leading-relaxed text-muted">
             <Trophy className="mt-0.5 size-4 shrink-0 text-warning" />
             {mode === "daily"
@@ -765,6 +745,18 @@ export function SquadLab() {
           {mode === "historic" ? t("historic.start")
             : mode === "daily" && challenge?.played ? t("daily.tomorrow") : t("start")}
         </button>
+
+        <Link
+          href="/squadlab/duels"
+          className="mt-8 flex max-w-xl items-center gap-4 rounded-[13px] border border-border bg-surface px-5 py-4 transition-colors hover:border-brand"
+        >
+          <Swords className="size-5 shrink-0 text-brand" />
+          <span className="flex-1">
+            <span className="block text-[0.98rem] font-semibold">{t("duel.title")}</span>
+            <span className="mt-0.5 block text-[0.83rem] text-muted">{t("duel.teaser")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-dim" />
+        </Link>
 
         <SavedRuns signedIn={signedIn} onContinue={resume} />
 
@@ -796,6 +788,10 @@ export function SquadLab() {
         title={t(mode === "league" ? "lineupTitleLeague" : "lineupTitle")}
         playLabel={t(mode === "league" ? "toReplace" : "play")}
         error={seasonError}
+        meter={({ xi, bench }) => (
+          <CapMeter difficulty={difficulty} xi={xi} squad={[...xi, ...bench]} />
+        )}
+        blocked={!fitsDifficulty(difficulty, lineup.xi, [...lineup.xi, ...lineup.bench])}
       />
     );
   }
@@ -841,89 +837,14 @@ export function SquadLab() {
         </div>
       ) : (
         <>
-          <div className="mv-pitch mt-8 px-4 py-6 sm:px-8 sm:py-9">
-            <div className="relative flex flex-col gap-5">
-              {PITCH_ROWS.map((position, rowIndex) => {
-                const row = slots.filter((s) => s.position === position && !s.bench);
-                if (!row.length) return null;
-                return (
-                  <div
-                    key={position}
-                    className="mx-auto flex w-full max-w-[42rem] justify-center gap-2 sm:gap-3"
-                  >
-                    {row.map((slot, i) => {
-                      const p = picks[slot.key];
-                      const delay = rowIndex * 90 + i * 70;
-                      return (
-                        <div key={slot.key} className="w-[4.9rem] sm:w-[7rem]">
-                          {p ? (
-                            <PlayerCard
-                              player={p}
-                              delay={delay}
-                              selected={openSlot === slot.key}
-                              roleWeights={pool.roleWeights}
-                              substatLabels={pool.substatLabels}
-                              onClick={() =>
-                                setOpenSlot(openSlot === slot.key ? null : slot.key)
-                              }
-                            />
-                          ) : (
-                            <EmptyCard
-                              label={t(`positionsShort.${position}`)}
-                              delay={delay}
-                              active={openSlot === slot.key}
-                              onClick={() =>
-                                setOpenSlot(openSlot === slot.key ? null : slot.key)
-                              }
-                            />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-4 sm:px-6">
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-muted">
-              {t("bench")}
-            </p>
-            <p className="mt-1 text-[0.78rem] text-dim">{t("benchLead")}</p>
-            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
-              {slots
-                .filter((s) => s.bench)
-                .map((slot, i) => {
-                  const p = picks[slot.key];
-                  return (
-                    <div key={slot.key}>
-                      {p ? (
-                        <PlayerCard
-                          player={p}
-                          delay={i * 50}
-                          selected={openSlot === slot.key}
-                          roleWeights={pool.roleWeights}
-                          substatLabels={pool.substatLabels}
-                          onClick={() =>
-                            setOpenSlot(openSlot === slot.key ? null : slot.key)
-                          }
-                        />
-                      ) : (
-                        <EmptyCard
-                          label={t(`positionsShort.${slot.position}`)}
-                          delay={i * 50}
-                          active={openSlot === slot.key}
-                          onClick={() =>
-                            setOpenSlot(openSlot === slot.key ? null : slot.key)
-                          }
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
+          <DraftBoard
+            slots={slots}
+            picks={picks}
+            openSlot={openSlot}
+            onOpen={setOpenSlot}
+            roleWeights={pool.roleWeights}
+            substatLabels={pool.substatLabels}
+          />
 
           {openSlotObj ? (
             <div className="mt-5 rounded-[var(--radius-card)] border border-brand bg-surface p-5">
@@ -993,6 +914,12 @@ export function SquadLab() {
             </div>
           ) : null}
 
+          <CapMeter
+            difficulty={difficulty}
+            xi={slots.filter((s) => !s.bench && picks[s.key]).map((s) => picks[s.key])}
+            squad={Object.values(picks)}
+          />
+
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -1032,157 +959,6 @@ export function SquadLab() {
           </p>
         </>
       )}
-    </div>
-  );
-}
-
-/* ── The team sheet before kick-off ────────────────────────────────────────── */
-
-/**
- * Your eleven and your bench, swappable. Tap a starter and a reserve (either
- * order) to swap them. A swap across lines is allowed when it leaves a real
- * formation — a defender for a forward turns 4-3-3 into 5-3-2 — and refused
- * when it would not (two keepers, six at the back).
- */
-function LineupEditor({
-  lineup,
-  setLineup,
-  formations,
-  roleWeights,
-  substatLabels,
-  onBack,
-  onPlay,
-  title,
-  playLabel,
-  error,
-}: {
-  lineup: Lineup;
-  setLineup: (l: Lineup) => void;
-  formations: string[];
-  roleWeights: SquadPool["roleWeights"];
-  substatLabels: SquadPool["substatLabels"];
-  onBack: () => void;
-  onPlay: () => void;
-  title: string;
-  playLabel: string;
-  error: string | null;
-}) {
-  const t = useTranslations("squadlab");
-  const [picked, setPicked] = useState<{ group: "xi" | "bench"; i: number } | null>(null);
-  const [refused, setRefused] = useState(false);
-
-  const shape = formationOf(lineup.xi);
-  const avg = Math.round(
-    lineup.xi.reduce((a, p) => a + p.overall, 0) / Math.max(lineup.xi.length, 1),
-  );
-
-  function tap(group: "xi" | "bench", i: number) {
-    setRefused(false);
-    if (!picked || picked.group === group) {
-      setPicked(picked && picked.group === group && picked.i === i ? null : { group, i });
-      return;
-    }
-    const xiIdx = group === "xi" ? i : picked.i;
-    const benchIdx = group === "bench" ? i : picked.i;
-    const xi = lineup.xi.slice();
-    const bench = lineup.bench.slice();
-    const out = xi[xiIdx];
-    xi[xiIdx] = bench[benchIdx];
-    bench[benchIdx] = out;
-    const keepers = xi.filter((p) => p.position === "Goalkeeper").length;
-    if (keepers !== 1 || !formations.includes(formationOf(xi))) {
-      setRefused(true);
-      setPicked(null);
-      return;
-    }
-    setLineup({ xi, bench });
-    setPicked(null);
-  }
-
-  const card = (p: SquadPlayer, group: "xi" | "bench", i: number, delay: number) => (
-    <PlayerCard
-      player={p}
-      delay={delay}
-      selected={picked?.group === group && picked.i === i}
-      roleWeights={roleWeights}
-      substatLabels={substatLabels}
-      onClick={() => tap(group, i)}
-    />
-  );
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex h-9 items-center gap-2 rounded-[10px] border border-border px-3.5 text-[0.83rem] text-muted transition-colors hover:border-border-strong hover:text-text"
-        >
-          <ChevronLeft className="size-3.5" />
-          {t("backToDraft")}
-        </button>
-        <span className="text-[0.8rem] text-dim">
-          {t("formation", { f: shape })} · {t("sheetOverall")} {avg}
-        </span>
-      </div>
-
-      <div className="mt-5 max-w-2xl">
-        <p className="font-display text-[1.5rem] leading-tight">{title}</p>
-        <p className="mt-1.5 flex items-start gap-2 text-[0.85rem] leading-relaxed text-muted">
-          <ArrowLeftRight className="mt-0.5 size-4 shrink-0 text-brand" />
-          {t("lineupLead")}
-        </p>
-      </div>
-
-      <div className="mv-pitch mt-6 px-4 py-6 sm:px-8 sm:py-9">
-        <div className="relative flex flex-col gap-5">
-          {PITCH_ROWS.map((position, rowIndex) => {
-            const row = lineup.xi
-              .map((p, i) => ({ p, i }))
-              .filter(({ p }) => p.position === position);
-            if (!row.length) return null;
-            return (
-              <div
-                key={position}
-                className="mx-auto flex w-full max-w-[42rem] justify-center gap-2 sm:gap-3"
-              >
-                {row.map(({ p, i }, k) => (
-                  <div key={p.player} className="w-[4.9rem] sm:w-[7rem]">
-                    {card(p, "xi", i, rowIndex * 90 + k * 70)}
-                  </div>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-4 sm:px-6">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-muted">
-          {t("bench")}
-        </p>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
-          {lineup.bench.map((p, i) => (
-            <div key={p.player}>{card(p, "bench", i, i * 50)}</div>
-          ))}
-        </div>
-      </div>
-
-      {refused ? (
-        <p className="mt-3 text-[0.83rem] text-negative">{t("invalidSwap")}</p>
-      ) : null}
-
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onPlay}
-          className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand px-6 text-[0.95rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover"
-        >
-          {playLabel}
-          <ChevronRight className="size-4" />
-        </button>
-      </div>
-      {error ? <p className="mt-4 text-[0.85rem] text-negative">{error}</p> : null}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   userSettings,
 } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
+import type { Difficulty } from "@/lib/gamification";
 
 /**
  * Everything a signed-in person has saved, read and written per request.
@@ -244,6 +245,7 @@ export type RunInput = {
   /** Only for a daily challenge. */
   challengeDay?: string | null;
   challengeScore?: number | null;
+  difficulty?: Difficulty;
 };
 
 /**
@@ -273,6 +275,7 @@ export async function saveRun(userId: string, input: RunInput) {
     engineFingerprint: input.engineFingerprint,
     challengeDay: input.challengeDay ?? null,
     challengeScore: input.challengeScore ?? null,
+    difficulty: input.difficulty ?? "normal",
   };
   const stored = await getDb()
     .insert(squadlabRun)
@@ -286,6 +289,7 @@ export async function saveRun(userId: string, input: RunInput) {
         result: values.result,
         competition: values.competition,
         engineFingerprint: values.engineFingerprint,
+        difficulty: values.difficulty,
       },
       // A conflict on a primary key someone else owns must not update their
       // row, and a finished run is never overwritten.

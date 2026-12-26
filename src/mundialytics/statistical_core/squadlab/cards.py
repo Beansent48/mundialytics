@@ -1,6 +1,6 @@
 """The SquadLab card catalogue: loading it, and dealing from it.
 
-Three kinds of card, built by scripts/build_squadlab_cards.py:
+Five kinds of card. The first three are built by scripts/build_squadlab_cards.py:
 
     ACTUAL  a player as he is this season, filed under the club he actually
             plays for. The bulk of the pool and the only kind that covers
@@ -9,7 +9,13 @@ Three kinds of card, built by scripts/build_squadlab_cards.py:
     PRIME   one standout SEASON of a player, carrying that year's label and
             that year's rating. Scarce.
     ICONO   a retired generational name. No year, the highest ratings, and the
-            rarest thing in the pool.
+            hardest of the three to be dealt.
+
+The other two come from scripts/build_squadlab_special_cards.py, and carry a tag
+that says why they exist:
+
+    PARTIDO one memorable match, rated slightly above the player's usual card.
+    PREMIO  an award won: 100 for a Ballon d'Or, 99 for the rest. The rarest.
 
 WHY THE DRAW IS TIERED RATHER THAN RATING-WEIGHTED. The obvious design — weight
 each card by exp(-rating) — has no honest setting: gentle enough to ever deal a
@@ -31,7 +37,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[4]
 DEFAULT_CARDS_PATH = ROOT / "data/processed/squadlab_cards.csv"
 
-KINDS = ("actual", "prime", "icono")
+SPECIAL_CARDS_PATH = ROOT / "data/curated/special_cards.csv"
+
+KINDS = ("actual", "prime", "icono", "partido", "premio")
 
 # Rating bands. Shared by the draw and by the card art, so a player learns to
 # read the colour as a probability rather than as decoration.
@@ -45,8 +53,10 @@ TIERS = (
 
 # P(kind) for a single candidate. Eleven slots dealt five candidates each is 55
 # draws, so 2% icons means most drafts show one and some show none — rare enough
-# to be the thing you remember, common enough to be worth chasing.
-KIND_P = {"actual": 0.880, "prime": 0.100, "icono": 0.020}
+# to be the thing you remember, common enough to be worth chasing. An award is
+# scarcer still: at 0.5%, a whole draft (90 cards) shows one about a third of the
+# time, because a 99 in every draft would decide them all.
+KIND_P = {"actual": 0.863, "prime": 0.100, "icono": 0.020, "partido": 0.012, "premio": 0.005}
 
 # P(tier | kind). The actual-card ladder is deliberately bottom-heavy: if gold
 # is the median card then gold stops feeling like anything.
@@ -54,11 +64,13 @@ TIER_P = {
     "actual": {"bronce": 0.16, "plata": 0.34, "oro": 0.34, "oro_raro": 0.13, "elite": 0.03},
     "prime": {"oro_raro": 0.52, "elite": 0.48},
     "icono": {"elite": 1.0},
+    "partido": {"oro_raro": 0.45, "elite": 0.55},
+    "premio": {"elite": 1.0},
 }
 
 # What a pull is worth when scoring how lucky a draft was. Ratio-scaled rather
 # than absolute so the number means the same thing at every squad level.
-PULL_VALUE = {"actual": 1.0, "prime": 4.0, "icono": 12.0}
+PULL_VALUE = {"actual": 1.0, "prime": 4.0, "icono": 12.0, "partido": 6.0, "premio": 25.0}
 
 
 @dataclass(frozen=True)
@@ -90,6 +102,11 @@ class Card:
     n_def: float
     matches: int
     source: str
+    # Special cards only: why the card exists (BD, TS, TA, GG, MN), its figure
+    # (36 goals) and, for a match, "rival|date".
+    tag: str = ""
+    value: float = 0.0
+    detail: str = ""
 
     @property
     def measured_defense(self) -> bool:
@@ -129,9 +146,9 @@ class Card:
         from mundialytics.statistical_core.player_strength import PlayerStrengthProfile
 
         label = self.display
-        if self.kind == "prime" and self.season_label:
+        if _SEASON_MARK.search(f" {self.season_label}") and self.is_special:
             label = f"{self.display} {self.season_label}"
-        elif self.kind == "icono":
+        elif self.is_special:
             label = f"{self.display}{ICON_MARK}"
         return PlayerStrengthProfile(
             player=label,
@@ -170,6 +187,35 @@ def split_card_mark(name: object) -> tuple[str, str]:
     return text, ""
 
 
+# Men the sources call by names that share neither first word nor last, so the
+# short key files them as two people and a draft could field both.
+_SAME_MAN = {
+    "lionel andres messi cuccittini": "lionel messi",
+    "cristiano ronaldo dos santos aveiro": "cristiano ronaldo",
+    "neymar da silva santos junior": "neymar",
+    "luis alberto suarez diaz": "luis suarez",
+    "sergio busquets i burgos": "sergio busquets",
+    "sergio ramos garcia": "sergio ramos",
+    "daniel alves da silva": "dani alves",
+    "sergio leonel aguero del castillo": "sergio aguero",
+    "edinson roberto cavani gomez": "edinson cavani",
+    "angel fabian di maria hernandez": "angel maria",
+    "ronaldo luiz nazario de lima": "ronaldo nazario",
+    "ronaldo de assis moreira": "ronaldinho",
+    "ricardo izecson dos santos leite": "kaka",
+    "gareth frank bale": "gareth bale",
+    "alisson becker": "alisson",
+}
+
+
+@functools.lru_cache(maxsize=None)
+def person_key(player: str) -> str:
+    """One man's key, whichever of his names a card uses."""
+    from mundialytics.identity.current_squads import _fold, short_key
+
+    return _SAME_MAN.get(" ".join(_fold(player).split())) or short_key(player)
+
+
 def tier_of(overall: float) -> str:
     for name, lo, hi in TIERS:
         if lo <= overall < hi:
@@ -183,6 +229,12 @@ def load_cards(path: str | None = None) -> pd.DataFrame:
     if not p.exists():
         return pd.DataFrame()
     df = pd.read_csv(p)
+    if path is None and SPECIAL_CARDS_PATH.exists():
+        df = pd.concat([df, pd.read_csv(SPECIAL_CARDS_PATH, dtype={"season_label": str})],
+                       ignore_index=True)
+    for c in ("tag", "detail"):
+        df[c] = df[c].fillna("") if c in df.columns else ""
+    df["value"] = df["value"].fillna(0.0) if "value" in df.columns else 0.0
     for c in ("club", "league", "role", "season_label", "source", "display"):
         if c in df.columns:
             df[c] = df[c].fillna("")
@@ -235,8 +287,7 @@ class DraftPool:
     # ── identity ──────────────────────────────────────────────────────────────
     @staticmethod
     def person(player: str) -> str:
-        from mundialytics.identity.current_squads import short_key
-        return short_key(player)
+        return person_key(player)
 
     def take(self, card: Card) -> None:
         self.take_player(card.player)

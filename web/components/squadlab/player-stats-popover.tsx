@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { useSpecialReason } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,9 @@ export function PlayerStatsPanel({
 
   const isPrime = player.kind === "prime";
   const isIcono = player.kind === "icono";
-  const isSpecial = isPrime || isIcono;
+  const reason = useSpecialReason()(player);
+  const isSpecial = isPrime || isIcono || reason !== null;
+  const highlight = reason ?? player.highlight;
   const enrichment = player.enrichment;
   const hasPhoto = !!enrichment?.espnId && !imgError;
 
@@ -139,7 +142,8 @@ export function PlayerStatsPanel({
               <>
                 <span className="text-dim">·</span>
                 <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.6rem] font-semibold">
-                  {isPrime ? `PRIME${player.season ? ` ${player.season}` : ""}` : "ICONO"}
+                  {reason ? reason.name
+                    : isPrime ? `PRIME${player.season ? ` ${player.season}` : ""}` : "ICONO"}
                 </span>
               </>
             ) : player.role ? (
@@ -205,19 +209,19 @@ export function PlayerStatsPanel({
       {/* ── Substats / highlight ── */}
       <div className="max-h-[18rem] overflow-y-auto px-4 py-3">
         {isSpecial ? (
-          player.highlight && (player.highlight.stat || player.highlight.note) ? (
+          highlight && (highlight.stat || highlight.note) ? (
             <>
               <p className="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-dim">
-                {isPrime ? t("primeSeason") : t("careerHighlight")}
+                {reason ? t("special.why") : isPrime ? t("primeSeason") : t("careerHighlight")}
               </p>
-              {player.highlight.stat ? (
+              {highlight.stat ? (
                 <p className="mt-2 text-[0.96rem] font-semibold leading-snug text-text">
-                  {player.highlight.stat}
+                  {highlight.stat}
                 </p>
               ) : null}
-              {player.highlight.note ? (
+              {highlight.note ? (
                 <p className="mt-2 text-[0.83rem] leading-relaxed text-muted">
-                  {player.highlight.note}
+                  {highlight.note}
                 </p>
               ) : null}
             </>

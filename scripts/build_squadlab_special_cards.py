@@ -1,0 +1,214 @@
+"""Build the special cards: awards and memorable matches.
+
+    PREMIO   an award won. 100 for a Ballon d'Or (BD), 99 for the league's top
+             scorer (TS), its top assister (TA) and the best-keeper trophy (GG:
+             Zamora, Premier League Golden Glove).
+    PARTIDO  four or more goals in one league match (MN), rated slightly above
+             the player's usual card.
+
+They sit on top of the normal catalogue and never replace a card. The output is
+COMMITTED (data/curated/special_cards.csv) and its ids are stable, because an
+album stores them: `load_cards` appends the file to the catalogue, which is
+rebuilt weekly and not in git.
+
+Sources: Understat for scorers, assisters and matches (big five, 2014/15 to
+2025/26); data/reference/ballon_dor_winners.csv and data/curated/
+award_winners.csv for the rest. Understat counts assists its own way, so a TA
+card is the leader by Understat's count, not necessarily the league's.
+
+    python scripts/build_squadlab_special_cards.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from mundialytics.identity.current_squads import _fold  # noqa: E402
+from mundialytics.statistical_core.squadlab.match_players import CARD_RATES  # noqa: E402
+from mundialytics.statistical_core.squadlab.cards import (  # noqa: E402
+    DEFAULT_CARDS_PATH, SPECIAL_CARDS_PATH, person_key,
+)
+
+UNDERSTAT = ROOT / "data/external/advanced/understat"
+LEAGUES = {"ENG-Premier League": "Premier League", "ESP-La Liga": "La Liga",
+           "ITA-Serie A": "Serie A", "GER-Bundesliga": "Bundesliga", "FRA-Ligue 1": "Ligue 1"}
+AWARD_OVERALL, BALLON_OVERALL = 99.0, 100.0
+MATCH_FLOOR, MATCH_CEILING, MATCH_BONUS = 84.0, 96.0, 1.5
+MIN_GOALS = 4
+# More than two men level at the top is not an award, it is a queue.
+MAX_TIED = 2
+
+CLUBS = {"Paris Saint Germain": "Paris Saint-Germain", "RasenBallsport Leipzig": "RB Leipzig",
+         "Paris Saint-Germain / Inter Miami": "Paris Saint-Germain", "Verona": "Hellas Verona",
+         "AC Milan": "Milan"}
+DISPLAY = {"Son Heung-Min": "Son", "Wissam Ben Yedder": "Ben Yedder", "Ángel Di María": "Di María",
+           "Kevin De Bruyne": "De Bruyne", "Marco van Basten": "Van Basten", "Bas Dost": "Dost",
+           "Marc-André ter Stegen": "ter Stegen", "David de Gea": "de Gea", "Sepe Elye Wahi": "Wahi",
+           "Kylian Mbappe-Lottin": "Mbappé", "Cristiano Ronaldo": "Cristiano Ronaldo",
+           "Ronaldo Nazário": "Ronaldo", "Yassine Bounou": "Bono", "Alisson Becker": "Alisson",
+           "Lautaro Martínez": "Lautaro", "Luis Alberto": "Luis Alberto", "Bruno Fernandes": "Bruno Fernandes",
+           "Lamine Yamal": "Lamine Yamal", "Carlos Eduardo": "Carlos Eduardo", "Cole Palmer": "Palmer",
+           "Alejandro Gomez": "Papu Gómez", "Raphael Guerreiro": "Guerreiro", "Zlatan Ibrahimovic": "Ibrahimović",
+           "Santi Mina": "Santi Mina", "Gabriel Jesus": "Gabriel Jesus", "Michail Antonio": "Antonio"}
+# Ballon d'Or winners without a card to copy the position from.
+POSITION = {"Matthias Sammer": "Defender", "Fabio Cannavaro": "Defender", "Luís Figo": "Midfielder",
+            "Zinedine Zidane": "Midfielder", "Pavel Nedvěd": "Midfielder", "Ronaldinho": "Midfielder",
+            "Kaká": "Midfielder", "Luka Modrić": "Midfielder", "Rodri": "Midfielder"}
+ROLE = {("TS", "Forward"): "Killer", ("TS", "Midfielder"): "Mediapunta",
+        ("TA", "Forward"): "Mediapunta", ("TA", "Midfielder"): "Mediapunta",
+        ("TA", "Defender"): "Lateral ofensivo", ("BD", "Forward"): "Delantero completo",
+        ("BD", "Midfielder"): "Mediapunta", ("BD", "Defender"): "Central de salida",
+        ("MN", "Forward"): "Killer", ("MN", "Midfielder"): "Mediapunta"}
+AXES = ("attack", "defense", "creation")
+RAW = ("raw_attack", "raw_defense", "raw_creation", "raw_gk")
+LEGENDS_ROLE = {"Rodri": "Pivote organizador", "Luka Modrić": "Creador"}
+
+
+def season_label(code: object) -> str:
+    s = str(int(code)).zfill(4)
+    return f"{s[:2]}/{s[2:]}"
+
+
+def slug(name: str) -> str:
+    return "-".join(_fold(name).split())
+
+
+class Catalogue:
+    """The normal cards, asked what a player's special one should look like."""
+
+    def __init__(self, cards: pd.DataFrame):
+        self.cards = cards.assign(person=cards["player"].map(person_key))
+        self.rates = pd.read_csv(CARD_RATES)
+        self.legends = cards[cards["kind"] != "actual"]
+
+    def of(self, player: str, position: str | None = None) -> pd.DataFrame:
+        own = self.cards[self.cards["person"] == person_key(player)]
+        order = {"actual": 0, "prime": 1, "icono": 2}
+        own = own.sort_values("kind", key=lambda k: k.map(order))
+        return own[own["position"] == position] if position else own
+
+    def rates_of(self, own: pd.DataFrame, position: str) -> dict:
+        """His best card's per-90 figures, or a legend's of that position: they
+        only decide whose name goes on a goal."""
+        best = self.rates[self.rates["card_id"].isin(own["card_id"])]
+        if best.empty:
+            best = self.rates[(self.rates["position"] == position) & (self.rates["kind"] != "actual")]
+            row = best[["g", "a", "sh"]].mean()
+        else:
+            row = best.loc[best["g"].idxmax()]
+        return {f"rate_{k}": round(float(row[k]), 4) for k in ("g", "a", "sh")}
+
+    def typical(self, position: str, role: str) -> pd.Series:
+        """The mean prime or icon of that role: the axes of a great season."""
+        same = self.legends[self.legends["position"] == position]
+        by_role = same[same["role"] == role]
+        return (by_role if len(by_role) >= 3 else same)[[*AXES, *RAW]].mean().fillna(50.0)
+
+
+def card(cat: Catalogue, *, tag: str, player: str, club: str, league: str, season: str,
+         when: str, overall: float | None, position: str | None, value, detail: str = "",
+         rates: dict | None = None) -> dict:
+    own = cat.of(player)
+    position = position or (own.iloc[0]["position"] if len(own) else "Forward")
+    role = LEGENDS_ROLE.get(player) or (
+        "Portero" if position == "Goalkeeper" else ROLE.get((tag, position), "Mediapunta"))
+    same = own[own["position"] == position]
+    if len(same) and position != "Goalkeeper":
+        role = same.iloc[0]["role"]
+    if overall is None:
+        usual = own["overall"].max() if len(own) else 0.0
+        overall = min(max(usual + MATCH_BONUS, MATCH_FLOOR), MATCH_CEILING)
+    if rates is None and position != "Goalkeeper":
+        rates = cat.rates_of(own, position)
+    typical = cat.typical(position, role)
+    face = {a: float(typical[a]) for a in AXES}
+    if position != "Goalkeeper":
+        # What the card celebrates is the axis that reaches the rating.
+        best = {"TS": "attack", "MN": "attack", "TA": "creation"}.get(tag) or max(face, key=face.get)
+        face = {a: min(v, overall - 1) for a, v in face.items()}
+        face[best] = overall
+    kind = "partido" if tag == "MN" else "premio"
+    return {
+        "card_id": f"{kind[:3]}_{tag.lower()}_{slug(player)}_{when.replace('/', '').replace('-', '')}",
+        "kind": kind, "player": player,
+        "display": DISPLAY.get(player) or (own.iloc[0]["display"] if len(own) else player.split()[-1]),
+        "club": CLUBS.get(club, club), "league": league, "position": position, "role": role,
+        "season_label": season, "overall": round(overall, 1),
+        **{a: round(v, 1) for a, v in face.items()},
+        "gk": overall if position == "Goalkeeper" else 50.0,
+        **{r: round(float(typical[r]), 1) for r in RAW},
+        "n_att": 0.0, "n_def": 0.0, "matches": 0, "source": "especial",
+        "tag": tag, "value": "" if value is None or pd.isna(value) else int(value), "detail": detail,
+        **(rates or {}),
+    }
+
+
+def per90(row) -> dict:
+    n = max(float(row.minutes), 90.0) / 90.0
+    return {"rate_g": round(row.goals / n, 4), "rate_a": round(row.assists / n, 4),
+            "rate_sh": round(row.shots / n, 4)}
+
+
+def build() -> pd.DataFrame:
+    base = pd.read_csv(DEFAULT_CARDS_PATH)
+    cat = Catalogue(base)
+    out: list[dict] = []
+
+    seasons = pd.read_csv(UNDERSTAT / "understat_player_season.csv")
+    # A January transfer splits a season in two rows.
+    seasons = seasons.sort_values("minutes").groupby(
+        ["league", "season", "player_id", "player"], as_index=False,
+    ).agg(goals=("goals", "sum"), assists=("assists", "sum"), shots=("shots", "sum"),
+          minutes=("minutes", "sum"), team=("team", "last"), position=("position", "last"))
+    line = {"F": "Forward", "M": "Midfielder", "D": "Defender"}
+    for tag, col in (("TS", "goals"), ("TA", "assists")):
+        grp = seasons.groupby(["league", "season"])[col]
+        top = seasons[seasons[col] == grp.transform("max")]
+        top = top[top.groupby(["league", "season"])[col].transform("size") <= MAX_TIED]
+        for r in top.itertuples():
+            label = season_label(r.season)
+            out.append(card(
+                cat, tag=tag, player=r.player, club=r.team, league=LEAGUES[r.league], season=label,
+                when=label, overall=AWARD_OVERALL, value=getattr(r, col), rates=per90(r),
+                position=None if len(cat.of(r.player)) else line.get(str(r.position)[:1])))
+
+    winners = pd.read_csv(ROOT / "data/reference/ballon_dor_winners.csv")
+    winners = winners.rename(columns={"year": "season", "winner": "player"}).assign(tag="BD")
+    awards = pd.concat([winners, pd.read_csv(ROOT / "data/curated/award_winners.csv")], ignore_index=True)
+    for r in awards.itertuples():
+        out.append(card(
+            cat, tag=r.tag, player=r.player, club=r.club,
+            league=r.league if isinstance(r.league, str) else "", season=str(r.season),
+            when=str(r.season), overall=BALLON_OVERALL if r.tag == "BD" else AWARD_OVERALL,
+            position=r.position if isinstance(r.position, str) else POSITION.get(r.player, "Forward"),
+            value=r.value))
+
+    games = pd.read_csv(UNDERSTAT / "understat_player_match.csv", low_memory=False,
+                        usecols=["league", "season", "game", "team", "player", "position", "goals"])
+    for r in games[games["goals"] >= MIN_GOALS].itertuples():
+        day, teams = r.game.split(" ", 1)
+        home, away = teams.split("-", 1)
+        rival = away if r.team == home else teams.replace(f"-{r.team}", "")
+        attacking = str(r.position).startswith(("F", "AM"))
+        out.append(card(
+            cat, tag="MN", player=r.player, club=r.team, league=LEAGUES[r.league],
+            season=season_label(r.season), when=day, overall=None, value=r.goals,
+            position=None if len(cat.of(r.player)) else ("Forward" if attacking else "Midfielder"),
+            detail=f"{CLUBS.get(rival, rival)}|{day}"))
+
+    df = pd.DataFrame(out)
+    # Two leagues' trophies in one season would share an id.
+    assert df["card_id"].is_unique, df.loc[df["card_id"].duplicated(keep=False), "card_id"].tolist()
+    return df.sort_values(["kind", "tag", "card_id"]).reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    df = build()
+    df.to_csv(SPECIAL_CARDS_PATH, index=False, lineterminator="\n")
+    print(df.groupby(["kind", "tag", "position"]).size().to_string())
+    print(f"{len(df)} cards -> {SPECIAL_CARDS_PATH.relative_to(ROOT)}")

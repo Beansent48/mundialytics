@@ -96,7 +96,7 @@ ROLE_WEIGHTS = {
 # holds 138 primes and 62 icons against 2,811 current players, but sorting the
 # lot by rating floats every special to the top and a draft becomes "take the
 # eleven legends" — the shortlist has to carry the scarcity the pack odds carry.
-POOL_MIX = {"actual": 34, "prime": 4, "icono": 2}
+POOL_MIX = {"actual": 32, "prime": 4, "icono": 2, "partido": 1, "premio": 1}
 
 # The player-profile file and the results file spell competitions differently.
 PLAYER_COMP = {
@@ -250,6 +250,26 @@ def _enrich_for(c) -> dict:
     return d
 
 
+def _special_of(c) -> dict | None:
+    if c.kind not in ("partido", "premio"):
+        return None
+    rival, _, day = c.detail.partition("|")
+    return {"tag": c.tag, "value": int(c.value) or None, "league": c.league or None,
+            "rival": rival or None, "date": day or None}
+
+
+@lru_cache(maxsize=1)
+def special_cards() -> dict:
+    """Every special card there is, for the album: what is missing matters there."""
+    from mundialytics.statistical_core.squadlab.cards import cards_from_frame, load_cards
+
+    df = load_cards()
+    if df.empty:
+        return {"cards": []}
+    df = df[df["kind"].isin(["partido", "premio"])]
+    return {"cards": [_card_entry(c) for c in cards_from_frame(df)]}
+
+
 def _card_entry(c) -> dict:
     """One card in the shape the client draws.
 
@@ -279,6 +299,8 @@ def _card_entry(c) -> dict:
         # do not describe the season/career the card celebrates, so they get a
         # curated highlight instead (below), never stale numbers.
         "substats": _substats_for(c.player) if c.kind == "actual" else None,
+        # Why a special card exists; the page puts it into words. None for the rest.
+        "special": _special_of(c),
         # Curated "why this card" line for prime/icono; None for actual cards.
         "highlight": _highlight_for(c),
         "league": getattr(c, "league", None),
@@ -332,13 +354,20 @@ def pool(competition_id: str, limit_per_position: int = 40) -> dict:
     return {"slots": SLOTS, "positions": POSITIONS, "players": by_pos}
 
 
-def champions_pool(limit_per_position: int = 40) -> dict:
+CHEAP = 10
+CHEAP_FLOOR = 65
+
+
+def champions_pool(limit_per_position: int = 50) -> dict:
     """The cards available to draft, from ANY league, by position, best first.
 
     The Champions field is pan-European, so unlike the retired domestic mode the
     pool is not filtered to one competition: the best forwards on offer might be
     from LaLiga, the Bundesliga and the Eredivisie at once. Primes and icons ride
     along at the same scarcity the pack odds carry (POOL_MIX).
+
+    CHEAP more go from there down to ordinary first-team level. The sandbox picks
+    from this list, and out of the best alone no squad fits a difficulty's cap.
     """
     from mundialytics.statistical_core.squadlab.cards import cards_from_frame, load_cards
 
@@ -355,7 +384,11 @@ def champions_pool(limit_per_position: int = 40) -> dict:
             if grp.empty:
                 continue
             if kind == "actual":
-                chosen = grp.nlargest(n, "overall")
+                best = grp.nlargest(n, "overall")
+                rest = grp.drop(best.index).sort_values("overall", ascending=False)
+                rest = rest[rest["overall"] >= CHEAP_FLOOR]
+                step = max(1, -(-len(rest) // CHEAP))
+                chosen = pd.concat([best, rest.iloc[step - 1::step]])
             else:
                 # a stable sample rather than the top n, so the two rarest card
                 # types are not the same fixtures of the furniture every session
@@ -456,26 +489,46 @@ def daily_hands(day: str) -> dict:
 
     Unlike `deal_slot`, a hand does not depend on what was drafted before it:
     that is what makes the challenge the same for everybody, and lets the web
-    server check a squad by looking each card up in its slot's hand. No man
-    appears in two hands, in any of his cards, so no squad can hold him twice.
+    server check a squad by looking each card up in its slot's hand.
     """
+    return {"day": day, "hands": {k: v[0] for k, v in _fixed_hands(f"daily|{day}").items()}}
+
+
+DUEL_REROLLS = 3
+
+
+@lru_cache(maxsize=128)
+def duel_hands(seed: int) -> dict:
+    """One player's hands in a duel, each slot with the hands its rerolls bring.
+
+    Each player gets a seed of their own. With the same cards for both, taking
+    the best of every five is what everybody does, and the duel was a team
+    against its own mirror.
+    """
+    return {"hands": _fixed_hands(f"duel|{int(seed)}", 1 + DUEL_REROLLS)}
+
+
+def _fixed_hands(key: str, variants: int = 1) -> dict[str, list[list[dict]]]:
+    """Eighteen slots with `variants` hands each, fixed by the key. No man appears
+    in two hands, in any of his cards, so no squad can hold him twice."""
     from mundialytics.statistical_core.squadlab.cards import DraftPool, load_cards
 
     df = load_cards()
     if df.empty:
-        return {"day": day, "hands": {}}
-    pool = DraftPool(df, _deal_rng(0, f"daily|{day}", 0, 0))
+        return {}
+    pool = DraftPool(df, _deal_rng(0, key, 0, 0))
     # The page's own slot keys: `Forward_0` on the pitch, `B_Forward_0` off it.
     slots = [(f"{prefix}{position}_{i}", position)
              for prefix, counts in (("", SLOTS), ("B_", BENCH_SLOTS))
              for position, n in counts.items() for i in range(n)]
-    hands: dict[str, list[dict]] = {}
-    for key, position in slots:
+    hands: dict[str, list[list[dict]]] = {slot: [] for slot, _ in slots}
+    # Every slot's first hand before anybody's second: rerolls get the leftovers.
+    for slot, position in slots * variants:
         cards = pool.deal(position, CANDIDATES_PER_SLOT)
         for c in cards:
             pool.take_player(c.player)
-        hands[key] = sorted((_card_entry(c) for c in cards), key=lambda x: -x["overall"])
-    return {"day": day, "hands": hands}
+        hands[slot].append(sorted((_card_entry(c) for c in cards), key=lambda x: -x["overall"]))
+    return hands
 
 
 @lru_cache(maxsize=1)
@@ -592,6 +645,78 @@ def play_champions(squad_names: list[str], seed: int | None = None,
                        scale=scale, shape=shape, cards_df=cards)
     res = run.play()
     return _shape_champions(res, run.replaced, int(seed))
+
+
+# ── Duel ─────────────────────────────────────────────────────────────────────
+
+def play_duel(home: dict, away: dict, seed: int) -> dict:
+    """One match between two drafted squads, on neutral ground and to the end.
+
+    The same engine and the same squad -> Elo line as a Champions run, so a
+    squad is worth here what it is worth there. Level after 90 minutes it goes
+    to extra time and penalties: somebody wins. `home` and `away` carry `name`,
+    `xi` and `bench` (card ids). Deterministic in the arguments.
+    """
+    import numpy as np
+
+    from mundialytics.statistical_core.squadlab.champions import (
+        ROOT as CL_ROOT, ChampionsMatch, load_calibration, load_event_calibration,
+        predict_euro_events, typical_gap_cached,
+    )
+    from mundialytics.statistical_core.squadlab.match_engine import (
+        Side, load_dynamics, play_match, rate_lines,
+    )
+    from mundialytics.statistical_core.squadlab.match_players import from_card
+
+    _, scale, shape, cards_df = _champions_resources()
+    calib = load_calibration(CL_ROOT)
+    squads = []
+    for side in (home, away):
+        xi, bench = resolve_cards(side["xi"]), resolve_cards(side.get("bench") or [])
+        if len({c.card_id for c in xi}) != 11 or sum(c.position == "Goalkeeper" for c in xi) != 1:
+            raise ValueError("Each eleven needs eleven known players and one goalkeeper")
+        squads.append((xi, bench))
+
+    elo = [scale.elo_for([c.overall for c in xi]) for xi, _ in squads]
+    shapes = [shape.multipliers(xi) for xi, _ in squads]
+    ev_calib = load_event_calibration(CL_ROOT)
+    # Each side seen once at home and once away: on neutral ground nobody hosts.
+    events = [predict_euro_events(*pair, ev_calib) if ev_calib else {} for pair in (elo, elo[::-1])]
+    typical = {"yellows": 2.0, "shots": 12.0, "corners": 5.0, "fouls": 11.0}
+    sides = []
+    for i, (spec, (xi, bench)) in enumerate(zip((home, away), squads)):
+        lam = float(np.exp(calib["c"] + calib["b"] * (elo[i] - elo[1 - i]) / 400.0))
+        side = Side(spec["name"], [from_card(c) for c in xi], [from_card(c) for c in bench],
+                    elo_per_ovr=scale.slope_mean)
+        # Your attack's shape times what the rival's defence lets through.
+        side.lam = lam * shapes[i][0] * shapes[1 - i][1]
+        for market, fallback in typical.items():
+            hosting, visiting = events[i].get(market), events[1 - i].get(market)
+            rate = ((float(hosting["lambda_home"]) + float(visiting["lambda_away"])) / 2
+                    if hosting and visiting else fallback)
+            setattr(side, f"{market}_lam", rate)
+        sides.append(side)
+
+    rng = np.random.default_rng(int(seed))
+    log = play_match(*sides, rng, dyn=load_dynamics(), neutral=True, extra_time_if_level=True,
+                     shootout_if_level=True, typical_gap=typical_gap_cached(cards_df))
+    rate_lines(log, rng)
+    m = ChampionsMatch(stage="final", matchday=1, home=home["name"], away=away["name"],
+                       home_goals=log.home_goals, away_goals=log.away_goals, log=log)
+    m.shots, m.sot, m.corners = log.stats["shots"], log.stats["sot"], log.stats["corners"]
+    m.yellows, m.xg = log.stats["yellows"], log.stats["xg"]
+    m.fouls = log.stats.get("fouls", (0, 0))
+    m.possession = log.stats.get("possession", (50.0, 50.0))
+    fixture = _champ_fixture(m)
+    # A person's alias, not a club: no tidying up.
+    fixture["home"], fixture["away"] = home["name"], away["name"]
+    ratings = {}
+    for tag in ("home", "away"):
+        m.ratings = log.lines[tag]
+        ratings[tag] = _champ_ratings(m)
+    goals = log.shootout or (log.home_goals, log.away_goals)
+    return {"fixture": fixture, "ratings": ratings,
+            "winner": "home" if goals[0] > goals[1] else "away"}
 
 
 # ── Monte Carlo ──────────────────────────────────────────────────────────────

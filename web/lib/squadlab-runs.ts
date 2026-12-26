@@ -1,6 +1,7 @@
 "use client";
 
 import type { SquadPlayer } from "@/lib/api";
+import type { Difficulty } from "@/lib/gamification";
 
 /**
  * Saving a SquadLab run, from the browser.
@@ -38,6 +39,7 @@ export type SavedRun = {
   status: "in_progress" | "finished";
   result: unknown | null;
   competition?: string | null;
+  difficulty: Difficulty;
   engineFingerprint: string | null;
   createdAt: string;
   updatedAt: string;
@@ -57,6 +59,7 @@ export type RunInput = {
   /** A draft. Finishing goes through `finishRun`, which the server plays. */
   status: "in_progress";
   competition: string | null;
+  difficulty: Difficulty;
 };
 
 /**

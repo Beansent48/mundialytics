@@ -33,6 +33,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
+import { SpecialCollection } from "@/components/squadlab/special-collection";
 import { useSession } from "@/lib/auth-client";
 import {
   ACHIEVEMENT_CATALOGUE, ACHIEVEMENT_CATEGORIES, LEVEL_REWARDS, type Frame, type Rewards,
@@ -75,6 +76,8 @@ type ProfileData = {
     actual: number;
     prime: number;
     icono: number;
+    partido: number;
+    premio: number;
   };
 };
 
@@ -249,11 +252,13 @@ export default function ProfilePage() {
             {album.total} {t("albumCards")}
           </span>
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-[10px] border border-border bg-border">
+        <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-[10px] sm:grid-cols-5 border border-border bg-border">
           {[
             { label: "Actual", count: album.actual, cls: "" },
             { label: "Prime", count: album.prime, cls: "text-teal-400" },
             { label: "Icono", count: album.icono, cls: "text-amber-300" },
+            { label: t("kinds.partido"), count: album.partido, cls: "text-rose-400" },
+            { label: t("kinds.premio"), count: album.premio, cls: "text-yellow-400" },
           ].map(({ label, count, cls }) => (
             <div key={label} className="bg-bg-elevated px-3 py-3 text-center">
               <p className={cn("text-[0.65rem] font-semibold uppercase tracking-[0.08em]", cls || "text-dim")}>
@@ -411,11 +416,15 @@ function AlbumView() {
     );
   }
 
+  const specials = <SpecialCollection owned={cards.map((c) => c.cardId)} />;
   if (!cards.length) {
     return (
-      <p className="mt-6 rounded-[12px] border border-border bg-surface px-5 py-10 text-center text-[0.85rem] text-muted">
-        {t("albumEmpty")}
-      </p>
+      <>
+        <p className="mt-6 rounded-[12px] border border-border bg-surface px-5 py-10 text-center text-[0.85rem] text-muted">
+          {t("albumEmpty")}
+        </p>
+        {specials}
+      </>
     );
   }
 
@@ -423,9 +432,13 @@ function AlbumView() {
     actual: "border-border",
     prime: "border-teal-400/40",
     icono: "border-amber-300/40 bg-amber-300/5",
+    partido: "border-rose-400/50 bg-rose-400/5",
+    premio: "border-yellow-400/60 bg-yellow-400/10",
   };
 
   return (
+    <>
+    {specials}
     <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
       {cards.map((card) => (
         <div
@@ -446,5 +459,6 @@ function AlbumView() {
         </div>
       ))}
     </div>
+    </>
   );
 }

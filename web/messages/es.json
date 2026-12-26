@@ -557,7 +557,8 @@
       "sot": "A puerta",
       "corners": "Córners",
       "fouls": "Faltas",
-      "cards": "Tarjetas amarillas"
+      "cards": "Tarjetas amarillas",
+      "possession": "Posesión"
     },
     "sheetKeeper": "Portero",
     "shareSeason": "Comparte tu temporada",
@@ -712,6 +713,118 @@
       "streak": "{n} días seguidos",
       "tomorrow": "Vuelve mañana",
       "saveNote": "Se guarda cuando juegas la Champions. Si sales antes, tendrás que volver a elegir, con las mismas cartas."
+    },
+    "difficulty": {
+      "title": "Dificultad",
+      "normal": "Normal",
+      "hard": "Difícil",
+      "legend": "Leyenda",
+      "free": "Sin límite",
+      "cap": "Media máx. {cap}",
+      "xp": "{n, plural, one {XP normal} other {XP x{n}}}",
+      "normalLead": "Elige las mejores cartas que te salgan.",
+      "hardLead": "Tu once y tu plantilla entera no pueden pasar de {cap} de media. A cambio, la partida da el doble de XP.",
+      "legendLead": "Con un máximo de {cap} de media, pasar de la fase liga ya es un logro. La partida da el triple de XP.",
+      "xi": "Tu once",
+      "squad": "La plantilla",
+      "over": "Te pasas de la media máxima. Cambia alguna carta por otra de menos nivel para poder jugar."
+    },
+    "special": {
+      "why": "Por qué existe esta carta",
+      "BD": {
+        "name": "Balón de Oro",
+        "stat": "Balón de Oro {when}",
+        "note": "Ganó el premio con: {team}."
+      },
+      "TS": {
+        "name": "Máximo goleador",
+        "stat": "{n} goles",
+        "note": "Máximo goleador de {league} en la {when}."
+      },
+      "TA": {
+        "name": "Máximo asistente",
+        "stat": "{n} asistencias",
+        "note": "Máximo asistente de {league} en la {when}, según el recuento de Understat."
+      },
+      "GG": {
+        "name": "Mejor portero",
+        "stat": "{n} porterías a cero",
+        "note": "Guante de Oro de {league} en la {when}."
+      },
+      "ZM": {
+        "stat": "{n} goles encajados",
+        "note": "Trofeo Zamora de {league} en la {when}.",
+        "name": "Trofeo Zamora"
+      },
+      "MN": {
+        "name": "Partidazo",
+        "stat": "{n} goles en un partido",
+        "note": "Contra {rival}, el {date} ({league})."
+      }
+    },
+    "duel": {
+      "title": "Duelo entre amigos",
+      "teaser": "Crea una sala privada, haced el draft a la vez y jugad el partido.",
+      "lead": "Tú y un amigo hacéis el draft a la vez, cada uno con sus cartas. Cuando los dos acabéis, vuestros equipos juegan un partido con prórroga y penaltis si hace falta.",
+      "back": "Volver a SquadLab",
+      "signedOut": "Para jugar un duelo hace falta una cuenta: es la forma de saber quién es cada uno.",
+      "signIn": "Iniciar sesión",
+      "create": {
+        "title": "Crear una sala",
+        "lead": "Te damos un código para tu amigo.",
+        "submit": "Crear sala"
+      },
+      "join": {
+        "title": "Entrar en una sala",
+        "main": "Código",
+        "submit": "Entrar y empezar",
+        "lead": "El reloj empieza para los dos al entrar."
+      },
+      "alias": "Tu apodo",
+      "aliasHint": "Es lo único que verá tu rival.",
+      "errors": {
+        "badCode": "No hay ninguna sala abierta con ese código.",
+        "aliasTaken": "Tu rival ya usa ese apodo. Elige otro.",
+        "full": "En esa sala ya hay dos jugadores.",
+        "unknown": "No se ha podido. Inténtalo de nuevo."
+      },
+      "rules": "{minutes} minutos para 18 cartas y {rerolls} cambios de mano en total. Si se acaba el tiempo, los huecos se llenan con la peor carta de cada mano. Ganar da {win} XP y perder {loss}, en tus primeros {paid} duelos del día.",
+      "mine": "Tus duelos",
+      "status": {
+        "waiting": "Esperando rival · {code}",
+        "drafting": "Draft en marcha contra {rival}"
+      },
+      "won": "Victoria",
+      "lost": "Derrota",
+      "versus": "contra {rival}",
+      "open": "Abrir",
+      "waitingTitle": "Sala abierta",
+      "waitingLead": "Pásale este código a tu amigo. Quédate en esta página: el draft empieza en cuanto entre.",
+      "copyCode": "Copiar el código {code}",
+      "copyLink": "Copiar enlace",
+      "copied": "Copiado",
+      "close": "Cerrar la sala",
+      "gone": "Esta sala ya no existe.",
+      "offline": "Sin conexión con el servidor. Lo seguimos intentando; el reloj no se para.",
+      "timeLeft": "Tiempo",
+      "rivalPicks": "{rival}: {n}/18",
+      "rivalReady": "{rival} ya ha terminado",
+      "rerolls": "Otra mano ({n})",
+      "rejected": "Ese movimiento no se ha podido guardar.",
+      "lineupTitle": "Tu once para el duelo",
+      "ready": "Listo",
+      "readyNote": "Al confirmar ya no podrás cambiar nada.",
+      "waitRival": "Tu equipo está listo. Falta {rival}.",
+      "settling": "Se juega el partido…",
+      "loading": "Abriendo la sala…",
+      "matchLabel": "Duelo",
+      "winTitle": "Has ganado",
+      "loseTitle": "Has perdido",
+      "earned": "+{xp} XP",
+      "noXp": "Sin XP: ya has jugado tus duelos con premio de hoy, o el reloj eligió casi todo tu equipo.",
+      "replay": "Ver el partido otra vez",
+      "again": "Otro duelo",
+      "squadOf": "El once de {name}"
     }
   },
   "profile": {
@@ -739,7 +852,8 @@
       "squad": "Plantilla",
       "collection": "Colección",
       "picks": "Pronósticos",
-      "daily": "Reto diario"
+      "daily": "Reto diario",
+      "duel": "Duelos"
     },
     "hiddenHint": "Sigue jugando para descubrirlo",
     "levelRewards": "Recompensas por nivel",
@@ -761,6 +875,15 @@
       "gold": "marco de oro",
       "emerald": "marco esmeralda",
       "diamond": "marco de diamante"
+    },
+    "kinds": {
+      "premio": "Premio",
+      "partido": "Partido"
+    },
+    "special": {
+      "title": "Colección especial",
+      "lead": "{have} de {total} cartas de premio y de partido. Salen muy de vez en cuando en cualquier draft.",
+      "missing": "Te falta: {name}"
     }
   },
   "settings": {
@@ -783,7 +906,7 @@
     "dataSection": "Tus datos y privacidad",
     "dataLead": "Mundialytics es un proyecto personal sin ánimo de lucro. No hay publicidad, no hay seguimiento de terceros y no se venden datos.",
     "dataStored": "Qué se guarda",
-    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, nunca tu nombre ni tu correo. Se usan dos cookies propias: la de sesión y la de idioma.",
+    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas, tus duelos y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, y tu rival en un duelo, tu apodo y tu equipo; nunca tu nombre ni tu correo. Se usan dos cookies propias: la de sesión y la de idioma.",
     "dataLogs": "Registros técnicos",
     "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta. Los correos de la cuenta (confirmación y contraseña) pueden salir por un proveedor de correo externo, que recibe tu dirección para entregarlos.",
     "dataNotStored": "Qué no se guarda",

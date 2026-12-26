@@ -125,6 +125,8 @@ export const squadlabRun = pgTable(
     challengeDay: text("challenge_day"),
     /** How a daily challenge went, as one comparable number. */
     challengeScore: integer("challenge_score"),
+    /** The rating cap played under; see DIFFICULTIES in lib/gamification.ts. */
+    difficulty: text("difficulty").default("normal").notNull(),
     /** What the engine looked like when it was played; see lib/engine-fingerprint.ts. */
     engineFingerprint: text("engine_fingerprint"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -149,6 +151,10 @@ export const squadlabRun = pgTable(
     check(
       "squadlab_run_mode",
       sql`${table.mode} in ('draft', 'sandbox', 'historic', 'league', 'daily')`,
+    ),
+    check(
+      "squadlab_run_difficulty",
+      sql`${table.difficulty} in ('normal', 'hard', 'legend')`,
     ),
     check(
       "squadlab_run_status",
@@ -339,5 +345,50 @@ export const pickLeagueMember = pgTable(
     primaryKey({ columns: [table.leagueId, table.userId] }),
     index("pick_league_member_user_idx").on(table.userId),
     uniqueIndex("pick_league_member_alias_idx").on(table.leagueId, sql`lower(${table.alias})`),
+  ],
+);
+
+/**
+ * A duel: two people drafting at the same time in a private room, one match.
+ *
+ * Both accounts are columns of the one row, so deleting either takes the whole
+ * duel with it, alias and all. Each draft is `DuelDraft` (lib/duels.ts), written
+ * only by its owner. The seeds never leave the server: they are every hand still
+ * to be dealt, and the match.
+ */
+export const squadlabDuel = pgTable(
+  "squadlab_duel",
+  {
+    id: text("id").primaryKey(),
+    code: text("code").notNull().unique(),
+    status: text("status").notNull(),
+    hostId: text("host_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    guestId: text("guest_id").references(() => user.id, { onDelete: "cascade" }),
+    hostAlias: text("host_alias").notNull(),
+    guestAlias: text("guest_alias"),
+    hostSeed: bigint("host_seed", { mode: "number" }).notNull(),
+    guestSeed: bigint("guest_seed", { mode: "number" }).notNull(),
+    matchSeed: bigint("match_seed", { mode: "number" }).notNull(),
+    hostDraft: jsonb("host_draft").notNull(),
+    guestDraft: jsonb("guest_draft").notNull(),
+    /** When the draft closes for both; null until somebody joins. */
+    deadline: timestamp("deadline", { withTimezone: true }),
+    result: jsonb("result"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("squadlab_duel_host_idx").on(table.hostId, table.createdAt),
+    index("squadlab_duel_guest_idx").on(table.guestId, table.createdAt),
+    check("squadlab_duel_status", sql`${table.status} in ('waiting', 'drafting', 'finished')`),
+    check("squadlab_duel_two_people", sql`${table.guestId} <> ${table.hostId}`),
+    check(
+      "squadlab_duel_started",
+      sql`(${table.status} = 'waiting') = (${table.guestId} is null)`,
+    ),
+    check(
+      "squadlab_duel_finished",
+      sql`(${table.status} = 'finished') = (${table.result} is not null)`,
+    ),
   ],
 );

@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import { Client } from "pg";
 
+import { ACHIEVEMENT_CATALOGUE, xpForRun } from "../lib/gamification.ts";
+
 /**
  * The daily games over HTTP: predictions, private leagues, the SquadLab
  * challenge and password recovery. Same setup as user-data.test.mjs, plus the
@@ -183,12 +185,152 @@ test("the daily games", async (t) => {
       assert.equal((await b.call("GET", "/api/user/squadlab/daily")).body.played, null);
     });
 
+    const RUNS = "/api/user/squadlab/runs";
+    await t.test("a difficulty has a cap and pays for it", async () => {
+      const pool = await (await fetch(`${API}/squadlab/pool`)).json();
+      const team = (from) => {
+        const squad = {}, xi = [], bench = [];
+        for (const [position, n] of Object.entries(pool.slots)) {
+          pool.players[position].slice(from, from + n + pool.benchSlots[position]).forEach((card, i) => {
+            squad[`${position}_${i}`] = card;
+            (i < n ? xi : bench).push(card.player);
+          });
+        }
+        return { squad, lineup: { xi, bench } };
+      };
+      const run = (difficulty, from) => b.call("POST", RUNS, {
+        id: crypto.randomUUID(), mode: "sandbox", seed: 1, rerolls: {}, status: "finished",
+        competition: null, difficulty, ...team(from),
+      });
+      assert.equal((await run("hard", 8)).status, 400, "eighteen stars are over the cap");
+      assert.equal((await run("impossible", 0)).status, 400);
+      assert.equal((await run("normal", 8)).status, 200);
+      const paid = await run("legend", 0);
+      assert.equal(paid.status, 200);
+      const { xpEarned, newAchievements } = paid.body.gamification;
+      const stage = xpForRun(paid.body.result.stage);
+      const extra = newAchievements.reduce(
+        (sum, code) => sum + ACHIEVEMENT_CATALOGUE.find((x) => x.code === code).points, 0);
+      assert.equal(xpEarned, stage * 3 + extra);
+      const { rows } = await db.query(
+        "select difficulty from squadlab_run where user_id = $1 order by created_at desc limit 1", [b.id]);
+      assert.equal(rows[0].difficulty, "legend");
+
+      // A draft left half-way comes back on the difficulty it was started on.
+      const id = crypto.randomUUID();
+      await b.call("POST", RUNS, {
+        id, mode: "draft", seed: 1, rerolls: {}, status: "in_progress", competition: null,
+        difficulty: "hard", squad: { Goalkeeper_0: pool.players.Goalkeeper[0] },
+      });
+      assert.equal((await b.call("GET", `${RUNS}/${id}`)).body.difficulty, "hard");
+    });
+
+    const DUELS = "/api/user/squadlab/duels";
+    const open = async () => {
+      const { id } = (await a.call("POST", DUELS, { alias: "Ana" })).body;
+      return { id, code: (await a.call("GET", `${DUELS}/${id}`)).body.code };
+    };
+    /** Picks the first card of every hand; answers with the lineup it makes. */
+    const draft = async (who, id) => {
+      const { hands } = (await who.call("GET", `${DUELS}/${id}`)).body;
+      for (const [slot, hand] of Object.entries(hands)) {
+        const res = await who.call("POST", `${DUELS}/${id}`, { action: "pick", slot, card: hand[0].player });
+        assert.equal(res.status, 200);
+      }
+      const ids = (bench) => Object.keys(hands)
+        .filter((s) => s.startsWith("B_") === bench).map((s) => hands[s][0].player);
+      return { xi: ids(false), bench: ids(true) };
+    };
+
+    let duel;
+    await t.test("a duel's room takes one friend, and each sees only their own draft", async () => {
+      duel = await open();
+      assert.equal((await b.call("GET", `${DUELS}/${duel.id}`)).status, 404);
+      assert.equal((await a.call("POST", `${DUELS}/${duel.id}`, { action: "pick" })).status, 400, "nobody to play yet");
+      assert.equal((await b.call("POST", `${DUELS}/join`, { code: duel.code, alias: "ana" })).body.error, "alias taken");
+      assert.equal((await b.call("POST", `${DUELS}/join`, { code: duel.code.toLowerCase(), alias: "Bea" })).status, 200);
+
+      const mine = (await a.call("GET", `${DUELS}/${duel.id}`)).body;
+      const theirs = (await b.call("GET", `${DUELS}/${duel.id}`)).body;
+      assert.equal(mine.status, "drafting");
+      assert.ok(mine.secondsLeft > 400);
+      const seeds = (await db.query("select * from squadlab_duel where id = $1", [duel.id])).rows[0];
+      const raw = JSON.stringify(mine);
+      for (const secret of [seeds.guest_seed, seeds.match_seed, b.id, b.email, "Secret Name"]) {
+        assert.ok(!raw.includes(secret), "the rival's cards and account stay on the server");
+      }
+      const slot = "Midfielder_0";
+      assert.ok(!raw.includes(`_${slot}_1_`), "nor the hands behind a reroll");
+      const pick = (who, card) => who.call("POST", `${DUELS}/${duel.id}`, { action: "pick", slot, card });
+      assert.equal((await pick(a, theirs.hands[slot][0].player)).status, 400, "a card of the rival's");
+      assert.equal((await pick(a, mine.hands[slot][0].player)).status, 200);
+      const rival = (await b.call("GET", `${DUELS}/${duel.id}?light`)).body;
+      assert.deepEqual(rival.rival, { alias: "Ana", picked: 1, ready: false });
+      assert.equal(rival.hands, undefined);
+
+      const reroll = () => a.call("POST", `${DUELS}/${duel.id}`, { action: "reroll", slot });
+      const first = (await reroll()).body;
+      assert.equal(first.mine.picks[slot], undefined, "the pick goes with its hand");
+      assert.equal((await pick(a, mine.hands[slot][0].player)).status, 400, "and does not come back");
+      const rest = await Promise.all([reroll(), reroll(), reroll()]);
+      assert.deepEqual(rest.map((r) => r.status).sort(), [200, 200, 400], "three for the whole draft");
+    });
+
+    await t.test("the match is played once and pays both", async () => {
+      const before = [await progress(a), await progress(b)];
+      const [one, two] = await Promise.all([draft(a, duel.id), draft(b, duel.id)]);
+      const ready = (who, lineup) => who.call("POST", `${DUELS}/${duel.id}`, { action: "ready", ...lineup });
+      assert.equal((await ready(a, { ...one, xi: one.xi.slice(1) })).status, 400, "ten men");
+      assert.equal((await ready(a, two)).status, 400, "the rival's team");
+      assert.equal((await ready(a, one)).status, 200);
+      assert.equal((await ready(a, one)).status, 400, "done is done");
+      assert.equal((await a.call("GET", `${DUELS}/${duel.id}?light`)).body.result, null);
+      assert.equal((await ready(b, two)).status, 200);
+
+      const seen = await Promise.all([a, b, a, b, a, b].map((w) => w.call("GET", `${DUELS}/${duel.id}?light`)));
+      assert.ok(seen.every((r) => r.body.status === "finished"));
+      assert.deepEqual(seen[0].body.result.xp, { home: 150, away: 75 });
+      // The achievements land just after the match does, for whoever settled it.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const after = [await progress(a), await progress(b)];
+      const points = (codes) => codes.reduce(
+        (sum, code) => sum + ACHIEVEMENT_CATALOGUE.find((x) => x.code === code).points, 0);
+      const cards = ["award_first", "award_ballon"];
+      assert.equal(after[0].xp - before[0].xp, 150 + points(["duel_first", "duel_win", ...cards]));
+      assert.equal(after[1].xp - before[1].xp, 75 + points(["duel_first", ...cards]));
+      const [lost] = (await b.call("GET", DUELS)).body;
+      assert.deepEqual(lost.outcome, { won: false, score: "1-2" });
+      assert.equal(lost.rival, "Ana");
+    });
+
+    await t.test("the clock finishes an abandoned draft, without XP", async () => {
+      const { id, code } = await open();
+      await b.call("POST", `${DUELS}/join`, { code, alias: "Bea" });
+      await db.query("update squadlab_duel set deadline = now() - interval '1 minute' where id = $1", [id]);
+      const late = await a.call("POST", `${DUELS}/${id}`, { action: "reroll", slot: "Forward_0" });
+      assert.equal(late.status, 400);
+      const { status, result } = (await a.call("GET", `${DUELS}/${id}?light`)).body;
+      assert.equal(status, "finished");
+      assert.deepEqual(result.xp, { home: 0, away: 0 });
+      assert.ok(result.squads.home.every((c) => c.overall === 76), "the worst card of each hand");
+    });
+
+    await t.test("only an empty room can be closed", async () => {
+      const { id, code } = await open();
+      assert.equal((await b.call("DELETE", `${DUELS}/${id}`)).status, 404);
+      assert.equal((await a.call("DELETE", `${DUELS}/${id}`)).status, 200);
+      assert.equal((await b.call("POST", `${DUELS}/join`, { code, alias: "Bea" })).status, 400);
+      assert.equal((await a.call("DELETE", `${DUELS}/${duel.id}`)).status, 404);
+    });
+
     await t.test("a league ends with its last member, account deletion included", async () => {
       assert.equal((await a.call("DELETE", `/api/user/leagues/${league.id}`)).status, 200);
       const gone = await b.call("POST", "/api/auth/delete-user", { password: b.password });
       assert.equal(gone.status, 200);
       const left = await db.query("select 1 from pick_league where id = $1", [league.id]);
       assert.equal(left.rowCount, 0);
+      const duels = await db.query("select 1 from squadlab_duel where host_id = $1", [a.id]);
+      assert.equal(duels.rowCount, 0, "a duel goes with either of its players");
     });
 
     await t.test("a forgotten password is replaced and every session closed", async () => {

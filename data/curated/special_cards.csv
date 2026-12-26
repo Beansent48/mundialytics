@@ -1,0 +1,248 @@
+card_id,kind,player,display,club,league,position,role,season_label,overall,attack,defense,creation,gk,raw_attack,raw_defense,raw_creation,raw_gk,n_att,n_def,matches,source,tag,value,detail,rate_g,rate_a,rate_sh
+par_mn_alassane-plea_20180311,partido,Alassane Pléa,Pléa,Nice,Ligue 1,Forward,Mediapunta,17/18,84.0,84.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,4,Guingamp|2018-03-11,0.2899,0.2021,2.8053
+par_mn_alberto-bueno_20150228,partido,Alberto Bueno,Bueno,Rayo Vallecano,La Liga,Forward,Killer,14/15,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Levante|2015-02-28,0.4228,0.2057,2.826
+par_mn_alexander-sorloth_20240519,partido,Alexander Sørloth,Sørloth,Villarreal,La Liga,Forward,Killer,23/24,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Real Madrid|2024-05-19,0.6192,0.1243,3.0366
+par_mn_alexander-sorloth_20250510,partido,Alexander Sørloth,Sørloth,Atletico Madrid,La Liga,Forward,Killer,24/25,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Real Sociedad|2025-05-10,0.6192,0.1243,3.0366
+par_mn_alexandre-lacazette_20230507,partido,Alexandre Lacazette,Lacazette,Lyon,Ligue 1,Forward,Extremo interior,22/23,92.4,92.4,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,MN,4,Montpellier|2023-05-07,0.432,0.1752,2.6177
+par_mn_andrej-kramaric_20200627,partido,Andrej Kramaric,Kramaric,Hoffenheim,Bundesliga,Forward,Mediapunta,19/20,84.0,84.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,4,Borussia Dortmund|2020-06-27,0.3973,0.2037,3.0016
+par_mn_antoine-griezmann_20180228,partido,Antoine Griezmann,Griezmann,Atletico Madrid,La Liga,Forward,Mediapunta,17/18,92.5,92.5,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,4,Leganes|2018-02-28,0.3828,0.2269,2.5745
+par_mn_bas-dost_20150214,partido,Bas Dost,Dost,Wolfsburg,Bundesliga,Forward,Killer,14/15,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Bayer Leverkusen|2015-02-14,0.4228,0.2057,2.826
+par_mn_carlos-eduardo_20141026,partido,Carlos Eduardo,Carlos Eduardo,Nice,Ligue 1,Forward,Killer,14/15,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,5,Guingamp|2014-10-26,0.4228,0.2057,2.826
+par_mn_ciro-immobile_20180106,partido,Ciro Immobile,Immobile,Lazio,Serie A,Forward,Killer,17/18,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,SPAL 2013|2018-01-06,0.4228,0.2057,2.826
+par_mn_cole-palmer_20240415,partido,Cole Palmer,Palmer,Chelsea,Premier League,Midfielder,Extremo interior,23/24,89.6,89.6,75.1,86.2,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,MN,4,Everton|2024-04-15,0.3165,0.271,3.0596
+par_mn_cole-palmer_20240928,partido,Cole Palmer,Palmer,Chelsea,Premier League,Midfielder,Extremo interior,24/25,89.6,89.6,75.1,86.2,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,MN,4,Brighton|2024-09-28,0.3165,0.271,3.0596
+par_mn_cristiano-ronaldo_20140923,partido,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,14/15,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Elche|2014-09-23,0.7577,0.3421,5.3161
+par_mn_cristiano-ronaldo_20150405,partido,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,14/15,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,5,Granada|2015-04-05,0.7577,0.3421,5.3161
+par_mn_cristiano-ronaldo_20150912,partido,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,15/16,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,5,Espanyol|2015-09-12,0.7577,0.3421,5.3161
+par_mn_cristiano-ronaldo_20160305,partido,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,15/16,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Celta Vigo|2016-03-05,0.7577,0.3421,5.3161
+par_mn_cristiano-ronaldo_20180318,partido,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,17/18,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Girona|2018-03-18,0.7577,0.3421,5.3161
+par_mn_dries-mertens_20161218,partido,Dries Mertens,Mertens,Napoli,Serie A,Midfielder,Mediapunta,16/17,93.5,93.5,64.3,90.6,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,MN,4,Torino|2016-12-18,0.3869,0.3123,2.8755
+par_mn_duvan-zapata_20190120,partido,Duván Zapata,Zapata,Atalanta,Serie A,Forward,Target man,18/19,84.0,84.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,4,Frosinone|2019-01-20,0.4489,0.1694,3.1833
+par_mn_edinson-cavani_20160916,partido,Edinson Cavani,Cavani,Paris Saint-Germain,Ligue 1,Forward,Killer,16/17,93.5,93.5,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Caen|2016-09-16,0.4486,0.1321,2.3736
+par_mn_erling-haaland_20201121,partido,Erling Haaland,Haaland,Borussia Dortmund,Bundesliga,Forward,Killer,20/21,93.5,93.5,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Hertha Berlin|2020-11-21,0.7671,0.1765,3.5435
+par_mn_erling-haaland_20240504,partido,Erling Haaland,Haaland,Manchester City,Premier League,Forward,Killer,23/24,93.5,93.5,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Wolverhampton Wanderers|2024-05-04,0.7671,0.1765,3.5435
+par_mn_gabriel-jesus_20220423,partido,Gabriel Jesus,Gabriel Jesus,Manchester City,Premier League,Forward,Killer,21/22,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Watford|2022-04-23,0.6384,0.2066,3.2224
+par_mn_gareth-bale_20151220,partido,Gareth Bale,Bale,Real Madrid,La Liga,Forward,Delantero completo,15/16,93.5,93.5,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Rayo Vallecano|2015-12-20,0.4848,0.2375,3.5757
+par_mn_georginio-wijnaldum_20151018,partido,Georginio Wijnaldum,Wijnaldum,Newcastle United,Premier League,Midfielder,Mediapunta,15/16,84.0,84.0,64.3,83.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,MN,4,Norwich|2015-10-18,0.1357,0.1662,1.4414
+par_mn_giovanni-simeone_20211024,partido,Giovanni Simeone,Simeone,Hellas Verona,Serie A,Forward,Killer,21/22,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Lazio|2021-10-24,0.3502,0.0941,2.513
+par_mn_harry-kane_20170518,partido,Harry Kane,Kane,Tottenham,Premier League,Forward,Killer,16/17,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Leicester|2017-05-18,0.743,0.1928,3.7747
+par_mn_kamory-doumbia_20231220,partido,Kamory Doumbia,Doumbia,Brest,Ligue 1,Midfielder,Extremo interior,23/24,86.6,86.6,75.1,85.6,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,MN,4,Lorient|2023-12-20,0.2471,0.1977,2.0432
+par_mn_kevin-de-bruyne_20220511,partido,Kevin De Bruyne,De Bruyne,Manchester City,Premier League,Midfielder,Mediapunta,21/22,86.0,86.0,64.3,85.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,MN,4,Wolverhampton Wanderers|2022-05-11,0.2097,0.4793,2.3974
+par_mn_kylian-mbappe-lottin_20181007,partido,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,18/19,96.0,96.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Lyon|2018-10-07,0.7762,0.294,4.631
+par_mn_lautaro-martinez_20230930,partido,Lautaro Martínez,Lautaro,Inter,Serie A,Forward,Killer,23/24,90.9,90.9,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Salernitana|2023-09-30,0.6551,0.1722,4.0794
+par_mn_lionel-messi_20170919,partido,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,17/18,96.0,96.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Eibar|2017-09-19,0.7342,0.3865,4.7916
+par_mn_lionel-messi_20200222,partido,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,19/20,96.0,96.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Eibar|2020-02-22,0.7342,0.3865,4.7916
+par_mn_luis-suarez_20160420,partido,Luis Suárez,Suárez,Barcelona,La Liga,Forward,Killer,15/16,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Deportivo La Coruna|2016-04-20,0.599,0.3458,3.3725
+par_mn_luis-suarez_20160423,partido,Luis Suárez,Suárez,Barcelona,La Liga,Forward,Killer,15/16,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Sporting Gijon|2016-04-23,0.599,0.3458,3.3725
+par_mn_luka-jovic_20181019,partido,Luka Jovic,Jovic,Eintracht Frankfurt,Bundesliga,Forward,Target man,18/19,84.0,84.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,5,Fortuna Duesseldorf|2018-10-19,0.4735,0.1541,2.7993
+par_mn_marco-parolo_20170205,partido,Marco Parolo,Parolo,Lazio,Serie A,Midfielder,Mediapunta,16/17,84.0,84.0,64.3,83.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,MN,4,Pescara|2017-02-05,0.1357,0.1662,1.4414
+par_mn_mason-greenwood_20251018,partido,Mason Greenwood,Greenwood,Marseille,Ligue 1,Forward,Extremo,25/26,88.2,88.2,56.7,79.9,50.0,68.3,56.3,57.0,50.0,0.0,0.0,0,especial,MN,4,Le Havre|2025-10-18,0.2848,0.1744,3.752
+par_mn_mateo-retegui_20250208,partido,Mateo Retegui,Retegui,Atalanta,Serie A,Forward,Killer,24/25,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Hellas Verona|2025-02-08,0.4228,0.2057,2.826
+par_mn_mauro-icardi_20180318,partido,Mauro Icardi,Icardi,Inter,Serie A,Forward,Killer,17/18,95.1,95.1,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Sampdoria|2018-03-18,0.4741,0.1079,2.5361
+par_mn_max-kruse_20170422,partido,Max Kruse,Kruse,Werder Bremen,Bundesliga,Forward,Killer,16/17,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Ingolstadt|2017-04-22,0.4228,0.2057,2.826
+par_mn_michail-antonio_20200711,partido,Michail Antonio,Antonio,West Ham,Premier League,Forward,Killer,19/20,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Norwich|2020-07-11,0.4228,0.2057,2.826
+par_mn_mohamed-salah_20180317,partido,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,17/18,94.5,94.5,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,MN,4,Watford|2018-03-17,0.4584,0.2942,3.413
+par_mn_neymar_20151017,partido,Neymar,Neymar,Barcelona,La Liga,Forward,Delantero completo,15/16,95.5,95.5,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Rayo Vallecano|2015-10-17,0.518,0.3899,3.0799
+par_mn_neymar_20180117,partido,Neymar,Neymar,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,17/18,95.5,95.5,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Dijon|2018-01-17,0.518,0.3899,3.0799
+par_mn_patrik-schick_20211204,partido,Patrik Schick,Schick,Bayer Leverkusen,Bundesliga,Forward,Killer,21/22,89.2,89.2,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Greuther Fuerth|2021-12-04,0.7053,0.1214,3.75
+par_mn_pierre-emerick-aubameyang_20161105,partido,Pierre-Emerick Aubameyang,Aubameyang,Borussia Dortmund,Bundesliga,Forward,Killer,16/17,92.7,92.7,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Hamburger SV|2016-11-05,0.6764,0.1863,3.4509
+par_mn_robert-lewandowski_20150922,partido,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,15/16,96.0,96.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,5,Wolfsburg|2015-09-22,0.8055,0.1629,4.2575
+par_mn_robert-lewandowski_20201004,partido,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,20/21,96.0,96.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,MN,4,Hertha Berlin|2020-10-04,0.8055,0.1629,4.2575
+par_mn_romelu-lukaku_20170204,partido,Romelu Lukaku,Lukaku,Everton,Premier League,Forward,Killer,16/17,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Bournemouth|2017-02-04,0.4335,0.159,2.585
+par_mn_santi-mina_20150411,partido,Santi Mina,Santi Mina,Celta Vigo,La Liga,Forward,Killer,14/15,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Rayo Vallecano|2015-04-11,0.4228,0.2057,2.826
+par_mn_sepe-elye-wahi_20230507,partido,Sepe Elye Wahi,Wahi,Montpellier,Ligue 1,Forward,Killer,22/23,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Lyon|2023-05-07,0.4228,0.2057,2.826
+par_mn_sergio-aguero_20141018,partido,Sergio Agüero,Agüero,Manchester City,Premier League,Forward,Extremo interior,14/15,94.5,94.5,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,MN,4,Tottenham|2014-10-18,0.4096,0.0792,2.8883
+par_mn_sergio-aguero_20151003,partido,Sergio Agüero,Agüero,Manchester City,Premier League,Forward,Extremo interior,15/16,94.5,94.5,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,MN,5,Newcastle United|2015-10-03,0.4096,0.0792,2.8883
+par_mn_sergio-aguero_20180210,partido,Sergio Agüero,Agüero,Manchester City,Premier League,Forward,Extremo interior,17/18,94.5,94.5,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,MN,4,Leicester|2018-02-10,0.4096,0.0792,2.8883
+par_mn_son-heung-min_20200920,partido,Son Heung-Min,Son,Tottenham,Premier League,Forward,Extremo interior,20/21,91.8,91.8,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,MN,4,Southampton|2020-09-20,0.4547,0.1933,2.2197
+par_mn_valentin-castellanos_20230425,partido,Valentín Castellanos,Castellanos,Girona,La Liga,Forward,Killer,22/23,84.0,84.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Real Madrid|2023-04-25,0.4228,0.2057,2.826
+par_mn_yeremi-pino_20220227,partido,Yeremi Pino,Pino,Villarreal,La Liga,Midfielder,Mediapunta,21/22,84.0,84.0,64.3,83.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,MN,4,Espanyol|2022-02-27,0.1357,0.1662,1.4414
+par_mn_zlatan-ibrahimovic_20160313,partido,Zlatan Ibrahimovic,Ibrahimović,Paris Saint-Germain,Ligue 1,Forward,Killer,15/16,96.0,96.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,MN,4,Troyes|2016-03-13,0.7228,0.291,4.3383
+pre_bd_andriy-shevchenko_2004,premio,Andriy Shevchenko,Shevchenko,Milan,,Forward,Killer,2004,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.1855,0.1737,1.2771
+pre_bd_cristiano-ronaldo_2008,premio,Cristiano Ronaldo,Cristiano Ronaldo,Manchester United,,Forward,Killer,2008,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.7577,0.3421,5.3161
+pre_bd_cristiano-ronaldo_2013,premio,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,,Forward,Killer,2013,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.7577,0.3421,5.3161
+pre_bd_cristiano-ronaldo_2014,premio,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,,Forward,Killer,2014,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.7577,0.3421,5.3161
+pre_bd_cristiano-ronaldo_2016,premio,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,,Forward,Killer,2016,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.7577,0.3421,5.3161
+pre_bd_cristiano-ronaldo_2017,premio,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,,Forward,Killer,2017,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.7577,0.3421,5.3161
+pre_bd_fabio-cannavaro_2006,premio,Fabio Cannavaro,Cannavaro,Real Madrid,,Defender,Central stopper,2006,100.0,54.8,100.0,70.0,50.0,48.8,67.2,51.0,50.0,0.0,0.0,0,especial,BD,,,0.0371,0.0407,0.4954
+pre_bd_george-weah_1995,premio,George Weah,Weah,Milan,,Forward,Delantero completo,1995,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_harry-kane_2026,premio,Harry Kane,Kane,Bayern Munich,,Forward,Killer,2026,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.743,0.1928,3.7747
+pre_bd_hristo-stoichkov_1994,premio,Hristo Stoichkov,Stoichkov,Barcelona,,Forward,Delantero completo,1994,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_jean-pierre-papin_1991,premio,Jean-Pierre Papin,Papin,Marseille,,Forward,Delantero completo,1991,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_kaka_2007,premio,Kaká,Kaká,Milan,,Midfielder,Mediapunta,2007,100.0,85.8,64.3,100.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,BD,,,0.0993,0.1964,1.1483
+pre_bd_karim-benzema_2022,premio,Karim Benzema,Benzema,Real Madrid,,Forward,Killer,2022,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.5683,0.2503,3.5001
+pre_bd_lionel-messi_2009,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2009,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2010,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2010,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2011,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2011,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2012,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2012,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2015,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2015,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2019,premio,Lionel Messi,Messi,Barcelona,,Forward,Delantero completo,2019,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2021,premio,Lionel Messi,Messi,Paris Saint-Germain,,Forward,Delantero completo,2021,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_lionel-messi_2023,premio,Lionel Messi,Messi,Paris Saint-Germain,,Forward,Delantero completo,2023,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.7342,0.3865,4.7916
+pre_bd_luis-figo_2000,premio,Luís Figo,Figo,Real Madrid,,Midfielder,Mediapunta,2000,100.0,85.8,64.3,100.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,BD,,,0.1357,0.1662,1.4414
+pre_bd_luka-modric_2018,premio,Luka Modrić,Modric,Real Madrid,,Midfielder,Pivote organizador,2018,100.0,70.4,76.3,100.0,50.0,52.2,54.3,58.1,50.0,0.0,0.0,0,especial,BD,,,0.0576,0.2013,0.918
+pre_bd_marco-van-basten_1992,premio,Marco van Basten,Van Basten,Milan,,Forward,Delantero completo,1992,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_matthias-sammer_1996,premio,Matthias Sammer,Sammer,Borussia Dortmund,,Defender,Central de salida,1996,100.0,55.3,100.0,79.3,50.0,48.1,65.1,59.3,50.0,0.0,0.0,0,especial,BD,,,0.0655,0.0892,0.7286
+pre_bd_michael-owen_2001,premio,Michael Owen,Owen,Liverpool,,Forward,Delantero completo,2001,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_ousmane-dembele_2025,premio,Ousmane Dembélé,Dembélé,Paris Saint-Germain,,Forward,Mediapunta,2025,100.0,100.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,BD,,,0.462,0.3743,3.894
+pre_bd_pavel-nedved_2003,premio,Pavel Nedvěd,Nedvěd,Juventus,,Midfielder,Mediapunta,2003,100.0,85.8,64.3,100.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,BD,,,0.1357,0.1662,1.4414
+pre_bd_rivaldo_1999,premio,Rivaldo,Rivaldo,Barcelona,,Forward,Delantero completo,1999,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_roberto-baggio_1993,premio,Roberto Baggio,Baggio,Juventus,,Forward,Delantero completo,1993,100.0,100.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,BD,,,0.4228,0.2057,2.826
+pre_bd_rodri_2024,premio,Rodri,Rodri,Manchester City,,Midfielder,Pivote organizador,2024,100.0,70.4,76.3,100.0,50.0,52.2,54.3,58.1,50.0,0.0,0.0,0,especial,BD,,,0.0813,0.0952,1.1492
+pre_bd_ronaldinho_2005,premio,Ronaldinho,Ronaldinho,Barcelona,,Midfielder,Mediapunta,2005,100.0,85.8,64.3,100.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,BD,,,0.2475,0.33,3.3367
+pre_bd_ronaldo-nazario_1997,premio,Ronaldo Nazário,Ronaldo,Inter Milan,,Forward,Killer,1997,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.1146,0.082,1.1852
+pre_bd_ronaldo-nazario_2002,premio,Ronaldo Nazário,Ronaldo,Real Madrid,,Forward,Killer,2002,100.0,100.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,BD,,,0.1146,0.082,1.1852
+pre_bd_zinedine-zidane_1998,premio,Zinedine Zidane,Zidane,Juventus,,Midfielder,Mediapunta,1998,100.0,85.8,64.3,100.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,BD,,,0.0832,0.0952,1.117
+pre_gg_alisson-becker_1819,premio,Alisson Becker,Alisson,Liverpool,Premier League,Goalkeeper,Portero,18/19,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,21,,,,
+pre_gg_alisson-becker_2122,premio,Alisson Becker,Alisson,Liverpool,Premier League,Goalkeeper,Portero,21/22,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,20,,,,
+pre_gg_claudio-bravo_1415,premio,Claudio Bravo,Bravo,Barcelona,La Liga,Goalkeeper,Portero,14/15,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,19,,,,
+pre_gg_david-de-gea_1718,premio,David de Gea,de Gea,Manchester United,Premier League,Goalkeeper,Portero,17/18,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,18,,,,
+pre_gg_david-de-gea_2223,premio,David de Gea,de Gea,Manchester United,Premier League,Goalkeeper,Portero,22/23,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,17,,,,
+pre_gg_david-raya_2324,premio,David Raya,Raya,Arsenal,Premier League,Goalkeeper,Portero,23/24,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,16,,,,
+pre_gg_david-raya_2425,premio,David Raya,Raya,Arsenal,Premier League,Goalkeeper,Portero,24/25,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,13,,,,
+pre_gg_david-raya_2526,premio,David Raya,Raya,Arsenal,Premier League,Goalkeeper,Portero,25/26,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,19,,,,
+pre_gg_ederson_1920,premio,Ederson,Éderson,Manchester City,Premier League,Goalkeeper,Portero,19/20,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,16,,,,
+pre_gg_ederson_2021,premio,Ederson,Éderson,Manchester City,Premier League,Goalkeeper,Portero,20/21,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,19,,,,
+pre_gg_ederson_2122,premio,Ederson,Éderson,Manchester City,Premier League,Goalkeeper,Portero,21/22,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,20,,,,
+pre_gg_jan-oblak_1516,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,15/16,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,18,,,,
+pre_gg_jan-oblak_1617,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,16/17,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,21,,,,
+pre_gg_jan-oblak_1718,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,17/18,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,22,,,,
+pre_gg_jan-oblak_1819,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,18/19,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,27,,,,
+pre_gg_jan-oblak_2021,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,20/21,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,25,,,,
+pre_gg_jan-oblak_2425,premio,Jan Oblak,Oblak,Atletico Madrid,La Liga,Goalkeeper,Portero,24/25,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,30,,,,
+pre_gg_joan-garcia_2526,premio,Joan García,García,Barcelona,La Liga,Goalkeeper,Portero,25/26,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,21,,,,
+pre_gg_joe-hart_1415,premio,Joe Hart,Hart,Manchester City,Premier League,Goalkeeper,Portero,14/15,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,14,,,,
+pre_gg_marc-andre-ter-stegen_2223,premio,Marc-André ter Stegen,ter Stegen,Barcelona,La Liga,Goalkeeper,Portero,22/23,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,20,,,,
+pre_gg_matz-sels_2425,premio,Matz Sels,Sels,Nottingham Forest,Premier League,Goalkeeper,Portero,24/25,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,13,,,,
+pre_gg_petr-cech_1516,premio,Petr Čech,Čech,Arsenal,Premier League,Goalkeeper,Portero,15/16,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,16,,,,
+pre_gg_thibaut-courtois_1617,premio,Thibaut Courtois,Courtois,Chelsea,Premier League,Goalkeeper,Portero,16/17,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,16,,,,
+pre_gg_thibaut-courtois_1920,premio,Thibaut Courtois,Courtois,Real Madrid,La Liga,Goalkeeper,Portero,19/20,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,20,,,,
+pre_gg_unai-simon_2324,premio,Unai Simón,Simón,Athletic Club,La Liga,Goalkeeper,Portero,23/24,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,33,,,,
+pre_gg_yassine-bounou_2122,premio,Yassine Bounou,Bono,Sevilla,La Liga,Goalkeeper,Portero,21/22,99.0,50.0,91.1,50.0,99.0,49.2,69.7,55.8,88.0,0.0,0.0,0,especial,GG,24,,,,
+pre_ta_adrien-thomasson_2526,premio,Adrien Thomasson,Thomasson,Lens,Ligue 1,Midfielder,Extremo interior,25/26,99.0,74.6,75.1,99.0,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,TA,9,,0.0995,0.2985,1.4259
+pre_ta_alejandro-gomez_1819,premio,Alejandro Gomez,Papu Gómez,Atalanta,Serie A,Forward,Mediapunta,18/19,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,11,,0.215,0.3379,3.2253
+pre_ta_alejandro-gomez_1920,premio,Alejandro Gomez,Papu Gómez,Atalanta,Serie A,Forward,Mediapunta,19/20,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,16,,0.2188,0.5002,2.9698
+pre_ta_alex-baena_2324,premio,Álex Baena,Baena,Villarreal,La Liga,Midfielder,Mediapunta,23/24,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,14,,0.0675,0.4728,2.4653
+pre_ta_alex-grimaldo_2324,premio,Álex Grimaldo,Grimaldo,Bayer Leverkusen,Bundesliga,Defender,Lateral ofensivo,23/24,99.0,67.6,80.5,99.0,50.0,53.9,58.3,56.4,50.0,0.0,0.0,0,especial,TA,13,,0.3229,0.4198,2.2928
+pre_ta_angel-di-maria_1516,premio,Ángel Di María,Di María,Paris Saint-Germain,Ligue 1,Midfielder,Mediapunta,15/16,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,18,,0.421,0.7577,2.9046
+pre_ta_angel-di-maria_1920,premio,Ángel Di María,Di María,Paris Saint-Germain,Ligue 1,Midfielder,Mediapunta,19/20,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,14,,0.3571,0.625,3.3036
+pre_ta_antoine-griezmann_2223,premio,Antoine Griezmann,Griezmann,Atletico Madrid,La Liga,Forward,Mediapunta,22/23,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,16,,0.4732,0.5047,3.5016
+pre_ta_bruno-fernandes_2526,premio,Bruno Fernandes,Bruno Fernandes,Manchester United,Premier League,Midfielder,Mediapunta,25/26,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,21,,0.2628,0.6132,2.4822
+pre_ta_cesc-fabregas_1415,premio,Cesc Fàbregas,Fàbregas,Chelsea,Premier League,Midfielder,Mediapunta,14/15,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,18,,0.0933,0.5596,1.3368
+pre_ta_dimitri-payet_1415,premio,Dimitri Payet,Payet,Marseille,Ligue 1,Midfielder,Mediapunta,14/15,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,16,,0.205,0.4686,1.9623
+pre_ta_domenico-berardi_2122,premio,Domenico Berardi,Berardi,Sassuolo,Serie A,Forward,Mediapunta,21/22,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,15,,0.4709,0.4709,3.4531
+pre_ta_dries-mertens_1819,premio,Dries Mertens,Mertens,Napoli,Serie A,Midfielder,Mediapunta,18/19,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,11,,0.6414,0.441,3.5679
+pre_ta_eden-hazard_1819,premio,Eden Hazard,Hazard,Chelsea,Premier League,Midfielder,Mediapunta,18/19,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,15,,0.4906,0.46,2.8518
+pre_ta_emil-forsberg_1617,premio,Emil Forsberg,Forsberg,RB Leipzig,Bundesliga,Forward,Mediapunta,16/17,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,19,,0.306,0.7267,1.8742
+pre_ta_federico-dimarco_2526,premio,Federico Dimarco,Dimarco,Inter,Serie A,Defender,Lateral ofensivo,25/26,99.0,67.6,80.5,99.0,50.0,53.9,58.3,56.4,50.0,0.0,0.0,0,especial,TA,16,,0.2326,0.5316,2.1595
+pre_ta_gaetan-perrin_2425,premio,Gaetan Perrin,Perrin,Auxerre,Ligue 1,Forward,Mediapunta,24/25,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,11,,0.3273,0.36,1.9309
+pre_ta_harry-kane_2021,premio,Harry Kane,Kane,Tottenham,Premier League,Forward,Killer,20/21,99.0,91.9,57.8,99.0,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TA,14,,0.6684,0.4068,4.0103
+pre_ta_henrikh-mkhitaryan_1516,premio,Henrikh Mkhitaryan,Mkhitaryan,Borussia Dortmund,Bundesliga,Midfielder,Box-to-box,15/16,99.0,75.5,82.0,99.0,50.0,54.4,57.1,52.1,50.0,0.0,0.0,0,especial,TA,15,,0.384,0.5237,2.8278
+pre_ta_iago-aspas_2021,premio,Iago Aspas,Aspas,Celta Vigo,La Liga,Forward,Mediapunta,20/21,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.4378,0.4065,1.5949
+pre_ta_jadon-sancho_1819,premio,Jadon Sancho,Sancho,Borussia Dortmund,Bundesliga,Midfielder,Mediapunta,18/19,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,14,,0.4385,0.5116,1.4616
+pre_ta_jose-callejon_1617,premio,José Callejón,Callejón,Napoli,Serie A,Forward,Mediapunta,16/17,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,12,,0.3999,0.3427,2.4564
+pre_ta_kevin-de-bruyne_1415,premio,Kevin De Bruyne,De Bruyne,Wolfsburg,Bundesliga,Midfielder,Mediapunta,14/15,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,20,,0.2949,0.5898,2.8309
+pre_ta_kevin-de-bruyne_1617,premio,Kevin De Bruyne,De Bruyne,Manchester City,Premier League,Midfielder,Mediapunta,16/17,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,18,,0.1867,0.56,2.6754
+pre_ta_kevin-de-bruyne_1718,premio,Kevin De Bruyne,De Bruyne,Manchester City,Premier League,Midfielder,Mediapunta,17/18,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,16,,0.232,0.4641,2.6974
+pre_ta_kevin-de-bruyne_1920,premio,Kevin De Bruyne,De Bruyne,Manchester City,Premier League,Midfielder,Mediapunta,19/20,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,20,,0.4471,0.6388,3.1938
+pre_ta_kevin-de-bruyne_2223,premio,Kevin De Bruyne,De Bruyne,Manchester City,Premier League,Midfielder,Mediapunta,22/23,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,16,,0.2574,0.5882,2.3897
+pre_ta_khvicha-kvaratskhelia_2223,premio,Khvicha Kvaratskhelia,Kvaratskhelia,Napoli,Serie A,Forward,Mediapunta,22/23,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,10,,0.4194,0.3495,2.9709
+pre_ta_kylian-mbappe-lottin_2122,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,21/22,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,17,,0.8586,0.5033,4.352
+pre_ta_lamine-yamal_2425,premio,Lamine Yamal,Lamine Yamal,Barcelona,La Liga,Forward,Mediapunta,24/25,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.2813,0.4064,4.5016
+pre_ta_lamine-yamal_2526,premio,Lamine Yamal,Lamine Yamal,Barcelona,La Liga,Forward,Mediapunta,25/26,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,11,,0.6285,0.4321,4.5962
+pre_ta_lionel-messi_1415,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,14/15,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,18,,1.147,0.4801,4.9881
+pre_ta_lionel-messi_1516,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,15/16,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,16,,0.8584,0.5282,5.2164
+pre_ta_lionel-messi_1819,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,18/19,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,13,,1.1982,0.4327,5.6583
+pre_ta_lionel-messi_1920,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,19/20,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,20,,0.7823,0.6259,4.9757
+pre_ta_lionel-messi_2223,premio,Lionel Messi,Messi,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,22/23,99.0,92.6,62.2,99.0,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TA,16,,0.5044,0.5044,4.0665
+pre_ta_ludovic-ajorque_2526,premio,Ludovic Ajorque,Ajorque,Brest,Ligue 1,Forward,Target man,25/26,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,9,,0.2541,0.2858,1.7466
+pre_ta_luis-alberto_1718,premio,Luis Alberto,Luis Alberto,Lazio,Serie A,Midfielder,Creador,17/18,99.0,79.5,69.7,99.0,50.0,56.9,51.7,64.5,50.0,0.0,0.0,0,especial,TA,14,,0.3683,0.4688,2.6786
+pre_ta_luis-suarez_1516,premio,Luis Suárez,Suárez,Barcelona,La Liga,Forward,Killer,15/16,99.0,91.9,57.8,99.0,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TA,16,,1.1429,0.4571,3.9143
+pre_ta_luis-suarez_1617,premio,Luis Suárez,Suárez,Barcelona,La Liga,Forward,Killer,16/17,99.0,91.9,57.8,99.0,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TA,13,,0.9094,0.4077,3.7631
+pre_ta_mathis-cherki_2425,premio,Mathis Cherki,Cherki,Lyon,Ligue 1,Forward,Mediapunta,24/25,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,11,,0.3512,0.4829,1.9756
+pre_ta_memphis-depay_2021,premio,Memphis Depay,Depay,Lyon,Ligue 1,Forward,Extremo,20/21,99.0,89.3,56.7,99.0,50.0,68.3,56.3,57.0,50.0,0.0,0.0,0,especial,TA,12,,0.6446,0.3683,3.3765
+pre_ta_mesut-ozil_1516,premio,Mesut Özil,Özil,Arsenal,Premier League,Midfielder,Mediapunta,15/16,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,19,,0.1762,0.5579,1.4095
+pre_ta_michael-olise_2425,premio,Michael Olise,Olise,Bayern Munich,Bundesliga,Midfielder,Extremo,24/25,99.0,74.6,75.1,99.0,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,TA,15,,0.4557,0.5696,3.2658
+pre_ta_michael-olise_2526,premio,Michael Olise,Olise,Bayern Munich,Bundesliga,Midfielder,Extremo,25/26,99.0,74.6,75.1,99.0,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,TA,19,,0.5849,0.7409,3.9775
+pre_ta_miralem-pjanic_1516,premio,Miralem Pjanic,Pjanic,Roma,Serie A,Midfielder,Mediapunta,15/16,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,12,,0.3389,0.4066,2.3042
+pre_ta_mohamed-salah_2122,premio,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,21/22,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.7508,0.4244,4.5375
+pre_ta_mohamed-salah_2425,premio,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,24/25,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,18,,0.7695,0.4776,3.4493
+pre_ta_morgan-sanson_1617,premio,Morgan Sanson,Sanson,Marseille,Ligue 1,Midfielder,Extremo,16/17,99.0,74.6,75.1,99.0,50.0,54.9,54.3,58.7,50.0,0.0,0.0,0,especial,TA,14,,0.1159,0.4058,1.7971
+pre_ta_ollie-watkins_2324,premio,Ollie Watkins,Watkins,Aston Villa,Premier League,Forward,Mediapunta,23/24,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.5262,0.36,2.9354
+pre_ta_ousmane-dembele_2122,premio,Ousmane Dembélé,Dembélé,Barcelona,La Liga,Forward,Mediapunta,21/22,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.0641,0.8327,3.0107
+pre_ta_pablo-sarabia_1819,premio,Pablo Sarabia,Sarabia,Sevilla,La Liga,Forward,Mediapunta,18/19,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.3955,0.4284,2.4387
+pre_ta_paul-pogba_1516,premio,Paul Pogba,Pogba,Juventus,Serie A,Midfielder,Mediapunta,15/16,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,12,,0.2386,0.358,3.699
+pre_ta_paulo-dybala_2324,premio,Paulo Dybala,Dybala,Roma,Serie A,Forward,Mediapunta,23/24,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,9,,0.5818,0.4028,2.6405
+pre_ta_rafael-leao_2324,premio,Rafael Leão,Leão,Milan,Serie A,Forward,Mediapunta,23/24,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,9,,0.3197,0.3197,2.4862
+pre_ta_raphael-guerreiro_2223,premio,Raphael Guerreiro,Guerreiro,Borussia Dortmund,Bundesliga,Defender,Lateral ofensivo,22/23,99.0,67.6,80.5,99.0,50.0,53.9,58.3,56.4,50.0,0.0,0.0,0,especial,TA,12,,0.1559,0.4677,1.2863
+pre_ta_romelu-lukaku_2425,premio,Romelu Lukaku,Lukaku,Napoli,Serie A,Forward,Killer,24/25,99.0,91.9,57.8,99.0,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TA,10,,0.4325,0.309,1.9773
+pre_ta_ruslan-malinovskiy_2021,premio,Ruslan Malinovskiy,Malinovskiy,Atalanta,Serie A,Forward,Mediapunta,20/21,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,12,,0.3797,0.5696,3.1804
+pre_ta_teji-savanier_1819,premio,Téji Savanier,Savanier,Nimes,Ligue 1,Midfielder,Mediapunta,18/19,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,14,,0.1884,0.4395,2.1032
+pre_ta_thomas-muller_1718,premio,Thomas Müller,Müller,Bayern Munich,Bundesliga,Forward,Mediapunta,17/18,99.0,91.6,59.6,99.0,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TA,13,,0.3679,0.5979,1.9775
+pre_ta_thomas-muller_1920,premio,Thomas Müller,Müller,Bayern Munich,Bundesliga,Midfielder,Mediapunta,19/20,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,20,,0.3189,0.7972,2.1125
+pre_ta_thomas-muller_2021,premio,Thomas Müller,Müller,Bayern Munich,Bundesliga,Midfielder,Mediapunta,20/21,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,18,,0.3676,0.6016,1.671
+pre_ta_thomas-muller_2122,premio,Thomas Müller,Müller,Bayern Munich,Bundesliga,Midfielder,Mediapunta,21/22,99.0,85.8,64.3,99.0,50.0,64.5,49.1,64.7,50.0,0.0,0.0,0,especial,TA,18,,0.275,0.6188,1.8908
+pre_ts_alexander-meier_1415,premio,Alexander Meier,Meier,Eintracht Frankfurt,Bundesliga,Forward,Killer,14/15,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,19,,0.7741,0.0815,3.2594
+pre_ts_alexandre-lacazette_1415,premio,Alexandre Lacazette,Lacazette,Lyon,Ligue 1,Forward,Extremo interior,14/15,99.0,99.0,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,TS,27,,0.8497,0.1888,3.021
+pre_ts_artem-dovbyk_2324,premio,Artem Dovbyk,Dovbyk,Girona,La Liga,Forward,Killer,23/24,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,24,,0.8066,0.2689,2.8566
+pre_ts_christopher-nkunku_2223,premio,Christopher Nkunku,Nkunku,RB Leipzig,Bundesliga,Forward,Killer,22/23,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,16,,0.7591,0.1898,3.5108
+pre_ts_ciro-immobile_1718,premio,Ciro Immobile,Immobile,Lazio,Serie A,Forward,Killer,17/18,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,29,,0.9645,0.2993,3.6585
+pre_ts_ciro-immobile_1920,premio,Ciro Immobile,Immobile,Lazio,Serie A,Forward,Killer,19/20,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,36,,1.0192,0.2548,4.0201
+pre_ts_ciro-immobile_2122,premio,Ciro Immobile,Immobile,Lazio,Serie A,Forward,Killer,21/22,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,27,,0.8898,0.0659,3.8887
+pre_ts_cristiano-ronaldo_1415,premio,Cristiano Ronaldo,Cristiano Ronaldo,Real Madrid,La Liga,Forward,Killer,14/15,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,48,,1.3922,0.4641,6.5259
+pre_ts_cristiano-ronaldo_2021,premio,Cristiano Ronaldo,Cristiano Ronaldo,Juventus,Serie A,Forward,Killer,20/21,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,29,,0.9298,0.0962,5.3545
+pre_ts_edin-dzeko_1617,premio,Edin Dzeko,Dzeko,Roma,Serie A,Forward,Target man,16/17,99.0,99.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TS,29,,0.8555,0.2655,5.2507
+pre_ts_edinson-cavani_1617,premio,Edinson Cavani,Cavani,Paris Saint-Germain,Ligue 1,Forward,Killer,16/17,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,35,,1.056,0.1207,4.3144
+pre_ts_edinson-cavani_1718,premio,Edinson Cavani,Cavani,Paris Saint-Germain,Ligue 1,Forward,Killer,17/18,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,28,,0.9722,0.2083,3.6806
+pre_ts_erling-haaland_2223,premio,Erling Haaland,Haaland,Manchester City,Premier League,Forward,Killer,22/23,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,36,,1.1559,0.2569,3.9493
+pre_ts_erling-haaland_2324,premio,Erling Haaland,Haaland,Manchester City,Premier League,Forward,Killer,23/24,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,27,,0.9415,0.1744,4.2542
+pre_ts_erling-haaland_2526,premio,Erling Haaland,Haaland,Manchester City,Premier League,Forward,Killer,25/26,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,27,,0.8157,0.2417,3.7764
+pre_ts_esteban-lepaul_2526,premio,Esteban Lepaul,Lepaul,Angers,Ligue 1,Forward,Killer,25/26,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,21,,0.6845,0.163,2.8359
+pre_ts_fabio-quagliarella_1819,premio,Fabio Quagliarella,Quagliarella,Sampdoria,Serie A,Forward,Killer,18/19,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,26,,0.7258,0.2233,3.9082
+pre_ts_gonzalo-higuain_1516,premio,Gonzalo Higuaín,Higuaín,Napoli,Serie A,Forward,Killer,15/16,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,36,,1.084,0.0602,5.4801
+pre_ts_harry-kane_1516,premio,Harry Kane,Kane,Tottenham,Premier League,Forward,Killer,15/16,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,25,,0.6653,0.0266,4.2312
+pre_ts_harry-kane_1617,premio,Harry Kane,Kane,Tottenham,Premier League,Forward,Killer,16/17,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,29,,1.0211,0.2465,3.8732
+pre_ts_harry-kane_2021,premio,Harry Kane,Kane,Tottenham,Premier League,Forward,Killer,20/21,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,23,,0.6684,0.4068,4.0103
+pre_ts_harry-kane_2324,premio,Harry Kane,Kane,Bayern Munich,Bundesliga,Forward,Killer,23/24,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,36,,1.1352,0.2523,4.6041
+pre_ts_harry-kane_2425,premio,Harry Kane,Kane,Bayern Munich,Bundesliga,Forward,Killer,24/25,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,26,,0.975,0.3375,4.275
+pre_ts_harry-kane_2526,premio,Harry Kane,Kane,Bayern Munich,Bundesliga,Forward,Killer,25/26,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,36,,1.3585,0.1887,4.4906
+pre_ts_jamie-vardy_1920,premio,Jamie Vardy,Vardy,Leicester,Premier League,Forward,Killer,19/20,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,23,,0.6823,0.1483,2.6401
+pre_ts_karim-benzema_2122,premio,Karim Benzema,Benzema,Real Madrid,La Liga,Forward,Killer,21/22,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,27,,0.9296,0.4132,4.407
+pre_ts_kylian-mbappe-lottin_1819,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,18/19,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,33,,1.2725,0.2699,4.8201
+pre_ts_kylian-mbappe-lottin_1920,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,19/20,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,18,,1.0644,0.2957,5.2037
+pre_ts_kylian-mbappe-lottin_2021,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,20/21,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,27,,1.0159,0.2634,3.8754
+pre_ts_kylian-mbappe-lottin_2122,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,21/22,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,29,,0.8586,0.5033,4.352
+pre_ts_kylian-mbappe-lottin_2223,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,22/23,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,29,,0.9206,0.1587,4.7619
+pre_ts_kylian-mbappe-lottin_2324,premio,Kylian Mbappe-Lottin,Mbappé,Paris Saint-Germain,Ligue 1,Forward,Delantero completo,23/24,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,27,,1.1334,0.2938,5.0373
+pre_ts_kylian-mbappe-lottin_2425,premio,Kylian Mbappe-Lottin,Mbappé,Real Madrid,La Liga,Forward,Delantero completo,24/25,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,31,,0.9496,0.0919,4.9319
+pre_ts_kylian-mbappe-lottin_2526,premio,Kylian Mbappe-Lottin,Mbappé,Real Madrid,La Liga,Forward,Delantero completo,25/26,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,25,,0.8578,0.1716,5.0095
+pre_ts_lautaro-martinez_2324,premio,Lautaro Martínez,Lautaro,Inter,Serie A,Forward,Killer,23/24,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,24,,0.8036,0.1004,3.6496
+pre_ts_lautaro-martinez_2526,premio,Lautaro Martínez,Lautaro,Inter,Serie A,Forward,Killer,25/26,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,17,,0.6939,0.2449,3.7551
+pre_ts_lionel-messi_1617,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,16/17,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,37,,1.1758,0.286,5.6886
+pre_ts_lionel-messi_1718,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,17/18,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,34,,1.0217,0.3606,5.8898
+pre_ts_lionel-messi_1819,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,18/19,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,36,,1.1982,0.4327,5.6583
+pre_ts_lionel-messi_1920,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,19/20,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,25,,0.7823,0.6259,4.9757
+pre_ts_lionel-messi_2021,premio,Lionel Messi,Messi,Barcelona,La Liga,Forward,Delantero completo,20/21,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,30,,0.8949,0.2685,5.817
+pre_ts_luca-toni_1415,premio,Luca Toni,Toni,Hellas Verona,Serie A,Forward,Killer,14/15,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,22,,0.6134,0.0558,3.4851
+pre_ts_luis-suarez_1516,premio,Luis Suárez,Suárez,Barcelona,La Liga,Forward,Killer,15/16,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,40,,1.1429,0.4571,3.9143
+pre_ts_mason-greenwood_2425,premio,Mason Greenwood,Greenwood,Marseille,Ligue 1,Forward,Extremo,24/25,99.0,99.0,56.7,79.9,50.0,68.3,56.3,57.0,50.0,0.0,0.0,0,especial,TS,22,,0.6945,0.1578,3.7881
+pre_ts_mateo-retegui_2425,premio,Mateo Retegui,Retegui,Atalanta,Serie A,Forward,Killer,24/25,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,25,,0.924,0.2957,3.8439
+pre_ts_mauro-icardi_1415,premio,Mauro Icardi,Icardi,Inter,Serie A,Forward,Killer,14/15,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,22,,0.6835,0.1864,3.7591
+pre_ts_mauro-icardi_1718,premio,Mauro Icardi,Icardi,Inter,Serie A,Forward,Killer,17/18,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,29,,0.8747,0.0603,2.9558
+pre_ts_mohamed-salah_1718,premio,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,17/18,99.0,99.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TS,32,,0.9749,0.3047,4.3568
+pre_ts_mohamed-salah_2122,premio,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,21/22,99.0,99.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TS,23,,0.7508,0.4244,4.5375
+pre_ts_mohamed-salah_2425,premio,Mohamed Salah,Salah,Liverpool,Premier League,Forward,Mediapunta,24/25,99.0,99.0,59.6,80.8,50.0,73.5,59.7,59.6,50.0,0.0,0.0,0,especial,TS,29,,0.7695,0.4776,3.4493
+pre_ts_niclas-fullkrug_2223,premio,Niclas Füllkrug,Füllkrug,Werder Bremen,Bundesliga,Forward,Killer,22/23,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,16,,0.5802,0.1813,2.9009
+pre_ts_pierre-emerick-aubameyang_1617,premio,Pierre-Emerick Aubameyang,Aubameyang,Borussia Dortmund,Bundesliga,Forward,Killer,16/17,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,31,,1.0018,0.0646,3.7487
+pre_ts_robert-lewandowski_1516,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,15/16,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,30,,1.0173,0.0678,5.1545
+pre_ts_robert-lewandowski_1718,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,17/18,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,29,,1.2067,0.0832,5.2843
+pre_ts_robert-lewandowski_1819,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,18/19,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,22,,0.6691,0.2129,4.3799
+pre_ts_robert-lewandowski_1920,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,19/20,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,34,,1.1075,0.1303,4.4951
+pre_ts_robert-lewandowski_2021,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,20/21,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,41,,1.4957,0.2554,4.925
+pre_ts_robert-lewandowski_2122,premio,Robert Lewandowski,Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo,21/22,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,35,,1.066,0.0914,4.8731
+pre_ts_robert-lewandowski_2223,premio,Robert Lewandowski,Lewandowski,Barcelona,La Liga,Forward,Delantero completo,22/23,99.0,99.0,62.2,84.3,50.0,75.5,62.0,64.2,50.0,0.0,0.0,0,especial,TS,23,,0.7233,0.2201,4.2453
+pre_ts_sergio-aguero_1415,premio,Sergio Agüero,Agüero,Manchester City,Premier League,Forward,Extremo interior,14/15,99.0,99.0,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,TS,26,,0.9173,0.2822,5.2215
+pre_ts_son-heung-min_2122,premio,Son Heung-Min,Son,Tottenham,Premier League,Forward,Extremo interior,21/22,99.0,99.0,63.9,84.5,50.0,74.1,64.7,64.2,50.0,0.0,0.0,0,especial,TS,23,,0.6785,0.2065,2.5369
+pre_ts_victor-osimhen_2223,premio,Victor Osimhen,Osimhen,Napoli,Serie A,Forward,Killer,22/23,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,26,,0.8969,0.138,4.6225
+pre_ts_wissam-ben-yedder_1920,premio,Wissam Ben Yedder,Ben Yedder,Monaco,Ligue 1,Forward,Killer,19/20,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,18,,0.738,0.164,2.6241
+pre_ts_zlatan-ibrahimovic_1516,premio,Zlatan Ibrahimovic,Ibrahimović,Paris Saint-Germain,Ligue 1,Forward,Killer,15/16,99.0,99.0,57.8,78.3,50.0,74.1,57.9,57.0,50.0,0.0,0.0,0,especial,TS,38,,1.3396,0.4583,5.4642

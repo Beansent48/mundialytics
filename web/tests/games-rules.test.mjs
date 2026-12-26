@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  ACHIEVEMENT_CATALOGUE, challengeScore, detectLeagueAchievements, LEVEL_REWARDS, levelFromXp,
+  ACHIEVEMENT_CATALOGUE, challengeScore, detectLeagueAchievements, fitsDifficulty, LEVEL_REWARDS, levelFromXp,
   rewardsForLevel, totalXpForLevel, xpProgress,
 } from "../lib/gamification.ts";
+import {
+  closeDraft, EMPTY_DRAFT, rerollsLeft, withLineup, withPick, withReroll,
+} from "../lib/duels.ts";
 import { daysBefore, detectPickAchievements, pickPoints, streaks, validAnswer } from "../lib/picks.ts";
 
 test("a number scores by how close it is, and more for beating the model", () => {
@@ -97,4 +100,46 @@ test("in the daily challenge, going further always beats a better league phase",
   assert.ok(run("Eliminado en octavos", 0, -9) > run("Eliminado en playoff", 24, 60));
   assert.ok(run("Finalista", 20, 9) > run("Finalista", 19, 9));
   assert.equal(run("Eliminado en la fase liga", 1, -20), 0);
+});
+
+test("a difficulty caps the eleven and the squad, each on its own", () => {
+  const cards = (n, overall) => Array.from({ length: n }, () => ({ overall }));
+  assert.ok(fitsDifficulty("normal", cards(11, 99), cards(18, 99)));
+  assert.ok(fitsDifficulty("hard", cards(11, 82), cards(18, 82)));
+  assert.ok(!fitsDifficulty("hard", cards(11, 82.1), cards(18, 70)), "weak reserves do not pay for stars");
+  assert.ok(!fitsDifficulty("legend", cards(11, 70), cards(18, 80)), "nor may the stars wait on the bench");
+});
+
+test("a duel's draft only holds cards that were on the table", () => {
+  const slots = { Goalkeeper_0: "Goalkeeper", B_Goalkeeper_0: "Goalkeeper", B_Forward_0: "Forward" };
+  for (const [position, n] of [["Defender", 4], ["Midfielder", 3], ["Forward", 3]]) {
+    for (let i = 0; i < n; i++) slots[`${position}_${i}`] = position;
+  }
+  const hands = Object.fromEntries(Object.entries(slots).map(([slot, position]) => [slot,
+    [0, 1, 2, 3].map((v) => ["a", "z"].map((k) => ({ player: `${slot}/${v}/${k}`, position })))]));
+
+  assert.equal(withPick(hands, EMPTY_DRAFT, "Forward_0", "Forward_1/0/a"), null);
+  assert.equal(withPick(hands, EMPTY_DRAFT, "constructor", "x"), null);
+  assert.equal(withReroll(hands, EMPTY_DRAFT, "constructor"), null);
+  let draft = withPick(hands, EMPTY_DRAFT, "Forward_0", "Forward_0/0/a");
+  draft = withReroll(hands, draft, "Forward_0");
+  assert.deepEqual(draft.picks, {});
+  assert.equal(rerollsLeft(draft), 2);
+
+  const closed = closeDraft(hands, draft);
+  assert.equal(closed.picks.Forward_0, "Forward_0/1/z", "the worst of the hand on the table");
+  assert.equal(closed.lineup.xi.length, 11);
+  assert.equal(closed.lineup.bench.length, 2);
+
+  for (const slot of Object.keys(slots)) {
+    draft = withPick(hands, draft, slot, `${slot}/${draft.rerolls[slot] ?? 0}/a`);
+  }
+  const { xi, bench } = closeDraft(hands, draft).lineup;
+  assert.ok(withLineup(hands, draft, xi, bench));
+  const swap = (x, y) => [xi.map((id) => (id === x ? y : id)), bench.map((id) => (id === y ? x : id))];
+  assert.equal(withLineup(hands, draft, ...swap("Defender_0/0/a", "B_Goalkeeper_0/0/a")), null, "two keepers");
+  assert.equal(withLineup(hands, draft, ...swap("Defender_0/0/a", "B_Forward_0/0/a")), null, "3-3-4");
+  assert.equal(withLineup(hands, draft, xi, [bench[0], bench[0]]), null);
+  const done = withLineup(hands, draft, xi, bench);
+  assert.equal(withPick(hands, done, "Forward_0", "Forward_0/1/z"), null, "nothing changes after");
 });
