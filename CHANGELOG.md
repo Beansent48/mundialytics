@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — Special cards, difficulty and duels in SquadLab (2026-12-26)
+
+### Added
+- **Special cards**: 247 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
+  top scorer, top assister and best keeper of the big five at 99) and matches of four goals
+  or more. Each says why it exists. The album lists them all, owned or not.
+- **Difficulty** in draft, sandbox and league: an average of at most 82 for double XP, or 79
+  for triple. It applies to the eleven and to the whole squad.
+- **Duels** (`/squadlab/duels`): a private room by code, both drafting at once with eight
+  minutes and three re-rolls each, then one match with extra time and penalties. The server
+  deals, checks and plays; neither player can see the other's cards before the match.
+- Eight achievements for the three.
+
+### Changed
+- The sandbox also offers ordinary cards: with only the best, no squad fitted a cap.
+
+### Fixed
+- The same man under two spellings (Messi's short and full name) could be drafted twice.
+- The match statistics had no label for possession.
+
+### Deploying
+Migration `0007`. `data/curated/special_cards.csv` travels with the data directory; without
+it SquadLab works as before, with no special cards.
+
 ## Unreleased — Daily predictions, a daily challenge and private leagues (2026-12-26)
 
 ### Added
