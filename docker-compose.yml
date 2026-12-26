@@ -202,6 +202,7 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       AUTH_REQUIRE_EMAIL_VERIFICATION: ${AUTH_REQUIRE_EMAIL_VERIFICATION:-}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      PRIVACY_CONTACT_EMAIL: ${PRIVACY_CONTACT_EMAIL:-}
       # Noindex by default (the user's call on 2026-11-02: public but quiet).
       # Set to 1 the day the site should be found.
       SITE_INDEXABLE: ${SITE_INDEXABLE:-}

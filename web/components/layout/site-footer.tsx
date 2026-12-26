@@ -43,6 +43,12 @@ export async function SiteFooter() {
                 {tNav(item.key)}
               </Link>
             ))}
+            <Link
+              href="/privacy"
+              className="text-[0.83rem] text-muted transition-colors hover:text-text"
+            >
+              {t("privacy")}
+            </Link>
           </nav>
         </div>
 

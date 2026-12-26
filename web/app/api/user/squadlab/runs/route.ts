@@ -1,4 +1,4 @@
-import { api } from "@/lib/api";
+import { api, ApiError, type SquadPlayer } from "@/lib/api";
 import { engineFingerprint } from "@/lib/engine-fingerprint";
 import { processFinishedRun } from "@/lib/gamification-data";
 import { listRuns, readRun, saveRun, type RunStatus } from "@/lib/user-data";
@@ -20,8 +20,11 @@ import { BadRequest, readJson, stringList, withUser } from "@/lib/user-route";
  * anything: posting `{position: 1}` with an empty squad used to earn four
  * achievements and 1,500 XP. The browser sends the eleven and the bench it
  * picked from its own saved squad; this plays them through the model API and
- * stores and scores that. Gamification runs once per run, on the request that
- * finishes it, so re-posting a finished run earns nothing.
+ * stores and scores that. The cards are the catalogue's too: the browser names
+ * them by id, and their rating, kind and league are looked up, because those
+ * are what the squad achievements and the album read. Gamification runs once
+ * per run, on the request that finishes it, so re-posting a finished run, or
+ * posting it twice at once, earns nothing extra.
  */
 export const dynamic = "force-dynamic";
 
@@ -31,6 +34,7 @@ const STATUSES = ["in_progress", "finished"];
 const PLAYABLE = ["draft", "sandbox", "league"];
 const XI = 11;
 const MAX_BENCH = 7;
+const MAX_SQUAD = XI + MAX_BENCH;
 
 type Lineup = { xi: string[]; bench: string[] };
 
@@ -54,6 +58,35 @@ function lineupFrom(payload: Record<string, unknown>, squad: Record<string, neve
     throw new BadRequest("every player in the lineup must be in the run's squad");
   }
   return { xi, bench };
+}
+
+/**
+ * The squad as the catalogue has it, keyed by the browser's slots.
+ *
+ * Only the ids are taken from the request. A squad that repeats a card or names
+ * one that does not exist is refused.
+ */
+async function catalogueSquad(
+  squad: Record<string, never>,
+): Promise<Record<string, SquadPlayer>> {
+  const slots = Object.keys(squad);
+  const ids = Object.values(squad).map((card) => (card as { player?: unknown } | null)?.player);
+  if (ids.length < XI || ids.length > MAX_SQUAD) {
+    throw new BadRequest(`a finished squad has between ${XI} and ${MAX_SQUAD} cards`);
+  }
+  if (!ids.every((id): id is string => typeof id === "string" && id.length > 0)) {
+    throw new BadRequest("every card in the squad must have its id");
+  }
+  if (new Set(ids).size !== ids.length) throw new BadRequest("a card appears twice");
+  try {
+    const cards = await api.squadCards(ids);
+    return Object.fromEntries(slots.map((slot, i) => [slot, cards[i]]));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 400) {
+      throw new BadRequest("the squad has a card that does not exist");
+    }
+    throw error;
+  }
 }
 
 function text(payload: Record<string, unknown>, field: string, allowed?: string[]) {
@@ -91,7 +124,7 @@ export const POST = withUser(async (userId, request) => {
   const id = text(payload, "id");
   const mode = text(payload, "mode", MODES);
   const status = text(payload, "status", STATUSES) as RunStatus;
-  const squad = record(payload, "squad");
+  let squad: Record<string, unknown> = record(payload, "squad");
   const competition = typeof payload.competition === "string" ? payload.competition : null;
 
   // Already finished: final, and already scored. Answer with what is stored.
@@ -105,7 +138,8 @@ export const POST = withUser(async (userId, request) => {
     if (!PLAYABLE.includes(mode)) {
       throw new BadRequest(`a ${mode} run cannot be finished here`);
     }
-    const { xi, bench } = lineupFrom(payload, squad);
+    const { xi, bench } = lineupFrom(payload, record(payload, "squad"));
+    squad = await catalogueSquad(record(payload, "squad"));
     if (mode === "league") {
       if (!competition) throw new BadRequest("a league run needs its competition");
       const replaced = typeof payload.replaced === "string" ? payload.replaced : undefined;
@@ -115,7 +149,7 @@ export const POST = withUser(async (userId, request) => {
     }
   }
 
-  const run = await saveRun(userId, {
+  const { run, written } = await saveRun(userId, {
     id,
     mode,
     seed,
@@ -128,20 +162,29 @@ export const POST = withUser(async (userId, request) => {
   });
 
   // XP, achievements and the album, on the result played above and the mode
-  // the run was saved with -- never on anything the client asserted.
+  // the run was saved with -- never on anything the client asserted. `written`
+  // is false when a simultaneous request finished this run first; that one
+  // scores it.
   let gamification = null;
-  if (status === "finished" && run?.status === "finished") {
+  if (status === "finished" && written) {
     try {
       gamification = await processFinishedRun(
         userId,
+        id,
         mode,
-        result as Parameters<typeof processFinishedRun>[2],
-        squad as Parameters<typeof processFinishedRun>[3],
+        result as Parameters<typeof processFinishedRun>[3],
+        squad as Parameters<typeof processFinishedRun>[4],
       );
     } catch (err) {
       console.error("[gamification]", err);
     }
   }
 
-  return { id: run?.id ?? null, status: run?.status ?? null, result, gamification };
+  return {
+    id: run?.id ?? null,
+    status: run?.status ?? null,
+    // The stored season, which is not the one played here if another request won.
+    result: written ? result : (run?.result ?? null),
+    gamification,
+  };
 });
