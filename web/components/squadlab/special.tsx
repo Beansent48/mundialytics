@@ -9,21 +9,21 @@ export const isSpecialEdition = (kind: string) => kind === "premio" || kind === 
 export type Rarity = "rare" | "epic" | "mythic";
 
 /** The names of special_weight() in squadlab/cards.py: what is dealt less, sounds like it. */
-export function rarityOf({ tag, value }: SpecialReason): Rarity {
+export function rarityOf(tag: SpecialReason["tag"]): Rarity {
   if (tag === "BD") return "mythic";
-  if (tag === "TA" || (tag === "MN" && (value ?? 0) < 5)) return "rare";
+  if (tag === "TA") return "rare";
   return "epic";
 }
 
 type SpecialText = { name: string; stat: string; note: string };
 
-/** Why an award or match card exists, in the reader's language. */
+/** Why an award or a historic performance exists, in the reader's language. */
 export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null {
   const t = useTranslations("squadlab.special");
   const format = useFormatter();
   return ({ special, season, team }) => {
     if (!special) return null;
-    const { tag, value, league, rival, date } = special;
+    const { tag, value, league, moment, date } = special;
     const n = value ?? 0;
     const when = season ?? "";
     if (tag === "BD") {
@@ -32,9 +32,9 @@ export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null 
     if (tag === "MN") {
       return {
         name: t("MN.name"),
-        stat: t("MN.stat", { n }),
+        stat: moment ? t(`moments.${moment}.title`) : when,
         note: t("MN.note", {
-          rival: rival ?? "", league: league ?? "",
+          what: moment ? t(`moments.${moment}.what`) : team,
           // The day it was played, wherever it is read from.
           date: date ? format.dateTime(new Date(`${date}T12:00:00Z`), {
             day: "numeric", month: "long", year: "numeric", timeZone: "UTC",

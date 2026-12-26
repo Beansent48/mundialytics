@@ -142,7 +142,7 @@ export function PlayerStatsPanel({
               <>
                 <span className="text-dim">·</span>
                 <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.6rem] font-semibold">
-                  {reason ? `${reason.name} · ${t(`special.rarity.${rarityOf(player.special!)}`)}`
+                  {reason ? `${reason.name} · ${t(`special.rarity.${rarityOf(player.special!.tag)}`)}`
                     : isPrime ? `PRIME${player.season ? ` ${player.season}` : ""}` : "ICONO"}
                 </span>
               </>

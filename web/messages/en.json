@@ -742,14 +742,111 @@
         "name": "Zamora Trophy"
       },
       "MN": {
-        "name": "Great match",
-        "stat": "{n} goals in one match",
-        "note": "Against {rival}, {date} ({league})."
+        "name": "Historic performance",
+        "note": "{what} {date}."
       },
       "rarity": {
         "rare": "Rare",
         "epic": "Epic",
         "mythic": "Mythic"
+      },
+      "moments": {
+        "maradona_1986": {
+          "title": "Goal of the century",
+          "what": "World Cup, Argentina 2-1 England. The Hand of God and, four minutes later, the goal of the century."
+        },
+        "baresi_1994": {
+          "title": "The knee and the final",
+          "what": "World Cup final, Brazil 0-0 Italy. Less than a month after meniscus surgery, he shut out Romário and Bebeto for 120 minutes."
+        },
+        "roberto-carlos_1997": {
+          "title": "The impossible free kick",
+          "what": "Tournoi de France, France 1-1 Brazil. The free kick that started well wide and bent in off the post."
+        },
+        "thuram_1998": {
+          "title": "Thuram's two",
+          "what": "World Cup semi-final, France 2-1 Croatia. His only two goals in 142 games for France, both that night."
+        },
+        "zidane_2002": {
+          "title": "The Glasgow volley",
+          "what": "Champions League final, Leverkusen 1-2 Real Madrid. The left-footed volley that won it."
+        },
+        "ronaldo_2003": {
+          "title": "Ovation at Old Trafford",
+          "what": "Champions League, Manchester United 4-3 Real Madrid. A hat-trick, and the home crowd on its feet for him."
+        },
+        "dudek_2005": {
+          "title": "The hands of Istanbul",
+          "what": "Champions League final, Milan 3-3 Liverpool. The double save from Shevchenko in extra time, and the one from his last penalty."
+        },
+        "gerrard_2005": {
+          "title": "The miracle of Istanbul",
+          "what": "Champions League final, Milan 3-3 Liverpool. At 3-0 down, his header started the comeback."
+        },
+        "ronaldinho_2005": {
+          "title": "The Bernabéu on its feet",
+          "what": "La Liga, Real Madrid 0-3 Barcelona. Two solo runs, two goals, and applause from the home crowd."
+        },
+        "xavi_2009": {
+          "title": "The 2-6",
+          "what": "La Liga, Real Madrid 2-6 Barcelona. He ran the game and kept laying on the goals at the Bernabéu."
+        },
+        "puyol_2010": {
+          "title": "The header in Durban",
+          "what": "World Cup semi-final, Germany 0-1 Spain. His header put Spain in their first final."
+        },
+        "casillas_2010": {
+          "title": "Casillas's foot",
+          "what": "World Cup final, Netherlands 0-1 Spain. One on one with Robben, he saved it with his foot."
+        },
+        "iniesta_2010": {
+          "title": "Iniesta's goal",
+          "what": "World Cup final, Netherlands 0-1 Spain. Minute 116: the goal that made Spain world champions."
+        },
+        "drogba_2012": {
+          "title": "That night in Munich",
+          "what": "Champions League final, Bayern 1-1 Chelsea. He headed the equaliser in the 88th minute and scored the winning penalty."
+        },
+        "ramos_2014": {
+          "title": "92:48",
+          "what": "Champions League final, Real Madrid 4-1 Atlético. The stoppage-time header that took the final to extra time."
+        },
+        "messi_2015": {
+          "title": "Boateng goes down",
+          "what": "Champions League semi-final, Barcelona 3-0 Bayern. Two goals in three minutes, the second after leaving Boateng on the floor."
+        },
+        "lewandowski_2015": {
+          "title": "Five in nine minutes",
+          "what": "Bundesliga, Bayern 5-1 Wolfsburg. He came on at half-time and scored five in nine minutes."
+        },
+        "neymar_2017": {
+          "title": "La remontada",
+          "what": "Champions League, Barcelona 6-1 PSG. Two goals and the pass for the sixth, all from the 88th minute on."
+        },
+        "cristiano_2018": {
+          "title": "The Turin overhead kick",
+          "what": "Champions League, Juventus 0-3 Real Madrid. Two goals, the second an overhead kick that had the home crowd on its feet."
+        },
+        "alexander-arnold_2019": {
+          "title": "Corner taken quickly",
+          "what": "Champions League semi-final, Liverpool 4-0 Barcelona. Two assists, the last from the corner nobody saw coming."
+        },
+        "lucas-moura_2019": {
+          "title": "The miracle of Amsterdam",
+          "what": "Champions League semi-final, Ajax 2-3 Tottenham. A second-half hat-trick, the last goal deep in stoppage time."
+        },
+        "courtois_2022": {
+          "title": "The wall in Paris",
+          "what": "Champions League final, Liverpool 0-1 Real Madrid. Nine saves and player of the match."
+        },
+        "mbappe_2022": {
+          "title": "Three in a final",
+          "what": "World Cup final, Argentina 3-3 France. A hat-trick that was not enough: Argentina won on penalties."
+        },
+        "martinez_2022": {
+          "title": "The save from Kolo Muani",
+          "what": "World Cup final, Argentina 3-3 France. The save in the last minute of extra time, and one more in the shoot-out."
+        }
       }
     },
     "duel": {
@@ -934,7 +1031,7 @@
     },
     "kinds": {
       "premio": "Award",
-      "partido": "Match"
+      "partido": "Historic"
     },
     "special": {
       "title": "Special collection",

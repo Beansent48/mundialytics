@@ -253,9 +253,9 @@ def _enrich_for(c) -> dict:
 def _special_of(c) -> dict | None:
     if c.kind not in ("partido", "premio"):
         return None
-    rival, _, day = c.detail.partition("|")
+    moment, _, day = c.detail.partition("|")
     return {"tag": c.tag, "value": int(c.value) or None, "league": c.league or None,
-            "rival": rival or None, "date": day or None}
+            "moment": moment or None, "date": day or None}
 
 
 @lru_cache(maxsize=1)

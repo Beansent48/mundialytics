@@ -32,7 +32,7 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
       <p className="mt-1 text-[0.82rem] text-muted">{t("lead", { have: count(cards), total: cards.length })}</p>
       {TAGS.map((tag) => {
         const group = cards.filter((c) => c.special?.tag === tag)
-          .sort((a, b) => (b.season ?? "").localeCompare(a.season ?? ""));
+          .sort((a, b) => (b.special?.date ?? b.season ?? "").localeCompare(a.special?.date ?? a.season ?? ""));
         return (
           <details key={tag} className="mt-2 border-t border-border pt-2">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-[0.86rem]">
@@ -40,7 +40,7 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
               <span className="flex-1">
                 {s(`${tag}.name`)}
                 <span className="ml-2 text-[0.76rem] text-muted">
-                  {s(`rarity.${rarityOf({ tag, value: null, league: null, rival: null, date: null })}`)}
+                  {s(`rarity.${rarityOf(tag)}`)}
                 </span>
               </span>
               <span className="tabular-nums text-muted">{count(group)}/{group.length}</span>
@@ -48,18 +48,21 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
             <ul className="grid gap-1.5 pb-2 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((card) => {
                 const got = have.has(card.player);
+                const why = reason(card);
                 return (
-                  <li key={card.player} title={reason(card)?.note}
-                    className={cn("flex items-center gap-2 rounded-[8px] border px-2.5 py-1.5 text-[0.78rem]",
+                  <li key={card.player} title={why?.note}
+                    className={cn("flex flex-wrap items-center gap-x-2 rounded-[8px] border px-2.5 py-1.5 text-[0.78rem]",
                       got ? "border-brand/40 bg-brand-ghost" : "border-border text-muted")}>
-                    <span className="min-w-0 flex-1 truncate">
+                    <span className="min-w-0 flex-1 truncate font-medium">
                       {got ? null : <span className="sr-only">{t("missing", { name: "" })}</span>}
                       {card.display}
                     </span>
-                    {tag === "MN" && card.special && rarityOf(card.special) === "epic" ? (
-                      <span className="shrink-0 font-medium text-brand">{s("rarity.epic")}</span>
-                    ) : null}
                     <span className="shrink-0 tabular-nums">{card.season}</span>
+                    {tag === "MN" && why ? (
+                      <span className="mt-0.5 w-full leading-snug">
+                        <span className="font-medium text-text">{why.stat}.</span> {why.note}
+                      </span>
+                    ) : null}
                   </li>
                 );
               })}

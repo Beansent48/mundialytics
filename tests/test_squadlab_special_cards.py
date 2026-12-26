@@ -1,5 +1,7 @@
-"""Special cards: awards and memorable matches, on top of the catalogue."""
+"""Special cards: awards and historic performances, on top of the catalogue."""
 from __future__ import annotations
+
+import json
 
 import numpy as np
 import pandas as pd
@@ -18,8 +20,7 @@ def test_awards_rate_what_they_should(special):
     assert by_tag.min()["BD"] == by_tag.max()["BD"] == 100
     for tag in ("TS", "TA", "GG"):
         assert by_tag.min()[tag] == by_tag.max()[tag] == 99
-    match = special.loc[special["tag"] == "MN", "overall"]
-    assert match.between(84, 96).all()
+    assert by_tag.min()["MN"] == by_tag.max()["MN"] == 97
 
 
 def test_the_file_is_complete(special):
@@ -33,9 +34,19 @@ def test_known_seasons_are_right(special):
     cards = special.set_index("card_id")
     assert cards.loc["pre_ts_robert-lewandowski_2021", "value"] == 41
     assert cards.loc["pre_bd_lionel-messi_2012", "club"] == "Barcelona"
-    # Lewandowski's five in nine minutes.
-    night = cards.loc["par_mn_robert-lewandowski_20150922"]
-    assert night["value"] == 5 and night["detail"] == "Wolfsburg|2015-09-22"
+
+
+def test_historic_performances_are_few_from_every_line_and_have_their_words(special):
+    moments = special[special["tag"] == "MN"]
+    assert len(moments) <= 30
+    lines = moments["position"].value_counts()
+    assert set(lines.index) == set(C.FORMATION_SLOTS["4-3-3"]) and lines.min() >= 4
+    keys = {d.split("|")[0] for d in moments["detail"]}
+    for language in ("es", "en"):
+        text = json.loads((C.ROOT / f"web/messages/{language}.json").read_text(encoding="utf-8"))
+        words = text["squadlab"]["special"]["moments"]
+        assert set(words) == keys
+        assert all(w["title"] and w["what"] for w in words.values())
 
 
 def test_one_man_whatever_name_his_card_uses():
@@ -44,16 +55,16 @@ def test_one_man_whatever_name_his_card_uses():
     assert C.person_key("Luis Díaz") != C.person_key("Luis Alberto Suárez Díaz")
 
 
-def test_an_award_is_the_rarest_deal_and_still_happens():
+def test_special_cards_are_the_rarest_deal_and_still_happen():
     df = C.load_cards()
     if df.empty:
         pytest.skip("squadlab_cards.csv not built")
     pool = C.DraftPool(df, np.random.default_rng(5))
-    dealt = [c for _ in range(2500) for c in pool.deal("Forward", 5)]
+    dealt = [c for _ in range(4000) for c in pool.deal("Forward", 5)]
     kinds = pd.Series([c.kind for c in dealt])
     share = kinds.value_counts(normalize=True)
     assert 0.0015 < share["premio"] < 0.006
-    assert share["premio"] < share["partido"] < share["prime"]
+    assert 0 < share["partido"] < share["premio"] < share["icono"] < share["prime"]
 
 
 def test_a_ballon_d_or_is_scarcer_than_the_other_awards():

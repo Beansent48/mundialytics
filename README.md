@@ -516,8 +516,6 @@ Listed because half-finished work is normal and hiding it helps nobody.
   significant), where having no fresh xG would cost +0.0026: about 89% recovered
   (`scripts/build_espn_text_xg.py`, `scripts/espn_xg/`). Real xG wins wherever a
   match has both, and text xG is put on the level of the real source it continues.
-- **SquadLab special cards** (award and memorable-match player variants) need
-  season-split player data that isn't built yet.
 
 ## Running it
 

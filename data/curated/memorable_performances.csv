@@ -1,0 +1,25 @@
+key,date,season,player,club,league,position,role
+maradona_1986,1986-06-22,1986,Diego Maradona,Argentina,,Midfielder,Mediapunta
+baresi_1994,1994-07-17,1994,Franco Baresi,Italia,,Defender,Central stopper
+roberto-carlos_1997,1997-06-03,1997,Roberto Carlos,Brasil,,Defender,Lateral ofensivo
+thuram_1998,1998-07-08,1998,Lilian Thuram,France,,Defender,Central stopper
+zidane_2002,2002-05-15,01/02,Zinedine Zidane,Real Madrid,,Midfielder,Mediapunta
+ronaldo_2003,2003-04-23,02/03,Ronaldo Nazário,Real Madrid,,Forward,Killer
+dudek_2005,2005-05-25,04/05,Jerzy Dudek,Liverpool,,Goalkeeper,Portero
+gerrard_2005,2005-05-25,04/05,Steven Gerrard,Liverpool,,Midfielder,Box-to-box
+ronaldinho_2005,2005-11-19,05/06,Ronaldinho,Barcelona,La Liga,Midfielder,Mediapunta
+xavi_2009,2009-05-02,08/09,Xavi,Barcelona,La Liga,Midfielder,Creador
+puyol_2010,2010-07-07,2010,Carles Puyol,España,,Defender,Central stopper
+casillas_2010,2010-07-11,2010,Iker Casillas,España,,Goalkeeper,Portero
+iniesta_2010,2010-07-11,2010,Andrés Iniesta,España,,Midfielder,Creador
+drogba_2012,2012-05-19,11/12,Didier Drogba,Chelsea,,Forward,Killer
+ramos_2014,2014-05-24,13/14,Sergio Ramos,Real Madrid,,Defender,Central de salida
+messi_2015,2015-05-06,14/15,Lionel Messi,Barcelona,,Forward,Delantero completo
+lewandowski_2015,2015-09-22,15/16,Robert Lewandowski,Bayern Munich,Bundesliga,Forward,Delantero completo
+neymar_2017,2017-03-08,16/17,Neymar,Barcelona,,Forward,Delantero completo
+cristiano_2018,2018-04-03,17/18,Cristiano Ronaldo,Real Madrid,,Forward,Killer
+alexander-arnold_2019,2019-05-07,18/19,Trent Alexander-Arnold,Liverpool,,Defender,Lateral ofensivo
+lucas-moura_2019,2019-05-08,18/19,Lucas Moura,Tottenham,,Forward,Extremo interior
+courtois_2022,2022-05-28,21/22,Thibaut Courtois,Real Madrid,,Goalkeeper,Portero
+mbappe_2022,2022-12-18,2022,Kylian Mbappé,France,,Forward,Delantero completo
+martinez_2022,2022-12-18,2022,Emiliano Martínez,Argentina,,Goalkeeper,Portero

@@ -321,13 +321,14 @@ export type ScorerRace = {
 };
 
 export type SpecialReason = {
-  /** BD Ballon d'Or, TS top scorer, TA top assister, GG best keeper, MN a great match. */
+  /** BD Ballon d'Or, TS top scorer, TA top assister, GG best keeper, MN a historic performance. */
   tag: "BD" | "TS" | "TA" | "GG" | "MN";
   /** Its figure: goals, assists, goals conceded (Zamora) or clean sheets. */
   value: number | null;
   league: string | null;
   /** MN only. */
-  rival: string | null;
+  /** Which one: its words are in messages, squadlab.special.moments. */
+  moment: string | null;
   date: string | null;
 };
 
