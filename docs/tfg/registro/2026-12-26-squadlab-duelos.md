@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-26
 - **Tipo:** componente
-- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`, `187c488`, `e8a0960`
+- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`, `187c488`, `e8a0960`, `1e7d26a`
 - **Capítulo de la memoria:** 6 (plataforma web)
 - **Veredicto:** verificado en local
 
@@ -28,6 +28,18 @@ entre dos personas, sin que el navegador decida nada que puntúe.
   Goles y asistencias salen de Understat, de 2014/15 a 2025/26. Los porteros son
   el Trofeo Zamora y el Guante de Oro de la Premier, transcritos a mano en
   `data/curated/award_winners.csv`.
+- **Ficha de los premios:** cada carta enseña las cifras de su temporada.
+  - Desde 2014/15 salen de Understat, solo liga, calculadas partido a partido en
+    `scripts/special_card_facts.py`. De la Bundesliga 2024/25 solo hay totales de temporada.
+  - Las anteriores, y todas las de los Balones de Oro, se leyeron en las tablas de carrera de
+    Wikipedia y están en `data/curated/award_seasons.csv`. Faltan los partidos de Nedvěd en
+    2002/03, porque los parciales de su tabla no suman el total, y los goles de Machlas fuera
+    de la liga.
+  - Los 90 textos de Balón de Oro, Bota de Oro, asistente de Europa y Yashin están escritos a
+    mano, en español y en inglés. Los de liga se componen con los datos: ventaja sobre el
+    segundo, tripletes, rachas o socio preferido.
+  - La generación falla si los goles, las asistencias o las porterías a cero de un premio no
+    coinciden con Understat, y un test exige todos los textos en los dos idiomas.
 - **Actuaciones históricas (24):** elegidas a mano en `data/curated/memorable_performances.csv`:
   4 porteros, 6 defensas, 6 centrocampistas y 8 delanteros, de 1986 a 2022, todas con 97.
   Sustituyen a 59 cartas de partidos con cuatro goles o más, que solo premiaban a

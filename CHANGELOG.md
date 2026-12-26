@@ -11,6 +11,10 @@
   remembered by, and their panel tells the story. Each card says why it exists. The album lists them all, owned or not. They come in
   three rarities: on average a league award every 3 or 4 drafts, a historic performance
   every 11, a European award every 18 and a Ballon d'Or every 47.
+- **What an award season was like**: the panel of every award card shows that season's figures
+  and tells its story. The 90 Ballon d'Or, European and Yashin cards have a text of their own;
+  the league ones are told with facts worked out match by match (lead over the second, hat-tricks,
+  scoring runs, favourite partner).
 - **Card redesign**: one trait per kind (matte bronze, brushed silver, polished gold, a cut
   gem for 90+, year rings for primes, framed marble for icons, blue steel for
   league awards, black and gold for European ones,
