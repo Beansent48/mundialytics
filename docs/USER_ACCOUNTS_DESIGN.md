@@ -256,7 +256,11 @@ web/components/account/             the form, sign-out, delete
   dropdown. So `AccountMenu` calls `useSession()` and ships its signed-out
   shell in the static HTML. `/account` is the only route with
   `dynamic = "force-dynamic"`.
-- **There is no mail transport.** Verification links are written to the server
+- **Mail goes out over SMTP since 2026-12-26** (`SMTP_URL`, `MAIL_FROM`), and with
+  it came `/forgot-password`, `/reset-password` and changing the password in
+  Settings. With no SMTP set, what follows still holds, and in production
+  `/forgot-password` says it is not available.
+- **There was no mail transport.** Verification links are written to the server
   log by `web/lib/mail.ts`, which is a real flow for one operator on their own
   machine and costs nothing. `AUTH_REQUIRE_EMAIL_VERIFICATION` therefore
   defaults to off: turning it on without a transport would lock every new
