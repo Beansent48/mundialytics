@@ -32,6 +32,7 @@ def load_matches(dataset: str = "big5") -> pd.DataFrame:
 
 
 def _clean(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.assign(**{c: 0.0 for c in ("home_red_cards", "away_red_cards") if c not in df})
     for c in ["home_goals", "away_goals", "home_xg", "away_xg", "home_red_cards", "away_red_cards"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
