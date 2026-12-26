@@ -53,6 +53,8 @@ B tiene dos fases:
 - **B:** paso y retroceso de temporada elegidos por log loss en 2017/18 a 2019/20, con una
   rejilla de ocho combinaciones. Los mismos partidos que la línea base; cada día se
   predice entero antes de aprender de él; un debutante hereda la media de los descendidos.
+  **Configuración congelada: paso 0,02, sin retroceso** (log loss 0,97834 en 2017/18 a
+  2019/20), fijada antes de puntuar ninguna temporada de evaluación.
 - Guiones: `scripts/o5/refit_reds.py`, `scripts/o5/dynamic.py`, `scripts/o5/score.py`.
 
 ## Resultado
