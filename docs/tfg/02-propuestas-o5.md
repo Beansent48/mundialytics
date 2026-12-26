@@ -132,3 +132,7 @@ señal en 2017/18, pero no hay fuente gratuita actual.
 Se eligieron las tres. El registro vigente es
 [la ficha de pre-registro](registro/2026-12-26-o5-preregistro.md). C no se puede hacer con
 Transfermarkt: su licencia prohíbe los usos de IA.
+
+**Corrección.** La propuesta B dice que el motor usa un «decaimiento de 365 días». Es
+falso: el ajuste de ataque y defensa desplegado no tiene decaimiento, y todos los partidos
+pasados pesan igual. La enmienda está en la ficha.

@@ -71,6 +71,13 @@ B tiene dos fases:
   B gana por su estructura o solo por olvidar. 730 fue el mejor valor de un barrido
   anterior sobre estas mismas temporadas, lo que favorece a este brazo.
 
+## Añadido a la fase confirmatoria (2026-12-26, antes del primer partido)
+
+Además de B, que sigue siendo la hipótesis principal, se evaluará sobre los mismos
+partidos y con el mismo criterio una **secundaria**: el ajuste semanal desplegado con vida
+media de 730 días. Se propone tras ver su resultado histórico, así que ese resultado no la
+confirma. La línea base es la misma, y se informará de las dos salgan como salgan.
+
 ## Resultado
 
 Sin medir.
