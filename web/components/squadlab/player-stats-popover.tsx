@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { useSpecialReason } from "@/components/squadlab/special";
+import { rarityOf, useSpecialReason } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -142,7 +142,7 @@ export function PlayerStatsPanel({
               <>
                 <span className="text-dim">·</span>
                 <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.6rem] font-semibold">
-                  {reason ? reason.name
+                  {reason ? `${reason.name} · ${t(`special.rarity.${rarityOf(player.special!)}`)}`
                     : isPrime ? `PRIME${player.season ? ` ${player.season}` : ""}` : "ICONO"}
                 </span>
               </>

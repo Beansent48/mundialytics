@@ -6,7 +6,7 @@ import {
   userSettings,
 } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
-import type { Difficulty } from "@/lib/gamification";
+import type { ModifierCode } from "@/lib/modifiers";
 
 /**
  * Everything a signed-in person has saved, read and written per request.
@@ -29,6 +29,7 @@ export type Favorites = { teams: string[]; competitions: string[] };
 export type Settings = {
   locale: string | null;
   theme: string | null;
+  nickname: string | null;
 };
 
 export type RunStatus = "in_progress" | "finished";
@@ -115,13 +116,14 @@ export async function mergeFavorites(
 
 // --- settings -----------------------------------------------------------
 
-const NO_SETTINGS: Settings = { locale: null, theme: null };
+const NO_SETTINGS: Settings = { locale: null, theme: null, nickname: null };
 
 export async function readSettings(userId: string): Promise<Settings> {
   const [row] = await getDb()
     .select({
       locale: userSettings.locale,
       theme: userSettings.theme,
+      nickname: userSettings.nickname,
     })
     .from(userSettings)
     .where(eq(userSettings.userId, userId))
@@ -245,7 +247,7 @@ export type RunInput = {
   /** Only for a daily challenge. */
   challengeDay?: string | null;
   challengeScore?: number | null;
-  difficulty?: Difficulty;
+  modifiers?: ModifierCode[];
 };
 
 /**
@@ -275,7 +277,7 @@ export async function saveRun(userId: string, input: RunInput) {
     engineFingerprint: input.engineFingerprint,
     challengeDay: input.challengeDay ?? null,
     challengeScore: input.challengeScore ?? null,
-    difficulty: input.difficulty ?? "normal",
+    modifiers: input.modifiers ?? [],
   };
   const stored = await getDb()
     .insert(squadlabRun)
@@ -289,7 +291,7 @@ export async function saveRun(userId: string, input: RunInput) {
         result: values.result,
         competition: values.competition,
         engineFingerprint: values.engineFingerprint,
-        difficulty: values.difficulty,
+        modifiers: values.modifiers,
       },
       // A conflict on a primary key someone else owns must not update their
       // row, and a finished run is never overwritten.

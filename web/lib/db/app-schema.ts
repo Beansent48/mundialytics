@@ -42,12 +42,17 @@ export const userSettings = pgTable("user_settings", {
   // preference the person never expressed.
   locale: text("locale"),
   theme: text("theme"),
+  /** What the daily challenge's table calls them. Null: they are not in it. */
+  nickname: text("nickname"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
-});
+}, (table) => [
+  // Two people with one name would be one person pretending to be the other.
+  uniqueIndex("user_settings_nickname_idx").on(sql`lower(${table.nickname})`),
+]);
 
 /**
  * Followed teams and competitions.
@@ -125,8 +130,8 @@ export const squadlabRun = pgTable(
     challengeDay: text("challenge_day"),
     /** How a daily challenge went, as one comparable number. */
     challengeScore: integer("challenge_score"),
-    /** The rating cap played under; see DIFFICULTIES in lib/gamification.ts. */
-    difficulty: text("difficulty").default("normal").notNull(),
+    /** The rules it is played under; see lib/modifiers.ts. */
+    modifiers: text("modifiers").array().default([]).notNull(),
     /** What the engine looked like when it was played; see lib/engine-fingerprint.ts. */
     engineFingerprint: text("engine_fingerprint"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -151,10 +156,6 @@ export const squadlabRun = pgTable(
     check(
       "squadlab_run_mode",
       sql`${table.mode} in ('draft', 'sandbox', 'historic', 'league', 'daily')`,
-    ),
-    check(
-      "squadlab_run_difficulty",
-      sql`${table.difficulty} in ('normal', 'hard', 'legend')`,
     ),
     check(
       "squadlab_run_status",

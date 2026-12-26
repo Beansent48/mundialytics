@@ -30,7 +30,7 @@ export const GET = withUser(async (userId, request) => {
     status: run.status,
     result: run.result,
     competition: run.competition,
-    difficulty: run.difficulty,
+    modifiers: run.modifiers,
     engineFingerprint: run.engineFingerprint,
     createdAt: run.createdAt.toISOString(),
     updatedAt: run.updatedAt.toISOString(),

@@ -468,7 +468,7 @@
       "historic": "All-time Champions League",
       "historicLead": "36 sides from any era in today's format, each with its real Elo at the end of that season.",
       "daily": "Daily challenge",
-      "dailyLead": "The same cards for everyone, no re-rolls, one attempt a day."
+      "dailyLead": "The same cards and the same rules for everyone, no re-rolls, one attempt a day."
     },
     "saved": {
       "title": "Your saved runs",
@@ -707,27 +707,12 @@
       "playerImpact": "Player impact"
     },
     "daily": {
-      "note": "Champions League. The challenge changes at midnight, Madrid time, and is worth 50 extra XP.",
+      "note": "Champions League with two different rules each day, the same for everyone. Worth 50 extra XP, plus 10 for every day in a row, up to 70.",
       "signedOut": "Champions League. You can play without an account, but it is only saved and scored when signed in.",
       "played": "Today: {score} points, place {rank} of {players}",
       "streak": "{n} days in a row",
       "tomorrow": "Come back tomorrow",
       "saveNote": "It is saved when you play the Champions League. Leave before that and you pick again, from the same cards."
-    },
-    "difficulty": {
-      "title": "Difficulty",
-      "normal": "Normal",
-      "hard": "Hard",
-      "legend": "Legend",
-      "free": "No cap",
-      "cap": "Max avg {cap}",
-      "xp": "{n, plural, one {Standard XP} other {XP x{n}}}",
-      "normalLead": "Pick the best cards you are dealt.",
-      "hardLead": "Neither your eleven nor your whole squad may average more than {cap}. In return, the run pays double XP.",
-      "legendLead": "With a maximum average of {cap}, getting past the league phase is already something. The run pays triple XP.",
-      "xi": "Your eleven",
-      "squad": "The squad",
-      "over": "You are over the maximum average. Swap a card for a lower-rated one to be able to play."
     },
     "special": {
       "why": "Why this card exists",
@@ -760,6 +745,11 @@
         "name": "Great match",
         "stat": "{n} goals in one match",
         "note": "Against {rival}, {date} ({league})."
+      },
+      "rarity": {
+        "rare": "Rare",
+        "epic": "Epic",
+        "mythic": "Mythic"
       }
     },
     "duel": {
@@ -825,6 +815,72 @@
       "replay": "Watch the match again",
       "again": "Another duel",
       "squadOf": "{name}’s eleven"
+    },
+    "modifiers": {
+      "title": "Modifiers",
+      "total": "+{n}% XP",
+      "lead": "Rules you take on for more XP. They add up.",
+      "level": "How good the cards are: one at most",
+      "others": "Other rules: as many as you like",
+      "cap82": {
+        "name": "Tight budget",
+        "rule": "Average of 82 at most, eleven and squad."
+      },
+      "stars88": {
+        "name": "No stars",
+        "rule": "No card above 88."
+      },
+      "cap79": {
+        "name": "Humble side",
+        "rule": "Average of 79 at most, eleven and squad."
+      },
+      "current": {
+        "name": "This season only",
+        "rule": "No primes, icons or special cards."
+      },
+      "no_icons": {
+        "name": "No legends",
+        "rule": "No icon cards."
+      },
+      "clubs": {
+        "name": "One per club",
+        "rule": "Eighteen players from eighteen clubs."
+      },
+      "bench70": {
+        "name": "Neighbourhood bench",
+        "rule": "Bench average of 70 at most."
+      },
+      "xi": "eleven",
+      "squad": "squad",
+      "bench": "bench",
+      "broken": "What is in red is not met yet. Swap a card to be able to play.",
+      "notAllowed": "Not allowed by the modifiers"
+    },
+    "table": {
+      "title": "Leaderboard",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "player": "Player",
+      "streak": "Streak",
+      "points": "Points",
+      "empty": "Nobody has played this challenge.",
+      "players": "{n, plural, one {One person has played it} other {# people have played it}}. This shows the top twenty with a nickname.",
+      "join": "Join the leaderboard with a nickname",
+      "nickname": "Your nickname",
+      "hint": "Anybody visiting the site will see it. Without one you still play, but you are not listed.",
+      "save": "Save",
+      "leave": "Leave",
+      "errors": {
+        "taken": "That nickname is taken.",
+        "failed": "It could not be saved. Try again."
+      },
+      "unnamed": "Nobody who played it has chosen a nickname."
+    },
+    "xpParts": {
+      "run": "Run",
+      "modifiers": "modifiers",
+      "daily": "challenge and streak",
+      "achievements": "achievements"
     }
   },
   "profile": {
@@ -906,7 +962,7 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements and card album). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. The site sets two cookies of its own: the session and the language.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements and card album). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. If you choose a nickname for the daily challenge's leaderboard, anybody visiting the site will see it with your score and your streak. The site sets two cookies of its own: the session and the language.",
     "dataLogs": "Technical logs",
     "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account. Account emails (confirmation and password) may go out through an outside mail provider, which is given your address to deliver them.",
     "dataNotStored": "What is not stored",

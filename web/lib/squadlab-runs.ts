@@ -1,7 +1,8 @@
 "use client";
 
 import type { SquadPlayer } from "@/lib/api";
-import type { Difficulty } from "@/lib/gamification";
+import type { Leaderboard } from "@/lib/challenge-data";
+import type { ModifierCode } from "@/lib/modifiers";
 
 /**
  * Saving a SquadLab run, from the browser.
@@ -39,7 +40,7 @@ export type SavedRun = {
   status: "in_progress" | "finished";
   result: unknown | null;
   competition?: string | null;
-  difficulty: Difficulty;
+  modifiers: ModifierCode[];
   engineFingerprint: string | null;
   createdAt: string;
   updatedAt: string;
@@ -59,7 +60,7 @@ export type RunInput = {
   /** A draft. Finishing goes through `finishRun`, which the server plays. */
   status: "in_progress";
   competition: string | null;
-  difficulty: Difficulty;
+  modifiers: ModifierCode[];
 };
 
 /**
@@ -79,6 +80,23 @@ export type ChallengeStatus = {
   streak: number;
   played: { score: number; stage: string | null; rank: number; players: number } | null;
 };
+
+/** What anybody can see of the day's challenge. */
+export type DailyChallenge = {
+  day: string;
+  modifiers: ModifierCode[];
+  today: Leaderboard;
+  yesterday: Leaderboard;
+};
+
+export async function loadDailyChallenge(): Promise<DailyChallenge | null> {
+  try {
+    const res = await fetch("/api/squadlab/daily", { cache: "no-store" });
+    return res.ok ? ((await res.json()) as DailyChallenge) : null;
+  } catch {
+    return null;
+  }
+}
 
 export async function loadChallenge(): Promise<ChallengeStatus | null> {
   try {
@@ -120,6 +138,7 @@ export async function loadRun(id: string): Promise<SavedRun | null> {
 
 export type GamificationResult = {
   xpEarned: number;
+  parts: { run: number; modifiers: number; daily: number; achievements: number };
   newLevel: number;
   levelUp: boolean;
   newAchievements: string[];

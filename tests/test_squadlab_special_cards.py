@@ -49,23 +49,52 @@ def test_an_award_is_the_rarest_deal_and_still_happens():
     if df.empty:
         pytest.skip("squadlab_cards.csv not built")
     pool = C.DraftPool(df, np.random.default_rng(5))
-    kinds = pd.Series([c.kind for _ in range(1200) for c in pool.deal("Forward", 5)])
+    dealt = [c for _ in range(2500) for c in pool.deal("Forward", 5)]
+    kinds = pd.Series([c.kind for c in dealt])
     share = kinds.value_counts(normalize=True)
-    assert 0.002 < share["premio"] < 0.01
+    assert 0.0015 < share["premio"] < 0.006
     assert share["premio"] < share["partido"] < share["prime"]
 
 
-def test_the_sandbox_can_fit_every_difficulty():
-    """web/lib/gamification.ts caps the average at 79 on legend."""
+def test_a_ballon_d_or_is_scarcer_than_the_other_awards():
+    awards = pd.read_csv(C.SPECIAL_CARDS_PATH)
+    awards = awards[awards["kind"] == "premio"]
+    pool = C.DraftPool(C.load_cards(), np.random.default_rng(3)) if not C.load_cards().empty else None
+    if pool is None:
+        pytest.skip("squadlab_cards.csv not built")
+    got = pd.Series([pool._pick("premio", "elite", "Forward").tag for _ in range(1500)])
+    per_card = got.value_counts() / awards[awards["position"] == "Forward"]["tag"].value_counts()
+    assert per_card["BD"] * 2 < per_card["TS"] < per_card["TA"]
+
+
+def test_the_sandbox_can_keep_every_modifier():
+    """web/lib/modifiers.ts: an average of 79, a bench of 70, only this season's."""
     from api import squadlab as sl
 
     if C.load_cards().empty:
         pytest.skip("squadlab_cards.csv not built")
     pool = sl.champions_pool()
-    cheapest = []
+    cheapest, bench = [], []
     for pos, cards in pool["players"].items():
         need = sl.SLOTS[pos] + sl.BENCH_SLOTS[pos]
-        cheapest += sorted(c["overall"] for c in cards)[:need]
+        lowest = sorted(c["overall"] for c in cards)[:need]
+        cheapest += lowest
+        bench += lowest[:sl.BENCH_SLOTS[pos]]
+        current = {c["team"] for c in cards if c["kind"] == "actual" and c["overall"] <= 88}
+        assert len(current) >= 18, pos
     assert len(cheapest) == 18
     # Well under it, so that a star or two still fit.
     assert sum(cheapest) / 18 < 75
+    assert sum(bench) / 7 < 70
+
+
+def test_a_club_has_one_name_on_every_card():
+    from api import squadlab as sl
+
+    df = C.load_cards()
+    if df.empty:
+        pytest.skip("squadlab_cards.csv not built")
+    names = {sl._card_club(club) for club in df["club"].unique()}
+    for twice in ({"Man City", "Manchester City"}, {"Inter", "Internazionale", "Inter Milan"},
+                  {"Paris SG", "Paris Saint Germain", "Paris Saint-Germain"}):
+        assert len(names & twice) == 1

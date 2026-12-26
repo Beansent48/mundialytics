@@ -22,9 +22,10 @@ CREATE TABLE "squadlab_duel" (
 	CONSTRAINT "squadlab_duel_finished" CHECK (("squadlab_duel"."status" = 'finished') = ("squadlab_duel"."result" is not null))
 );
 --> statement-breakpoint
-ALTER TABLE "squadlab_run" ADD COLUMN "difficulty" text DEFAULT 'normal' NOT NULL;--> statement-breakpoint
+ALTER TABLE "squadlab_run" ADD COLUMN "modifiers" text[] DEFAULT '{}' NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_settings" ADD COLUMN "nickname" text;--> statement-breakpoint
 ALTER TABLE "squadlab_duel" ADD CONSTRAINT "squadlab_duel_host_id_user_id_fk" FOREIGN KEY ("host_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "squadlab_duel" ADD CONSTRAINT "squadlab_duel_guest_id_user_id_fk" FOREIGN KEY ("guest_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "squadlab_duel_host_idx" ON "squadlab_duel" USING btree ("host_id","created_at");--> statement-breakpoint
 CREATE INDEX "squadlab_duel_guest_idx" ON "squadlab_duel" USING btree ("guest_id","created_at");--> statement-breakpoint
-ALTER TABLE "squadlab_run" ADD CONSTRAINT "squadlab_run_difficulty" CHECK ("squadlab_run"."difficulty" in ('normal', 'hard', 'legend'));
+CREATE UNIQUE INDEX "user_settings_nickname_idx" ON "user_settings" USING btree (lower("nickname"));

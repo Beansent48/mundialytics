@@ -12,6 +12,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import { LiveMatch } from "@/components/squadlab/live-match";
 import { ShareCard } from "@/components/squadlab/share-card";
+import { XpParts } from "@/components/squadlab/xp-parts";
 import type { GamificationResult } from "@/lib/squadlab-runs";
 import type {
   LeagueSeason,
@@ -188,6 +189,7 @@ export function LeagueSeasonView({
                     </span>
                   ) : null}
                 </p>
+                <XpParts parts={gamification.parts} />
                 {gamification.newAchievements.length > 0 ? (
                   <p className="mt-0.5 text-[0.78rem] text-muted">
                     {gamification.newAchievements.length === 1

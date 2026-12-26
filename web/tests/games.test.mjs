@@ -174,19 +174,54 @@ test("the daily games", async (t) => {
       assert.equal((await a.call("POST", "/api/user/squadlab/runs", run({ squad: swapped }))).status, 400);
       assert.equal((await a.call("POST", "/api/user/squadlab/runs", run({ challengeDay: "2020-01-01" }))).status, 400);
 
+      // The day's rules are on the public page, and the server holds everybody to them.
+      const open = await (await fetch(`${BASE}/api/squadlab/daily`)).json();
+      assert.equal(open.modifiers.length, 2);
+      const star = { ...squad, Goalkeeper_0: hands.Goalkeeper_0[1] };
+      const starred = { xi: names(false).map((p) => p === squad.Goalkeeper_0.player ? star.Goalkeeper_0.player : p), bench: names(true) };
+      const refused = await a.call("POST", "/api/user/squadlab/runs", run({ squad: star, lineup: starred }));
+      assert.equal(refused.status, 400);
+      assert.match(refused.body.error, /breaks/);
+
       const both = await Promise.all([1, 2].map(() => a.call("POST", "/api/user/squadlab/runs", run())));
       assert.deepEqual(both.map((r) => r.status).sort(), [200, 400]);
       const played = both.find((r) => r.status === 200).body;
       assert.equal(played.result.seed, 0, "the day's seed stays on the server");
       assert.ok(played.gamification.newAchievements.includes("daily_first"));
+      const { parts } = played.gamification;
+      assert.equal(parts.daily, 50, "no streak on the first day");
+      assert.ok(parts.modifiers > 0);
       const status = (await a.call("GET", "/api/user/squadlab/daily")).body;
       assert.equal(status.day, day);
       assert.ok(status.played.rank >= 1 && status.played.players >= status.played.rank);
       assert.equal((await b.call("GET", "/api/user/squadlab/daily")).body.played, null);
     });
 
+    await t.test("only a chosen nickname is in the public table", async () => {
+      const table = async (who) => (who
+        ? (await who.call("GET", "/api/squadlab/daily")).body
+        : await (await fetch(`${BASE}/api/squadlab/daily`)).json()).today;
+      const before = await table();
+      assert.ok(before.players >= 1, "who has no nickname still counts");
+      const nick = `Ana ${tag}`.slice(0, 20);
+      assert.equal((await a.call("PUT", "/api/user/settings", { nickname: nick })).body.nickname, nick);
+      assert.equal((await b.call("PUT", "/api/user/settings", { nickname: nick.toUpperCase() })).body.error,
+        "nickname taken");
+      assert.equal((await b.call("PUT", "/api/user/settings", { nickname: "x" })).status, 400);
+      const mine = (await table(a)).rows.find((r) => r.name === nick);
+      assert.ok(mine.me && mine.rank >= 1 && mine.streak === 1);
+      const open = await table();
+      assert.equal(open.rows.find((r) => r.name === nick).me, false);
+      const raw = JSON.stringify(open);
+      for (const secret of ["Secret Name", a.email, a.id]) assert.ok(!raw.includes(secret));
+      await a.call("PUT", "/api/user/settings", { nickname: null });
+      const left = await table();
+      assert.ok(!left.rows.some((r) => r.name === nick));
+      assert.equal(left.players, before.players);
+    });
+
     const RUNS = "/api/user/squadlab/runs";
-    await t.test("a difficulty has a cap and pays for it", async () => {
+    await t.test("modifiers are enforced and paid for", async () => {
       const pool = await (await fetch(`${API}/squadlab/pool`)).json();
       const team = (from) => {
         const squad = {}, xi = [], bench = [];
@@ -198,31 +233,32 @@ test("the daily games", async (t) => {
         }
         return { squad, lineup: { xi, bench } };
       };
-      const run = (difficulty, from) => b.call("POST", RUNS, {
+      const run = (modifiers, from) => b.call("POST", RUNS, {
         id: crypto.randomUUID(), mode: "sandbox", seed: 1, rerolls: {}, status: "finished",
-        competition: null, difficulty, ...team(from),
+        competition: null, modifiers, ...team(from),
       });
-      assert.equal((await run("hard", 8)).status, 400, "eighteen stars are over the cap");
-      assert.equal((await run("impossible", 0)).status, 400);
-      assert.equal((await run("normal", 8)).status, 200);
-      const paid = await run("legend", 0);
+      assert.equal((await run(["cap82"], 8)).status, 400, "eighteen stars are over the cap");
+      assert.equal((await run(["cap82", "cap79"], 0)).status, 400);
+      assert.equal((await run([], 8)).status, 200);
+      const paid = await run(["cap79", "clubs"], 0);
       assert.equal(paid.status, 200);
       const { xpEarned, newAchievements } = paid.body.gamification;
       const stage = xpForRun(paid.body.result.stage);
       const extra = newAchievements.reduce(
         (sum, code) => sum + ACHIEVEMENT_CATALOGUE.find((x) => x.code === code).points, 0);
-      assert.equal(xpEarned, stage * 3 + extra);
+      assert.ok(newAchievements.includes("mods_first"));
+      assert.equal(xpEarned, stage + Math.round(stage * 1.75) + extra);
       const { rows } = await db.query(
-        "select difficulty from squadlab_run where user_id = $1 order by created_at desc limit 1", [b.id]);
-      assert.equal(rows[0].difficulty, "legend");
+        "select modifiers from squadlab_run where user_id = $1 order by created_at desc limit 1", [b.id]);
+      assert.deepEqual(rows[0].modifiers, ["cap79", "clubs"]);
 
-      // A draft left half-way comes back on the difficulty it was started on.
+      // A draft left half-way comes back with the modifiers it was started on.
       const id = crypto.randomUUID();
       await b.call("POST", RUNS, {
         id, mode: "draft", seed: 1, rerolls: {}, status: "in_progress", competition: null,
-        difficulty: "hard", squad: { Goalkeeper_0: pool.players.Goalkeeper[0] },
+        modifiers: ["cap82"], squad: { Goalkeeper_0: pool.players.Goalkeeper[0] },
       });
-      assert.equal((await b.call("GET", `${RUNS}/${id}`)).body.difficulty, "hard");
+      assert.deepEqual((await b.call("GET", `${RUNS}/${id}`)).body.modifiers, ["cap82"]);
     });
 
     const DUELS = "/api/user/squadlab/duels";

@@ -2,9 +2,18 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 
-import type { SquadPlayer } from "@/lib/api";
+import type { SpecialReason, SquadPlayer } from "@/lib/api";
 
 export const isSpecialEdition = (kind: string) => kind === "premio" || kind === "partido";
+
+export type Rarity = "rare" | "epic" | "mythic";
+
+/** The names of special_weight() in squadlab/cards.py: what is dealt less, sounds like it. */
+export function rarityOf({ tag, value }: SpecialReason): Rarity {
+  if (tag === "BD") return "mythic";
+  if (tag === "TA" || (tag === "MN" && (value ?? 0) < 5)) return "rare";
+  return "epic";
+}
 
 type SpecialText = { name: string; stat: string; note: string };
 

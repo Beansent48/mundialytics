@@ -16,7 +16,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { CapMeter, DifficultyPicker } from "@/components/squadlab/difficulty";
+import { ChallengeTable } from "@/components/squadlab/challenge-table";
 import {
   buildSlots, DraftBoard, LineupEditor, type Lineup, type Slot,
 } from "@/components/squadlab/draft-board";
@@ -24,16 +24,19 @@ import { HistoricChampionsView } from "@/components/squadlab/historic-champions"
 import { LeagueSeasonView } from "@/components/squadlab/league-season-view";
 import { MonteCarloView } from "@/components/squadlab/monte-carlo-view";
 import { LiveMatch } from "@/components/squadlab/live-match";
+import { DayRules, ModifierPicker, ModifierStatus } from "@/components/squadlab/modifiers";
 import { PlayerCard } from "@/components/squadlab/player-card";
+import { XpParts } from "@/components/squadlab/xp-parts";
 import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
 import { FirstVisit } from "@/components/ui/first-visit";
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
+import { rewardsForLevel } from "@/lib/gamification";
 import {
-  DIFFICULTY_MODES, fitsDifficulty, rewardsForLevel, type Difficulty,
-} from "@/lib/gamification";
+  allowsCard, brokenModifiers, dailyModifiers, MODIFIER_MODES, type ModifierCode,
+} from "@/lib/modifiers";
 import {
   finishRun,
   loadChallenge,
@@ -41,6 +44,8 @@ import {
   mintRunId,
   saveRun as saveRunToServer,
   type ChallengeStatus,
+  loadDailyChallenge,
+  type DailyChallenge,
   type GamificationResult,
 } from "@/lib/squadlab-runs";
 import {
@@ -103,8 +108,13 @@ export function SquadLab() {
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [mode, setMode] = useState<Mode>("draft");
-  const [chosenDifficulty, setDifficulty] = useState<Difficulty>("normal");
-  const difficulty = DIFFICULTY_MODES.includes(mode) ? chosenDifficulty : "normal";
+  const [chosenModifiers, setModifiers] = useState<ModifierCode[]>([]);
+  // The challenge's own, from the cards on the table.
+  const [dayModifiers, setDayModifiers] = useState<ModifierCode[]>([]);
+  const modifiers = useMemo(
+    () => (mode === "daily" ? dayModifiers : MODIFIER_MODES.includes(mode) ? chosenModifiers : []),
+    [mode, dayModifiers, chosenModifiers],
+  );
 
   const [pool, setPool] = useState<SquadPool | null>(null);
   const [poolError, setPoolError] = useState(false);
@@ -143,6 +153,11 @@ export function SquadLab() {
   const signedIn = Boolean(authSession);
   const [userLevel, setUserLevel] = useState(1);
   const [challenge, setChallenge] = useState<ChallengeStatus | null>(null);
+  const [daily, setDaily] = useState<DailyChallenge | null>(null);
+  const refreshDaily = useCallback(async () => {
+    const next = await loadDailyChallenge();
+    if (next) setDaily(next);
+  }, []);
   // The day of the cards on the table, which midnight does not change.
   const [challengeDay, setChallengeDay] = useState<string | null>(null);
 
@@ -154,6 +169,16 @@ export function SquadLab() {
     (async () => {
       const next = await loadChallenge();
       if (!cancelled) setChallenge(next);
+    })();
+    return () => { cancelled = true; };
+  }, [signedIn, phase]);
+
+  useEffect(() => {
+    if (phase !== "setup") return;
+    let cancelled = false;
+    (async () => {
+      const next = await loadDailyChallenge();
+      if (!cancelled && next) setDaily(next);
     })();
     return () => { cancelled = true; };
   }, [signedIn, phase]);
@@ -193,11 +218,11 @@ export function SquadLab() {
         rerolls,
         status: "in_progress",
         competition: competition ?? null,
-        difficulty,
+        modifiers,
       });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition, difficulty]);
+  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition, modifiers]);
 
   async function start() {
     if (mode === "historic") {
@@ -228,6 +253,7 @@ export function SquadLab() {
       if (mode === "daily") {
         const daily = await api.squadDaily();
         setChallengeDay(daily.day);
+        setDayModifiers(dailyModifiers(daily.day, daily.hands));
         setDealt(Object.fromEntries(
           Object.entries(daily.hands).map(([slot, cards]) => [`${slot}|0`, cards]),
         ));
@@ -303,7 +329,7 @@ export function SquadLab() {
       squad: picks,
       rerolls,
       lineup: { xi, bench },
-      difficulty,
+      modifiers,
       ...extra,
     });
     if (!res.ok) return null;
@@ -353,13 +379,21 @@ export function SquadLab() {
   const taken = useMemo(() => new Set(Object.values(picks).map((p) => p.player)), [picks]);
   const complete = slots.length > 0 && Object.keys(picks).length === slots.length;
 
+  /** Whether the rules let this card into this slot, next to the ones picked. */
+  const playable = useCallback((slotKey: string, card: SquadPlayer) =>
+    allowsCard(modifiers, card) && !(modifiers.includes("clubs")
+      && Object.entries(picks).some(([key, p]) => key !== slotKey && p.team === card.team)),
+  [modifiers, picks]);
+
   const candidates = useCallback(
     (slot: Slot): SquadPlayer[] => {
       if (!pool) return [];
       const free = (p: SquadPlayer) =>
         !taken.has(p.player) || picks[slot.key]?.player === p.player;
       if (mode === "sandbox") {
-        const all = (pool.players[slot.position] ?? []).filter(free);
+        // Everything is on offer here, so what the rules forbid is not shown.
+        const all = (pool.players[slot.position] ?? [])
+          .filter((p) => free(p) && playable(slot.key, p));
         const q = query.trim().toLowerCase();
         return (q ? all.filter((p) => p.display.toLowerCase().includes(q)) : all).slice(
           0,
@@ -370,7 +404,7 @@ export function SquadLab() {
       // the man in it was drafted somewhere else.
       return (dealt[`${slot.key}|${rerolls[slot.key] ?? 0}`] ?? []).filter(free);
     },
-    [pool, taken, picks, mode, query, rerolls, dealt],
+    [pool, taken, picks, mode, query, rerolls, dealt, playable],
   );
 
   // Ask for a hand when a slot opens, or when it is rerolled. Keyed by
@@ -495,7 +529,7 @@ export function SquadLab() {
     setDealt({});
     setRunId(saved.id);
     setMode(saved.mode as Mode);
-    setDifficulty(saved.difficulty);
+    setModifiers(saved.modifiers);
     setSeed(saved.seed);
     // A league run is tied to its league: without it the pool below is the
     // all-competition one and the season never starts (it waits on
@@ -705,6 +739,7 @@ export function SquadLab() {
                 <span className="mt-1 block text-[0.83rem] leading-relaxed text-muted">
                   {t(`mode.${m}Lead`)}
                 </span>
+                {m === "daily" && daily ? <DayRules codes={daily.modifiers} /> : null}
                 {m === "daily" && challenge?.played ? (
                   <span className="mt-2 block text-[0.83rem] font-medium text-brand">
                     {t("daily.played", {
@@ -723,8 +758,11 @@ export function SquadLab() {
             ))}
           </div>
 
-          {DIFFICULTY_MODES.includes(mode) ? (
-            <DifficultyPicker value={difficulty} onChange={setDifficulty} />
+          {MODIFIER_MODES.includes(mode) ? (
+            <ModifierPicker value={modifiers} onChange={setModifiers} />
+          ) : null}
+          {mode === "daily" && daily ? (
+            <ChallengeTable daily={daily} signedIn={signedIn} onChange={refreshDaily} />
           ) : null}
 
           <p className="mt-6 flex items-start gap-2 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.83rem] leading-relaxed text-muted">
@@ -789,9 +827,9 @@ export function SquadLab() {
         playLabel={t(mode === "league" ? "toReplace" : "play")}
         error={seasonError}
         meter={({ xi, bench }) => (
-          <CapMeter difficulty={difficulty} xi={xi} squad={[...xi, ...bench]} />
+          <ModifierStatus codes={modifiers} xi={xi} bench={bench} />
         )}
-        blocked={!fitsDifficulty(difficulty, lineup.xi, [...lineup.xi, ...lineup.bench])}
+        blocked={brokenModifiers(modifiers, lineup.xi, lineup.bench).length > 0}
       />
     );
   }
@@ -895,16 +933,21 @@ export function SquadLab() {
                 key={`${openSlotObj.key}-${rerolls[openSlotObj.key] ?? 0}-${query}`}
                 className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-6"
               >
-                {candidates(openSlotObj).map((p, i) => (
-                  <PlayerCard
-                    key={p.player}
-                    player={p}
-                    delay={i * 70}
-                    roleWeights={pool.roleWeights}
-                    substatLabels={pool.substatLabels}
-                    onClick={() => pick(openSlotObj.key, p)}
-                  />
-                ))}
+                {candidates(openSlotObj).map((p, i) => {
+                  const allowed = playable(openSlotObj.key, p);
+                  return (
+                    <div key={p.player} className={allowed ? undefined : "opacity-35"}>
+                      <PlayerCard
+                        player={p}
+                        delay={i * 70}
+                        roleWeights={pool.roleWeights}
+                        substatLabels={pool.substatLabels}
+                        onClick={allowed ? () => pick(openSlotObj.key, p) : undefined}
+                      />
+                      {allowed ? null : <span className="sr-only">{t("modifiers.notAllowed")}</span>}
+                    </div>
+                  );
+                })}
                 {!candidates(openSlotObj).length ? (
                   <p className="col-span-full text-[0.83rem] text-dim">
                     {dealing ? t("dealing") : t("noCandidates")}
@@ -914,10 +957,10 @@ export function SquadLab() {
             </div>
           ) : null}
 
-          <CapMeter
-            difficulty={difficulty}
+          <ModifierStatus
+            codes={modifiers}
             xi={slots.filter((s) => !s.bench && picks[s.key]).map((s) => picks[s.key])}
-            squad={Object.values(picks)}
+            bench={slots.filter((s) => s.bench && picks[s.key]).map((s) => picks[s.key])}
           />
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -1114,6 +1157,7 @@ function SeasonView({
                     </span>
                   ) : null}
                 </p>
+                <XpParts parts={gamification.parts} />
                 {gamification.newAchievements.length > 0 ? (
                   <p className="mt-0.5 text-[0.78rem] text-muted">
                     {gamification.newAchievements.length === 1

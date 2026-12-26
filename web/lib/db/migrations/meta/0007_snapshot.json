@@ -1,5 +1,5 @@
 {
-  "id": "34eb3c52-e121-4ef2-b1ea-771ca625c836",
+  "id": "f6ef4935-bcc9-4266-ae73-0d134098f711",
   "prevId": "767b0303-230c-42fd-951e-378a92178590",
   "version": "7",
   "dialect": "postgresql",
@@ -1008,12 +1008,12 @@
           "primaryKey": false,
           "notNull": false
         },
-        "difficulty": {
-          "name": "difficulty",
-          "type": "text",
+        "modifiers": {
+          "name": "modifiers",
+          "type": "text[]",
           "primaryKey": false,
           "notNull": true,
-          "default": "'normal'"
+          "default": "'{}'"
         },
         "engine_fingerprint": {
           "name": "engine_fingerprint",
@@ -1106,10 +1106,6 @@
         "squadlab_run_mode": {
           "name": "squadlab_run_mode",
           "value": "\"squadlab_run\".\"mode\" in ('draft', 'sandbox', 'historic', 'league', 'daily')"
-        },
-        "squadlab_run_difficulty": {
-          "name": "squadlab_run_difficulty",
-          "value": "\"squadlab_run\".\"difficulty\" in ('normal', 'hard', 'legend')"
         },
         "squadlab_run_status": {
           "name": "squadlab_run_status",
@@ -1527,6 +1523,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "nickname": {
+          "name": "nickname",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp",
@@ -1542,7 +1544,23 @@
           "default": "now()"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "user_settings_nickname_idx": {
+          "name": "user_settings_nickname_idx",
+          "columns": [
+            {
+              "expression": "lower(\"nickname\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "user_settings_user_id_user_id_fk": {
           "name": "user_settings_user_id_user_id_fk",

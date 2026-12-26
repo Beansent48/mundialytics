@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
-import { useSpecialReason } from "@/components/squadlab/special";
+import { rarityOf, useSpecialReason } from "@/components/squadlab/special";
 import { api, type SpecialReason, type SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +37,12 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
           <details key={tag} className="mt-2 border-t border-border pt-2">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-[0.86rem]">
               <span className="w-8 text-[0.7rem] font-bold text-brand">{tag}</span>
-              <span className="flex-1">{s(`${tag}.name`)}</span>
+              <span className="flex-1">
+                {s(`${tag}.name`)}
+                <span className="ml-2 text-[0.76rem] text-muted">
+                  {s(`rarity.${rarityOf({ tag, value: null, league: null, rival: null, date: null })}`)}
+                </span>
+              </span>
               <span className="tabular-nums text-muted">{count(group)}/{group.length}</span>
             </summary>
             <ul className="grid gap-1.5 pb-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -51,6 +56,9 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
                       {got ? null : <span className="sr-only">{t("missing", { name: "" })}</span>}
                       {card.display}
                     </span>
+                    {tag === "MN" && card.special && rarityOf(card.special) === "epic" ? (
+                      <span className="shrink-0 font-medium text-brand">{s("rarity.epic")}</span>
+                    ) : null}
                     <span className="shrink-0 tabular-nums">{card.season}</span>
                   </li>
                 );

@@ -119,42 +119,13 @@ export function xpForRun(stage: string, mode?: string): number {
   return STAGE_XP[stage] ?? 50;
 }
 
-export type Difficulty = "normal" | "hard" | "legend";
-
-/**
- * How good a squad may be, and what holding back is worth.
- *
- * The caps come from playing elevens of each level through the Champions: at 85
- * they won it 17% of the time, at 82 2% (a third reached the quarters) and at 79
- * hardly ever (one in twenty reached them, a third fell in the league phase).
- */
-export const DIFFICULTIES: Record<Difficulty, { cap: number | null; xp: number }> = {
-  normal: { cap: null, xp: 1 },
-  hard: { cap: 82, xp: 2 },
-  legend: { cap: 79, xp: 3 },
-};
-
-/** The modes a difficulty can be chosen in: the challenge is one for everybody. */
-export const DIFFICULTY_MODES = ["draft", "sandbox", "league"];
-
-export function averageOverall(cards: { overall: number }[]): number {
-  return cards.reduce((sum, card) => sum + card.overall, 0) / Math.max(cards.length, 1);
-}
-
-/**
- * Whether a squad fits a difficulty. Both the eleven and the whole squad have to:
- * with one of the two alone, the reserves would pay for the starters or would
- * come on better than them.
- */
-export function fitsDifficulty(
-  difficulty: Difficulty, xi: { overall: number }[], squad: { overall: number }[],
-): boolean {
-  const { cap } = DIFFICULTIES[difficulty];
-  return cap === null || (averageOverall(xi) <= cap && averageOverall(squad) <= cap);
-}
-
 /** On top of the run's own XP, for playing the day's challenge. */
 export const CHALLENGE_XP = 50;
+
+/** And for every day in a row before this one, up to a week. */
+export function streakXp(streak: number): number {
+  return 10 * Math.min(Math.max(streak - 1, 0), 7);
+}
 
 const CHALLENGE_STAGES: Record<string, number> = {
   "Eliminado en playoff": 100,
@@ -518,9 +489,10 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
   { code: "award_ballon", nameEs: "Balón de Oro", nameEn: "Ballon d'Or", descEs: "Consigue una carta de Balón de Oro", descEn: "Collect a Ballon d'Or card", points: 300, category: "collection", icon: "trophy", hidden: 0 },
   { code: "special_25", nameEs: "Vitrina", nameEn: "Trophy Cabinet", descEs: "Reúne 25 cartas especiales distintas", descEn: "Collect 25 different special cards", points: 300, category: "collection", icon: "library", hidden: 0 },
 
-  // ── Difficulty ──
-  { code: "hard_champion", nameEs: "Con lo puesto", nameEn: "Doing More With Less", descEs: "Gana la Champions o una liga en difícil", descEn: "Win the Champions League or a league on hard", points: 300, category: "tournament", icon: "flame", hidden: 0 },
-  { code: "legend_champion", nameEs: "Leyenda", nameEn: "Legend", descEs: "Gana la Champions o una liga en leyenda", descEn: "Win the Champions League or a league on legend", points: 750, category: "tournament", icon: "crown", hidden: 0 },
+  // ── Modifiers ──
+  { code: "mods_first", nameEs: "Con condiciones", nameEn: "Terms and Conditions", descEs: "Termina una partida con dos modificadores o más", descEn: "Finish a run with two or more modifiers", points: 75, category: "tournament", icon: "layout-grid", hidden: 0 },
+  { code: "mods_champion", nameEs: "Con lo puesto", nameEn: "Doing More With Less", descEs: "Gana la Champions o una liga con modificadores del 75 % o más", descEn: "Win the Champions League or a league with modifiers worth 75% or more", points: 300, category: "tournament", icon: "flame", hidden: 0 },
+  { code: "mods_champion_150", nameEs: "Contra todo", nameEn: "Against All Odds", descEs: "Gana la Champions o una liga con modificadores del 150 % o más", descEn: "Win the Champions League or a league with modifiers worth 150% or more", points: 750, category: "tournament", icon: "crown", hidden: 0 },
 
   // ── Duels ──
   { code: "duel_first", nameEs: "Primer duelo", nameEn: "First Duel", descEs: "Termina un duelo", descEn: "Finish a duel", points: 50, category: "duel", icon: "swords", hidden: 0 },
@@ -551,6 +523,8 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
 
   // ── SquadLab's daily challenge ──
   { code: "daily_first", nameEs: "Reto aceptado", nameEn: "Challenge Accepted", descEs: "Juega tu primer reto diario", descEn: "Play your first daily challenge", points: 50, category: "daily", icon: "swords", hidden: 0 },
+  { code: "daily_streak_3", nameEs: "Le has cogido el gusto", nameEn: "Getting Into It", descEs: "Juega el reto diario 3 días seguidos", descEn: "Play the daily challenge 3 days in a row", points: 50, category: "daily", icon: "flame", hidden: 0 },
   { code: "daily_streak_7", nameEs: "Semana completa", nameEn: "Full Week", descEs: "Juega el reto diario 7 días seguidos", descEn: "Play the daily challenge 7 days in a row", points: 200, category: "daily", icon: "flame", hidden: 0 },
+  { code: "daily_streak_30", nameEs: "Un mes sin fallar", nameEn: "A Month Without Missing", descEs: "Juega el reto diario 30 días seguidos", descEn: "Play the daily challenge 30 days in a row", points: 750, category: "daily", icon: "flame", hidden: 0 },
   { code: "daily_champion", nameEs: "Mismas cartas, otro final", nameEn: "Same Cards, Better Ending", descEs: "Gana la Champions en un reto diario", descEn: "Win the Champions League in a daily challenge", points: 300, category: "daily", icon: "crown", hidden: 0 },
 ];

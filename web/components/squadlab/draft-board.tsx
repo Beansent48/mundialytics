@@ -6,7 +6,7 @@ import { type ReactNode, useState } from "react";
 
 import { EmptyCard, PlayerCard } from "@/components/squadlab/player-card";
 import type { SquadPlayer, SquadPool } from "@/lib/api";
-import { averageOverall } from "@/lib/gamification";
+import { averageOverall } from "@/lib/modifiers";
 
 /** `bench` slots are the seven reserves; `dealIndex` seeds the server's deal
  *  (0-10 the eleven, 11-17 the bench) so no two slots are dealt alike. */
@@ -178,7 +178,7 @@ export function LineupEditor({
   title: string;
   playLabel: string;
   error: string | null;
-  /** Shown over the button: the difficulty's cap, or the duel's clock. */
+  /** Shown over the button: the run's rules, or the duel's clock. */
   meter?: (lineup: Lineup) => ReactNode;
   blocked?: boolean;
 }) {

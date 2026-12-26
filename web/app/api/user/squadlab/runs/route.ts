@@ -3,10 +3,13 @@ import { createHmac } from "node:crypto";
 import { api, ApiError, type SquadPlayer, type SquadSeason } from "@/lib/api";
 import { engineFingerprint } from "@/lib/engine-fingerprint";
 import { processFinishedRun } from "@/lib/gamification-data";
-import { challengeScore, DIFFICULTIES, DIFFICULTY_MODES, fitsDifficulty, type Difficulty } from "@/lib/gamification";
+import { challengeScore } from "@/lib/gamification";
 import { daysBefore, gameDay } from "@/lib/picks";
 import { listRuns, readChallenge, readRun, saveRun, type RunStatus } from "@/lib/user-data";
-import { BadRequest, readJson, stringList, withUser } from "@/lib/user-route";
+import {
+  brokenModifiers, dailyModifiers, MODIFIER_MODES, validModifiers, type ModifierCode,
+} from "@/lib/modifiers";
+import { BadRequest, isUniqueViolation, readJson, stringList, withUser } from "@/lib/user-route";
 
 /**
  * A person's SquadLab runs.
@@ -110,7 +113,7 @@ async function challengeFor(payload: Record<string, unknown>, squad: Record<stri
   const dealt = slots.length === Object.keys(squad).length
     && slots.every((slot) => hands[slot].some((card) => card.player === squad[slot]?.player));
   if (!dealt) throw new BadRequest("the squad has a card the challenge did not deal");
-  return day;
+  return { day, modifiers: dailyModifiers(day, hands) };
 }
 
 /**
@@ -132,13 +135,6 @@ function text(payload: Record<string, unknown>, field: string, allowed?: string[
   }
   if (value.length > 128) throw new BadRequest(`${field} is too long`);
   return value;
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  for (let e = error; e && typeof e === "object"; e = (e as { cause?: unknown }).cause) {
-    if ((e as { code?: unknown }).code === "23505") return true;
-  }
-  return false;
 }
 
 function record(payload: Record<string, unknown>, field: string) {
@@ -173,9 +169,12 @@ export const POST = withUser(async (userId, request) => {
     return { id: existing.id, status: existing.status, result: existing.result, gamification: null };
   }
 
-  // Every other mode, and a page from before there was a choice, is normal.
-  const difficulty = (DIFFICULTY_MODES.includes(mode) && payload.difficulty !== undefined
-    ? text(payload, "difficulty", Object.keys(DIFFICULTIES)) : "normal") as Difficulty;
+  // The challenge brings its own below; a page from before there were any, none.
+  let modifiers: ModifierCode[] = [];
+  if (MODIFIER_MODES.includes(mode) && payload.modifiers !== undefined) {
+    if (!validModifiers(payload.modifiers)) throw new BadRequest("unknown or clashing modifiers");
+    modifiers = payload.modifiers;
+  }
 
   if (mode === "daily" && status !== "finished") {
     throw new BadRequest("a daily challenge is only saved once played");
@@ -190,21 +189,24 @@ export const POST = withUser(async (userId, request) => {
     }
     const { xi, bench } = lineupFrom(payload, record(payload, "squad"));
     squad = await catalogueSquad(record(payload, "squad"));
-    const cards = Object.values(squad as Record<string, SquadPlayer>);
-    if (!fitsDifficulty(difficulty, cards.filter((c) => xi.includes(c.player)), cards)) {
-      throw new BadRequest("the squad is over the difficulty's cap");
+    if (mode === "daily") {
+      ({ day: challengeDay, modifiers } = await challengeFor(
+        payload, squad as Record<string, SquadPlayer>));
     }
+    const cards = Object.values(squad as Record<string, SquadPlayer>);
+    const broken = brokenModifiers(modifiers, cards.filter((c) => xi.includes(c.player)),
+      cards.filter((c) => !xi.includes(c.player)));
+    if (broken.length) throw new BadRequest(`the squad breaks ${broken.join(", ")}`);
     if (mode === "league") {
       if (!competition) throw new BadRequest("a league run needs its competition");
       const replaced = typeof payload.replaced === "string" ? payload.replaced : undefined;
       result = await api.playLeague(xi, competition, "draft", bench, replaced);
     } else if (mode === "daily") {
-      challengeDay = await challengeFor(payload, squad as Record<string, SquadPlayer>);
-      if (await readChallenge(userId, challengeDay)) {
+      if (await readChallenge(userId, challengeDay!)) {
         throw new BadRequest("already played");
       }
       const season: SquadSeason = await api.playChampions(
-        xi, mode, bench, challengeSeed(challengeDay));
+        xi, mode, bench, challengeSeed(challengeDay!));
       score = challengeScore(season);
       // The seed stays here: see challengeSeed.
       result = { ...season, seed: 0 };
@@ -225,7 +227,7 @@ export const POST = withUser(async (userId, request) => {
     engineFingerprint: await engineFingerprint(),
     challengeDay,
     challengeScore: score,
-    difficulty,
+    modifiers,
   }).catch((error) => {
     // Two tabs finishing the same challenge at once: the first one counts.
     if (isUniqueViolation(error)) throw new BadRequest("already played");
@@ -245,7 +247,7 @@ export const POST = withUser(async (userId, request) => {
         mode,
         result as Parameters<typeof processFinishedRun>[3],
         squad as Parameters<typeof processFinishedRun>[4],
-        difficulty,
+        modifiers,
       );
     } catch (err) {
       console.error("[gamification]", err);

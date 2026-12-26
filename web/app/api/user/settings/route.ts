@@ -1,6 +1,7 @@
 import { routing } from "@/i18n/routing";
+import { clean } from "@/lib/leagues-data";
 import { readSettings, writeSettings, type Settings } from "@/lib/user-data";
-import { BadRequest, readJson, withUser } from "@/lib/user-route";
+import { BadRequest, isUniqueViolation, readJson, withUser } from "@/lib/user-route";
 
 /**
  * Preferences that follow the account across devices.
@@ -49,5 +50,12 @@ export const PUT = withUser(async (userId, request) => {
   if (locale !== undefined) patch.locale = locale;
   const theme = optional(payload, "theme", THEMES);
   if (theme !== undefined) patch.theme = theme;
-  return writeSettings(userId, patch);
+  if ("nickname" in payload) {
+    patch.nickname = payload.nickname === null ? null : clean(payload.nickname, "nickname", 20);
+    if (patch.nickname?.toLowerCase() === "mundialytics") throw new BadRequest("nickname taken");
+  }
+  return writeSettings(userId, patch).catch((error) => {
+    if (isUniqueViolation(error)) throw new BadRequest("nickname taken");
+    throw error;
+  });
 });

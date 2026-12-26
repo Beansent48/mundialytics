@@ -53,10 +53,23 @@ TIERS = (
 
 # P(kind) for a single candidate. Eleven slots dealt five candidates each is 55
 # draws, so 2% icons means most drafts show one and some show none — rare enough
-# to be the thing you remember, common enough to be worth chasing. An award is
-# scarcer still: at 0.5%, a whole draft (90 cards) shows one about a third of the
-# time, because a 99 in every draft would decide them all.
-KIND_P = {"actual": 0.863, "prime": 0.100, "icono": 0.020, "partido": 0.012, "premio": 0.005}
+# to be the thing you remember, common enough to be worth chasing. Special cards
+# are scarcer. A whole draft deals 90 cards, which is a match card every three
+# drafts (no keeper and no defender has one) and, with the weights below, a
+# top assister every four, a top scorer every 18, a keeper's award every 25 and a
+# Ballon d'Or every 40. A 99 in every draft would decide them all.
+KIND_P = {"actual": 0.869, "prime": 0.100, "icono": 0.020, "partido": 0.007, "premio": 0.004}
+
+
+def special_weight(tag: str, value: float) -> float:
+    """How often a special card comes up against the others of its kind.
+
+    Without it a Ballon d'Or was as likely as any top assister. The names the
+    page gives these rarities are in web/components/squadlab/special.tsx.
+    """
+    if tag == "MN":
+        return 1.0 if value >= 5 else 4.0
+    return {"BD": 1.0, "TS": 4.0, "GG": 4.0, "TA": 5.0}.get(tag, 1.0)
 
 # P(tier | kind). The actual-card ladder is deliberately bottom-heavy: if gold
 # is the median card then gold stops feeling like anything.
@@ -70,7 +83,7 @@ TIER_P = {
 
 # What a pull is worth when scoring how lucky a draft was. Ratio-scaled rather
 # than absolute so the number means the same thing at every squad level.
-PULL_VALUE = {"actual": 1.0, "prime": 4.0, "icono": 12.0, "partido": 6.0, "premio": 25.0}
+PULL_VALUE = {"actual": 1.0, "prime": 4.0, "icono": 12.0, "partido": 8.0, "premio": 30.0}
 
 
 @dataclass(frozen=True)
@@ -309,7 +322,12 @@ class DraftPool:
         idx = self._by.get((kind, tier, position))
         if idx is None or not len(idx):
             return None
-        order = self.rng.permutation(idx)
+        if kind in ("partido", "premio"):
+            w = np.array([special_weight(self.df.at[i, "tag"], self.df.at[i, "value"])
+                          for i in idx])
+            order = self.rng.choice(idx, size=len(idx), replace=False, p=w / w.sum())
+        else:
+            order = self.rng.permutation(idx)
         for i in order[:60]:
             card = Card(**{c: self.df.at[i, c] for c in Card.__dataclass_fields__})
             if not self.is_taken(card):

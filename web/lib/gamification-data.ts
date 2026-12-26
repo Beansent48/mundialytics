@@ -9,6 +9,7 @@ import {
 } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
 import type { LeagueSeason, SquadSeason } from "@/lib/api";
+import { modifierBonus, type ModifierCode } from "@/lib/modifiers";
 import { gameDay, streaks, daysBefore } from "@/lib/picks";
 import {
   detectAchievements,
@@ -19,8 +20,7 @@ import {
   xpProgress,
   ACHIEVEMENT_CATALOGUE,
   CHALLENGE_XP,
-  DIFFICULTIES,
-  type Difficulty,
+  streakXp,
   type Rewards,
 } from "@/lib/gamification";
 
@@ -378,6 +378,8 @@ export async function challengeStreak(userId: string): Promise<{ current: number
 
 export type PostRunResult = {
   xpEarned: number;
+  /** How that adds up; the zeros are left off the page. */
+  parts: { run: number; modifiers: number; daily: number; achievements: number };
   newLevel: number;
   levelUp: boolean;
   newAchievements: string[];
@@ -394,7 +396,7 @@ export async function processFinishedRun(
   mode: string,
   result: SquadSeason | LeagueSeason,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number; league?: string }>,
-  difficulty: Difficulty = "normal",
+  modifiers: ModifierCode[] = [],
 ): Promise<PostRunResult> {
   const oldProgress = await readProgress(userId);
   // The run's own mode, as saved -- not a field inside the result.
@@ -428,23 +430,31 @@ export async function processFinishedRun(
   const detected = isLeague
     ? detectLeagueAchievements(result as LeagueSeason, squad, allRuns)
     : detectAchievements(result as SquadSeason, squad, allRuns);
+  let streakBonus = 0;
   if (mode === "daily") {
     detected.push("daily_first");
     if (result.champion === result.teamName) detected.push("daily_champion");
-    if ((await challengeStreak(userId)).best >= 7) detected.push("daily_streak_7");
+    const { current, best } = await challengeStreak(userId);
+    streakBonus = streakXp(current);
+    if (best >= 3) detected.push("daily_streak_3");
+    if (best >= 7) detected.push("daily_streak_7");
+    if (best >= 30) detected.push("daily_streak_30");
   }
   detected.push(...await albumAchievements(userId));
   const won = isLeague
     ? result.stage === "Campeón"
     : result.champion === result.teamName;
-  if (won && difficulty !== "normal") detected.push("hard_champion");
-  if (won && difficulty === "legend") detected.push("legend_champion");
+  const bonus = modifierBonus(modifiers);
+  if (modifiers.length >= 2) detected.push("mods_first");
+  if (won && bonus >= 75) detected.push("mods_champion");
+  if (won && bonus >= 150) detected.push("mods_champion_150");
   const { newCodes, xpEarned: achievementXp } = await awardAchievements(userId, detected);
 
   // 4. Award XP (run + achievements)
-  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined) * DIFFICULTIES[difficulty].xp
-    + (mode === "daily" ? CHALLENGE_XP : 0);
-  const totalXp = runXp + achievementXp;
+  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined);
+  const modifierXp = Math.round((runXp * bonus) / 100);
+  const dailyXp = mode === "daily" ? CHALLENGE_XP + streakBonus : 0;
+  const totalXp = runXp + modifierXp + dailyXp + achievementXp;
   const { level: newLevel } = await addXp(userId, totalXp);
 
   // 5. Count newly collected cards (cards with count=1 that were just inserted)
@@ -456,6 +466,7 @@ export async function processFinishedRun(
 
   return {
     xpEarned: totalXp,
+    parts: { run: runXp, modifiers: modifierXp, daily: dailyXp, achievements: achievementXp },
     newLevel,
     levelUp: newLevel > oldProgress.level,
     newAchievements: newCodes,

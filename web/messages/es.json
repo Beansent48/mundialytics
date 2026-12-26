@@ -468,7 +468,7 @@
       "historic": "Champions histórica",
       "historicLead": "36 equipos de cualquier época en el formato actual, cada uno con su Elo real al final de esa temporada.",
       "daily": "Reto diario",
-      "dailyLead": "Las mismas cartas para todos, sin cambios y con un solo intento al día."
+      "dailyLead": "Las mismas cartas y las mismas reglas para todos, sin cambios y con un solo intento al día."
     },
     "saved": {
       "title": "Tus partidas guardadas",
@@ -707,27 +707,12 @@
       "playerImpact": "Impacto por jugador"
     },
     "daily": {
-      "note": "Champions League. El reto cambia a medianoche y suma 50 XP extra.",
+      "note": "Champions League con dos reglas distintas cada día, iguales para todos. Suma 50 XP extra, más 10 por cada día seguido, hasta 70.",
       "signedOut": "Champions League. Puedes jugarlo sin cuenta, pero solo se guarda y puntúa con la sesión iniciada.",
       "played": "Hoy: {score} puntos, puesto {rank} de {players}",
       "streak": "{n} días seguidos",
       "tomorrow": "Vuelve mañana",
       "saveNote": "Se guarda cuando juegas la Champions. Si sales antes, tendrás que volver a elegir, con las mismas cartas."
-    },
-    "difficulty": {
-      "title": "Dificultad",
-      "normal": "Normal",
-      "hard": "Difícil",
-      "legend": "Leyenda",
-      "free": "Sin límite",
-      "cap": "Media máx. {cap}",
-      "xp": "{n, plural, one {XP normal} other {XP x{n}}}",
-      "normalLead": "Elige las mejores cartas que te salgan.",
-      "hardLead": "Tu once y tu plantilla entera no pueden pasar de {cap} de media. A cambio, la partida da el doble de XP.",
-      "legendLead": "Con un máximo de {cap} de media, pasar de la fase liga ya es un logro. La partida da el triple de XP.",
-      "xi": "Tu once",
-      "squad": "La plantilla",
-      "over": "Te pasas de la media máxima. Cambia alguna carta por otra de menos nivel para poder jugar."
     },
     "special": {
       "why": "Por qué existe esta carta",
@@ -760,6 +745,11 @@
         "name": "Partidazo",
         "stat": "{n} goles en un partido",
         "note": "Contra {rival}, el {date} ({league})."
+      },
+      "rarity": {
+        "rare": "Rara",
+        "epic": "Épica",
+        "mythic": "Mítica"
       }
     },
     "duel": {
@@ -825,6 +815,72 @@
       "replay": "Ver el partido otra vez",
       "again": "Otro duelo",
       "squadOf": "El once de {name}"
+    },
+    "modifiers": {
+      "title": "Modificadores",
+      "total": "+{n} % de XP",
+      "lead": "Reglas que te pones a cambio de más XP. Se suman entre sí.",
+      "level": "Nivel de las cartas: elige uno como mucho",
+      "others": "Otras reglas: todas las que quieras",
+      "cap82": {
+        "name": "Presupuesto justo",
+        "rule": "Media máxima de 82 en el once y en la plantilla."
+      },
+      "stars88": {
+        "name": "Sin estrellas",
+        "rule": "Ninguna carta por encima de 88."
+      },
+      "cap79": {
+        "name": "Equipo humilde",
+        "rule": "Media máxima de 79 en el once y en la plantilla."
+      },
+      "current": {
+        "name": "Solo actuales",
+        "rule": "Nada de primes, iconos ni cartas especiales."
+      },
+      "no_icons": {
+        "name": "Sin leyendas",
+        "rule": "Ninguna carta icono."
+      },
+      "clubs": {
+        "name": "Uno por club",
+        "rule": "Dieciocho jugadores de dieciocho clubes."
+      },
+      "bench70": {
+        "name": "Banquillo de barrio",
+        "rule": "Media máxima de 70 en el banquillo."
+      },
+      "xi": "once",
+      "squad": "plantilla",
+      "bench": "banquillo",
+      "broken": "Todavía no cumples lo que está en rojo. Cambia alguna carta para poder jugar.",
+      "notAllowed": "No permitida por los modificadores"
+    },
+    "table": {
+      "title": "Clasificación",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "player": "Jugador",
+      "streak": "Racha",
+      "points": "Puntos",
+      "empty": "Nadie ha jugado este reto.",
+      "players": "{n, plural, one {Lo ha jugado una persona} other {Lo han jugado # personas}}. Aquí salen las veinte primeras con apodo.",
+      "join": "Sal en la clasificación con un apodo",
+      "nickname": "Tu apodo",
+      "hint": "Lo verá cualquiera que entre en la web. Sin apodo juegas igual, pero no sales.",
+      "save": "Guardar",
+      "leave": "Quitarme",
+      "errors": {
+        "taken": "Ese apodo ya está cogido.",
+        "failed": "No se ha podido guardar. Inténtalo de nuevo."
+      },
+      "unnamed": "Quienes lo han jugado no han elegido apodo."
+    },
+    "xpParts": {
+      "run": "Partida",
+      "modifiers": "modificadores",
+      "daily": "reto y racha",
+      "achievements": "logros"
     }
   },
   "profile": {
@@ -906,7 +962,7 @@
     "dataSection": "Tus datos y privacidad",
     "dataLead": "Mundialytics es un proyecto personal sin ánimo de lucro. No hay publicidad, no hay seguimiento de terceros y no se venden datos.",
     "dataStored": "Qué se guarda",
-    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas, tus duelos y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, y tu rival en un duelo, tu apodo y tu equipo; nunca tu nombre ni tu correo. Se usan dos cookies propias: la de sesión y la de idioma.",
+    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas, tus duelos y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, y tu rival en un duelo, tu apodo y tu equipo; nunca tu nombre ni tu correo. Si eliges un apodo para la clasificación del reto diario, cualquiera que visite la web lo verá junto a tu puntuación y tu racha. Se usan dos cookies propias: la de sesión y la de idioma.",
     "dataLogs": "Registros técnicos",
     "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta. Los correos de la cuenta (confirmación y contraseña) pueden salir por un proveedor de correo externo, que recibe tu dirección para entregarlos.",
     "dataNotStored": "Qué no se guarda",

@@ -18,11 +18,12 @@ const KINDS = ["actual", "prime", "icono"];
 const players = Object.fromEntries(
   Object.keys(SLOTS).map((position) => [
     position,
-    // From the ninth on, stars: a squad of them is over every difficulty's cap.
+    // From the ninth on, stars: a squad of them is over every cap a modifier sets.
     Array.from({ length: 14 }, (_, i) => ({
       player: `stub_${position.toLowerCase()}_${i}`,
       display: `${position} ${i}`,
-      team: "Stub FC",
+      // A club each, until the ninth repeats the first's.
+      team: `${position} FC ${i % 8}`,
       league: "LaLiga",
       kind: KINDS[i % KINDS.length],
       position,
@@ -83,6 +84,9 @@ function dailyHands(day) {
       hands[`${prefix}${position}_${i}`] = [players[position][k]];
     }
   }
+  // One card that no squad under the day's rules can hold: a star, and from the
+  // reserve keeper's club.
+  hands.Goalkeeper_0.push(players.Goalkeeper[9]);
   return { day, hands };
 }
 

@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  ACHIEVEMENT_CATALOGUE, challengeScore, detectLeagueAchievements, fitsDifficulty, LEVEL_REWARDS, levelFromXp,
-  rewardsForLevel, totalXpForLevel, xpProgress,
+  ACHIEVEMENT_CATALOGUE, challengeScore, detectLeagueAchievements, LEVEL_REWARDS, levelFromXp,
+  rewardsForLevel, streakXp, totalXpForLevel, xpProgress,
 } from "../lib/gamification.ts";
 import {
   closeDraft, EMPTY_DRAFT, rerollsLeft, withLineup, withPick, withReroll,
 } from "../lib/duels.ts";
+import {
+  brokenModifiers, dailyModifiers, modifierBonus, toggleModifier, validModifiers,
+} from "../lib/modifiers.ts";
 import { daysBefore, detectPickAchievements, pickPoints, streaks, validAnswer } from "../lib/picks.ts";
 
 test("a number scores by how close it is, and more for beating the model", () => {
@@ -102,12 +105,56 @@ test("in the daily challenge, going further always beats a better league phase",
   assert.equal(run("Eliminado en la fase liga", 1, -20), 0);
 });
 
-test("a difficulty caps the eleven and the squad, each on its own", () => {
-  const cards = (n, overall) => Array.from({ length: n }, () => ({ overall }));
-  assert.ok(fitsDifficulty("normal", cards(11, 99), cards(18, 99)));
-  assert.ok(fitsDifficulty("hard", cards(11, 82), cards(18, 82)));
-  assert.ok(!fitsDifficulty("hard", cards(11, 82.1), cards(18, 70)), "weak reserves do not pay for stars");
-  assert.ok(!fitsDifficulty("legend", cards(11, 70), cards(18, 80)), "nor may the stars wait on the bench");
+const card = (overall, extra = {}) => ({ overall, kind: "actual", team: `${Math.random()}`, ...extra });
+const cards = (n, overall, extra) => Array.from({ length: n }, () => card(overall, extra));
+
+test("a cap holds the eleven and the squad, each on its own", () => {
+  assert.deepEqual(brokenModifiers([], cards(11, 99), cards(7, 99)), []);
+  assert.deepEqual(brokenModifiers(["cap82"], cards(11, 82), cards(7, 82)), []);
+  assert.deepEqual(brokenModifiers(["cap82"], cards(11, 82.1), cards(7, 60)), ["cap82"],
+    "weak reserves do not pay for stars");
+  assert.deepEqual(brokenModifiers(["cap79"], cards(11, 70), cards(7, 99)), ["cap79"],
+    "nor may the stars wait on the bench");
+  assert.deepEqual(brokenModifiers(["bench70"], cards(11, 99), cards(7, 70)), []);
+  assert.deepEqual(brokenModifiers(["bench70"], cards(11, 60), cards(7, 71)), ["bench70"]);
+});
+
+test("the other modifiers look at each card", () => {
+  const xi = cards(11, 80);
+  const broken = (codes, extra) => brokenModifiers(codes, xi, [...cards(6, 80), extra]);
+  assert.deepEqual(broken(["no_icons"], card(80, { kind: "icono" })), ["no_icons"]);
+  assert.deepEqual(broken(["no_icons"], card(80, { kind: "prime" })), []);
+  assert.deepEqual(broken(["current"], card(80, { kind: "partido" })), ["current"]);
+  assert.deepEqual(broken(["stars88"], card(88.4)), [], "88 is what the card shows");
+  assert.deepEqual(broken(["stars88"], card(88.6)), ["stars88"]);
+  assert.deepEqual(broken(["clubs"], card(80, { team: xi[0].team })), ["clubs"]);
+});
+
+test("modifiers add up, but not two that ask for the same", () => {
+  assert.equal(modifierBonus(["cap82", "no_icons", "clubs"]), 125);
+  assert.ok(validModifiers([]));
+  for (const bad of [["cap82", "cap79"], ["current", "no_icons"], ["clubs", "clubs"], ["nope"], "clubs", null]) {
+    assert.ok(!validModifiers(bad), String(bad));
+  }
+  assert.deepEqual(toggleModifier(["cap82", "clubs"], "cap79"), ["clubs", "cap79"]);
+  assert.deepEqual(toggleModifier(["no_icons"], "current"), ["current"]);
+  assert.deepEqual(toggleModifier(["clubs"], "clubs"), []);
+});
+
+test("the day's rules are the day's own and can always be kept", () => {
+  const hands = Object.fromEntries(Array.from({ length: 18 }, (_, i) => [
+    i < 11 ? `Forward_${i}` : `B_Forward_${i}`,
+    [card(90, { kind: "icono" }), card(84, { kind: "prime" }), card(66), card(68)]]));
+  const days = Array.from({ length: 60 }, (_, i) => dailyModifiers(`day ${i}`, hands));
+  assert.deepEqual(days, Array.from({ length: 60 }, (_, i) => dailyModifiers(`day ${i}`, hands)));
+  assert.ok(days.every((codes) => codes.length === 2 && validModifiers(codes)));
+  assert.ok(new Set(days.map(String)).size > 6, "not the same few every time");
+  const icons = Object.fromEntries(Object.entries(hands).map(([slot, hand]) => [slot, hand.slice(0, 1)]));
+  assert.deepEqual(dailyModifiers("day 1", icons), [], "none, rather than two nobody can keep");
+});
+
+test("a streak pays more each day, up to a week", () => {
+  assert.deepEqual([0, 1, 2, 8, 30].map(streakXp), [0, 0, 10, 70, 70]);
 });
 
 test("a duel's draft only holds cards that were on the table", () => {

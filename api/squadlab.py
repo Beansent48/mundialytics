@@ -270,6 +270,32 @@ def special_cards() -> dict:
     return {"cards": [_card_entry(c) for c in cards_from_frame(df)]}
 
 
+# Clubs the prime, icon and special cards spell differently from this season's.
+# One name each: "one player per club" (web/lib/modifiers.ts) compares them.
+CARD_CLUB = {
+    "ajax": "Ajax Amsterdam",
+    "atletico madrid": "Atlético Madrid",
+    "bayer leverkusen": "Leverkusen",
+    "borussia dortmund": "Dortmund",
+    "borussia m.gladbach": "Mönchengladbach",
+    "fc cologne": "1. FC Köln",
+    "inter milan": "Inter",
+    "internazionale": "Inter",
+    "mainz 05": "Mainz",
+    "manchester city": "Man City",
+    "manchester united": "Man United",
+    "newcastle united": "Newcastle",
+    "paris saint germain": "Paris SG",
+    "paris saint-germain": "Paris SG",
+    "rasenballsport leipzig": "RB Leipzig",
+    "vfb stuttgart": "Stuttgart",
+}
+
+
+def _card_club(club) -> str:
+    return CARD_CLUB.get(str(club or "").strip().lower()) or display_team(club)
+
+
 def _card_entry(c) -> dict:
     """One card in the shape the client draws.
 
@@ -280,7 +306,7 @@ def _card_entry(c) -> dict:
     return {
         "player": c.card_id,
         "display": c.display,
-        "team": c.club if c.kind != "actual" else display_team(c.club),
+        "team": _card_club(c.club),
         "position": c.position,
         "role": c.role,
         "kind": c.kind,
@@ -356,9 +382,12 @@ def pool(competition_id: str, limit_per_position: int = 40) -> dict:
 
 CHEAP = 10
 CHEAP_FLOOR = 65
+# And the lowest ones above this, for a bench averaging 70.
+RESERVES = 5
+RESERVE_FLOOR = 60
 
 
-def champions_pool(limit_per_position: int = 50) -> dict:
+def champions_pool(limit_per_position: int = 55) -> dict:
     """The cards available to draft, from ANY league, by position, best first.
 
     The Champions field is pan-European, so unlike the retired domestic mode the
@@ -367,7 +396,7 @@ def champions_pool(limit_per_position: int = 50) -> dict:
     along at the same scarcity the pack odds carry (POOL_MIX).
 
     CHEAP more go from there down to ordinary first-team level. The sandbox picks
-    from this list, and out of the best alone no squad fits a difficulty's cap.
+    from this list, and out of the best alone no squad fits the modifiers' caps.
     """
     from mundialytics.statistical_core.squadlab.cards import cards_from_frame, load_cards
 
@@ -386,9 +415,11 @@ def champions_pool(limit_per_position: int = 50) -> dict:
             if kind == "actual":
                 best = grp.nlargest(n, "overall")
                 rest = grp.drop(best.index).sort_values("overall", ascending=False)
+                reserves = rest[rest["overall"] >= RESERVE_FLOOR].tail(RESERVES)
+                rest = rest.drop(reserves.index)
                 rest = rest[rest["overall"] >= CHEAP_FLOOR]
                 step = max(1, -(-len(rest) // CHEAP))
-                chosen = pd.concat([best, rest.iloc[step - 1::step]])
+                chosen = pd.concat([best, rest.iloc[step - 1::step], reserves])
             else:
                 # a stable sample rather than the top n, so the two rarest card
                 # types are not the same fixtures of the furniture every session
