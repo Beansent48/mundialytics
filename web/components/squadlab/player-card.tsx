@@ -96,7 +96,7 @@ export function PlayerCard({
     ? "#dfe6f2"
     : isPrime
       ? "#2fe0c6"
-      : special ? (player.kind === "premio" ? "#ffcf4a" : "#ff6b57")
+      : special ? (player.kind === "premio" ? "#ffcf4a" : "#3fd08a")
       : tier === "elite"
         ? "#8b5cff"
         : null;
@@ -177,7 +177,17 @@ export function PlayerCard({
               {POSITION_ABBR[player.position] ??
                 player.position.slice(0, 2).toUpperCase()}
             </span>
-            {special ? (
+            {reason?.moment ? (
+              // Its own scene says what kind of card it is; this says which one.
+              <span
+                className={cn(
+                  "whitespace-nowrap pt-0.5 font-display text-[0.8rem] tracking-tight leading-none text-[#ffe9b8]",
+                  size === "md" && "sm:text-[1.45rem] sm:tracking-normal",
+                )}
+              >
+                {reason.moment.mark}
+              </span>
+            ) : special ? (
               <span className="flex items-center gap-0.5 whitespace-nowrap rounded-[5px] bg-black/25 px-1 py-0.5 text-[0.5rem] font-bold sm:px-1.5">
                 <SpecialIcon className="size-2.5" fill="currentColor" aria-hidden />
                 <abbr title={reason?.name} className="no-underline">{special.tag}</abbr>

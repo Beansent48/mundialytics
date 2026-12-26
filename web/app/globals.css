@@ -362,18 +362,37 @@
     color: #14161c;
   }
 
-  /* An award is trophy gold over black, with a second sheen no tier has; a match
-     card is floodlit red. Neither can be mistaken for the gold tier: that one is
-     flat, and these carry their icon and tag. */
+  /* An award is trophy gold over black, with a second sheen no tier has. It cannot
+     be mistaken for the gold tier: that one is flat, and this carries its icon
+     and tag. */
   .mv-card-premio {
     background:
       repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 9px),
       linear-gradient(160deg, #fff3b8, #f2b705 42%, #7a4a00);
     color: #2a1800;
   }
-  .mv-card-partido {
-    background: linear-gradient(160deg, #ff9a7a, #d8322f 45%, #5c0f1e);
+  /* A historic performance is the only card with a scene: a night match. Light
+     falls from above on the stand, and the mown pitch runs away from the reader.
+     The panel that tells its story opens with the same picture. */
+  .mv-card-partido,
+  .mv-moment {
+    background:
+      conic-gradient(
+        from 148deg at 50% -14%,
+        transparent 0 7deg, rgba(214, 230, 255, 0.24) 13deg, transparent 19deg 26deg,
+        rgba(214, 230, 255, 0.3) 32deg, transparent 38deg 45deg,
+        rgba(214, 230, 255, 0.24) 51deg, transparent 57deg
+      ),
+      linear-gradient(transparent, rgba(4, 22, 16, 0.55)) bottom / 100% 48% no-repeat,
+      repeating-conic-gradient(from 90deg at 50% -28%, #14774a 0 8deg, #0e613b 8deg 16deg)
+        bottom / 100% 48% no-repeat,
+      radial-gradient(circle, rgba(255, 255, 255, 0.34) 0.6px, transparent 1.1px) 0 0 / 7px 6px,
+      linear-gradient(#22336f, #0c1433 52%);
     color: #ffffff;
+    text-shadow: 0 1px 2px rgba(3, 10, 26, 0.75);
+  }
+  .mv-card-partido::after {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 40%);
   }
 
   /* An empty slot keeps the silhouette so the pitch reads as eleven cards from

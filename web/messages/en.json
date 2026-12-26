@@ -743,7 +743,7 @@
       },
       "MN": {
         "name": "Historic performance",
-        "note": "{what} {date}."
+        "note": "{match}. {what} {date}."
       },
       "rarity": {
         "rare": "Rare",
@@ -752,100 +752,172 @@
       },
       "moments": {
         "maradona_1986": {
+          "mark": "55′",
           "title": "Goal of the century",
-          "what": "World Cup, Argentina 2-1 England. The Hand of God and, four minutes later, the goal of the century."
+          "match": "World Cup, Argentina 2-1 England",
+          "what": "The Hand of God and, four minutes later, the goal of the century.",
+          "story": "Quarter-final at the Azteca. First he scored with his hand and the referee missed it. Four minutes later he picked the ball up in his own half, left half of England behind, rounded the keeper and scored the best remembered goal in World Cup history. Argentina went on to win it."
         },
         "baresi_1994": {
+          "mark": "120′",
           "title": "The knee and the final",
-          "what": "World Cup final, Brazil 0-0 Italy. Less than a month after meniscus surgery, he shut out Romário and Bebeto for 120 minutes."
+          "match": "World Cup final, Brazil 0-0 Italy",
+          "what": "Less than a month after meniscus surgery, he shut out Romário and Bebeto for 120 minutes.",
+          "story": "He hurt his knee in the group stage and had surgery with the tournament still on. He came straight back for the final, aged 34, and led a defence that kept Brazil out. Then he missed his penalty in the shoot-out, and Brazil won. The performance has outlived the defeat."
         },
         "roberto-carlos_1997": {
+          "mark": "21′",
           "title": "The impossible free kick",
-          "what": "Tournoi de France, France 1-1 Brazil. The free kick that started well wide and bent in off the post."
+          "match": "Tournoi de France, France 1-1 Brazil",
+          "what": "The free kick that started well wide and bent in off the post.",
+          "story": "A free kick from a long way out, a huge run-up and a strike with the outside of his left foot. The ball started so wide it looked gone, swerved in the air and went in off the post. Barthez did not move. Years later, physicists published a study to explain that curve."
         },
         "thuram_1998": {
+          "mark": "2-1",
           "title": "Thuram's two",
-          "what": "World Cup semi-final, France 2-1 Croatia. His only two goals in 142 games for France, both that night."
+          "match": "World Cup semi-final, France 2-1 Croatia",
+          "what": "His only two goals in 142 games for France, both that night.",
+          "story": "Croatia went ahead just after half-time. Thuram, a defender who had never scored for France, equalised a minute later and then hit the second with his left foot. He celebrated on his knees, a finger to his lips. Four days later, France won their first World Cup."
         },
         "zidane_2002": {
+          "mark": "45′",
           "title": "The Glasgow volley",
-          "what": "Champions League final, Leverkusen 1-2 Real Madrid. The left-footed volley that won it."
+          "match": "Champions League final, Leverkusen 1-2 Real Madrid",
+          "what": "The left-footed volley that won it.",
+          "story": "At 1-1, with half-time coming, Roberto Carlos hooked a very high ball towards the edge of the box. Zidane waited for it, swung round and volleyed it into the top corner with his left, his weaker foot. It won Real Madrid their ninth European Cup."
         },
         "ronaldo_2003": {
+          "mark": "4-3",
           "title": "Ovation at Old Trafford",
-          "what": "Champions League, Manchester United 4-3 Real Madrid. A hat-trick, and the home crowd on its feet for him."
+          "match": "Champions League, Manchester United 4-3 Real Madrid",
+          "what": "A hat-trick, and the home crowd on its feet for him.",
+          "story": "Second leg of the quarter-final. Madrid were defending a 3-1 lead, and each time United got closer Ronaldo scored again. He got three. When he was taken off, Old Trafford stood up to applaud the man who had just knocked their team out."
         },
         "dudek_2005": {
+          "mark": "3-3",
           "title": "The hands of Istanbul",
-          "what": "Champions League final, Milan 3-3 Liverpool. The double save from Shevchenko in extra time, and the one from his last penalty."
+          "match": "Champions League final, Milan 3-3 Liverpool",
+          "what": "The double save from Shevchenko in extra time, and the one from his last penalty.",
+          "story": "Milan led 3-0 at half-time and Liverpool levelled it in six minutes. Then they had to hold on. Dudek stopped a point-blank Shevchenko effort and the rebound too, almost blind. In the shoot-out he danced on his line to put them off, saved two penalties, and the last, Shevchenko's again, won the Champions League."
         },
         "gerrard_2005": {
+          "mark": "54′",
           "title": "The miracle of Istanbul",
-          "what": "Champions League final, Milan 3-3 Liverpool. At 3-0 down, his header started the comeback."
+          "match": "Champions League final, Milan 3-3 Liverpool",
+          "what": "At 3-0 down, his header started the comeback.",
+          "story": "They were 3-0 down at half-time and the final looked over. In the 54th minute the captain headed in a Riise cross and ran back waving his arms to lift the crowd. Six minutes later it was 3-3. Liverpool won on penalties."
         },
         "ronaldinho_2005": {
+          "mark": "0-3",
           "title": "The Bernabéu on its feet",
-          "what": "La Liga, Real Madrid 0-3 Barcelona. Two solo runs, two goals, and applause from the home crowd."
+          "match": "La Liga, Real Madrid 0-3 Barcelona",
+          "what": "Two solo runs, two goals, and applause from the home crowd.",
+          "story": "Twice he set off from the left, twice he left the Madrid defence behind and twice he beat Casillas. After his second goal, part of the Bernabéu stood to applaud a Barcelona player, something that had hardly ever happened. Days later he received the Ballon d'Or."
         },
         "xavi_2009": {
-          "title": "The 2-6",
-          "what": "La Liga, Real Madrid 2-6 Barcelona. He ran the game and kept laying on the goals at the Bernabéu."
+          "mark": "2-6",
+          "title": "The Bernabéu masterclass",
+          "match": "La Liga, Real Madrid 2-6 Barcelona",
+          "what": "He ran the game and kept laying on the goals at the Bernabéu.",
+          "story": "Madrid were four points behind and needed a win to fight for the title. They scored first, and from then on Xavi had the ball and the game: he kept finding the free man while the goals went in. The 2-6 all but settled the league in Barcelona's treble year."
         },
         "puyol_2010": {
+          "mark": "73′",
           "title": "The header in Durban",
-          "what": "World Cup semi-final, Germany 0-1 Spain. His header put Spain in their first final."
+          "match": "World Cup semi-final, Germany 0-1 Spain",
+          "what": "His header put Spain in their first final.",
+          "story": "Spain were on top and could not score. In the 73rd minute Xavi took a corner from the left and Puyol came charging in from outside the box, rose above everyone and headed it with everything he had. Spain had never reached a World Cup final. Four days later they won it."
         },
         "casillas_2010": {
+          "mark": "62′",
           "title": "Casillas's foot",
-          "what": "World Cup final, Netherlands 0-1 Spain. One on one with Robben, he saved it with his foot."
+          "match": "World Cup final, Netherlands 0-1 Spain",
+          "what": "One on one with Robben, he saved it with his foot.",
+          "story": "At 0-0, Sneijder sent Robben clean through with half the pitch ahead of him. Casillas came out, went down to one side and, already falling, left a leg behind: the ball hit the tip of his boot and went wide. Without that save there would have been no Iniesta goal."
         },
         "iniesta_2010": {
+          "mark": "116′",
           "title": "Iniesta's goal",
-          "what": "World Cup final, Netherlands 0-1 Spain. Minute 116: the goal that made Spain world champions."
+          "match": "World Cup final, Netherlands 0-1 Spain",
+          "what": "Minute 116: the goal that made Spain world champions.",
+          "story": "The final was heading for penalties. With four minutes of extra time left, Cesc found him in the box; he controlled it, let it bounce and drove it across goal. He took off his shirt to show a message for his late friend: \"Dani Jarque, always with us\". Spain were world champions for the first time."
         },
         "drogba_2012": {
+          "mark": "88′",
           "title": "That night in Munich",
-          "what": "Champions League final, Bayern 1-1 Chelsea. He headed the equaliser in the 88th minute and scored the winning penalty."
+          "match": "Champions League final, Bayern 1-1 Chelsea",
+          "what": "He headed the equaliser in the 88th minute and scored the winning penalty.",
+          "story": "Bayern were playing in their own stadium and scored in the 83rd minute. Five minutes later, from Chelsea's first corner, Drogba headed it in. In the shoot-out he had the fifth penalty: two steps, goal, and the club's first Champions League."
         },
         "ramos_2014": {
-          "title": "92:48",
-          "what": "Champions League final, Real Madrid 4-1 Atlético. The stoppage-time header that took the final to extra time."
+          "mark": "92:48",
+          "title": "The header in Lisbon",
+          "match": "Champions League final, Real Madrid 4-1 Atlético",
+          "what": "The stoppage-time header that took the final to extra time.",
+          "story": "Atlético had led since the 36th minute and had a hand on the cup. Deep in stoppage time Modrić took a corner and Ramos headed it into the far corner. The clock said 92:48. Madrid scored three more in extra time and won their tenth European Cup, after twelve years of waiting."
         },
         "messi_2015": {
+          "mark": "80′",
           "title": "Boateng goes down",
-          "what": "Champions League semi-final, Barcelona 3-0 Bayern. Two goals in three minutes, the second after leaving Boateng on the floor."
+          "match": "Champions League semi-final, Barcelona 3-0 Bayern",
+          "what": "Two goals in three minutes, the second after leaving Boateng on the floor.",
+          "story": "Semi-final against Guardiola's Bayern, and 0-0 until the 77th minute. Then Messi scored from outside the box. Three minutes later he ran at Boateng, feinted, left him sitting on the grass and chipped the ball over Neuer. A month later Barcelona won the Champions League."
         },
         "lewandowski_2015": {
+          "mark": "5",
           "title": "Five in nine minutes",
-          "what": "Bundesliga, Bayern 5-1 Wolfsburg. He came on at half-time and scored five in nine minutes."
+          "match": "Bundesliga, Bayern 5-1 Wolfsburg",
+          "what": "He came on at half-time and scored five in nine minutes.",
+          "story": "Bayern were 1-0 down at half-time and Guardiola brought him off the bench. Between the 51st and 60th minutes he scored five, the last a volley from the edge of the box. Guardiola put his hands on his head. Nobody had ever scored five so quickly in the Bundesliga."
         },
         "neymar_2017": {
+          "mark": "6-1",
           "title": "La remontada",
-          "what": "Champions League, Barcelona 6-1 PSG. Two goals and the pass for the sixth, all from the 88th minute on."
+          "match": "Champions League, Barcelona 6-1 PSG",
+          "what": "Two goals and the pass for the sixth, all from the 88th minute on.",
+          "story": "Barcelona had lost 4-0 in Paris and, with two minutes to go, still needed three goals. Neymar scored one from a free kick and one from the spot. On the last play he looked up and lifted in the ball that Sergi Roberto turned home. Nobody had ever overturned a 4-0 in the Champions League."
         },
         "cristiano_2018": {
+          "mark": "64′",
           "title": "The Turin overhead kick",
-          "what": "Champions League, Juventus 0-3 Real Madrid. Two goals, the second an overhead kick that had the home crowd on its feet."
+          "match": "Champions League, Juventus 0-3 Real Madrid",
+          "what": "Two goals, the second an overhead kick that had the home crowd on its feet.",
+          "story": "First leg of the quarter-final. He had already scored after three minutes. In the 64th, Carvajal's cross came slightly behind him and he rose with his back to goal to hit an overhead kick, his foot above everyone's head. Buffon stood still. Juventus's crowd applauded, and that summer he joined them."
         },
         "alexander-arnold_2019": {
+          "mark": "79′",
           "title": "Corner taken quickly",
-          "what": "Champions League semi-final, Liverpool 4-0 Barcelona. Two assists, the last from the corner nobody saw coming."
+          "match": "Champions League semi-final, Liverpool 4-0 Barcelona",
+          "what": "Two assists, the last from the corner nobody saw coming.",
+          "story": "Liverpool had lost the first leg 3-0 and had already levelled the tie. In the 79th minute Alexander-Arnold, aged 20, put the ball down for a corner and began to walk away. He saw the Barcelona defence switched off, turned back and hit it low to Origi, alone in the box. It took them to the final, and they won it."
         },
         "lucas-moura_2019": {
+          "mark": "90+6′",
           "title": "The miracle of Amsterdam",
-          "what": "Champions League semi-final, Ajax 2-3 Tottenham. A second-half hat-trick, the last goal deep in stoppage time."
+          "match": "Champions League semi-final, Ajax 2-3 Tottenham",
+          "what": "A second-half hat-trick, the last goal deep in stoppage time.",
+          "story": "Tottenham were 3-0 down in the tie at half-time. Lucas scored in the 55th and 59th minutes, but they needed one more. In the 96th, with time up, Dele Alli laid the ball to him in the box and he swept it across goal with his left. Tottenham reached the first Champions League final in their history."
         },
         "courtois_2022": {
+          "mark": "9",
           "title": "The wall in Paris",
-          "what": "Champions League final, Liverpool 0-1 Real Madrid. Nine saves and player of the match."
+          "match": "Champions League final, Liverpool 0-1 Real Madrid",
+          "what": "Nine saves and player of the match.",
+          "story": "Liverpool shot again and again and he was always there. He turned a Mané effort onto the post and stopped several from Salah, the last near the end, with an arm nobody expected. Madrid won with a single goal, from Vinícius. Few finals have been won so clearly by a goalkeeper."
         },
         "mbappe_2022": {
+          "mark": "3",
           "title": "Three in a final",
-          "what": "World Cup final, Argentina 3-3 France. A hat-trick that was not enough: Argentina won on penalties."
+          "match": "World Cup final, Argentina 3-3 France",
+          "what": "A hat-trick that was not enough: Argentina won on penalties.",
+          "story": "France were 2-0 down and had done nothing for 80 minutes. He scored twice in under two, the second a volley, and got his third in extra time. Only one man had scored three in a World Cup final before: Geoff Hurst, in 1966. He scored in the shoot-out as well, and still lost."
         },
         "martinez_2022": {
+          "mark": "123′",
           "title": "The save from Kolo Muani",
-          "what": "World Cup final, Argentina 3-3 France. The save in the last minute of extra time, and one more in the shoot-out."
+          "match": "World Cup final, Argentina 3-3 France",
+          "what": "The save in the last minute of extra time, and one more in the shoot-out.",
+          "story": "The last minute of extra time, 3-3, and Kolo Muani alone in front of him with the World Cup at his feet. Martínez spread himself as wide as he could and stopped the shot with his left leg. Then he saved Coman's penalty in the shoot-out. Argentina were champions again after 36 years."
         }
       }
     },

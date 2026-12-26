@@ -28,7 +28,7 @@ const TIER_COLORS: Record<string, [string, string, string, string]> = {
   prime: ["#7ff0dd", "#17a892", "#0c5f56", "#04201d"],
   icono: ["#ffffff", "#dfe6f2", "#b3bed6", "#14161c"],
   premio: ["#fff3b8", "#f2b705", "#7a4a00", "#2a1800"],
-  partido: ["#ff9a7a", "#d8322f", "#5c0f1e", "#ffffff"],
+  partido: ["#22336f", "#0c1433", "#14774a", "#ffffff"],
 };
 
 const mean = (xs: number[]) =>
@@ -257,6 +257,16 @@ export function ShareCard({
       ctx.textAlign = "left";
       ctx.font = font(700, 62);
       ctx.fillText(String(rounded), cx + 22, 772);
+
+      if (p.special?.moment) {
+        // The figure it is remembered by, as on the card itself.
+        ctx.textAlign = "right";
+        ctx.font = font(600, 34);
+        ctx.fillStyle = "#ffe9b8";
+        ctx.fillText(t(`special.moments.${p.special.moment}.mark`), cx + cw - 22, 768);
+        ctx.fillStyle = ink;
+        ctx.textAlign = "left";
+      }
 
       ctx.font = font(700, 26);
       ctx.fillText(fitText(ctx, p.display, cw - 44), cx + 22, 862);

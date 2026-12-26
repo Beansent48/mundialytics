@@ -46,7 +46,8 @@ def test_historic_performances_are_few_from_every_line_and_have_their_words(spec
         text = json.loads((C.ROOT / f"web/messages/{language}.json").read_text(encoding="utf-8"))
         words = text["squadlab"]["special"]["moments"]
         assert set(words) == keys
-        assert all(w["title"] and w["what"] for w in words.values())
+        assert all(w[k] for w in words.values() for k in ("mark", "title", "match", "what", "story"))
+        assert all(len(w["mark"]) <= 5 for w in words.values())  # it is printed on the card
 
 
 def test_one_man_whatever_name_his_card_uses():

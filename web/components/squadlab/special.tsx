@@ -15,7 +15,13 @@ export function rarityOf(tag: SpecialReason["tag"]): Rarity {
   return "epic";
 }
 
-type SpecialText = { name: string; stat: string; note: string };
+type SpecialText = {
+  name: string;
+  stat: string;
+  note: string;
+  /** A historic performance only: the figure it is remembered by, and its story. */
+  moment?: { mark: string; match: string; date: string; story: string };
+};
 
 /** Why an award or a historic performance exists, in the reader's language. */
 export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null {
@@ -30,16 +36,19 @@ export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null 
       return { name: t("BD.name"), stat: t("BD.stat", { when }), note: t("BD.note", { team }) };
     }
     if (tag === "MN") {
+      if (!moment) return { name: t("MN.name"), stat: when, note: team };
+      const text = (part: string) => t(`moments.${moment}.${part}`);
+      // The day it was played, wherever it is read from.
+      const day = date ? format.dateTime(new Date(`${date}T12:00:00Z`), {
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+      }) : when;
+      // A score never breaks across two lines: a word joiner on each side of its hyphen.
+      const story = text("story").replace(/(\d)-(?=\d)/g, "$1\u2060-\u2060");
       return {
         name: t("MN.name"),
-        stat: moment ? t(`moments.${moment}.title`) : when,
-        note: t("MN.note", {
-          what: moment ? t(`moments.${moment}.what`) : team,
-          // The day it was played, wherever it is read from.
-          date: date ? format.dateTime(new Date(`${date}T12:00:00Z`), {
-            day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-          }) : when,
-        }),
+        stat: text("title"),
+        note: t("MN.note", { match: text("match"), what: text("what"), date: day }),
+        moment: { mark: text("mark"), match: text("match"), date: day, story },
       };
     }
     // The Zamora counts goals conceded; England's trophy, clean sheets.

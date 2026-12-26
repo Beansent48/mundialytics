@@ -743,7 +743,7 @@
       },
       "MN": {
         "name": "Actuación histórica",
-        "note": "{what} {date}."
+        "note": "{match}. {what} {date}."
       },
       "rarity": {
         "rare": "Rara",
@@ -752,100 +752,172 @@
       },
       "moments": {
         "maradona_1986": {
+          "mark": "55′",
           "title": "El gol del siglo",
-          "what": "Mundial, Argentina 2-1 Inglaterra. La mano de Dios y, cuatro minutos después, el gol del siglo."
+          "match": "Mundial, Argentina 2-1 Inglaterra",
+          "what": "La mano de Dios y, cuatro minutos después, el gol del siglo.",
+          "story": "Cuartos de final en el Azteca. Primero marcó con la mano, y el árbitro no lo vio. Cuatro minutos después recogió la pelota en su campo, dejó atrás a media Inglaterra, regateó al portero y marcó el gol más recordado de los Mundiales. Argentina acabó siendo campeona."
         },
         "baresi_1994": {
+          "mark": "120′",
           "title": "La final sin menisco",
-          "what": "Final del Mundial, Brasil 0-0 Italia. Menos de un mes después de operarse del menisco, anuló a Romário y Bebeto durante 120 minutos."
+          "match": "Final del Mundial, Brasil 0-0 Italia",
+          "what": "Menos de un mes después de operarse del menisco, anuló a Romário y Bebeto durante 120 minutos.",
+          "story": "Se lesionó la rodilla en la fase de grupos y pasó por el quirófano con el torneo en marcha. Volvió directamente para la final, con 34 años, y dirigió una defensa que dejó a cero a Brasil. Después falló su penalti en la tanda, y Brasil ganó. La actuación ha sobrevivido a la derrota."
         },
         "roberto-carlos_1997": {
+          "mark": "21′",
           "title": "La falta imposible",
-          "what": "Torneo de Francia, Francia 1-1 Brasil. La falta con el exterior que salió hacia fuera y acabó entrando pegada al palo."
+          "match": "Torneo de Francia, Francia 1-1 Brasil",
+          "what": "La falta con el exterior que salió hacia fuera y acabó entrando pegada al palo.",
+          "story": "Una falta muy lejana, una carrera larguísima y un golpe con el exterior de la izquierda. El balón salió tan abierto que parecía irse fuera, giró en el aire y entró tras tocar el palo. Barthez ni se movió. Años después, unos físicos publicaron un estudio para explicar esa curva."
         },
         "thuram_1998": {
+          "mark": "2-1",
           "title": "Los dos de Thuram",
-          "what": "Semifinal del Mundial, Francia 2-1 Croacia. Sus dos únicos goles en 142 partidos con Francia, y los dos esa noche."
+          "match": "Semifinal del Mundial, Francia 2-1 Croacia",
+          "what": "Sus dos únicos goles en 142 partidos con Francia, y los dos esa noche.",
+          "story": "Croacia se adelantó nada más empezar la segunda parte. Thuram, un defensa que nunca había marcado con Francia, empató un minuto después y más tarde hizo el segundo con la izquierda. Lo celebró de rodillas, con un dedo en los labios. Cuatro días después, Francia ganó su primer Mundial."
         },
         "zidane_2002": {
+          "mark": "45′",
           "title": "La volea de Glasgow",
-          "what": "Final de la Champions, Leverkusen 1-2 Real Madrid. La volea con la izquierda que valió la Novena."
+          "match": "Final de la Champions, Leverkusen 1-2 Real Madrid",
+          "what": "La volea con la izquierda que valió la Novena.",
+          "story": "Con 1-1 y el descanso encima, Roberto Carlos colgó un balón altísimo hacia la frontal. Zidane lo esperó, giró el cuerpo y lo enganchó de volea con la izquierda, su pierna menos buena, hasta la escuadra. Fue el gol de la novena Copa de Europa del Madrid."
         },
         "ronaldo_2003": {
+          "mark": "4-3",
           "title": "Ovación en Old Trafford",
-          "what": "Champions, Manchester United 4-3 Real Madrid. Tres goles y el estadio rival aplaudiéndole de pie."
+          "match": "Champions, Manchester United 4-3 Real Madrid",
+          "what": "Tres goles y el estadio rival aplaudiéndole de pie.",
+          "story": "Vuelta de los cuartos de final. El Madrid defendía el 3-1 de la ida y cada vez que el United se acercaba, Ronaldo volvía a marcar. Hizo tres. Cuando lo cambiaron, Old Trafford se puso en pie para despedir al jugador que acababa de eliminar a su equipo."
         },
         "dudek_2005": {
+          "mark": "3-3",
           "title": "Las manos de Estambul",
-          "what": "Final de la Champions, Milan 3-3 Liverpool. La doble parada a Shevchenko en la prórroga y la del último penalti."
+          "match": "Final de la Champions, Milan 3-3 Liverpool",
+          "what": "La doble parada a Shevchenko en la prórroga y la del último penalti.",
+          "story": "El Milan ganaba 3-0 al descanso y el Liverpool empató en seis minutos. Quedaba aguantar. Dudek sacó un remate de Shevchenko a bocajarro y también el rechace, casi sin verlo. En la tanda bailó sobre la línea para despistar, paró dos penaltis y el último, otra vez a Shevchenko, dio la Champions."
         },
         "gerrard_2005": {
+          "mark": "54′",
           "title": "El milagro de Estambul",
-          "what": "Final de la Champions, Milan 3-3 Liverpool. Con 3-0 en contra, su cabezazo empezó la remontada."
+          "match": "Final de la Champions, Milan 3-3 Liverpool",
+          "what": "Con 3-0 en contra, su cabezazo empezó la remontada.",
+          "story": "Al descanso perdían 3-0 y la final parecía terminada. En el minuto 54, el capitán cabeceó a la red un centro de Riise y volvió a su campo agitando los brazos para levantar a la grada. Seis minutos después iban 3-3. El Liverpool ganó en los penaltis."
         },
         "ronaldinho_2005": {
+          "mark": "0-3",
           "title": "El Bernabéu en pie",
-          "what": "Liga, Real Madrid 0-3 Barcelona. Dos goles en carrera y el aplauso del público rival."
+          "match": "Liga, Real Madrid 0-3 Barcelona",
+          "what": "Dos goles en carrera y el aplauso del público rival.",
+          "story": "Dos veces arrancó desde la izquierda, dos veces dejó atrás a la defensa del Madrid y dos veces batió a Casillas. Tras el segundo gol, parte del Bernabéu se levantó a aplaudir a un jugador del Barcelona, algo que casi nunca había pasado. Días después recibió el Balón de Oro."
         },
         "xavi_2009": {
-          "title": "El 2-6",
-          "what": "Liga, Real Madrid 2-6 Barcelona. Dirigió el partido y repartió los pases de gol de la goleada en el Bernabéu."
+          "mark": "2-6",
+          "title": "El baile del Bernabéu",
+          "match": "Liga, Real Madrid 2-6 Barcelona",
+          "what": "Dirigió el partido y repartió los pases de gol de la goleada en el Bernabéu.",
+          "story": "El Madrid llegaba a cuatro puntos y necesitaba ganar para pelear la liga. Marcó primero y, desde ahí, Xavi tuvo la pelota y el partido: encontró siempre al compañero libre mientras los goles iban cayendo. El 2-6 sentenció la liga del año del triplete."
         },
         "puyol_2010": {
+          "mark": "73′",
           "title": "El cabezazo de Durban",
-          "what": "Semifinal del Mundial, Alemania 0-1 España. Su cabezazo metió a España en su primera final."
+          "match": "Semifinal del Mundial, Alemania 0-1 España",
+          "what": "Su cabezazo metió a España en su primera final.",
+          "story": "España dominaba y no marcaba. En el minuto 73, Xavi sacó un córner desde la izquierda y Puyol llegó corriendo desde fuera del área, saltó por encima de todos y cabeceó con toda su fuerza. Nunca antes España había jugado la final de un Mundial. Cuatro días después la ganó."
         },
         "casillas_2010": {
+          "mark": "62′",
           "title": "El pie de Casillas",
-          "what": "Final del Mundial, Países Bajos 0-1 España. El mano a mano que le sacó a Robben con el pie."
+          "match": "Final del Mundial, Países Bajos 0-1 España",
+          "what": "El mano a mano que le sacó a Robben con el pie.",
+          "story": "Con 0-0, Sneijder dejó a Robben solo, con medio campo por delante. Casillas salió, se venció hacia un lado y, ya cayendo, dejó la pierna: el balón le dio en la punta de la bota y se fue fuera. Sin esa parada no habría existido el gol de Iniesta."
         },
         "iniesta_2010": {
+          "mark": "116′",
           "title": "El gol de Iniesta",
-          "what": "Final del Mundial, Países Bajos 0-1 España. Minuto 116: el gol que hizo campeona del mundo a España."
+          "match": "Final del Mundial, Países Bajos 0-1 España",
+          "what": "Minuto 116: el gol que hizo campeona del mundo a España.",
+          "story": "La final se iba a los penaltis. A cuatro minutos del final de la prórroga, Cesc lo encontró dentro del área; controló, dejó botar el balón y cruzó el disparo. Se quitó la camiseta y debajo llevaba un mensaje: «Dani Jarque, siempre con nosotros». España era campeona del mundo por primera vez."
         },
         "drogba_2012": {
+          "mark": "88′",
           "title": "La noche de Múnich",
-          "what": "Final de la Champions, Bayern 1-1 Chelsea. Empató de cabeza en el 88 y marcó el penalti decisivo."
+          "match": "Final de la Champions, Bayern 1-1 Chelsea",
+          "what": "Empató de cabeza en el 88 y marcó el penalti decisivo.",
+          "story": "El Bayern jugaba en su propio estadio y marcó en el 83. Cinco minutos después, en el primer córner del Chelsea, Drogba lo cabeceó a la red. En la tanda le tocó el quinto penalti: dos pasos de carrera, gol, y la primera Champions del club."
         },
         "ramos_2014": {
-          "title": "El 92:48",
-          "what": "Final de la Champions, Real Madrid 4-1 Atlético. El cabezazo en el descuento que llevó la final a la prórroga."
+          "mark": "92:48",
+          "title": "El cabezazo de Lisboa",
+          "match": "Final de la Champions, Real Madrid 4-1 Atlético",
+          "what": "El cabezazo en el descuento que llevó la final a la prórroga.",
+          "story": "El Atlético ganaba desde el minuto 36 y tocaba la copa. Se jugaba el descuento cuando Modrić sacó un córner y Ramos cabeceó al palo largo. El reloj marcaba 92:48. En la prórroga el Madrid marcó tres más y ganó la Décima, que llevaba doce años esperando."
         },
         "messi_2015": {
+          "mark": "80′",
           "title": "La caída de Boateng",
-          "what": "Semifinal de la Champions, Barcelona 3-0 Bayern. Dos goles en tres minutos, el segundo tras dejar a Boateng en el suelo."
+          "match": "Semifinal de la Champions, Barcelona 3-0 Bayern",
+          "what": "Dos goles en tres minutos, el segundo tras dejar a Boateng en el suelo.",
+          "story": "Semifinal contra el Bayern de Guardiola, y 0-0 hasta el minuto 77. Entonces Messi marcó desde fuera del área. Tres minutos después encaró a Boateng, amagó, lo dejó sentado en el césped y picó el balón por encima de Neuer. Un mes más tarde, el Barcelona ganó la Champions."
         },
         "lewandowski_2015": {
+          "mark": "5",
           "title": "Cinco en nueve minutos",
-          "what": "Bundesliga, Bayern 5-1 Wolfsburgo. Salió en el descanso y marcó cinco goles en nueve minutos."
+          "match": "Bundesliga, Bayern 5-1 Wolfsburgo",
+          "what": "Salió en el descanso y marcó cinco goles en nueve minutos.",
+          "story": "El Bayern perdía 0-1 al descanso y Guardiola lo sacó del banquillo. Entre el minuto 51 y el 60 marcó cinco goles, el último con una volea desde el borde del área. Guardiola se llevó las manos a la cabeza. Nadie había marcado cinco tan deprisa en la Bundesliga."
         },
         "neymar_2017": {
+          "mark": "6-1",
           "title": "La remontada",
-          "what": "Champions, Barcelona 6-1 PSG. Dos goles y el pase del sexto a partir del minuto 88."
+          "match": "Champions, Barcelona 6-1 PSG",
+          "what": "Dos goles y el pase del sexto a partir del minuto 88.",
+          "story": "El Barcelona había perdido 4-0 en París y, a falta de dos minutos, aún necesitaba tres goles. Neymar marcó uno de falta y otro de penalti. En la última jugada levantó la cabeza y puso el balón que Sergi Roberto empujó a la red. Nadie había remontado un 4-0 en la Champions."
         },
         "cristiano_2018": {
+          "mark": "64′",
           "title": "La chilena de Turín",
-          "what": "Champions, Juventus 0-3 Real Madrid. Dos goles, el segundo de chilena, y el estadio rival en pie."
+          "match": "Champions, Juventus 0-3 Real Madrid",
+          "what": "Dos goles, el segundo de chilena, y el estadio rival en pie.",
+          "story": "Ida de los cuartos de final. Ya había marcado a los tres minutos. En el 64, Carvajal centró un poco atrás y él se elevó de espaldas para rematar de chilena, con el pie por encima de las cabezas. Buffon se quedó quieto. El estadio de la Juventus aplaudió, y ese verano fichó por ella."
         },
         "alexander-arnold_2019": {
+          "mark": "79′",
           "title": "El córner rápido",
-          "what": "Semifinal de la Champions, Liverpool 4-0 Barcelona. Dos asistencias, la última en el córner que nadie esperaba."
+          "match": "Semifinal de la Champions, Liverpool 4-0 Barcelona",
+          "what": "Dos asistencias, la última en el córner que nadie esperaba.",
+          "story": "El Liverpool había perdido 3-0 en la ida y ya la había igualado. En el minuto 79, Alexander-Arnold, con 20 años, colocó el balón en el córner y empezó a irse. Vio a la defensa del Barcelona despistada, volvió y sacó raso para Origi, solo en el área. Ese gol los llevó a la final, y la ganaron."
         },
         "lucas-moura_2019": {
+          "mark": "90+6′",
           "title": "El milagro de Ámsterdam",
-          "what": "Semifinal de la Champions, Ajax 2-3 Tottenham. Tres goles en la segunda parte, el último en el descuento."
+          "match": "Semifinal de la Champions, Ajax 2-3 Tottenham",
+          "what": "Tres goles en la segunda parte, el último en el descuento.",
+          "story": "El Tottenham perdía 3-0 la eliminatoria al descanso. Lucas marcó en el 55 y en el 59, pero faltaba uno. En el minuto 96, con el tiempo cumplido, Dele Alli le dejó el balón en el área y lo cruzó con la izquierda. El Tottenham jugó la primera final de Champions de su historia."
         },
         "courtois_2022": {
+          "mark": "9",
           "title": "El muro de París",
-          "what": "Final de la Champions, Liverpool 0-1 Real Madrid. Nueve paradas y mejor jugador de la final."
+          "match": "Final de la Champions, Liverpool 0-1 Real Madrid",
+          "what": "Nueve paradas y mejor jugador de la final.",
+          "story": "El Liverpool remató una y otra vez y siempre apareció él. Desvió al palo un disparo de Mané y le sacó varios a Salah, el último casi al final, con un brazo que nadie esperaba. El Madrid ganó con un solo gol, de Vinícius. Pocas finales las ha ganado tan claramente un portero."
         },
         "mbappe_2022": {
+          "mark": "3",
           "title": "Tres en una final",
-          "what": "Final del Mundial, Argentina 3-3 Francia. Un triplete que no bastó: Argentina ganó en los penaltis."
+          "match": "Final del Mundial, Argentina 3-3 Francia",
+          "what": "Un triplete que no bastó: Argentina ganó en los penaltis.",
+          "story": "Francia perdía 2-0 y no había hecho nada en 80 minutos. Marcó dos goles en menos de dos, el segundo de volea, y en la prórroga hizo el tercero. Solo un hombre había marcado tres en una final del Mundial: Geoff Hurst, en 1966. También metió su penalti en la tanda, y aun así perdió."
         },
         "martinez_2022": {
+          "mark": "123′",
           "title": "La parada a Kolo Muani",
-          "what": "Final del Mundial, Argentina 3-3 Francia. La parada en el último minuto de la prórroga y otra en la tanda."
+          "match": "Final del Mundial, Argentina 3-3 Francia",
+          "what": "La parada en el último minuto de la prórroga y otra en la tanda.",
+          "story": "Último minuto de la prórroga, 3-3, y Kolo Muani solo delante de él con el Mundial en los pies. Martínez se abrió todo lo que pudo y sacó el disparo con la pierna izquierda. Después paró el penalti de Coman en la tanda. Argentina volvió a ser campeona 36 años después."
         }
       }
     },

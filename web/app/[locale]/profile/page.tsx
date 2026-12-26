@@ -257,7 +257,7 @@ export default function ProfilePage() {
             { label: "Actual", count: album.actual, cls: "" },
             { label: "Prime", count: album.prime, cls: "text-teal-400" },
             { label: "Icono", count: album.icono, cls: "text-amber-300" },
-            { label: t("kinds.partido"), count: album.partido, cls: "text-rose-400" },
+            { label: t("kinds.partido"), count: album.partido, cls: "text-emerald-500" },
             { label: t("kinds.premio"), count: album.premio, cls: "text-yellow-400" },
           ].map(({ label, count, cls }) => (
             <div key={label} className="bg-bg-elevated px-3 py-3 text-center">
@@ -432,7 +432,7 @@ function AlbumView() {
     actual: "border-border",
     prime: "border-teal-400/40",
     icono: "border-amber-300/40 bg-amber-300/5",
-    partido: "border-rose-400/50 bg-rose-400/5",
+    partido: "border-emerald-500/50 bg-emerald-500/5",
     premio: "border-yellow-400/60 bg-yellow-400/10",
   };
 

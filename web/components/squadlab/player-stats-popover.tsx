@@ -38,6 +38,7 @@ export function PlayerStatsPanel({
   const isPrime = player.kind === "prime";
   const isIcono = player.kind === "icono";
   const reason = useSpecialReason()(player);
+  const moment = reason?.moment;
   const isSpecial = isPrime || isIcono || reason !== null;
   const highlight = reason ?? player.highlight;
   const enrichment = player.enrichment;
@@ -100,6 +101,7 @@ export function PlayerStatsPanel({
     <div
       ref={panelRef}
       role="dialog"
+      aria-label={player.display}
       style={{
         position: "fixed",
         left: pos?.left ?? -9999,
@@ -108,9 +110,23 @@ export function PlayerStatsPanel({
       }}
       className="z-[60] w-[20rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[14px] border border-border-strong bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
     >
+      {moment ? (
+        <div className="mv-moment px-4 pb-3.5 pt-3">
+          <p className="text-[0.62rem] font-semibold">
+            {reason!.name} · {t(`special.rarity.${rarityOf(player.special!.tag)}`)}
+          </p>
+          <div className="mt-2 flex items-end justify-between gap-3">
+            <p className="font-display text-[1.45rem] leading-[1.05]">{reason!.stat}</p>
+            <p className="shrink-0 font-display text-[2.5rem] leading-[0.85] text-[#ffe9b8]">{moment.mark}</p>
+          </div>
+          <p className="mt-2 text-[0.74rem] font-medium leading-snug">{moment.match}</p>
+          <p className="text-[0.7rem] opacity-80">{moment.date}</p>
+        </div>
+      ) : null}
+
       {/* ── Header: photo + identity ── */}
       <div className="flex items-start gap-3 border-b border-border px-4 py-3">
-        {hasPhoto ? (
+        {moment ? null : hasPhoto ? (
           <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-surface-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -138,7 +154,7 @@ export function PlayerStatsPanel({
             <span className="truncate">{player.team}</span>
             <span className="text-dim">·</span>
             <span>{POSITION_LABEL[player.position] ?? player.position}</span>
-            {isSpecial ? (
+            {moment ? null : isSpecial ? (
               <>
                 <span className="text-dim">·</span>
                 <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.6rem] font-semibold">
@@ -175,8 +191,14 @@ export function PlayerStatsPanel({
         </div>
       ) : null}
 
+      {moment ? (
+        <p className="max-h-[16rem] overflow-y-auto border-b border-border px-4 py-3 text-[0.83rem] leading-relaxed text-text">
+          {moment.story}
+        </p>
+      ) : null}
+
       {/* ── Rating axes ── */}
-      <div className="border-b border-border px-4 py-2.5">
+      <div className={cn("border-border px-4 py-2.5", !moment && "border-b")}>
         <div className={cn("grid gap-2", isGk ? "grid-cols-1" : "grid-cols-3")}>
           {isGk ? (
             <AxisBar
@@ -207,7 +229,7 @@ export function PlayerStatsPanel({
       </div>
 
       {/* ── Substats / highlight ── */}
-      <div className="max-h-[18rem] overflow-y-auto px-4 py-3">
+      <div className={cn("max-h-[18rem] overflow-y-auto px-4 py-3", moment && "hidden")}>
         {isSpecial ? (
           highlight && (highlight.stat || highlight.note) ? (
             <>
