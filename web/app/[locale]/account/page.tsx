@@ -5,10 +5,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 
 import { DeleteAccount } from "@/components/account/delete-account";
+import { ResendVerification } from "@/components/account/password-forms";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { buttonStyles } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { auth } from "@/lib/auth";
+import { canSendMail } from "@/lib/auth-config";
 import { getDb } from "@/lib/db/client";
 import { account } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
@@ -105,7 +107,10 @@ export default async function AccountPage({
       {!user.emailVerified ? (
         <p className="mt-7 flex items-start gap-2.5 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.84rem] leading-relaxed text-muted">
           <MailWarning className="mt-0.5 size-4 shrink-0 text-brand" />
-          {t("unverified")}
+          <span>
+            {t("unverified")}
+            {canSendMail() ? <ResendVerification email={user.email} /> : null}
+          </span>
         </p>
       ) : null}
 

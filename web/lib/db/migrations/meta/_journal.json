@@ -43,6 +43,13 @@
       "when": 1798229321325,
       "tag": "0005_clear_session_device",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798295882033,
+      "tag": "0006_daily_games",
+      "breakpoints": true
     }
   ]
 }

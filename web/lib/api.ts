@@ -6,6 +6,7 @@
  * window (fixtures change when a match kicks off, not on every page view).
  */
 import { apiBase } from "@/lib/api-base";
+import type { Market } from "@/lib/picks";
 
 export type Probabilities = { home: number; draw: number; away: number };
 
@@ -757,7 +758,46 @@ async function request<T>(path: string, revalidate = 300): Promise<T> {
   throw new ApiError(`${path} returned 503 after ${maxAttempts} attempts`, 503);
 }
 
+/** Never cached: for what the game settles points on, a stale answer is wrong. */
+async function fresh<T>(path: string): Promise<T> {
+  const res = await fetch(`${apiBase()}${path}`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!res.ok) throw new ApiError(`${path} returned ${res.status}`, res.status);
+  return (await res.json()) as T;
+}
+
+export type PickSet = {
+  day: string;
+  questions: {
+    fixture: string;
+    slug: string;
+    competition: string;
+    competitionName: string;
+    home: string;
+    away: string;
+    kickoff: string;
+    market: Market;
+    featured: boolean;
+    model: { answer: string; expected: number };
+  }[];
+};
+
+/** Per match, the right answer to each question already known. */
+export type PickOutcomes = Record<string, Partial<Record<Market, string>>>;
+
+/** The daily challenge's five cards per slot, the same for everybody. */
+export type DailyHands = { day: string; hands: Record<string, SquadPlayer[]> };
+
 export const api = {
+  picksUpcoming: () => fresh<{ sets: PickSet[]; next: string | null }>("/picks/upcoming"),
+  picksResults: async (fixtures: string[]) => {
+    const query = new URLSearchParams(fixtures.map((f) => ["fixture", f]));
+    return (await fresh<{ results: PickOutcomes }>(`/picks/results?${query}`)).results;
+  },
+  squadDaily: (day?: string) =>
+    fresh<DailyHands>(`/squadlab/daily${day ? `?day=${encodeURIComponent(day)}` : ""}`),
   health: () =>
     request<{ status: string; matches: number; dataThrough: string }>("/health", 3600),
   competitions: () => request<Competition[]>("/catalogue", 3600),

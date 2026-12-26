@@ -67,7 +67,24 @@ export type RunInput = {
 export type FinishInput = Omit<RunInput, "status"> & {
   lineup: { xi: string[]; bench: string[] };
   replaced?: string;
+  /** For a daily challenge: the day whose cards these are. */
+  challengeDay?: string;
 };
+
+export type ChallengeStatus = {
+  day: string;
+  streak: number;
+  played: { score: number; stage: string | null; rank: number; players: number } | null;
+};
+
+export async function loadChallenge(): Promise<ChallengeStatus | null> {
+  try {
+    const res = await fetch("/api/user/squadlab/daily", { cache: "no-store" });
+    return res.ok ? ((await res.json()) as ChallengeStatus) : null;
+  } catch {
+    return null;
+  }
+}
 
 const ENDPOINT = "/api/user/squadlab/runs";
 

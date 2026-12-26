@@ -1623,6 +1623,73 @@ def squadlab_deal(req: DealRequest) -> dict:
     return data
 
 
+@app.get("/picks/upcoming")
+def picks_upcoming(day: str | None = None) -> dict:
+    """The prediction game's questions for the next two days with football."""
+    from datetime import date as _date
+
+    from api import picks
+
+    _, _, df = _models()
+    try:
+        start = _date.fromisoformat(day) if day else pd.Timestamp.now(tz=picks.TZ).date()
+    except ValueError as exc:
+        raise HTTPException(400, f"Bad date: {day}") from exc
+    key = ("picks", start.isoformat(), str(df["date"].max())[:10], picks.log_stamp())
+    return _cached(key, lambda: {"sets": picks.questions(df, start),
+                                "next": picks.next_day(start)})
+
+
+@app.get("/picks/results")
+def picks_results(fixture: list[str] = Query(max_length=60)) -> dict:
+    """The right answers for these matches, for whatever is already known.
+
+    Not cached: it is asked only about matches that have ended and are still
+    unsettled, and a cached "not yet" would hold the points back.
+    """
+    from api import picks
+
+    _, _, df = _models()
+    out: dict[str, dict] = {}
+    for fid in fixture:
+        comp, _, rest = fid.partition("/")
+        season, _, slug = rest.partition("/")
+        meta = cat.COMPETITIONS.get(comp)
+        if meta is None or season not in cat.seasons_for(df, meta["id"]):
+            continue
+        cal = cat.season_calendar(meta["id"], season)
+        row = next((r for r in cal.itertuples()
+                    if cat.fixture_slug(r.home_team, r.away_team) == slug), None)
+        if row is not None:
+            out[fid] = picks.outcome(row, _actual(row, meta, season, df))
+    return {"results": out}
+
+
+@app.get("/squadlab/daily")
+def squadlab_daily(day: str | None = None) -> dict:
+    """The daily challenge: the same eighteen hands of cards for everyone.
+
+    Today's and yesterday's only: yesterday's so that a draft that crosses
+    midnight can still be checked, and never tomorrow's.
+    """
+    from datetime import date as _date
+
+    from api import picks
+    from api import squadlab as sl
+
+    today = pd.Timestamp.now(tz=picks.TZ).date()
+    try:
+        target = _date.fromisoformat(day) if day else today
+    except ValueError as exc:
+        raise HTTPException(400, f"Bad date: {day}") from exc
+    if target not in (today, today - timedelta(days=1)):
+        raise HTTPException(400, "Only today's challenge can be played")
+    data = sl.daily_hands(target.isoformat())
+    if not data["hands"]:
+        raise HTTPException(503, "No cards available to deal")
+    return data
+
+
 @app.get("/squadlab/historic")
 def squadlab_historic(pool: str = "campeones", seed: int = 7) -> dict:
     """A Champions League of sides from any era, rated by their real ClubElo.

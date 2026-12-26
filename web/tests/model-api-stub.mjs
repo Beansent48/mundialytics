@@ -47,7 +47,52 @@ function season() {
   };
 }
 
+// The daily games. Fixtures are named after what the test needs of them.
+const madrid = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+const MARKETS = ["result", "goals", "corners", "cards"];
+
+function picks() {
+  const question = (name, market, hours) => ({
+    fixture: `laliga/stub/${name}`, slug: name, competition: "laliga", competitionName: "LaLiga",
+    home: `Home ${name}`, away: `Away ${name}`,
+    kickoff: new Date(Date.now() + hours * 3_600_000).toISOString(),
+    market, featured: false, model: { answer: market === "result" ? "home" : "9", expected: 9 },
+  });
+  return {
+    sets: [{
+      day: madrid(),
+      questions: [
+        ...MARKETS.map((m) => question(`open-${m}`, m, 48)),
+        question("started", "goals", -0.5),
+      ],
+    }],
+    next: madrid(),
+  };
+}
+
+function dailyHands(day) {
+  const used = {};
+  const slots = [...Object.entries(SLOTS).map((e) => ["", ...e]),
+    ...Object.entries(BENCH).map((e) => ["B_", ...e])];
+  const hands = {};
+  for (const [prefix, position, n] of slots) {
+    for (let i = 0; i < n; i++) {
+      const k = (used[position] = (used[position] ?? -1) + 1);
+      hands[`${prefix}${position}_${i}`] = [players[position][k]];
+    }
+  }
+  return { day, hands };
+}
+
 const routes = {
+  "GET /picks/upcoming": () => [200, picks()],
+  "GET /picks/results": (_, url) => [200, {
+    results: Object.fromEntries(url.searchParams.getAll("fixture")
+      .filter((f) => f.includes("finished"))
+      .map((f) => [f, { result: "home", goals: "3", corners: "11", cards: "4" }])),
+  }],
+  "GET /squadlab/daily": (_, url) => [200, dailyHands(url.searchParams.get("day") ?? madrid())],
   "GET /health": () => [200, { status: "ok", ready: true, matches: 1, dataThrough: "2026-01-01" }],
   "GET /squadlab/pool": () => [200, { slots: SLOTS, benchSlots: BENCH, players }],
   "POST /squadlab/season": () => [200, season()],
@@ -60,9 +105,10 @@ const routes = {
 createServer(async (req, res) => {
   let raw = "";
   for await (const chunk of req) raw += chunk;
-  const route = routes[`${req.method} ${new URL(req.url, "http://stub").pathname}`];
+  const url = new URL(req.url, "http://stub");
+  const route = routes[`${req.method} ${url.pathname}`];
   const [status, body] = route
-    ? route(raw ? JSON.parse(raw) : {})
+    ? route(raw ? JSON.parse(raw) : {}, url)
     : [404, { detail: "Not in the stub" }];
   res.writeHead(status, { "content-type": "application/json" });
   res.end(JSON.stringify(body));

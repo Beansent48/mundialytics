@@ -2,82 +2,88 @@ import type { LeagueSeason, SquadSeason } from "@/lib/api";
 
 // ── Levels ──────────────────────────────────────────────────────────────────
 
-/** XP required to go from level N to N+1. */
+/**
+ * XP required to go from level N to N+1.
+ *
+ * It was 300·N, which put level 10 some 90 runs away and level 20 some 380.
+ * Now a run is worth roughly a level at the start and level 20 is about 80. The
+ * curve is lower everywhere, so nobody's level goes down with it.
+ */
 function xpForLevel(n: number): number {
-  return 300 * n;
+  return 150 + 50 * n;
 }
 
 /** Total XP needed to reach a given level (cumulative). */
 export function totalXpForLevel(level: number): number {
   if (level <= 1) return 0;
-  return (300 * (level - 1) * level) / 2;
+  return 150 * (level - 1) + 25 * (level - 1) * level;
 }
 
 /** The level a given amount of total XP corresponds to. */
 export function levelFromXp(xp: number): number {
-  if (xp <= 0) return 1;
-  // Solve 300 * (L-1) * L / 2 <= xp => L^2 - L - 2xp/300 <= 0
-  const L = (1 + Math.sqrt(1 + (8 * xp) / 300)) / 2;
-  return Math.floor(L);
+  let level = 1;
+  while (xp >= totalXpForLevel(level + 1)) level++;
+  return level;
 }
 
 /** XP progress within the current level, as [current, needed]. */
 export function xpProgress(xp: number): [number, number] {
   const level = levelFromXp(xp);
-  const base = totalXpForLevel(level);
-  const needed = xpForLevel(level);
-  return [xp - base, needed];
+  return [Math.max(0, xp) - totalXpForLevel(level), xpForLevel(level)];
 }
 
 // ── Level rewards ───────────────────────────────────────────────────────────
 
-type LevelReward = {
-  title: string;
-  titleKey: string;
+/** The ring around the level badge. Purely decorative, and only ever earned. */
+export type Frame = "plain" | "bronze" | "silver" | "gold" | "emerald" | "diamond";
+
+export type LevelReward = {
+  level: number;
+  titleKey?: string;
+  /** Formations this level adds to the ones before it. */
   formations?: string[];
   maxRerolls?: number;
+  frame?: Frame;
 };
 
-const ALL_FORMATIONS = [
-  "4-3-3",
-  "4-4-2",
-  "3-5-2",
-  "3-4-3",
-  "5-3-2",
-  "5-2-3",
-  "4-5-1",
+/**
+ * What each level unlocks, in order. The profile page lists it from here, so
+ * what is promised and what is given cannot drift apart. `maxRerolls` must not
+ * exceed MAX_REROLLS in api/squadlab.py, which refuses the deal beyond it.
+ */
+export const LEVEL_REWARDS: LevelReward[] = [
+  { level: 1, titleKey: "novice", formations: ["4-3-3", "4-4-2", "3-5-2"], maxRerolls: 3, frame: "plain" },
+  { level: 2, formations: ["3-4-3"] },
+  { level: 3, titleKey: "aspirant", frame: "bronze" },
+  { level: 4, formations: ["5-3-2"] },
+  { level: 5, titleKey: "competitor", formations: ["5-2-3"] },
+  { level: 6, formations: ["4-5-1"] },
+  { level: 7, titleKey: "strategist", frame: "silver" },
+  { level: 8, maxRerolls: 4 },
+  { level: 10, titleKey: "veteran", frame: "gold" },
+  { level: 12, maxRerolls: 5 },
+  { level: 15, titleKey: "legend", frame: "emerald" },
+  { level: 20, titleKey: "master", frame: "diamond" },
+  { level: 30, titleKey: "myth" },
 ];
 
-const LEVEL_REWARDS: Record<number, LevelReward> = {
-  1: { title: "Novato", titleKey: "novice", formations: ["4-3-3", "4-4-2", "3-5-2"] },
-  3: { title: "Aspirante", titleKey: "aspirant", formations: ["4-3-3", "4-4-2", "3-5-2", "3-4-3"] },
-  5: { title: "Competidor", titleKey: "competitor", formations: ["4-3-3", "4-4-2", "3-5-2", "3-4-3", "5-3-2"] },
-  7: { title: "Estratega", titleKey: "strategist", formations: ["4-3-3", "4-4-2", "3-5-2", "3-4-3", "5-3-2", "5-2-3"] },
-  10: { title: "Veterano", titleKey: "veteran", formations: ALL_FORMATIONS, maxRerolls: 4 },
-  15: { title: "Leyenda", titleKey: "legend", maxRerolls: 5 },
-  20: { title: "Maestro", titleKey: "master" },
-};
-
-export function rewardsForLevel(level: number): {
-  title: string;
+export type Rewards = {
   titleKey: string;
   formations: string[];
   maxRerolls: number;
-} {
-  let title = "Novato";
-  let titleKey = "novice";
-  let formations = ["4-3-3", "4-4-2", "3-5-2"];
-  let maxRerolls = 3;
+  frame: Frame;
+};
 
-  for (const [lvl, reward] of Object.entries(LEVEL_REWARDS)) {
-    if (level >= Number(lvl)) {
-      title = reward.title;
-      titleKey = reward.titleKey;
-      if (reward.formations) formations = reward.formations;
-      if (reward.maxRerolls) maxRerolls = reward.maxRerolls;
-    }
+export function rewardsForLevel(level: number): Rewards {
+  const out: Rewards = { titleKey: "novice", formations: [], maxRerolls: 3, frame: "plain" };
+  for (const reward of LEVEL_REWARDS) {
+    if (reward.level > Math.max(level, 1)) break;
+    if (reward.titleKey) out.titleKey = reward.titleKey;
+    if (reward.formations) out.formations = [...out.formations, ...reward.formations];
+    if (reward.maxRerolls) out.maxRerolls = reward.maxRerolls;
+    if (reward.frame) out.frame = reward.frame;
   }
-  return { title, titleKey, formations, maxRerolls };
+  return out;
 }
 
 // ── XP from a run ───────────────────────────────────────────────────────────
@@ -111,6 +117,31 @@ const LEAGUE_POSITION_XP: Record<string, number> = {
 export function xpForRun(stage: string, mode?: string): number {
   if (mode === "league") return LEAGUE_POSITION_XP[stage] ?? 50;
   return STAGE_XP[stage] ?? 50;
+}
+
+/** On top of the run's own XP, for playing the day's challenge. */
+export const CHALLENGE_XP = 50;
+
+const CHALLENGE_STAGES: Record<string, number> = {
+  "Eliminado en playoff": 100,
+  "Eliminado en octavos": 200,
+  "Eliminado en cuartos": 300,
+  "Eliminado en semifinales": 400,
+  "Finalista": 500,
+  "Campeón": 700,
+};
+
+/**
+ * A daily challenge as one number, so that two of them can be compared.
+ *
+ * How far it went decides; the league-phase points and the goal difference only
+ * separate people who went out in the same round (at most 24 points and, in
+ * practice, some 50 goals, against 100 between rounds).
+ */
+export function challengeScore(result: SquadSeason): number {
+  const own = result.leaguePhase?.find((row) => row.isSquad);
+  const extra = (own?.points ?? 0) * 3 + (own?.goalDiff ?? 0);
+  return (CHALLENGE_STAGES[result.stage] ?? 0) + Math.max(0, Math.min(99, extra));
 }
 
 // ── Achievement detection ───────────────────────────────────────────────────
@@ -310,24 +341,32 @@ export function detectLeagueAchievements(
     }
   }
 
-  // Survived: was in relegation zone at matchday 30 but finished above 17
-  if (result.finalPosition <= 17 && result.allResults.length > 0) {
+  // Survived: in the relegation places after matchday 30 and out of them at the
+  // end. The bottom three go down whether the league has 18 teams or 20.
+  const lastSafe = result.standings.length - 3;
+  if (result.finalPosition <= lastSafe) {
     const md30Results = result.allResults.filter((r) => r.matchday <= 30);
     if (md30Results.length > 0) {
-      const map = new Map<string, number>();
-      for (const row of result.standings) map.set(row.team, 0);
+      const table = new Map(
+        result.standings.map((row) => [row.team, { points: 0, diff: 0, goals: 0 }]),
+      );
       for (const r of md30Results) {
         for (const [team, gf, ga] of [
           [r.home, r.homeGoals, r.awayGoals],
           [r.away, r.awayGoals, r.homeGoals],
         ] as [string, number, number][]) {
-          const cur = map.get(team) ?? 0;
-          map.set(team, cur + (gf > ga ? 3 : gf === ga ? 1 : 0));
+          const row = table.get(team);
+          if (!row) continue;
+          row.points += gf > ga ? 3 : gf === ga ? 1 : 0;
+          row.diff += gf - ga;
+          row.goals += gf;
         }
       }
-      const sorted = [...map.entries()].sort((a, b) => b[1] - a[1]);
-      const pos30 = sorted.findIndex(([t]) => t === teamName) + 1;
-      if (pos30 >= 18) codes.push("league_survived");
+      const sorted = [...table.entries()].sort(
+        ([, a], [, b]) => b.points - a.points || b.diff - a.diff || b.goals - a.goals,
+      );
+      const pos30 = sorted.findIndex(([team]) => team === teamName) + 1;
+      if (pos30 > lastSafe) codes.push("league_survived");
     }
   }
 
@@ -394,6 +433,11 @@ function formationFromXi(
 
 // ── Achievement catalogue ───────────────────────────────────────────────────
 
+export const ACHIEVEMENT_CATEGORIES = [
+  "tournament", "match", "squad", "collection", "picks", "daily",
+] as const;
+export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number];
+
 export type AchievementDef = {
   code: string;
   nameEs: string;
@@ -401,7 +445,7 @@ export type AchievementDef = {
   descEs: string;
   descEn: string;
   points: number;
-  category: "tournament" | "match" | "squad" | "collection";
+  category: AchievementCategory;
   icon: string;
   hidden: number;
 };
@@ -446,4 +490,20 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
   { code: "league_golden_boot", nameEs: "Pichichi", nameEn: "Golden Boot", descEs: "Tu jugador es el máximo goleador de la liga", descEn: "Your player is the league's top scorer", points: 200, category: "tournament", icon: "award", hidden: 0 },
   { code: "league_clean_run", nameEs: "Muralla", nameEn: "Fortress", descEs: "Encadena 5 porterías a cero seguidas", descEn: "Keep 5 consecutive clean sheets", points: 150, category: "match", icon: "shield", hidden: 0 },
   { code: "five_leagues", nameEs: "Trotamundos", nameEn: "Globe-Trotter", descEs: "Juega las 5 grandes ligas", descEn: "Play all 5 major leagues", points: 200, category: "collection", icon: "map", hidden: 0 },
+
+  // ── Daily prediction game (codes awarded in lib/picks-data.ts) ──
+  { code: "picks_first", nameEs: "Primer pronóstico", nameEn: "First Call", descEs: "Ten tu primer pronóstico resuelto", descEn: "Have your first prediction settled", points: 25, category: "picks", icon: "crosshair", hidden: 0 },
+  { code: "picks_exact", nameEs: "Clavado", nameEn: "Spot On", descEs: "Acierta el número exacto de goles, córners o tarjetas", descEn: "Get the exact number of goals, corners or cards", points: 100, category: "picks", icon: "target", hidden: 0 },
+  { code: "picks_beat_model", nameEs: "Más listo que la máquina", nameEn: "Smarter Than the Machine", descEs: "Suma más puntos que el modelo en un día con 3 pronósticos o más", descEn: "Outscore the model on a day with 3 or more predictions", points: 150, category: "picks", icon: "cpu", hidden: 0 },
+  { code: "picks_full_day", nameEs: "Pleno", nameEn: "Full House", descEs: "Puntúa en todos los partidos de un día con 5 o más", descEn: "Score on every match of a day with 5 or more", points: 300, category: "picks", icon: "sparkles", hidden: 0 },
+  { code: "picks_streak_3", nameEs: "En racha", nameEn: "On a Roll", descEs: "Pronostica 3 días de juego seguidos", descEn: "Predict on 3 game days in a row", points: 50, category: "picks", icon: "flame", hidden: 0 },
+  { code: "picks_streak_7", nameEs: "Constancia", nameEn: "Dedicated", descEs: "Pronostica 7 días de juego seguidos", descEn: "Predict on 7 game days in a row", points: 150, category: "picks", icon: "flame", hidden: 0 },
+  { code: "picks_streak_30", nameEs: "Inquebrantable", nameEn: "Unbreakable", descEs: "Pronostica 30 días de juego seguidos", descEn: "Predict on 30 game days in a row", points: 500, category: "picks", icon: "flame", hidden: 0 },
+  { code: "picks_50", nameEs: "Analista", nameEn: "Analyst", descEs: "50 pronósticos resueltos", descEn: "50 predictions settled", points: 100, category: "picks", icon: "repeat", hidden: 0 },
+  { code: "picks_250", nameEs: "Oráculo", nameEn: "Oracle", descEs: "250 pronósticos resueltos", descEn: "250 predictions settled", points: 300, category: "picks", icon: "gem", hidden: 0 },
+
+  // ── SquadLab's daily challenge ──
+  { code: "daily_first", nameEs: "Reto aceptado", nameEn: "Challenge Accepted", descEs: "Juega tu primer reto diario", descEn: "Play your first daily challenge", points: 50, category: "daily", icon: "swords", hidden: 0 },
+  { code: "daily_streak_7", nameEs: "Semana completa", nameEn: "Full Week", descEs: "Juega el reto diario 7 días seguidos", descEn: "Play the daily challenge 7 days in a row", points: 200, category: "daily", icon: "flame", hidden: 0 },
+  { code: "daily_champion", nameEs: "Mismas cartas, otro final", nameEn: "Same Cards, Better Ending", descEs: "Gana la Champions en un reto diario", descEn: "Win the Champions League in a daily challenge", points: 300, category: "daily", icon: "crown", hidden: 0 },
 ];

@@ -1,7 +1,11 @@
-import { api, ApiError, type SquadPlayer } from "@/lib/api";
+import { createHmac } from "node:crypto";
+
+import { api, ApiError, type SquadPlayer, type SquadSeason } from "@/lib/api";
 import { engineFingerprint } from "@/lib/engine-fingerprint";
 import { processFinishedRun } from "@/lib/gamification-data";
-import { listRuns, readRun, saveRun, type RunStatus } from "@/lib/user-data";
+import { challengeScore } from "@/lib/gamification";
+import { daysBefore, gameDay } from "@/lib/picks";
+import { listRuns, readChallenge, readRun, saveRun, type RunStatus } from "@/lib/user-data";
 import { BadRequest, readJson, stringList, withUser } from "@/lib/user-route";
 
 /**
@@ -28,10 +32,10 @@ import { BadRequest, readJson, stringList, withUser } from "@/lib/user-route";
  */
 export const dynamic = "force-dynamic";
 
-const MODES = ["draft", "sandbox", "historic", "league"];
+const MODES = ["draft", "sandbox", "historic", "league", "daily"];
 const STATUSES = ["in_progress", "finished"];
 // Modes whose finished run is a season this route can play.
-const PLAYABLE = ["draft", "sandbox", "league"];
+const PLAYABLE = ["draft", "sandbox", "league", "daily"];
 const XI = 11;
 const MAX_BENCH = 7;
 const MAX_SQUAD = XI + MAX_BENCH;
@@ -89,6 +93,35 @@ async function catalogueSquad(
   }
 }
 
+/**
+ * The day's challenge a finished squad was drafted for, checked card by card.
+ *
+ * Every slot must hold one of the five cards that slot was dealt that day.
+ * Yesterday's still counts, for a draft that crosses midnight.
+ */
+async function challengeFor(payload: Record<string, unknown>, squad: Record<string, SquadPlayer>) {
+  const day = payload.challengeDay;
+  const today = gameDay();
+  if (typeof day !== "string" || (day !== today && day !== daysBefore(today, 1))) {
+    throw new BadRequest("that challenge is over");
+  }
+  const { hands } = await api.squadDaily(day);
+  const slots = Object.keys(hands);
+  const dealt = slots.length === Object.keys(squad).length
+    && slots.every((slot) => hands[slot].some((card) => card.player === squad[slot]?.player));
+  if (!dealt) throw new BadRequest("the squad has a card the challenge did not deal");
+  return day;
+}
+
+/**
+ * One seed a day for everybody's season, and not one anybody can work out:
+ * knowing it, the best squad could be found by trying them all beforehand.
+ */
+function challengeSeed(day: string): number {
+  const secret = process.env.BETTER_AUTH_SECRET ?? "";
+  return createHmac("sha256", secret).update(`daily|${day}`).digest().readUInt32BE(0);
+}
+
 function text(payload: Record<string, unknown>, field: string, allowed?: string[]) {
   const value = payload[field];
   if (typeof value !== "string" || !value) {
@@ -99,6 +132,13 @@ function text(payload: Record<string, unknown>, field: string, allowed?: string[
   }
   if (value.length > 128) throw new BadRequest(`${field} is too long`);
   return value;
+}
+
+function isUniqueViolation(error: unknown): boolean {
+  for (let e = error; e && typeof e === "object"; e = (e as { cause?: unknown }).cause) {
+    if ((e as { code?: unknown }).code === "23505") return true;
+  }
+  return false;
 }
 
 function record(payload: Record<string, unknown>, field: string) {
@@ -133,6 +173,12 @@ export const POST = withUser(async (userId, request) => {
     return { id: existing.id, status: existing.status, result: existing.result, gamification: null };
   }
 
+  if (mode === "daily" && status !== "finished") {
+    throw new BadRequest("a daily challenge is only saved once played");
+  }
+
+  let challengeDay: string | null = null;
+  let score: number | null = null;
   let result: unknown = null;
   if (status === "finished") {
     if (!PLAYABLE.includes(mode)) {
@@ -144,6 +190,16 @@ export const POST = withUser(async (userId, request) => {
       if (!competition) throw new BadRequest("a league run needs its competition");
       const replaced = typeof payload.replaced === "string" ? payload.replaced : undefined;
       result = await api.playLeague(xi, competition, "draft", bench, replaced);
+    } else if (mode === "daily") {
+      challengeDay = await challengeFor(payload, squad as Record<string, SquadPlayer>);
+      if (await readChallenge(userId, challengeDay)) {
+        throw new BadRequest("already played");
+      }
+      const season: SquadSeason = await api.playChampions(
+        xi, mode, bench, challengeSeed(challengeDay));
+      score = challengeScore(season);
+      // The seed stays here: see challengeSeed.
+      result = { ...season, seed: 0 };
     } else {
       result = await api.playChampions(xi, mode, bench);
     }
@@ -159,6 +215,12 @@ export const POST = withUser(async (userId, request) => {
     result,
     competition,
     engineFingerprint: await engineFingerprint(),
+    challengeDay,
+    challengeScore: score,
+  }).catch((error) => {
+    // Two tabs finishing the same challenge at once: the first one counts.
+    if (isUniqueViolation(error)) throw new BadRequest("already played");
+    throw error;
   });
 
   // XP, achievements and the album, on the result played above and the mode

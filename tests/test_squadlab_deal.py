@@ -112,3 +112,17 @@ def test_an_unknown_card_id_in_taken_is_ignored() -> None:
     """An old tab posting a stale id must not break the draft."""
     got = sl.deal_slot(5, "Forward", 0, 0, ["not-a-card", ""])
     assert len(got["candidates"]) == 5
+
+
+def test_the_daily_challenge_is_the_same_for_everyone_and_never_repeats_a_man():
+    from mundialytics.statistical_core.squadlab.cards import card_player_names
+
+    a = sl.daily_hands("2026-12-26")["hands"]
+    sl.daily_hands.cache_clear()
+    assert a == sl.daily_hands("2026-12-26")["hands"]
+    assert a != sl.daily_hands("2026-12-27")["hands"]
+    assert len(a) == 18
+    assert all(len(h) == sl.CANDIDATES_PER_SLOT for h in a.values())
+    names = card_player_names()
+    men = [names[c["player"]] for h in a.values() for c in h]
+    assert len(men) == len(set(men))

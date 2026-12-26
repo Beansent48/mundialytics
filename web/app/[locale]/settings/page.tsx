@@ -6,11 +6,13 @@ import { headers } from "next/headers";
 
 import { DataPrivacy } from "@/components/account/data-privacy";
 import { DeleteAccount } from "@/components/account/delete-account";
+import { ChangePassword, ResendVerification } from "@/components/account/password-forms";
 import { PreferencesForm } from "@/components/account/preferences-form";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { buttonStyles } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { auth } from "@/lib/auth";
+import { canSendMail } from "@/lib/auth-config";
 import { getDb } from "@/lib/db/client";
 import { account } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
@@ -119,7 +121,10 @@ export default async function SettingsPage({
       {!user.emailVerified ? (
         <p className="mt-7 flex items-start gap-2.5 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.84rem] leading-relaxed text-muted">
           <MailWarning className="mt-0.5 size-4 shrink-0 text-brand" />
-          {tAuth("unverified")}
+          <span>
+            {tAuth("unverified")}
+            {canSendMail() ? <ResendVerification email={user.email} /> : null}
+          </span>
         </p>
       ) : null}
 
@@ -165,7 +170,8 @@ export default async function SettingsPage({
             </dd>
           </div>
         </dl>
-        <div className="mt-6">
+        {hasPassword ? <div className="mt-6"><ChangePassword /></div> : null}
+        <div className="mt-4">
           <SignOutButton />
         </div>
       </section>

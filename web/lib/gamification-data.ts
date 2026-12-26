@@ -9,6 +9,7 @@ import {
 } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
 import type { LeagueSeason, SquadSeason } from "@/lib/api";
+import { gameDay, streaks, daysBefore } from "@/lib/picks";
 import {
   detectAchievements,
   detectLeagueAchievements,
@@ -17,6 +18,8 @@ import {
   xpForRun,
   xpProgress,
   ACHIEVEMENT_CATALOGUE,
+  CHALLENGE_XP,
+  type Rewards,
 } from "@/lib/gamification";
 
 // ── Progress ────────────────────────────────────────────────────────────────
@@ -26,37 +29,41 @@ export type UserProgressData = {
   level: number;
   xpInLevel: number;
   xpNeeded: number;
-  title: string;
-  titleKey: string;
-  formations: string[];
-  maxRerolls: number;
-};
+} & Rewards;
+
+type Db = ReturnType<typeof getDb>;
+/** The pool, or the transaction a caller is already in. */
+type Executor = Db | Parameters<Parameters<Db["transaction"]>[0]>[0];
 
 export async function readProgress(userId: string): Promise<UserProgressData> {
   const [row] = await getDb()
-    .select({ xp: userProgress.xp, level: userProgress.level })
+    .select({ xp: userProgress.xp })
     .from(userProgress)
     .where(eq(userProgress.userId, userId))
     .limit(1);
 
   const xp = row?.xp ?? 0;
-  const level = row?.level ?? 1;
+  // From the XP, not the stored level: that one was computed with whatever curve
+  // was in force the last time this person earned something.
+  const level = levelFromXp(xp);
   const [xpInLevel, xpNeeded] = xpProgress(xp);
   const rewards = rewardsForLevel(level);
 
   return { xp, level, xpInLevel, xpNeeded, ...rewards };
 }
 
-async function ensureProgress(userId: string): Promise<void> {
-  await getDb()
+async function ensureProgress(userId: string, db: Executor): Promise<void> {
+  await db
     .insert(userProgress)
     .values({ userId, xp: 0, level: 1 })
     .onConflictDoNothing();
 }
 
-async function addXp(userId: string, amount: number): Promise<{ xp: number; level: number }> {
-  await ensureProgress(userId);
-  const [row] = await getDb()
+export async function addXp(
+  userId: string, amount: number, db: Executor = getDb(),
+): Promise<{ xp: number; level: number }> {
+  await ensureProgress(userId, db);
+  const [row] = await db
     .update(userProgress)
     .set({
       xp: sql`${userProgress.xp} + ${amount}`,
@@ -67,7 +74,7 @@ async function addXp(userId: string, amount: number): Promise<{ xp: number; leve
   const newXp = row?.xp ?? amount;
   const newLevel = levelFromXp(newXp);
 
-  await getDb()
+  await db
     .update(userProgress)
     .set({ level: newLevel })
     .where(eq(userProgress.userId, userId));
@@ -117,7 +124,7 @@ export async function readAchievements(userId: string): Promise<UserAchievementR
   }));
 }
 
-async function awardAchievements(
+export async function awardAchievements(
   userId: string,
   codes: string[],
 ): Promise<{ newCodes: string[]; xpEarned: number }> {
@@ -330,6 +337,21 @@ export async function readProfileStats(userId: string): Promise<ProfileStats> {
   };
 }
 
+/** Calendar days in a row with the challenge played: it is there every day. */
+export async function challengeStreak(userId: string): Promise<{ current: number; best: number }> {
+  const rows = await getDb()
+    .select({ day: squadlabRun.challengeDay })
+    .from(squadlabRun)
+    .where(and(eq(squadlabRun.userId, userId), eq(squadlabRun.mode, "daily")));
+  const played = new Set(rows.flatMap((r) => r.day ?? []));
+  if (!played.size) return { current: 0, best: 0 };
+  const today = gameDay();
+  const first = [...played].sort()[0];
+  const days: string[] = [];
+  for (let day = today; day >= first; day = daysBefore(day, 1)) days.unshift(day);
+  return streaks(days, played, today);
+}
+
 // ── Post-run hook ───────────────────────────────────────────────────────────
 
 export type PostRunResult = {
@@ -383,10 +405,16 @@ export async function processFinishedRun(
   const detected = isLeague
     ? detectLeagueAchievements(result as LeagueSeason, squad, allRuns)
     : detectAchievements(result as SquadSeason, squad, allRuns);
+  if (mode === "daily") {
+    detected.push("daily_first");
+    if (result.champion === result.teamName) detected.push("daily_champion");
+    if ((await challengeStreak(userId)).best >= 7) detected.push("daily_streak_7");
+  }
   const { newCodes, xpEarned: achievementXp } = await awardAchievements(userId, detected);
 
   // 4. Award XP (run + achievements)
-  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined);
+  const runXp = xpForRun(result.stage, isLeague ? "league" : undefined)
+    + (mode === "daily" ? CHALLENGE_XP : 0);
   const totalXp = runXp + achievementXp;
   const { level: newLevel } = await addXp(userId, totalXp);
 

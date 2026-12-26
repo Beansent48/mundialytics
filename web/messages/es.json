@@ -13,7 +13,8 @@
     "analytics": "Análisis",
     "openApp": "Entrar en la app",
     "menu": "Menú",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "picks": "Pronósticos"
   },
   "account": {
     "label": "Cuenta",
@@ -49,9 +50,9 @@
     "providerGoogle": "Google",
     "memberSince": "Cuenta creada",
     "privacyLink": "Qué datos se guardan y cómo borrarlos",
-    "nothingSavedYet": "La cuenta guarda tus favoritos, tus ajustes y tus partidas de SquadLab, con su progreso, logros y álbum. En Ajustes tienes el detalle.",
+    "nothingSavedYet": "La cuenta guarda tus favoritos, tus ajustes, tus pronósticos y tus partidas de SquadLab, con su progreso, logros y álbum. En Ajustes tienes el detalle.",
     "deleteTitle": "Borrar esta cuenta",
-    "deleteBody": "Borra la cuenta y todo lo que haya guardado en ella. No se puede deshacer y no se queda ninguna copia.",
+    "deleteBody": "Borra la cuenta y todo lo que haya guardado en ella. No se puede deshacer. Las copias de seguridad caducan a los 14 días.",
     "deleteAccount": "Borrar cuenta",
     "deleteConfirmTitle": "¿Borrar esta cuenta?",
     "deleteConfirmBody": "Esto no se puede deshacer. La cuenta y todo lo guardado en ella se van ahora mismo.",
@@ -65,7 +66,38 @@
       "passwordTooLong": "La contraseña es demasiado larga.",
       "emailNotVerified": "Confirma antes tu dirección de correo: el enlace está en el mensaje que te enviamos.",
       "sessionNotFresh": "Vuelve a iniciar sesión para confirmarlo e inténtalo otra vez.",
-      "unknown": "No ha funcionado. Inténtalo de nuevo en un momento."
+      "unknown": "No ha funcionado. Inténtalo de nuevo en un momento.",
+      "invalidToken": "Este enlace no sirve o ya ha caducado. Pide otro.",
+      "wrongPassword": "Esa no es tu contraseña actual."
+    },
+    "newPassword": "Contraseña nueva",
+    "currentPassword": "Contraseña actual",
+    "forgot": {
+      "link": "He olvidado mi contraseña",
+      "title": "Recuperar la contraseña",
+      "lead": "Escribe tu correo y te enviaremos un enlace para elegir otra.",
+      "unavailable": "Ahora mismo no podemos enviar correos, así que no se puede recuperar la contraseña desde aquí.",
+      "submit": "Enviar enlace",
+      "sent": "Si hay una cuenta con ese correo, el enlace está en camino. Caduca en una hora."
+    },
+    "reset": {
+      "title": "Elegir otra contraseña",
+      "lead": "Al guardarla se cierran todas las sesiones abiertas.",
+      "unavailable": "Este enlace no sirve o ya ha caducado. Pide otro.",
+      "submit": "Guardar contraseña",
+      "done": "Contraseña cambiada. Ya puedes iniciar sesión con la nueva."
+    },
+    "change": {
+      "title": "Cambiar contraseña",
+      "submit": "Guardar",
+      "hint": "Al menos 8 caracteres. Se cerrarán tus otras sesiones.",
+      "done": "Contraseña cambiada. Tus otras sesiones se han cerrado."
+    },
+    "resend": {
+      "idle": "Enviar el enlace otra vez",
+      "busy": "Enviando…",
+      "sent": "Enlace enviado",
+      "failed": "No se ha podido enviar. Reintentar"
     }
   },
   "theme": {
@@ -160,6 +192,17 @@
       "btts": "Ambos marcan",
       "scorelines": "Marcadores más probables",
       "caption": "Salida real del motor desplegado — LaLiga, jornada 4."
+    },
+    "play": {
+      "eyebrow": "Para jugar",
+      "title": "Mide tu ojo contra el modelo",
+      "lead": "Dos juegos sobre los mismos datos, con niveles, logros y ligas entre amigos.",
+      "picks": "Pronósticos diarios",
+      "picksDesc": "Goles, córners, tarjetas o resultado: una pregunta por partido y los mismos partidos para todos.",
+      "picksCta": "Ver los de hoy",
+      "squadlab": "SquadLab",
+      "squadlabDesc": "Ficha un equipo carta a carta y juega la Champions o una liga entera. Cada día hay un reto con las mismas cartas para todos.",
+      "squadlabCta": "Montar un equipo"
     }
   },
   "notFound": {
@@ -423,7 +466,9 @@
       "league": "Liga doméstica",
       "leagueLead": "Elige una de las cinco grandes ligas, sustituye a un club real y juega la temporada entera con tu once.",
       "historic": "Champions histórica",
-      "historicLead": "36 equipos de cualquier época en el formato actual, cada uno con su Elo real al final de esa temporada."
+      "historicLead": "36 equipos de cualquier época en el formato actual, cada uno con su Elo real al final de esa temporada.",
+      "daily": "Reto diario",
+      "dailyLead": "Las mismas cartas para todos, sin cambios y con un solo intento al día."
     },
     "saved": {
       "title": "Tus partidas guardadas",
@@ -659,6 +704,14 @@
       "recommendedSwaps": "Cambios recomendados",
       "optimalXI": "Once ideal",
       "playerImpact": "Impacto por jugador"
+    },
+    "daily": {
+      "note": "Champions League. El reto cambia a medianoche y suma 50 XP extra.",
+      "signedOut": "Champions League. Puedes jugarlo sin cuenta, pero solo se guarda y puntúa con la sesión iniciada.",
+      "played": "Hoy: {score} puntos, puesto {rank} de {players}",
+      "streak": "{n} días seguidos",
+      "tomorrow": "Vuelve mañana",
+      "saveNote": "Se guarda cuando juegas la Champions. Si sales antes, tendrás que volver a elegir, con las mismas cartas."
     }
   },
   "profile": {
@@ -684,7 +737,9 @@
       "tournament": "Torneo",
       "match": "Partido",
       "squad": "Plantilla",
-      "collection": "Colección"
+      "collection": "Colección",
+      "picks": "Pronósticos",
+      "daily": "Reto diario"
     },
     "hiddenHint": "Sigue jugando para descubrirlo",
     "levelRewards": "Recompensas por nivel",
@@ -695,7 +750,17 @@
       "strategist": "Estratega",
       "veteran": "Veterano",
       "legend": "Leyenda",
-      "master": "Maestro"
+      "master": "Maestro",
+      "myth": "Mito"
+    },
+    "level": "Nivel {n}",
+    "rerolls": "{n} cambios de carta",
+    "frames": {
+      "bronze": "marco de bronce",
+      "silver": "marco de plata",
+      "gold": "marco de oro",
+      "emerald": "marco esmeralda",
+      "diamond": "marco de diamante"
     }
   },
   "settings": {
@@ -718,9 +783,9 @@
     "dataSection": "Tus datos y privacidad",
     "dataLead": "Mundialytics es un proyecto personal sin ánimo de lucro. No hay publicidad, no hay seguimiento de terceros y no se venden datos.",
     "dataStored": "Qué se guarda",
-    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab y tu progreso (nivel, logros y álbum de cartas). Se usan dos cookies propias: la de sesión y la de idioma.",
+    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, nunca tu nombre ni tu correo. Se usan dos cookies propias: la de sesión y la de idioma.",
     "dataLogs": "Registros técnicos",
-    "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta.",
+    "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta. Los correos de la cuenta (confirmación y contraseña) pueden salir por un proveedor de correo externo, que recibe tu dirección para entregarlos.",
     "dataNotStored": "Qué no se guarda",
     "dataNotStoredBody": "Tu sesión no guarda la IP ni el navegador. No hay cookies de terceros, píxeles de seguimiento ni herramientas de analítica.",
     "dataRights": "Tus derechos",
@@ -801,6 +866,103 @@
       "wins": "V",
       "draws": "E",
       "losses": "D"
+    }
+  },
+  "firstVisit": {
+    "title": "Así funciona",
+    "dismiss": "Cerrar la guía",
+    "picks": {
+      "1": "Cada día salen unos partidos al azar, los mismos para todos, y en cada uno se pide una sola cosa.",
+      "2": "Pronostica antes de que empiece el partido. Puedes cambiar tu respuesta hasta ese momento.",
+      "3": "Cuanto más te acercas, más puntos. Si te acercas más que el modelo, hay premio."
+    },
+    "squadlab": {
+      "1": "Elige un modo. En el reto diario, todo el mundo recibe las mismas cartas.",
+      "2": "Ficha once titulares y siete suplentes. Toca un hueco para ver sus cartas.",
+      "3": "Juega la temporada. Con cuenta ganas experiencia, logros y formaciones nuevas."
+    }
+  },
+  "picks": {
+    "title": "Pronósticos",
+    "lead": "Unos pocos partidos al día, una pregunta en cada uno y un rival: el modelo. Solo se juegan puntos.",
+    "tab": {
+      "play": "Jugar",
+      "leagues": "Ligas privadas"
+    },
+    "you": "Tus puntos",
+    "model": "Modelo",
+    "streak": "Días seguidos",
+    "signInBody": "Puedes ver los partidos sin cuenta. Para pronosticar y sumar puntos necesitas una.",
+    "signIn": "Iniciar sesión",
+    "failed": "No se han podido cargar los partidos.",
+    "retry": "Reintentar",
+    "nextDay": "Hoy no hay partidos. Los siguientes son el {day}.",
+    "noDays": "No hay partidos a la vista. Vuelve en unos días.",
+    "recent": "Días anteriores",
+    "featured": "Partido destacado",
+    "closed": "Cerrado",
+    "draw": "Empate",
+    "question": {
+      "result": "¿Quién gana?",
+      "goals": "¿Cuántos goles habrá en total?",
+      "corners": "¿Cuántos córners habrá en total?",
+      "cards": "¿Cuántas tarjetas amarillas habrá en total?"
+    },
+    "state": {
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "failed": "No se ha guardado"
+    },
+    "yours": "Tú",
+    "actual": "Real",
+    "void": "Anulado",
+    "points": "{n, plural, one {# punto} other {# puntos}}",
+    "less": "Menos",
+    "more": "Más",
+    "rules": {
+      "title": "Cómo se puntúa",
+      "result": "Resultado acertado: {n} puntos.",
+      "numbers": "Según lo cerca que te quedes (exacto, a uno, a dos…). Goles: {goals}. Córners: {corners}. Tarjetas: {cards}.",
+      "model": "Si puntúas y te acercas más que el modelo, {n} puntos extra. Su respuesta se ve cuando empieza el partido.",
+      "xp": "Cada punto es también un punto de experiencia para tu nivel.",
+      "when": "Los resultados y los goles se resuelven la noche del partido. Los córners y las tarjetas, cuando llegan las estadísticas, normalmente al día siguiente."
+    },
+    "leagues": {
+      "signedOut": "Crea una liga, pasa el código a tus amigos y mirad quién acierta más. Hace falta una cuenta.",
+      "signIn": "Iniciar sesión",
+      "mine": "Tus ligas",
+      "none": "Todavía no estás en ninguna liga. Crea una o entra con un código.",
+      "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
+      "player": "Jugador",
+      "week": "7 días",
+      "challenge": "Reto de hoy",
+      "total": "Total",
+      "model": "El modelo",
+      "you": "tú",
+      "copy": "Copiar el código {code}",
+      "since": "Cuentan los partidos jugados desde que se creó la liga.",
+      "leave": "Salir",
+      "leaveConfirm": "Salir de la liga",
+      "stay": "Quedarme",
+      "alias": "Tu apodo en esta liga",
+      "aliasHint": "Es lo único que ven los demás.",
+      "join": {
+        "title": "Entrar en una liga",
+        "main": "Código",
+        "submit": "Entrar"
+      },
+      "create": {
+        "title": "Crear una liga",
+        "main": "Nombre de la liga",
+        "submit": "Crear"
+      },
+      "errors": {
+        "badCode": "No hay ninguna liga con ese código.",
+        "aliasTaken": "Alguien de esa liga ya usa ese apodo.",
+        "full": "Esa liga está completa.",
+        "tooMany": "Ya estás en 10 ligas. Sal de alguna para entrar en otra.",
+        "unknown": "No ha funcionado. Inténtalo de nuevo en un momento."
+      }
     }
   }
 }

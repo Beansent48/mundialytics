@@ -3,7 +3,6 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   Check,
-  Heart,
   LogIn,
   LogOut,
   Monitor,
@@ -42,10 +41,6 @@ const labelClass =
  * render per request to put one name in a dropdown. So the menu ships its
  * signed-out shell in the static HTML and fills in after hydration — the same
  * trick the theme checkmark below already uses.
- *
- * Favourites and settings stay marked as pending: they are task B2, and
- * showing them greyed rather than hiding them keeps the shape of the product
- * honest about what exists.
  */
 export function AccountMenu() {
   const t = useTranslations("account");
@@ -145,14 +140,6 @@ export function AccountMenu() {
               </DropdownMenu.Item>
             </>
           )}
-          <DropdownMenu.Item className={itemClass} disabled>
-            <Heart className="size-4" />
-            {t("favorites")}
-            <span className="ml-auto rounded-full bg-surface-2 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-dim">
-              {t("soon")}
-            </span>
-          </DropdownMenu.Item>
-
           <DropdownMenu.Separator className="my-1.5 h-px bg-border" />
 
           <div className={labelClass}>{tTheme("label")}</div>

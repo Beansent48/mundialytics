@@ -111,6 +111,26 @@ export default async function LandingPage({
         </Reveal>
       </Section>
 
+      {/* ── The two games ─────────────────────────────────────────────────── */}
+      <Section className="border-t border-border">
+        <SectionHead eyebrow={t("play.eyebrow")} title={t("play.title")} lead={t("play.lead")} />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {(["picks", "squadlab"] as const).map((game) => (
+            <Link
+              key={game}
+              href={`/${game}`}
+              className="group rounded-[var(--radius-card)] border border-border bg-surface p-7 transition-colors hover:border-brand"
+            >
+              <h3 className="text-[1.05rem] font-semibold">{t(`play.${game}`)}</h3>
+              <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{t(`play.${game}Desc`)}</p>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[0.86rem] font-medium text-brand">
+                {t(`play.${game}Cta`)} <ArrowRight className="size-4" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
       {/* ── Closing call to action ────────────────────────────────────────── */}
       <Section className="border-t border-border bg-bg-elevated">
         <Reveal>

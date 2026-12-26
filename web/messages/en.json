@@ -13,7 +13,8 @@
     "analytics": "Analytics",
     "openApp": "Open the app",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "picks": "Predictions"
   },
   "account": {
     "label": "Account",
@@ -49,9 +50,9 @@
     "providerGoogle": "Google",
     "memberSince": "Account created",
     "privacyLink": "What data is kept, and how to delete it",
-    "nothingSavedYet": "The account keeps your favourites, your settings and your SquadLab runs, with their progress, achievements and album. Settings has the detail.",
+    "nothingSavedYet": "The account keeps your favourites, your settings, your predictions and your SquadLab runs, with their progress, achievements and album. Settings has the detail.",
     "deleteTitle": "Delete this account",
-    "deleteBody": "It deletes the account and everything stored against it. There is no undo, and no copy kept.",
+    "deleteBody": "Deletes the account and everything saved in it. It cannot be undone. Backups expire after 14 days.",
     "deleteAccount": "Delete account",
     "deleteConfirmTitle": "Delete this account?",
     "deleteConfirmBody": "This cannot be undone. The account and everything saved under it go immediately.",
@@ -65,7 +66,38 @@
       "passwordTooLong": "The password is too long.",
       "emailNotVerified": "Confirm your email address first — the link is in the message we sent you.",
       "sessionNotFresh": "Sign in again to confirm this, then try once more.",
-      "unknown": "That did not work. Try again in a moment."
+      "unknown": "That did not work. Try again in a moment.",
+      "invalidToken": "This link does not work or has expired. Ask for another.",
+      "wrongPassword": "That is not your current password."
+    },
+    "newPassword": "New password",
+    "currentPassword": "Current password",
+    "forgot": {
+      "link": "I forgot my password",
+      "title": "Recover your password",
+      "lead": "Type your email and we will send you a link to choose another.",
+      "unavailable": "We cannot send email right now, so the password cannot be recovered from here.",
+      "submit": "Send link",
+      "sent": "If there is an account with that address, the link is on its way. It expires in an hour."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "lead": "Saving it signs out every open session.",
+      "unavailable": "This link does not work or has expired. Ask for another.",
+      "submit": "Save password",
+      "done": "Password changed. You can now sign in with the new one."
+    },
+    "change": {
+      "title": "Change password",
+      "submit": "Save",
+      "hint": "At least 8 characters. Your other sessions will be signed out.",
+      "done": "Password changed. Your other sessions have been signed out."
+    },
+    "resend": {
+      "idle": "Send the link again",
+      "busy": "Sending…",
+      "sent": "Link sent",
+      "failed": "It could not be sent. Try again"
     }
   },
   "theme": {
@@ -160,6 +192,17 @@
       "btts": "Both score",
       "scorelines": "Likeliest scorelines",
       "caption": "Real output of the deployed engine — LaLiga, matchday 4."
+    },
+    "play": {
+      "eyebrow": "Play",
+      "title": "Test your eye against the model",
+      "lead": "Two games on the same data, with levels, achievements and leagues between friends.",
+      "picks": "Daily predictions",
+      "picksDesc": "Goals, corners, cards or the result: one question per match, and the same matches for everyone.",
+      "picksCta": "See today's",
+      "squadlab": "SquadLab",
+      "squadlabDesc": "Sign a team card by card and play the Champions League or a whole league. Every day there is a challenge with the same cards for everyone.",
+      "squadlabCta": "Build a team"
     }
   },
   "notFound": {
@@ -423,7 +466,9 @@
       "league": "Domestic league",
       "leagueLead": "Pick one of the big five leagues, replace a real club and play the whole season with your squad.",
       "historic": "All-time Champions League",
-      "historicLead": "36 sides from any era in today's format, each with its real Elo at the end of that season."
+      "historicLead": "36 sides from any era in today's format, each with its real Elo at the end of that season.",
+      "daily": "Daily challenge",
+      "dailyLead": "The same cards for everyone, no re-rolls, one attempt a day."
     },
     "saved": {
       "title": "Your saved runs",
@@ -659,6 +704,14 @@
       "recommendedSwaps": "Recommended swaps",
       "optimalXI": "Optimal XI",
       "playerImpact": "Player impact"
+    },
+    "daily": {
+      "note": "Champions League. The challenge changes at midnight, Madrid time, and is worth 50 extra XP.",
+      "signedOut": "Champions League. You can play without an account, but it is only saved and scored when signed in.",
+      "played": "Today: {score} points, place {rank} of {players}",
+      "streak": "{n} days in a row",
+      "tomorrow": "Come back tomorrow",
+      "saveNote": "It is saved when you play the Champions League. Leave before that and you pick again, from the same cards."
     }
   },
   "profile": {
@@ -684,7 +737,9 @@
       "tournament": "Tournament",
       "match": "Match",
       "squad": "Squad",
-      "collection": "Collection"
+      "collection": "Collection",
+      "picks": "Predictions",
+      "daily": "Daily challenge"
     },
     "hiddenHint": "Keep playing to discover this one",
     "levelRewards": "Level rewards",
@@ -695,7 +750,17 @@
       "strategist": "Strategist",
       "veteran": "Veteran",
       "legend": "Legend",
-      "master": "Master"
+      "master": "Master",
+      "myth": "Myth"
+    },
+    "level": "Level {n}",
+    "rerolls": "{n} re-rolls",
+    "frames": {
+      "bronze": "bronze frame",
+      "silver": "silver frame",
+      "gold": "gold frame",
+      "emerald": "emerald frame",
+      "diamond": "diamond frame"
     }
   },
   "settings": {
@@ -718,9 +783,9 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs and your progress (level, achievements and card album). The site sets two cookies of its own: the session and the language.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues and your progress (level, achievements and card album). The members of a league see your nickname and your points, never your name or your address. The site sets two cookies of its own: the session and the language.",
     "dataLogs": "Technical logs",
-    "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account.",
+    "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account. Account emails (confirmation and password) may go out through an outside mail provider, which is given your address to deliver them.",
     "dataNotStored": "What is not stored",
     "dataNotStoredBody": "Your session does not store your IP or browser. There are no third-party cookies, tracking pixels or analytics tools.",
     "dataRights": "Your rights",
@@ -801,6 +866,103 @@
       "wins": "W",
       "draws": "D",
       "losses": "L"
+    }
+  },
+  "firstVisit": {
+    "title": "How it works",
+    "dismiss": "Close the guide",
+    "picks": {
+      "1": "A few matches are drawn each day, the same for everyone, and each one asks a single thing.",
+      "2": "Answer before the match kicks off. You can change your mind until then.",
+      "3": "The closer you get, the more points. Get closer than the model and there is a bonus."
+    },
+    "squadlab": {
+      "1": "Pick a mode. In the daily challenge everyone is dealt the same cards.",
+      "2": "Sign eleven starters and seven reserves. Tap a slot to see its cards.",
+      "3": "Play the season. With an account you earn experience, achievements and new formations."
+    }
+  },
+  "picks": {
+    "title": "Predictions",
+    "lead": "A few matches a day, one question each, and one rival: the model. Only points are at stake.",
+    "tab": {
+      "play": "Play",
+      "leagues": "Private leagues"
+    },
+    "you": "Your points",
+    "model": "Model",
+    "streak": "Days in a row",
+    "signInBody": "You can see the matches without an account. To predict and score points you need one.",
+    "signIn": "Sign in",
+    "failed": "The matches could not be loaded.",
+    "retry": "Try again",
+    "nextDay": "No matches today. The next ones are on {day}.",
+    "noDays": "No matches in sight. Come back in a few days.",
+    "recent": "Previous days",
+    "featured": "Featured match",
+    "closed": "Closed",
+    "draw": "Draw",
+    "question": {
+      "result": "Who wins?",
+      "goals": "How many goals in total?",
+      "corners": "How many corners in total?",
+      "cards": "How many yellow cards in total?"
+    },
+    "state": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved"
+    },
+    "yours": "You",
+    "actual": "Actual",
+    "void": "Void",
+    "points": "{n, plural, one {# point} other {# points}}",
+    "less": "Fewer",
+    "more": "More",
+    "rules": {
+      "title": "How scoring works",
+      "result": "Right result: {n} points.",
+      "numbers": "By how close you get (exact, one off, two off…). Goals: {goals}. Corners: {corners}. Cards: {cards}.",
+      "model": "Score and get closer than the model for {n} extra points. Its answer is shown at kick-off.",
+      "xp": "Every point is also a point of experience towards your level.",
+      "when": "Results and goals are settled the night of the match. Corners and cards when the statistics arrive, usually the next day."
+    },
+    "leagues": {
+      "signedOut": "Create a league, share the code with your friends and see who reads the game best. You need an account.",
+      "signIn": "Sign in",
+      "mine": "Your leagues",
+      "none": "You are not in any league yet. Create one or join with a code.",
+      "failed": "That did not work. Try again in a moment.",
+      "player": "Player",
+      "week": "7 days",
+      "challenge": "Today's challenge",
+      "total": "Total",
+      "model": "The model",
+      "you": "you",
+      "copy": "Copy the code {code}",
+      "since": "Matches played since the league was created count.",
+      "leave": "Leave",
+      "leaveConfirm": "Leave the league",
+      "stay": "Stay",
+      "alias": "Your nickname in this league",
+      "aliasHint": "It is all the others see.",
+      "join": {
+        "title": "Join a league",
+        "main": "Code",
+        "submit": "Join"
+      },
+      "create": {
+        "title": "Create a league",
+        "main": "League name",
+        "submit": "Create"
+      },
+      "errors": {
+        "badCode": "There is no league with that code.",
+        "aliasTaken": "Someone in that league already uses that nickname.",
+        "full": "That league is full.",
+        "tooMany": "You are already in 10 leagues. Leave one to join another.",
+        "unknown": "That did not work. Try again in a moment."
+      }
     }
   }
 }
