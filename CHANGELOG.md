@@ -6,7 +6,8 @@
 - **Special cards**: 212 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
   top scorer, top assister and best keeper of the big five at 99) and 24 historic
   performances at 97, chosen by hand and from every line: Casillas's foot, Ramos's 92:48,
-  the 2-6... Each says why it exists. The album lists them all, owned or not. They come in
+  the 2-6... These have their own design, a night match with the figure each one is
+  remembered by, and their panel tells the story. Each card says why it exists. The album lists them all, owned or not. They come in
   three rarities: on average a historic performance every 11 drafts, a top assister every 4 drafts, a top scorer every 18, a
   keeper every 25, a Ballon d'Or every 40.
 - **Modifiers** in draft, sandbox and league: seven rules (no icons, one player per club, an
