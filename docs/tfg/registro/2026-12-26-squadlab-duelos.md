@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-26
 - **Tipo:** componente
-- **Commits:** `083ea92`, `48abe9e`
+- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`
 - **Capítulo de la memoria:** 6 (plataforma web)
 - **Veredicto:** verificado en local
 
@@ -19,14 +19,20 @@ entre dos personas, sin que el navegador decida nada que puntúe.
 
 ## Datos y diseño
 
-- **Cartas especiales (247):** 35 de Balón de Oro (1991 a 2026), 64 de máximo goleador, 63
-  de máximo asistente, 26 de mejor portero y 59 de partidos con cuatro goles o más.
-  Goles, asistencias y partidos salen de Understat, de 2014/15 a 2025/26. Los porteros son
+- **Cartas especiales (212):** 35 de Balón de Oro (1991 a 2026), 64 de máximo goleador, 63
+  de máximo asistente, 26 de mejor portero y 24 actuaciones históricas.
+  Goles y asistencias salen de Understat, de 2014/15 a 2025/26. Los porteros son
   el Trofeo Zamora y el Guante de Oro de la Premier, transcritos a mano en
   `data/curated/award_winners.csv`.
+- **Actuaciones históricas (24):** elegidas a mano en `data/curated/memorable_performances.csv`:
+  4 porteros, 6 defensas, 6 centrocampistas y 8 delanteros, de 1986 a 2022, todas con 97.
+  Sustituyen a 59 cartas de partidos con cuatro goles o más, que solo premiaban a
+  goleadores e incluían partidos que casi nadie recuerda. Es una selección editorial, no
+  una medida. Los datos que las fuentes discuten se dejaron fuera del texto, como el número
+  de asistencias de Xavi en el 2-6.
 - **Rareza:** dentro de cada tipo, unas cartas pesan más que otras en el sorteo. Con 90
   cartas por draft, de media sale un máximo asistente cada 4 drafts, un máximo goleador
-  cada 18, un portero cada 25, un Balón de Oro cada 40 y un partido de cuatro goles cada 3.
+  cada 18, un portero cada 25, un Balón de Oro cada 40 y una actuación histórica cada 11.
 - **Modificadores:** reglas que se eligen a cambio de más XP. Sustituyen a una primera
   versión con tres niveles de dificultad. Cada bonus se fijó simulando 45 drafts por regla,
   con el mejor equipo permitido y tres Champions cada uno (135 partidas por fila):
@@ -63,7 +69,10 @@ Código: `scripts/build_squadlab_special_cards.py`, `api/squadlab.py`, `web/lib/
 
 - Tests de la web: 51 pasados, 0 saltados, con PGlite en lugar de Postgres y un doble de la
   API de modelos. Seis lecturas simultáneas de un duelo terminado lo pagan una sola vez.
-- Suite de Python: 871 pasados, 3 saltados.
+- Suite de Python: 872 pasados, 3 saltados.
+- Pila de Docker completa, con Postgres real y la base local ya existente: las migraciones
+  0005 a 0007 se aplicaron sin perder cuentas ni partidas. Tres envíos simultáneos del reto
+  guardan uno solo, y un duelo entre dos cuentas termina y paga a ambas.
 - En el navegador, con la API real: un duelo entero entre dos cuentas y un reto
   diario entero con sus dos reglas, hasta salir en la clasificación. En 375 px y en escritorio.
 
@@ -71,7 +80,6 @@ Código: `scripts/build_squadlab_special_cards.py`, `api/squadlab.py`, `web/lib/
 
 - Cartas de mejor jugador de la temporada: no hay una fuente en el repositorio.
 - Las asistencias son las que cuenta Understat y pueden no coincidir con el premio oficial.
-- La pila de Docker.
 
 ## Trampas encontradas
 
