@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-26
 - **Tipo:** componente
-- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`, `187c488`
+- **Commits:** `083ea92`, `48abe9e`, `8ef60ec`, `8654f4c`, `187c488`, `e8a0960`
 - **Capítulo de la memoria:** 6 (plataforma web)
 - **Veredicto:** verificado en local
 
@@ -19,8 +19,12 @@ entre dos personas, sin que el navegador decida nada que puntúe.
 
 ## Datos y diseño
 
-- **Cartas especiales (212):** 35 de Balón de Oro (1991 a 2026), 64 de máximo goleador, 63
-  de máximo asistente, 26 de mejor portero y 24 actuaciones históricas.
+- **Cartas especiales (239):** 35 de Balón de Oro (1991 a 2026) con 100 de media; 55
+  europeas con 99 (32 Botas de Oro desde 1996/97, 16 máximos asistentes y 7 trofeos Yashin);
+  125 de liga con 95 (52 goleadores, 47 asistentes y 26 porteros) y 24 actuaciones históricas.
+  Quien ganó el premio europeo no tiene además el de su liga por la misma temporada. Los
+  goles de las Botas de Oro desde 2014/15 se contrastan con Understat al generar las cartas.
+  El máximo asistente de Europa no es un trofeo oficial: sale de las cinco grandes ligas.
   Goles y asistencias salen de Understat, de 2014/15 a 2025/26. Los porteros son
   el Trofeo Zamora y el Guante de Oro de la Premier, transcritos a mano en
   `data/curated/award_winners.csv`.
@@ -36,8 +40,8 @@ entre dos personas, sin que el navegador decida nada que puntúe.
   rayos en las más raras. En un draft de prueba de 85 cartas brillaron 9 y 2 llevaron rayos.
   La animación respeta la opción del sistema de reducir el movimiento.
 - **Rareza:** dentro de cada tipo, unas cartas pesan más que otras en el sorteo. Con 90
-  cartas por draft, de media sale un máximo asistente cada 4 drafts, un máximo goleador
-  cada 18, un portero cada 25, un Balón de Oro cada 40 y una actuación histórica cada 11.
+  cartas por draft, de media sale un premio de liga cada 3 o 4 drafts, una actuación
+  histórica cada 11, un premio europeo cada 18 y un Balón de Oro cada 47.
 - **Modificadores:** reglas que se eligen a cambio de más XP. Sustituyen a una primera
   versión con tres niveles de dificultad. Cada bonus se fijó simulando 45 drafts por regla,
   con el mejor equipo permitido y tres Champions cada uno (135 partidas por fila):

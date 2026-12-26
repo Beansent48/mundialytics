@@ -3,15 +3,17 @@
 ## Unreleased — Special cards, modifiers and duels in SquadLab (2026-12-26)
 
 ### Added
-- **Special cards**: 212 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
-  top scorer, top assister and best keeper of the big five at 99) and 24 historic
+- **Special cards**: 239 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
+  the best in Europe at 99: Golden Shoe, top assister and Yashin Trophy; the best in each
+  league at 95) and 24 historic
   performances at 97, chosen by hand and from every line: Casillas's foot, Ramos's 92:48,
   the 2-6... These have their own design, a night match with the figure each one is
   remembered by, and their panel tells the story. Each card says why it exists. The album lists them all, owned or not. They come in
-  three rarities: on average a historic performance every 11 drafts, a top assister every 4 drafts, a top scorer every 18, a
-  keeper every 25, a Ballon d'Or every 40.
+  three rarities: on average a league award every 3 or 4 drafts, a historic performance
+  every 11, a European award every 18 and a Ballon d'Or every 47.
 - **Card redesign**: one trait per kind (matte bronze, brushed silver, polished gold, a cut
-  gem for 90+, year rings for primes, framed marble for icons, black and gold for awards,
+  gem for 90+, year rings for primes, framed marble for icons, blue steel for
+  league awards, black and gold for European ones,
   solid gold for the Ballon d'Or). A good card is dealt with a flash of light, and the
   rarest with rays behind it. The ATT/DEF/CRE row moved to the card's panel.
 - **Modifiers** in draft, sandbox and league: seven rules (no icons, one player per club, an
