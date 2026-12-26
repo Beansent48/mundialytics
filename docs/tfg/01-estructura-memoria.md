@@ -53,7 +53,7 @@ Los seis ya están presentados (O1 a O6). Estado a 25 de diciembre de 2026:
 | O2. Contenerización | construida (v0.67.0) y en `master` | ficha del 3 de noviembre |
 | O3. Monitorización de la deriva | **ver el aviso** | `market_drift.json`, `scripts/report_market_drift.py` |
 | O4. Evaluación en vivo por eras | en marcha, se acumula sola | ficha del 11 de noviembre y su actualización |
-| O5. Experimento pre-registrado | **sin empezar**: falta fijar hipótesis y criterio | *(generar)* |
+| O5. Experimento pre-registrado | una hipótesis rechazada, otra pendiente de confirmar con lo que queda de liga, otra sin fuente permitida | ficha de resultados del 26 de diciembre |
 | O6. Tests en integración continua | Python (3.10 y 3.12), tipos y lint de la web, build y cuentas contra un Postgres real, imágenes | `.github/workflows/tests.yml`, ficha del 25 de diciembre |
 
 **Aviso sobre O3 y la introducción presentada.** El texto entregado dice que el

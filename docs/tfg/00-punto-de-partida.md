@@ -195,7 +195,7 @@ Por hacer:
    copias de seguridad, secretos, despliegue repetible. No está entre los objetivos
    O1 a O6, así que no debe bloquear la memoria.
 2. **Los tres pilares** de la sección anterior. El tercero, el experimento
-   pre-registrado, está sin empezar.
+   pre-registrado, está en marcha: ver las fichas del 26 de diciembre.
 
 ## Volumen, con honestidad
 

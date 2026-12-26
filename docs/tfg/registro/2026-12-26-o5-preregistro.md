@@ -80,4 +80,4 @@ confirma. La línea base es la misma, y se informará de las dos salgan como sal
 
 ## Resultado
 
-Sin medir.
+En la [ficha de resultados](2026-12-26-o5-resultados.md).

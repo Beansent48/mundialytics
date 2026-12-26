@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — O5: pre-registered improvement experiments (2026-12-26)
+
+Nothing deployed. Scripts in `scripts/o5/`, results in
+`docs/tfg/registro/2026-12-26-o5-resultados.md`.
+
+- **Discounting matches with a red card: rejected.** RPS +0.00003, 1/6 seasons, and the
+  interval excludes the gain asked for.
+- **Strength updated after every match day: promising, not confirmed.** RPS -0.00078, 6/6,
+  on seasons already partly seen. Frozen and to be judged on matches from 2026-12-28.
+- **Found on the way:** the served attack/defence fit has no time decay and reads every
+  match since 2000, while the published walk-forward starts in 2014. No difference on the
+  1X2; over/under 2.5 log loss is 0.00103 worse as served, before the market level.
+
 ## Unreleased — CI builds and tests the web's account layer (2026-12-25)
 
 ### Added
