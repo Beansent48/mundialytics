@@ -1,8 +1,10 @@
 """Build the special cards: awards and historic performances.
 
-    PREMIO   an award won. 100 for a Ballon d'Or (BD), 99 for the league's top
-             scorer (TS), its top assister (TA) and the best-keeper trophy (GG:
-             Zamora, Premier League Golden Glove).
+    PREMIO   an award won. 100 for a Ballon d'Or (BD). 99 for the best in Europe:
+             the Golden Shoe (GS), the top assister of the big five (EA) and the
+             Yashin Trophy (YT). 95 for the best in a league: top scorer (TS), top
+             assister (TA) and best keeper (GG: Zamora, Premier League Golden Glove).
+             Whoever led Europe has that card only, not the league's as well.
     PARTIDO  one of a few performances everybody remembers (MN), at 97. Chosen by
              hand in data/curated/memorable_performances.csv, for every position;
              the page's words for each are in web/messages, under its key.
@@ -15,7 +17,7 @@ rebuilt weekly and not in git.
 Sources: Understat for scorers and assisters (big five, 2014/15 to
 2025/26); data/reference/ballon_dor_winners.csv and data/curated/
 award_winners.csv for the rest. Understat counts assists its own way, so a TA
-card is the leader by Understat's count, not necessarily the league's.
+or EA card is the leader by Understat's count, not necessarily the league's.
 
     python scripts/build_squadlab_special_cards.py
 """
@@ -38,7 +40,11 @@ from mundialytics.statistical_core.squadlab.cards import (  # noqa: E402
 UNDERSTAT = ROOT / "data/external/advanced/understat"
 LEAGUES = {"ENG-Premier League": "Premier League", "ESP-La Liga": "La Liga",
            "ITA-Serie A": "Serie A", "GER-Bundesliga": "Bundesliga", "FRA-Ligue 1": "Ligue 1"}
-AWARD_OVERALL, BALLON_OVERALL = 99.0, 100.0
+BALLON_OVERALL, EUROPE_OVERALL, LEAGUE_OVERALL = 100.0, 99.0, 95.0
+OVERALL = {"BD": BALLON_OVERALL, **dict.fromkeys(("GS", "EA", "YT"), EUROPE_OVERALL),
+           **dict.fromkeys(("TS", "TA", "GG"), LEAGUE_OVERALL)}
+# What each European award is about, for the role and the axis it shows.
+LIKE = {"GS": "TS", "EA": "TA"}
 MOMENT_OVERALL = 97.0
 MOMENTS = ROOT / "data/curated/memorable_performances.csv"
 # More than two men level at the top is not an award, it is a queue.
@@ -118,7 +124,7 @@ def card(cat: Catalogue, *, tag: str, player: str, club: str, league: str, seaso
     position = position or (own.iloc[0]["position"] if len(own) else "Forward")
     if role is None:
         role = LEGENDS_ROLE.get(player) or (
-            "Portero" if position == "Goalkeeper" else ROLE.get((tag, position), "Mediapunta"))
+            "Portero" if position == "Goalkeeper" else ROLE.get((LIKE.get(tag, tag), position), "Mediapunta"))
         same = own[own["position"] == position]
         if len(same) and position != "Goalkeeper":
             role = same.iloc[0]["role"]
@@ -128,7 +134,7 @@ def card(cat: Catalogue, *, tag: str, player: str, club: str, league: str, seaso
     face = {a: float(typical[a]) for a in AXES}
     if position != "Goalkeeper":
         # What the card celebrates is the axis that reaches the rating.
-        best = {"TS": "attack", "TA": "creation"}.get(tag) or max(face, key=face.get)
+        best = {"TS": "attack", "TA": "creation"}.get(LIKE.get(tag, tag)) or max(face, key=face.get)
         if tag == "MN" and (position == "Midfielder" or role == "Lateral ofensivo"):
             best = "creation"
         face = {a: min(v, overall - 1) for a, v in face.items()}
@@ -166,26 +172,42 @@ def build() -> pd.DataFrame:
         ["league", "season", "player_id", "player"], as_index=False,
     ).agg(goals=("goals", "sum"), assists=("assists", "sum"), shots=("shots", "sum"),
           minutes=("minutes", "sum"), team=("team", "last"), position=("position", "last"))
+    awards = pd.read_csv(ROOT / "data/curated/award_winners.csv")
+    shoes = {(r.season, person_key(r.player)): r.value
+             for r in awards[awards["tag"] == "GS"].itertuples()}
+    best_assists = seasons.groupby("season")["assists"].max()
     line = {"F": "Forward", "M": "Midfielder", "D": "Defender"}
     for tag, col in (("TS", "goals"), ("TA", "assists")):
         grp = seasons.groupby(["league", "season"])[col]
         top = seasons[seasons[col] == grp.transform("max")]
-        top = top[top.groupby(["league", "season"])[col].transform("size") <= MAX_TIED]
+        top = top.assign(tied=top.groupby(["league", "season"])[col].transform("size"))
         for r in top.itertuples():
             label = season_label(r.season)
+            won = tag
+            if tag == "TS" and (label, person_key(r.player)) in shoes:
+                won = "GS"
+                official = shoes.pop((label, person_key(r.player)))
+                assert official == r.goals, (label, r.player, official, r.goals)
+            elif tag == "TA" and r.assists == best_assists[r.season]:
+                won = "EA"
+            elif r.tied > MAX_TIED:
+                continue
             out.append(card(
-                cat, tag=tag, player=r.player, club=r.team, league=LEAGUES[r.league], season=label,
-                when=label, overall=AWARD_OVERALL, value=getattr(r, col), rates=per90(r),
+                cat, tag=won, player=r.player, club=r.team, league=LEAGUES[r.league], season=label,
+                when=label, overall=OVERALL[won], value=getattr(r, col), rates=per90(r),
                 position=None if len(cat.of(r.player)) else line.get(str(r.position)[:1])))
 
     winners = pd.read_csv(ROOT / "data/reference/ballon_dor_winners.csv")
     winners = winners.rename(columns={"year": "season", "winner": "player"}).assign(tag="BD")
-    awards = pd.concat([winners, pd.read_csv(ROOT / "data/curated/award_winners.csv")], ignore_index=True)
-    for r in awards.itertuples():
+    # Golden Shoes from before Understat: the rest are already in, with its figures.
+    assert all(int(season[:2]) > 90 or int(season[:2]) < 14 for season, _ in shoes), shoes
+    awards = awards[[t != "GS" or (s, person_key(p)) in shoes
+                     for t, s, p in zip(awards["tag"], awards["season"], awards["player"])]]
+    for r in pd.concat([winners, awards], ignore_index=True).itertuples():
         out.append(card(
             cat, tag=r.tag, player=r.player, club=r.club,
             league=r.league if isinstance(r.league, str) else "", season=str(r.season),
-            when=str(r.season), overall=BALLON_OVERALL if r.tag == "BD" else AWARD_OVERALL,
+            when=str(r.season), overall=OVERALL[r.tag],
             position=r.position if isinstance(r.position, str) else POSITION.get(r.player, "Forward"),
             value=r.value))
 

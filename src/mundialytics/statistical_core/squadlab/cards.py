@@ -55,19 +55,20 @@ TIERS = (
 # draws, so 2% icons means most drafts show one and some show none — rare enough
 # to be the thing you remember, common enough to be worth chasing. Special cards
 # are scarcer. A whole draft deals 90 cards, which is a historic performance every
-# 11 drafts and, with the weights below, a top assister every four, a top scorer
-# every 18, a keeper's award every 25 and a Ballon d'Or every 40. A 97 or a 99 in
-# every draft would decide them all.
+# 11 drafts and, with the weights below, a league award every three or four, a
+# European one every 18 and a Ballon d'Or every 47. A 97 or a 99 in every draft
+# would decide them all.
 KIND_P = {"actual": 0.875, "prime": 0.100, "icono": 0.020, "partido": 0.001, "premio": 0.004}
 
 
 def special_weight(tag: str) -> float:
     """How often a special card comes up against the others of its kind.
 
-    Without it a Ballon d'Or was as likely as any top assister. The names the
+    Without it a Ballon d'Or was as likely as a league's top assister. The names the
     page gives these rarities are in web/components/squadlab/special.tsx.
     """
-    return {"BD": 1.0, "TS": 4.0, "GG": 4.0, "TA": 5.0}.get(tag, 1.0)
+    # There are only seven Yashins: at a Golden Shoe's weight nobody would see one.
+    return {"TS": 6.0, "TA": 6.0, "GG": 6.0, "GS": 3.0, "EA": 3.0, "YT": 12.0}.get(tag, 1.0)
 
 # P(tier | kind). The actual-card ladder is deliberately bottom-heavy: if gold
 # is the median card then gold stops feeling like anything.
@@ -113,7 +114,7 @@ class Card:
     n_def: float
     matches: int
     source: str
-    # Special cards only: why the card exists (BD, TS, TA, GG, MN), its figure
+    # Special cards only: why the card exists (BD, GS, EA, YT, TS, TA, GG, MN), its figure
     # (36 goals) and, for a match, "rival|date".
     tag: str = ""
     value: float = 0.0

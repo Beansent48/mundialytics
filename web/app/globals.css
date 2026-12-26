@@ -386,7 +386,16 @@
       linear-gradient(170deg, #ffffff, #e3e7ef);
     color: #1a1c24;
   }
-  /* An award: black, with everything on it in gold. */
+  /* Best in a league: blue steel, engraved in silver. */
+  .mv-card-liga {
+    --frame: #9db4d6;
+    background: linear-gradient(165deg, #3d4f70, #1f2a40 55%, #141c2c);
+    color: #e6eefb;
+  }
+  .mv-card-liga::after {
+    background: linear-gradient(145deg, rgba(214, 230, 255, 0.2), transparent 42%);
+  }
+  /* Best in Europe: black, with everything on it in gold. */
   .mv-card-premio {
     --frame: #d9ab3c;
     background: radial-gradient(90% 60% at 50% 0, #4a390f, #17130a 70%, #0d0b06);
@@ -406,6 +415,7 @@
 
   /* The frame follows the shield, corners cut. It takes the place of the rim. */
   .mv-card-icono::before,
+  .mv-card-liga::before,
   .mv-card-premio::before,
   .mv-card-bd::before {
     border-radius: 0;

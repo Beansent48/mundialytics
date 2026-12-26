@@ -11,8 +11,17 @@ export type Rarity = "rare" | "epic" | "mythic";
 /** The names of special_weight() in squadlab/cards.py: what is dealt less, sounds like it. */
 export function rarityOf(tag: SpecialReason["tag"]): Rarity {
   if (tag === "BD") return "mythic";
-  if (tag === "TA") return "rare";
-  return "epic";
+  return isLeagueAward(tag) ? "rare" : "epic";
+}
+
+/** Best in a league (95). The other awards are for the best in Europe or beyond. */
+const isLeagueAward = (tag: SpecialReason["tag"]) => tag === "TS" || tag === "TA" || tag === "GG";
+
+/** The look of a card that is not an ordinary current one: a class, .mv-card-*. */
+export function designOf({ kind, special }: SquadPlayer): string {
+  if (kind !== "premio" || !special) return kind;
+  if (special.tag === "BD") return "bd";
+  return isLeagueAward(special.tag) ? "liga" : "premio";
 }
 
 type SpecialText = {
@@ -35,6 +44,9 @@ export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null 
     if (tag === "BD") {
       return { name: t("BD.name"), stat: t("BD.stat", { when }), note: t("BD.note", { team }) };
     }
+    if (tag === "YT") {
+      return { name: t("YT.name"), stat: t("YT.stat", { when }), note: t("YT.note", { team, when }) };
+    }
     if (tag === "MN") {
       if (!moment) return { name: t("MN.name"), stat: when, note: team };
       const text = (part: string) => t(`moments.${moment}.${part}`);
@@ -56,7 +68,7 @@ export function useSpecialReason(): (player: SquadPlayer) => SpecialText | null 
     return {
       name: t(`${key}.name`),
       stat: t(`${key}.stat`, { n }),
-      note: t(`${key}.note`, { league: league ?? "", when }),
+      note: t(`${key}.note`, { league: league ?? "", when, team }),
     };
   };
 }

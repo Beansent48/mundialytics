@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { tierOf } from "@/components/squadlab/player-card";
+import { designOf } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { ordinal } from "@/lib/utils";
 
@@ -28,6 +29,7 @@ const TIER_COLORS: Record<string, [string, string, string, string]> = {
   prime: ["#5fe3cd", "#3fc5af", "#1fa892", "#04201d"],
   icono: ["#ffffff", "#f1f3f7", "#e3e7ef", "#1a1c24"],
   premio: ["#4a390f", "#17130a", "#0d0b06", "#f8dc8a"],
+  liga: ["#3d4f70", "#1f2a40", "#141c2c", "#e6eefb"],
   bd: ["#fff3bd", "#f2c230", "#d79c1c", "#2a1800"],
   partido: ["#22336f", "#0c1433", "#14774a", "#ffffff"],
 };
@@ -232,7 +234,7 @@ export function ShareCard({
     let cx = (SIZE - (cw * 3 + cgap * 2)) / 2;
     for (const p of top) {
       const rounded = Math.round(p.overall);
-      const design = p.special?.tag === "BD" ? "bd" : p.kind !== "actual" ? p.kind : tierOf(rounded);
+      const design = p.kind !== "actual" ? designOf(p) : tierOf(rounded);
       const [c1, c2, c3, ink] = TIER_COLORS[design] ?? TIER_COLORS.bronze;
 
       const grad = ctx.createLinearGradient(cx, 690, cx + cw, 690 + ch);

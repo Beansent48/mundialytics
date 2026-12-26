@@ -18,8 +18,10 @@ def special() -> pd.DataFrame:
 def test_awards_rate_what_they_should(special):
     by_tag = special.groupby("tag")["overall"]
     assert by_tag.min()["BD"] == by_tag.max()["BD"] == 100
-    for tag in ("TS", "TA", "GG"):
+    for tag in ("GS", "EA", "YT"):  # the best in Europe
         assert by_tag.min()[tag] == by_tag.max()[tag] == 99
+    for tag in ("TS", "TA", "GG"):  # the best in a league
+        assert by_tag.min()[tag] == by_tag.max()[tag] == 95
     assert by_tag.min()["MN"] == by_tag.max()["MN"] == 97
 
 
@@ -32,7 +34,23 @@ def test_the_file_is_complete(special):
 
 def test_known_seasons_are_right(special):
     cards = special.set_index("card_id")
-    assert cards.loc["pre_ts_robert-lewandowski_2021", "value"] == 41
+    assert cards.loc["pre_gs_robert-lewandowski_2021", "value"] == 41
+    assert cards.loc["pre_yt_unai-simon_2026", "position"] == "Goalkeeper"
+
+
+def test_europe_s_best_does_not_have_his_league_s_card_as_well(special):
+    def who(*tags):
+        rows = special[special["tag"].isin(tags)]
+        return set(zip(rows["player"].map(C.person_key), rows["season_label"]))
+
+    assert not who("GS") & who("TS")
+    assert not who("EA") & who("TA")
+    # Every season since 1996/97 has its Golden Shoe.
+    assert special.loc[special["tag"] == "GS", "season_label"].nunique() == 30
+
+
+def test_a_ballon_d_or_has_the_right_club(special):
+    cards = special.set_index("card_id")
     assert cards.loc["pre_bd_lionel-messi_2012", "club"] == "Barcelona"
 
 
@@ -76,7 +94,7 @@ def test_a_ballon_d_or_is_scarcer_than_the_other_awards():
         pytest.skip("squadlab_cards.csv not built")
     got = pd.Series([pool._pick("premio", "elite", "Forward").tag for _ in range(1500)])
     per_card = got.value_counts() / awards[awards["position"] == "Forward"]["tag"].value_counts()
-    assert per_card["BD"] * 2 < per_card["TS"] < per_card["TA"]
+    assert per_card["BD"] * 2 < per_card["GS"] < min(per_card["TS"], per_card["TA"])
 
 
 def test_the_sandbox_can_keep_every_modifier():

@@ -7,7 +7,13 @@ import { rarityOf, useSpecialReason } from "@/components/squadlab/special";
 import { api, type SpecialReason, type SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-const TAGS: SpecialReason["tag"][] = ["BD", "TS", "TA", "GG", "MN"];
+const TAGS: SpecialReason["tag"][] = ["BD", "GS", "EA", "YT", "MN", "TS", "TA", "GG"];
+
+/** Newest first, whether it says 2005, 98/99 or a full date. */
+const played = (c: SquadPlayer) => {
+  const when = c.special?.date ?? c.season ?? "";
+  return /^\d\d\//.test(when) ? `${when < "60" ? "20" : "19"}${when}` : when;
+};
 
 /** Every special card there is, owned or not: what is missing is the point. */
 export function SpecialCollection({ owned }: { owned: string[] }) {
@@ -32,7 +38,7 @@ export function SpecialCollection({ owned }: { owned: string[] }) {
       <p className="mt-1 text-[0.82rem] text-muted">{t("lead", { have: count(cards), total: cards.length })}</p>
       {TAGS.map((tag) => {
         const group = cards.filter((c) => c.special?.tag === tag)
-          .sort((a, b) => (b.special?.date ?? b.season ?? "").localeCompare(a.special?.date ?? a.season ?? ""));
+          .sort((a, b) => played(b).localeCompare(played(a)));
         return (
           <details key={tag} className="mt-2 border-t border-border pt-2">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-[0.86rem]">

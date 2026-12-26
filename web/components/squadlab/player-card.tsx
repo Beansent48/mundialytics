@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { PlayerStatsPanel } from "@/components/squadlab/player-stats-popover";
-import { isSpecialEdition, rarityOf, useSpecialReason } from "@/components/squadlab/special";
+import { designOf, isSpecialEdition, rarityOf, useSpecialReason } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +39,7 @@ const AURA: Record<string, string | undefined> = {
   elite: "#8b5cff",
   prime: "#2fe0c6",
   icono: "#e3c069",
+  liga: "#8fb4e8",
   premio: "#ffcf4a",
   bd: "#ffcf4a",
   partido: "#3fd08a",
@@ -46,6 +47,9 @@ const AURA: Record<string, string | undefined> = {
 
 const AWARD_ICON: Record<string, LucideIcon | undefined> = {
   BD: Trophy,
+  GS: Goal,
+  EA: Handshake,
+  YT: Hand,
   TS: Goal,
   TA: Handshake,
   GG: Hand,
@@ -104,7 +108,7 @@ export function PlayerCard({
   const special = isSpecialEdition(player.kind) ? player.special ?? null : null;
   const reason = useSpecialReason()(player);
   const AwardIcon = special ? AWARD_ICON[special.tag] : undefined;
-  const design = special?.tag === "BD" ? "bd" : player.kind === "actual" ? tier : player.kind;
+  const design = player.kind === "actual" ? tier : designOf(player);
   const aura = AURA[design];
   // What a lucky deal looks like: light for a good card, rays for the rarest.
   const rare = player.kind === "icono" || (special !== null && rarityOf(special.tag) !== "rare");

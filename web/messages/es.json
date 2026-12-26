@@ -721,18 +721,33 @@
         "stat": "Balón de Oro {when}",
         "note": "Ganó el premio con: {team}."
       },
+      "GS": {
+        "name": "Bota de Oro",
+        "stat": "{n} goles",
+        "note": "Bota de Oro europea de la {when}, con: {team}."
+      },
+      "EA": {
+        "name": "Máximo asistente de Europa",
+        "stat": "{n} asistencias",
+        "note": "Máximo asistente de las cinco grandes ligas en la {when}, con: {team}. Según el recuento de Understat."
+      },
+      "YT": {
+        "name": "Trofeo Yashin",
+        "stat": "Trofeo Yashin {when}",
+        "note": "Mejor portero del mundo de {when} para France Football. Jugaba en: {team}."
+      },
       "TS": {
-        "name": "Máximo goleador",
+        "name": "Máximo goleador de liga",
         "stat": "{n} goles",
         "note": "Máximo goleador de {league} en la {when}."
       },
       "TA": {
-        "name": "Máximo asistente",
+        "name": "Máximo asistente de liga",
         "stat": "{n} asistencias",
         "note": "Máximo asistente de {league} en la {when}, según el recuento de Understat."
       },
       "GG": {
-        "name": "Mejor portero",
+        "name": "Mejor portero de liga",
         "stat": "{n} porterías a cero",
         "note": "Guante de Oro de {league} en la {when}."
       },

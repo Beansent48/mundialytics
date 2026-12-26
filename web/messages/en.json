@@ -721,18 +721,33 @@
         "stat": "Ballon d’Or {when}",
         "note": "Won the award with: {team}."
       },
+      "GS": {
+        "name": "Golden Shoe",
+        "stat": "{n} goals",
+        "note": "European Golden Shoe in {when}, with: {team}."
+      },
+      "EA": {
+        "name": "Europe’s top assister",
+        "stat": "{n} assists",
+        "note": "Top assister of the big five leagues in {when}, with: {team}. By Understat’s count."
+      },
+      "YT": {
+        "name": "Yashin Trophy",
+        "stat": "Yashin Trophy {when}",
+        "note": "France Football’s best goalkeeper in the world, {when}. He played for: {team}."
+      },
       "TS": {
-        "name": "Top scorer",
+        "name": "League top scorer",
         "stat": "{n} goals",
         "note": "{league} top scorer in {when}."
       },
       "TA": {
-        "name": "Top assister",
+        "name": "League top assister",
         "stat": "{n} assists",
         "note": "{league} top assister in {when}, by Understat’s count."
       },
       "GG": {
-        "name": "Best keeper",
+        "name": "League’s best keeper",
         "stat": "{n} clean sheets",
         "note": "{league} Golden Glove in {when}."
       },

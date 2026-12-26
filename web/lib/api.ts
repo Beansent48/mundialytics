@@ -322,7 +322,7 @@ export type ScorerRace = {
 
 export type SpecialReason = {
   /** BD Ballon d'Or, TS top scorer, TA top assister, GG best keeper, MN a historic performance. */
-  tag: "BD" | "TS" | "TA" | "GG" | "MN";
+  tag: "BD" | "GS" | "EA" | "YT" | "TS" | "TA" | "GG" | "MN";
   /** Its figure: goals, assists, goals conceded (Zamora) or clean sheets. */
   value: number | null;
   league: string | null;
