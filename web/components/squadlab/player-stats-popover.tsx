@@ -39,6 +39,7 @@ export function PlayerStatsPanel({
   const isIcono = player.kind === "icono";
   const reason = useSpecialReason()(player);
   const moment = reason?.moment;
+  const award = reason?.award;
   const isSpecial = isPrime || isIcono || reason !== null;
   const highlight = reason ?? player.highlight;
   const enrichment = player.enrichment;
@@ -229,20 +230,44 @@ export function PlayerStatsPanel({
       </div>
 
       {/* ── Substats / highlight ── */}
-      <div className={cn("max-h-[18rem] overflow-y-auto px-4 py-3", moment && "hidden")}>
+      <div className={cn("overflow-y-auto px-4 py-3", award ? "max-h-[26rem]" : "max-h-[18rem]", moment && "hidden")}>
         {isSpecial ? (
           highlight && (highlight.stat || highlight.note) ? (
             <>
-              <p className="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-dim">
-                {reason ? t("special.why") : isPrime ? t("primeSeason") : t("careerHighlight")}
-              </p>
-              {highlight.stat ? (
-                <p className="mt-2 text-[0.96rem] font-semibold leading-snug text-text">
-                  {highlight.stat}
-                </p>
+              {award ? (
+                <>
+                  <p className="text-[0.7rem] font-medium text-muted">{award.season}</p>
+                  <dl className="mt-1.5 grid grid-cols-3 gap-1.5">
+                    {award.figures.map(({ label, value }) => (
+                      <div key={label} className="flex flex-col-reverse justify-end rounded-md bg-surface-2 px-2 py-1.5">
+                        <dt className="text-[0.62rem] leading-tight text-muted">{label}</dt>
+                        <dd className="text-[1rem] font-semibold tabular-nums leading-tight">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : (
+                <>
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-dim">
+                    {reason ? t("special.why") : isPrime ? t("primeSeason") : t("careerHighlight")}
+                  </p>
+                  {highlight.stat ? (
+                    <p className="mt-2 text-[0.96rem] font-semibold leading-snug text-text">
+                      {highlight.stat}
+                    </p>
+                  ) : null}
+                </>
+              )}
+              {award?.story ? (
+                <p className="mt-3 text-[0.83rem] leading-relaxed text-text">{award.story}</p>
+              ) : null}
+              {award?.facts.length ? (
+                <ul className="mt-2 flex list-disc flex-col gap-1 pl-4 text-[0.8rem] leading-relaxed text-text marker:text-dim">
+                  {award.facts.map((fact) => <li key={fact}>{fact}</li>)}
+                </ul>
               ) : null}
               {highlight.note ? (
-                <p className="mt-2 text-[0.83rem] leading-relaxed text-muted">
+                <p className={cn("leading-relaxed text-muted", award ? "mt-2.5 text-[0.72rem]" : "mt-2 text-[0.83rem]")}>
                   {highlight.note}
                 </p>
               ) : null}

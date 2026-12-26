@@ -19,6 +19,7 @@ every result.
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import time
 from functools import lru_cache
@@ -255,7 +256,8 @@ def _special_of(c) -> dict | None:
         return None
     moment, _, day = c.detail.partition("|")
     return {"tag": c.tag, "value": int(c.value) or None, "league": c.league or None,
-            "moment": moment or None, "date": day or None}
+            "moment": moment or None, "date": day or None,
+            "stats": json.loads(c.stats) if c.stats else None}
 
 
 @lru_cache(maxsize=1)
@@ -288,6 +290,7 @@ CARD_CLUB = {
     "paris saint germain": "Paris SG",
     "paris saint-germain": "Paris SG",
     "rasenballsport leipzig": "RB Leipzig",
+    "sporting cp": "Sporting CP",
     "vfb stuttgart": "Stuttgart",
 }
 

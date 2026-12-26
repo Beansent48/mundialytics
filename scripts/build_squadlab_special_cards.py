@@ -19,10 +19,16 @@ Sources: Understat for scorers and assisters (big five, 2014/15 to
 award_winners.csv for the rest. Understat counts assists its own way, so a TA
 or EA card is the leader by Understat's count, not necessarily the league's.
 
+`stats` holds each award's season in figures: from Understat since 2014/15
+(special_card_facts.py), and before that from data/curated/award_seasons.csv,
+read off the career tables on Wikipedia. The Ballon d'Or cards always use the
+latter, because they count every competition.
+
     python scripts/build_squadlab_special_cards.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -30,12 +36,14 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from mundialytics.identity.current_squads import _fold  # noqa: E402
 from mundialytics.statistical_core.squadlab.match_players import CARD_RATES  # noqa: E402
 from mundialytics.statistical_core.squadlab.cards import (  # noqa: E402
     DEFAULT_CARDS_PATH, SPECIAL_CARDS_PATH, person_key,
 )
+from special_card_facts import SeasonFacts  # noqa: E402
 
 UNDERSTAT = ROOT / "data/external/advanced/understat"
 LEAGUES = {"ENG-Premier League": "Premier League", "ESP-La Liga": "La Liga",
@@ -46,6 +54,7 @@ OVERALL = {"BD": BALLON_OVERALL, **dict.fromkeys(("GS", "EA", "YT"), EUROPE_OVER
 # What each European award is about, for the role and the axis it shows.
 LIKE = {"GS": "TS", "EA": "TA"}
 MOMENT_OVERALL = 97.0
+SEASONS = ROOT / "data/curated/award_seasons.csv"
 MOMENTS = ROOT / "data/curated/memorable_performances.csv"
 # More than two men level at the top is not an award, it is a queue.
 MAX_TIED = 2
@@ -53,6 +62,14 @@ MAX_TIED = 2
 CLUBS = {"Paris Saint Germain": "Paris Saint-Germain", "RasenBallsport Leipzig": "RB Leipzig",
          "Paris Saint-Germain / Inter Miami": "Paris Saint-Germain", "Verona": "Hellas Verona",
          "AC Milan": "Milan"}
+# Rivals Understat spells its own way.
+RIVALS = {**CLUBS, "SPAL 2013": "SPAL", "Parma Calcio 1913": "Parma", "FC Cologne": "Köln",
+          "Deportivo La Coruna": "Deportivo", "Alaves": "Alavés", "Sporting Gijon": "Sporting de Gijón",
+          "Saint-Etienne": "Saint-Étienne", "Atletico Madrid": "Atlético Madrid"}
+# Team-mates whose one-word name says too little on its own.
+PARTNERS = {"Vinícius Júnior": "Vinícius", "Luis Henrique": "Luis Henrique", "Ferrán Torres": "Ferran Torres",
+            "Luis Díaz": "Luis Díaz", "Karl Toko Ekambi": "Toko Ekambi",
+            "Sergej Milinkovic-Savic": "Milinković-Savić"}
 DISPLAY = {"Son Heung-Min": "Son", "Wissam Ben Yedder": "Ben Yedder", "Ángel Di María": "Di María",
            "Kevin De Bruyne": "De Bruyne", "Marco van Basten": "Van Basten", "Bas Dost": "Dost",
            "Marc-André ter Stegen": "ter Stegen", "David de Gea": "de Gea", "Sepe Elye Wahi": "Wahi",
@@ -155,6 +172,71 @@ def card(cat: Catalogue, *, tag: str, player: str, club: str, league: str, seaso
     }
 
 
+def season_code(label: str) -> int:
+    """Understat's season: 14/15 is 1415, and so is an award given in 2015."""
+    return int(label.replace("/", "")) if "/" in label else (int(label) - 2001) * 100 + int(label) - 2000
+
+
+def add_stats(cat: Catalogue, cards: list[dict], seasons: pd.DataFrame) -> None:
+    """Fill in `stats` for every award."""
+    facts = SeasonFacts()
+    typed = pd.read_csv(SEASONS)
+    typed = {(r.tag, r.when, person_key(r.player)): r for r in typed.itertuples()}
+
+    def short(name: str) -> str:
+        own = cat.of(name)
+        return PARTNERS.get(name) or DISPLAY.get(name) or (own.iloc[0]["display"] if len(own) else name)
+
+    for c in cards:
+        tag, who = c["tag"], person_key(c["player"])
+        if tag == "MN":
+            continue
+        hand = typed.pop((tag, c["season_label"], who), None)
+        if hand is not None:
+            figures = {"matches": hand.matches, "goals": hand.goals, "leagueGoals": hand.league_goals}
+            c["stats"] = {"scope": "all" if tag == "BD" else "league", "season": hand.season, "club": hand.club,
+                          **{k: int(v) for k, v in figures.items() if pd.notna(v)}}
+        code = season_code(c["season_label"])
+        if code < 1415 or code > 2526:
+            assert hand is not None, c["card_id"]
+            continue
+        found = facts.find(code, {who, person_key(c["display"])}, person_key)
+        row = seasons[(seasons["season"] == code) & (seasons["player"].map(person_key) == who)]
+        if tag == "BD":
+            # Every competition from the table; the assists, the league's.
+            c["stats"]["leagueAssists"] = facts.outfield(found[0], code, found[1], "goals")["assists"]
+        elif c["position"] == "Goalkeeper":
+            s = facts.keeper(found[0], code, found[1])
+            if tag == "GG" and c["league"] == "La Liga":
+                s["conceded"] = c["value"]  # the trophy's own count
+            elif tag == "GG":
+                assert s["clean"] == c["value"], c["card_id"]
+            if tag == "YT":  # the award looks at more than one league
+                s = {k: s[k] for k in ("matches", "clean")}
+            c["stats"] = {"scope": "league", "season": season_label(code), **s}
+        elif found is None:
+            # Understat has no matches for the Bundesliga in 2024/25, only totals.
+            r = row.sort_values("minutes").iloc[-1]
+            c["stats"] = {"scope": "league", "season": season_label(code), "matches": int(r.matches),
+                          "goals": int(r.goals), "assists": int(r.assists), "shots": int(r.shots),
+                          "chances": int(r.key_passes)}
+            what = "assists" if tag in ("TA", "EA") else "goals"
+            rest = seasons[(seasons["league"] == r.league) & (seasons["season"] == code)
+                           & (seasons["player_id"] != r.player_id)]
+            c["stats"]["lead"] = int(r[what]) - int(rest[what].max())
+        else:
+            what = "assists" if tag in ("TA", "EA") else "goals"
+            s = facts.outfield(found[0], code, found[1], what)
+            assert s[what] == c["value"], c["card_id"]
+            s["rival"] = RIVALS.get(s["rival"], s["rival"])
+            if "partner" in s:
+                s["partner"] = short(s["partner"])
+            c["stats"] = {"scope": "league", "season": season_label(code), **s}
+    assert not typed, typed
+    for c in cards:
+        c["stats"] = json.dumps(c["stats"], ensure_ascii=False, separators=(",", ":")) if "stats" in c else ""
+
+
 def per90(row) -> dict:
     n = max(float(row.minutes), 90.0) / 90.0
     return {"rate_g": round(row.goals / n, 4), "rate_a": round(row.assists / n, 4),
@@ -171,7 +253,7 @@ def build() -> pd.DataFrame:
     seasons = seasons.sort_values("minutes").groupby(
         ["league", "season", "player_id", "player"], as_index=False,
     ).agg(goals=("goals", "sum"), assists=("assists", "sum"), shots=("shots", "sum"),
-          minutes=("minutes", "sum"), team=("team", "last"), position=("position", "last"))
+          key_passes=("key_passes", "sum"), matches=("matches", "sum"), minutes=("minutes", "sum"), team=("team", "last"), position=("position", "last"))
     awards = pd.read_csv(ROOT / "data/curated/award_winners.csv")
     shoes = {(r.season, person_key(r.player)): r.value
              for r in awards[awards["tag"] == "GS"].itertuples()}
@@ -216,6 +298,7 @@ def build() -> pd.DataFrame:
                         season=r.season, when=r.date, overall=MOMENT_OVERALL, position=r.position,
                         role=r.role, value=None, detail=f"{r.key}|{r.date}"))
 
+    add_stats(cat, out, seasons)
     df = pd.DataFrame(out)
     # Two leagues' trophies in one season would share an id.
     assert df["card_id"].is_unique, df.loc[df["card_id"].duplicated(keep=False), "card_id"].tolist()

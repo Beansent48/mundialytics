@@ -27,7 +27,7 @@ def test_awards_rate_what_they_should(special):
 
 def test_the_file_is_complete(special):
     assert special["card_id"].is_unique
-    needed = [c for c in C.Card.__dataclass_fields__ if c not in ("league", "value", "detail")]
+    needed = [c for c in C.Card.__dataclass_fields__ if c not in ("league", "value", "detail", "stats")]
     assert not special[needed].isna().any().any()
     assert set(special["position"]) == set(C.FORMATION_SLOTS["4-3-3"])
 
@@ -66,6 +66,21 @@ def test_historic_performances_are_few_from_every_line_and_have_their_words(spec
         assert set(words) == keys
         assert all(w[k] for w in words.values() for k in ("mark", "title", "match", "what", "story"))
         assert all(len(w["mark"]) <= 5 for w in words.values())  # it is printed on the card
+
+
+def test_every_award_says_how_that_season_went(special):
+    awards = special[special["kind"] == "premio"]
+    stats = awards.set_index("card_id")["stats"].map(json.loads)
+    assert all(s["season"] and len(s) >= 4 for s in stats)
+    written = awards[awards["tag"].isin(["BD", "GS", "EA", "YT"])]["card_id"].str.removeprefix("pre_")
+    for language in ("es", "en"):
+        text = json.loads((C.ROOT / f"web/messages/{language}.json").read_text(encoding="utf-8"))
+        stories = text["squadlab"]["special"]["stories"]
+        assert set(stories) == set(written) and all(stories.values())
+    # Known seasons, one from each source.
+    assert stats["pre_bd_lionel-messi_2012"]["goals"] == 73
+    assert stats["pre_gs_robert-lewandowski_2021"]["matches"] == 29
+    assert stats["pre_ta_harry-kane_2021"]["partner"] == "Son"
 
 
 def test_one_man_whatever_name_his_card_uses():

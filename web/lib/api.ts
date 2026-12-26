@@ -320,6 +320,34 @@ export type ScorerRace = {
   }[];
 };
 
+/** The season that won an award. What a card has depends on the award and the year. */
+export type AwardStats = {
+  /** Whether `matches` and `goals` count every competition or only the league. */
+  scope: "all" | "league";
+  season: string;
+  /** Only when it can differ from the club on the card. */
+  club?: string;
+  matches?: number;
+  goals?: number;
+  assists?: number;
+  shots?: number;
+  chances?: number;
+  leagueGoals?: number;
+  leagueAssists?: number;
+  conceded?: number;
+  clean?: number;
+  /** Ahead of the second in that league; 0 when shared. */
+  lead?: number;
+  /** % of his team's goals in the matches he played. */
+  share?: number;
+  streak?: number;
+  hattricks?: number;
+  best?: number;
+  rival?: string;
+  partner?: string;
+  together?: number;
+};
+
 export type SpecialReason = {
   /** BD Ballon d'Or, TS top scorer, TA top assister, GG best keeper, MN a historic performance. */
   tag: "BD" | "GS" | "EA" | "YT" | "TS" | "TA" | "GG" | "MN";
@@ -330,6 +358,8 @@ export type SpecialReason = {
   /** Which one: its words are in messages, squadlab.special.moments. */
   moment: string | null;
   date: string | null;
+  /** An award's season in figures; null for a historic performance. */
+  stats: AwardStats | null;
 };
 
 export type SquadPlayer = {

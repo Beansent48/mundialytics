@@ -119,6 +119,8 @@ class Card:
     tag: str = ""
     value: float = 0.0
     detail: str = ""
+    # An award's season in figures, as JSON.
+    stats: str = ""
 
     @property
     def measured_defense(self) -> bool:
@@ -244,7 +246,7 @@ def load_cards(path: str | None = None) -> pd.DataFrame:
     if path is None and SPECIAL_CARDS_PATH.exists():
         df = pd.concat([df, pd.read_csv(SPECIAL_CARDS_PATH, dtype={"season_label": str})],
                        ignore_index=True)
-    for c in ("tag", "detail"):
+    for c in ("tag", "detail", "stats"):
         df[c] = df[c].fillna("") if c in df.columns else ""
     df["value"] = df["value"].fillna(0.0) if "value" in df.columns else 0.0
     for c in ("club", "league", "role", "season_label", "source", "display"):
