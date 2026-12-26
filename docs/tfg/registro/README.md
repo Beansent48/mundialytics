@@ -53,6 +53,6 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-25 | [Tests de la web en la integración continua y repaso del modo liga](2026-12-25-ci-web-modo-liga.md) | reproducido en local |
 | 2026-12-26 | [O5: pre-registro de los experimentos de mejora](2026-12-26-o5-preregistro.md) | registrado |
 | 2026-12-26 | [O5: resultados de las tres hipótesis](2026-12-26-o5-resultados.md) | A rechazada; B pendiente de confirmar; C no ejecutable |
-| 2026-12-26 | [O5-B: validación con datos no vistos](2026-12-26-o5-validacion-b.md) | en curso |
+| 2026-12-26 | [O5-B: validación con datos no vistos](2026-12-26-o5-validacion-b.md) | cumple en segundas divisiones; no concluye en 2026/27 |
 
 Mantén la tabla al día: es el borrador del anexo A.

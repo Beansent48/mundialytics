@@ -15,8 +15,11 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from common import OUT, SEASONS, interval, load_matches, over_ll, rps, trio  # noqa: E402
 
+from mundialytics.features.squad_value import MAX_AGE_DAYS  # noqa: E402
 from mundialytics.statistical_core.prediction_engine import DEPLOYED_CLUB_ENGINE_KWARGS as K  # noqa: E402
 
+# as long as the engine itself accepts a squad value; 10 days reproduces the first run of V2
+MAX_AGE = 10 if "--age10" in sys.argv else MAX_AGE_DAYS
 dataset = sys.argv[1]
 df = load_matches(dataset)
 if dataset == "second":
@@ -26,7 +29,7 @@ else:
     if lo >= pd.Timestamp("2026-12-28") and pd.Timestamp.now() < hi:
         raise SystemExit("the confirmation is scored once, when the season is over")
     d = df[(df.season == "2026-2027") & df.date.between(lo, hi)]
-    label = f"big5_{lo:%Y%m%d}_{hi:%Y%m%d}"
+    label = f"big5_{lo:%Y%m%d}_{hi:%Y%m%d}" + ("_age10" if MAX_AGE == 10 else "")
 d = d.reset_index(drop=True)
 assert d.match_id.is_unique
 
@@ -44,7 +47,7 @@ else:
     c = pd.read_csv(OUT + "big5_2627_components.csv").set_index("match_id").loc[d.match_id]
     v = pd.read_csv("data/processed/squad_values.csv", parse_dates=["snap"]).rename(columns={"snap": "date"}).sort_values("date")
     val = [d.match_id.map(pd.merge_asof(d[["match_id", "date", s]].rename(columns={s: "team"}).sort_values("date"), v, on="date",
-                                        by="team", allow_exact_matches=False, tolerance=pd.Timedelta(days=10))
+                                        by="team", allow_exact_matches=False, tolerance=pd.Timedelta(days=MAX_AGE))
                           .set_index("match_id").v18).values for s in ("home_team", "away_team")]
     dv = np.log(val[0] / val[1])
     print(f"squad value on both sides: {np.isfinite(dv).mean():.1%}")

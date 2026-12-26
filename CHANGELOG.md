@@ -9,6 +9,9 @@ Nothing deployed. Scripts in `scripts/o5/`, results in
   interval excludes the gain asked for.
 - **Strength updated after every match day: promising, not confirmed.** RPS -0.00078, 6/6,
   on seasons already partly seen. Frozen and to be judged on matches from 2026-12-28.
+- **The same idea on matches no arm had seen.** Second divisions, strength layer alone,
+  12,330 matches: RPS -0.00518, 6/6 seasons, and better than a plain 730-day half-life.
+  2026/27 so far, full chain, 608 matches: inconclusive.
 - **Found on the way:** the served attack/defence fit has no time decay and reads every
   match since 2000, while the published walk-forward starts in 2014. No difference on the
   1X2; over/under 2.5 log loss is 0.00103 worse as served, before the market level.

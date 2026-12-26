@@ -49,6 +49,10 @@ calcula con un ajuste que empieza en 2014. En el 1X2 la diferencia es nula (−0
 de 2,5 goles la versión servida es 0,00103 peor en log loss, y empeora en 6 de 6 temporadas.
 Esa medición no incluye el nivel de goles de mercado, que puede compensar una parte.
 
+## Después
+
+B se probó el mismo día con partidos no vistos: [ficha de validación](2026-12-26-o5-validacion-b.md).
+
 ## Qué quedó fuera
 
 - Desplegar nada. El motor no se ha tocado.
