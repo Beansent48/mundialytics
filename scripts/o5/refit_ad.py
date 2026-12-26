@@ -1,6 +1,6 @@
 """O5: weekly walk-forward of the attack/defence fit, one arm at a time.
 
-    python scripts/o5/refit_ad.py SEASON base|reds|hl730|served
+    python scripts/o5/refit_ad.py SEASON base|reds|hl730|served [big5|big5_2627|second]
 """
 import os
 import sys
@@ -17,7 +17,8 @@ from mundialytics.statistical_core import attack_defense_model as adm  # noqa: E
 from mundialytics.statistical_core.prediction_engine import DEPLOYED_CLUB_ENGINE_KWARGS as K, PredictionEngine  # noqa: E402
 
 season, arm = sys.argv[1], sys.argv[2]
-df = load_matches()
+dataset = sys.argv[3] if len(sys.argv) > 3 else "big5"
+df = load_matches(dataset)
 if arm == "served":  # what api/engine.py fits on: everything since 2000, xG or not
     from mundialytics.statistical_core.engine_utils import load_clubs_data
     from mundialytics.statistical_core.schemas import canonical_name
@@ -28,7 +29,7 @@ if arm == "served":  # what api/engine.py fits on: everything since 2000, xG or 
     history = history.dropna(subset=["date", "home_goals", "away_goals"]).sort_values("date").reset_index(drop=True)
 else:
     history = df
-share = pd.Series(eleven_v_eleven(df), index=df.index)
+share = pd.Series(eleven_v_eleven(df), index=df.index) if arm == "reds" else None
 probe = PredictionEngine(**K)
 decay = adm.recency_weights
 assert probe.ad_time_decay is None, "the deployed fit now has a half-life: the red weight must multiply it"
@@ -66,5 +67,5 @@ for wk, blk in test.groupby(test.date.dt.to_period("W-SUN"), sort=True):
             row[f"lh_{name}"], row[f"la_{name}"] = np.mean(np.array(ls), axis=0)
         rows.append(row)
 os.makedirs(OUT, exist_ok=True)
-pd.DataFrame(rows).to_csv(OUT + f"ad_{arm}_{season}.csv", index=False)
+pd.DataFrame(rows).to_csv(OUT + ("" if dataset == "big5" else dataset + "_") + f"ad_{arm}_{season}.csv", index=False)
 print(f"DONE {arm} {season} n={len(rows)} {time.time() - t0:.0f}s", flush=True)

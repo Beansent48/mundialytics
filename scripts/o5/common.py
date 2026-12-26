@@ -14,10 +14,24 @@ OUT = WORK + "o5/"
 SEASONS = ["2020-2021", "2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026"]
 
 
-def load_matches() -> pd.DataFrame:
-    """Exactly the matches scripts/squad_value/wf_refit.py trains and tests on."""
+def load_matches(dataset: str = "big5") -> pd.DataFrame:
+    """big5: exactly the matches scripts/squad_value/wf_refit.py trains and tests on.
+    big5_2627: the same plus what has been played of 2026/27. second: second divisions,
+    results only."""
+    if dataset == "second":
+        df = pd.read_csv("data/processed/foundation_second_divisions.csv", low_memory=False)
+        df["match_id"] = (df.date.astype(str) + "|" + df.home_team + "|" + df.away_team)
+        df["home_xg"] = df["away_xg"] = 0.0  # never read: no xG here, strength only
+        return _clean(df)
     df = pd.read_csv("data/processed/enriched/understat_xg/canonical_matches_with_xg.csv", low_memory=False)
     df = df[df["xg_available"] == True].copy()  # noqa: E712
+    if dataset == "big5_2627":
+        f = pd.read_csv("data/processed/foundation_big5_multi_season.csv", low_memory=False)
+        df = pd.concat([df, f[f.season == "2026-2027"]], ignore_index=True)
+    return _clean(df)
+
+
+def _clean(df: pd.DataFrame) -> pd.DataFrame:
     for c in ["home_goals", "away_goals", "home_xg", "away_xg", "home_red_cards", "away_red_cards"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
@@ -49,3 +63,40 @@ def eleven_v_eleven(df: pd.DataFrame) -> np.ndarray:
     minute = gid.map(first)
     red = (df.home_red_cards.fillna(0) + df.away_red_cards.fillna(0)) > 0
     return np.where(red & minute.notna(), np.clip(minute / 90.0, 0.0, 1.0), 1.0)
+
+
+def trio(lh, la):
+    """1X2 and P(over 2.5) of the served chain, vectorised (same maths as squad_value/lofo.py)."""
+    from scipy.stats import poisson
+
+    from mundialytics.statistical_core.prediction_engine import DEPLOYED_CLUB_ENGINE_KWARGS as K, sharpen_trio
+    rho, temper, g = K["outcome_rho"], K["goal_temper"], np.arange(11)
+    lh, la = np.clip(lh, 0.01, 8.0)[:, None], np.clip(la, 0.01, 8.0)[:, None]
+    ph, pa = poisson.pmf(g[None], lh) ** temper, poisson.pmf(g[None], la) ** temper
+    m = (ph / ph.sum(1, keepdims=True))[:, :, None] * (pa / pa.sum(1, keepdims=True))[:, None, :]
+    m[:, 0, 0] *= 1 - lh[:, 0] * la[:, 0] * rho
+    m[:, 0, 1] *= 1 + lh[:, 0] * rho
+    m[:, 1, 0] *= 1 + la[:, 0] * rho
+    m[:, 1, 1] *= 1 - rho
+    m /= m.sum((1, 2), keepdims=True)
+    i, j = np.indices((11, 11))
+    p = np.stack([(m * c).sum((1, 2)) for c in (i > j, i == j, i < j)], 1)
+    return sharpen_trio(p, K["sharpen_gamma_1x2"], bool(K.get("sharpen_contrast_only"))), (m * (i + j > 2.5)).sum((1, 2))
+
+
+def rps(p, hg, ag):
+    y = np.eye(3)[np.where(hg > ag, 0, np.where(hg == ag, 1, 2))]
+    return (((np.cumsum(p, 1) - np.cumsum(y, 1)) ** 2)[:, :2].sum(1)) / 2
+
+
+def over_ll(p, hg, ag):
+    y = (hg + ag) > 2.5
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def interval(delta, dates, seed=20261226, reps=10_000):
+    """95% bootstrap interval of the mean, resampling whole weeks."""
+    w = pd.to_datetime(pd.Series(np.asarray(dates))).dt.to_period("W-SUN").astype(str)
+    g = pd.DataFrame({"w": w, "x": np.asarray(delta)}).groupby("w").x.agg(["sum", "size"]).values
+    idx = np.random.default_rng(seed).integers(0, len(g), (reps, len(g)))
+    return np.percentile(g[idx, 0].sum(1) / g[idx, 1].sum(1), [2.5, 97.5])

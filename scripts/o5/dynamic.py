@@ -2,7 +2,7 @@
 
 Same matches as the static fit, so the only difference is how strength is estimated.
     python scripts/o5/dynamic.py --tune      # picks k and the season shrink on 2017/18-2019/20
-    python scripts/o5/dynamic.py K SHRINK    # writes lambdas for the six seasons
+    python scripts/o5/dynamic.py K SHRINK [big5|big5_2627|second]    # writes lambdas for the six seasons
 """
 import os
 import sys
@@ -56,7 +56,8 @@ def run(df, seasons, k, shrink, new):
 
 
 if __name__ == "__main__":
-    df = load_matches()
+    dataset = sys.argv[3] if len(sys.argv) > 3 else "big5"
+    df = load_matches(dataset)
     new = debutants(df)
     if sys.argv[1] == "--tune":
         res = []
@@ -68,6 +69,6 @@ if __name__ == "__main__":
         print("FROZEN", min(res))
     else:
         os.makedirs(OUT, exist_ok=True)
-        p = run(df, SEASONS, float(sys.argv[1]), float(sys.argv[2]), new)
-        p[["match_id", "lh", "la"]].rename(columns={"lh": "lh_dyn", "la": "la_dyn"}).to_csv(OUT + "dynamic.csv", index=False)
+        p = run(df, SEASONS + ["2026-2027"], float(sys.argv[1]), float(sys.argv[2]), new)
+        p[["match_id", "lh", "la"]].rename(columns={"lh": "lh_dyn", "la": "la_dyn"}).to_csv(OUT + ("" if dataset == "big5" else dataset + "_") + "dynamic.csv", index=False)
         print("DONE", len(p))
