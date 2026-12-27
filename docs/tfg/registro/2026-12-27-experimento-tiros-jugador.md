@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-27
 - **Tipo:** experimento
-- **Commits:** `6d05ed4` (criterio), `@@` (resultado)
+- **Commits:** `6d05ed4` (criterio), `afe38d2` (resultado)
 - **Capítulo de la memoria:** 7 y 8
 - **Veredicto:** cumple las cuatro condiciones; **candidata, pendiente de confirmar, sin desplegar**
 
