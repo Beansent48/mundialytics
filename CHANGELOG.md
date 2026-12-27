@@ -14,7 +14,9 @@ Diagnosis (`scripts/player_shots/diagnose.py`) and experiment; no model change.
 - Both corrections together pass a criterion fixed beforehand on six seasons
   (`scripts/player_shots/experiment.py`): log loss -0.0052 this season, -0.0002
   in normal ones, assists slightly worse. Not deployed: to be confirmed on
-  matches from 28 December to 28 February.
+  matches from 28 December to 28 February, once, with
+  `scripts/player_shots/confirm.py`, which refuses to run early, twice, or if
+  the player model has changed.
 
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 

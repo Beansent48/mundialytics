@@ -52,7 +52,8 @@ def rescale(known: pd.DataFrame, past: pd.DataFrame, season: int) -> pd.DataFram
     return known.assign(shots=known["shots"] * dx.season_of(known["date"]).map(factor))
 
 
-def run(season: int) -> None:
+def price(season: int, cuts, end: str | None = None) -> pd.DataFrame:
+    """The four prices of every likely starter who played, 28 days from each cut."""
     live = season == 2026
     pm, full, cur, extra = load(live)
     lam = dx.lambdas(False)
@@ -61,8 +62,11 @@ def run(season: int) -> None:
     lam = lam[~lam.index.duplicated(keep="last")]
     day = pd.to_datetime(lam.index.get_level_values(0))
     rows = []
-    for cut in pd.date_range(f"{season}-09-15", f"{season + 1}-05-20", freq="28D"):
-        window = full[(full["date"] >= cut) & (full["date"] < cut + pd.Timedelta(days=28)) & (full["minutes"] > 0)]
+    for cut in cuts:
+        stop = cut + pd.Timedelta(days=28)
+        if end is not None:
+            stop = min(stop, pd.Timestamp(end))
+        window = full[(full["date"] >= cut) & (full["date"] < stop) & (full["minutes"] > 0)]
         if window.empty:
             continue
         known, past = pm[pm["date"] < cut], full[(full["date"] < cut) & (full["minutes"] > 0)]
@@ -90,7 +94,11 @@ def run(season: int) -> None:
                     x[f"{arm}|{mk}"] = q[col].to_numpy()
             x["f_old"], x["f_new"] = old, new
             rows.append(x)
-    d = pd.concat(rows).assign(season=season)
+    return pd.concat(rows).assign(season=season)
+
+
+def run(season: int) -> None:
+    d = price(season, pd.date_range(f"{season}-09-15", f"{season + 1}-05-20", freq="28D"))
     WORK.mkdir(parents=True, exist_ok=True)
     d.to_pickle(WORK / f"{season}.pkl")
     print(season, len(d), flush=True)

@@ -81,4 +81,16 @@ el factor −0,00400 (razón 1,084). Ninguna basta para calibrar.
 
 Las condiciones 1 y 2 no son una prueba limpia, como se avisó. Se confirma una vez, con
 los partidos del 28 de diciembre de 2026 al 28 de febrero de 2027 y las reglas 1, 2 y 4.
-El guion de esa ventana está por escribir.
+
+`scripts/player_shots/confirm.py` lo hace, y quedó fijado el 27 de diciembre, antes del
+primer partido de la ventana:
+
+- **Cuándo:** desde el 1 de marzo de 2027, con los datos al día en el PC (incluido algún
+  partido del 1 de marzo o posterior): `python scripts/player_shots/confirm.py confirm`.
+- **Cortes:** 28 de diciembre, 25 de enero y 22 de febrero, con la misma receta.
+- **Candados:** no se ejecuta antes de tiempo, ni con datos a medias, ni una segunda vez, ni si
+  cambian el modelo de jugador o el experimento. En ese último caso hay que ejecutarlo
+  desde el commit que lo añadió, con los datos de ese día.
+- **Regla añadida ese mismo día, antes de ver nada:** con menos de 2.000 casos el resultado es «no
+  concluyente», no «confirmada». El ensayo de cuatro semanas ya vistas tuvo 2.703.
+- `rehearse` lo ensaya con partidos ya vistos: no decide ni guarda nada.
