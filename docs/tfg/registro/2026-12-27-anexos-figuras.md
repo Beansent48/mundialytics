@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-27
 - **Tipo:** componente
-- **Commits:** `@@`
+- **Commits:** `6609ce6`
 - **Capítulo de la memoria:** 7, 8 y anexos
 - **Veredicto:** material listo
 

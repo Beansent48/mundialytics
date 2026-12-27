@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-27
 - **Tipo:** componente
-- **Commits:** `@@`
+- **Commits:** `0ae4bad` (criterio), `1d9aac1` (primera versión), `6609ce6` (segunda)
 - **Capítulo de la memoria:** 7 (apartado 7.4)
 - **Veredicto:** adoptada la segunda versión; la primera no cumplió
 
