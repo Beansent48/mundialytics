@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — Why player shots run short (2026-12-27)
+
+Diagnosis only (`scripts/player_shots/diagnose.py`); no model change.
+
+- Matches have 28.2 shots this season against about 25 before, and players are
+  priced mostly on career rates.
+- The attack factor multiplies every price by about 0.95 on average, in past
+  seasons too: its 1.40 goals constant predates the deployed engine.
+- Removing both takes "over 1.5 shots" from 1.17 observed/published to 1.00.
+  Expected minutes and the ESPN source are ruled out.
+
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 
 ### Fixed

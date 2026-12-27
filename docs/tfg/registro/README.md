@@ -60,5 +60,6 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-27 | [Auditoría de la web: camino del usuario y accesibilidad](2026-12-27-auditoria-web.md) | verificado en local |
 | 2026-12-27 | [Criterio de reajuste y alertas de la deriva](2026-12-27-criterio-reajuste.md) | primera versión rechazada, segunda adoptada |
 | 2026-12-27 | [Anexos B y G, y figuras de la evaluación en vivo](2026-12-27-anexos-figuras.md) | material listo |
+| 2026-12-27 | [Por qué se quedan cortos los tiros de jugador](2026-12-27-diagnostico-tiros-jugador.md) | causa encontrada, sin cambios |
 
 Mantén la tabla al día: es el borrador del anexo A.
