@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — European event predictions are scored (2026-12-28)
+
+### Fixed
+- **No European shots, corners, fouls or cards prediction was ever scored**:
+  2,904 of them over 242 ties this season, with ESPN's counts on disk. They
+  settle now. Ties with extra time are left out.
+- 23 ties of September were logged under two spellings and counted twice. Only
+  the first prediction counts.
+- The drift report judges Europe apart, since another model prices it.
+
+### Known
+- European shots run far too low: over 24.5 is published at 51.5% and happens
+  76.9% of the time (n = 242, z = +7.9). Nobody could see it before.
+
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 
 ### Fixed

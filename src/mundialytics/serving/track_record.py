@@ -165,6 +165,36 @@ EVENT_COLS = {"corners": ("home_corners", "away_corners"),
               "sot": ("home_sot", "away_sot")}
 
 
+_ESPN_STATS = {"corners": "corners", "yellows": "yellows", "fouls": "fouls", "shots": "shots", "sot": "sot"}
+
+
+def _espn_uefa_events() -> pd.DataFrame:
+    """Shots, corners, fouls and cards of the European ties, from ESPN.
+
+    The UEFA result files carry goals only, so none of the 3,144 event
+    predictions logged for the first 262 European ties of 2026/27 was ever
+    scored, with the numbers sitting on disk. A tie that went to extra time is
+    left out: its counts cover 120 minutes and the prediction 90.
+    """
+    files = {k: ESPN_DIR / f"espn_{k}_uefa.csv" for k in ("matches", "team_match", "player_events")}
+    try:
+        mt = pd.read_csv(files["matches"], low_memory=False)
+        st = pd.read_csv(files["team_match"], low_memory=False)
+        ev = pd.read_csv(files["player_events"], usecols=["event_id", "period"], low_memory=False)
+    except Exception:
+        return pd.DataFrame()
+    mt = mt[mt["home_goals"].notna() & ~mt["event_id"].isin(ev.loc[ev["period"] > 2, "event_id"])]
+    st = st.drop_duplicates(["event_id", "team"])
+    out = mt[["event_id", "date", "home_team", "away_team"]]
+    for side in ("home", "away"):
+        cols = {src: EVENT_COLS[mk][side == "away"] for mk, src in _ESPN_STATS.items()}
+        out = out.merge(st[["event_id", "team", *cols]].rename(columns={**cols, "team": f"{side}_team"}),
+                        on=["event_id", f"{side}_team"], how="inner")
+    out["fecha"] = out["date"].astype(str).str[:10]
+    return (out.rename(columns={"home_team": "home", "away_team": "away"})
+            .drop(columns=["event_id", "date"]).drop_duplicates(["fecha", "home", "away"]))
+
+
 PLAYER_MARKETS_ES = {"jug_goleador": "Goleador", "jug_2goles": "2+ goles",
                      "jug_tiros": "Tiros jugador", "jug_asistencia": "Asistencia",
                      "jug_amarilla": "Amarilla jugador"}
@@ -471,6 +501,31 @@ def _fill_near_date(m: pd.DataFrame, res: pd.DataFrame,
     return m
 
 
+def _fill_from_espn(m: pd.DataFrame, frame: pd.DataFrame, cols: list[str], resolve) -> None:
+    """Fill `cols` in place where a played row has none, first by exact names.
+
+    ESPN spells European sides the way ClubElo does ("dortmund", "man city",
+    "ath madrid") while the log uses foundation names ("borussia dortmund",
+    "manchester city", "atletico madrid"), so the second pass bridges both
+    sides through the Elo resolver.
+    """
+    if not len(frame):
+        return
+    for bridge in (None, resolve) if resolve is not None else (None,):
+        need = m[cols[0]].isna() & m["home_goals"].notna()
+        if not need.any():
+            return
+        keys, src = m.loc[need, ["home", "away", "fecha"]].copy(), frame
+        if bridge is not None:
+            src = frame.assign(home=frame["home"].astype(str).map(bridge),
+                               away=frame["away"].astype(str).map(bridge)
+                               ).dropna(subset=["home", "away"]).drop_duplicates(["fecha", "home", "away"])
+            keys["home"], keys["away"] = (keys[c].astype(str).map(bridge) for c in ("home", "away"))
+        fill = keys.merge(src, on=["home", "away", "fecha"], how="left")
+        for c in cols:
+            m.loc[keys.index, c] = fill[c].to_numpy()
+
+
 def attach_results(log: pd.DataFrame, df_clubs: pd.DataFrame) -> pd.DataFrame:
     """The prediction log with real goals attached, from every source we hold.
 
@@ -531,30 +586,35 @@ def attach_results(log: pd.DataFrame, df_clubs: pd.DataFrame) -> pd.DataFrame:
 
     # Half-time for fixtures whose result source carries only the final score,
     # which is every European tie: the UEFA files have no half-time at all.
-    ht = _espn_half_time()
-    if len(ht) and "home_goals_ht" in m.columns:
-        def _fill_ht(frame: pd.DataFrame, keys: pd.DataFrame) -> None:
-            fill = keys.merge(frame, on=["home", "away", "fecha"], how="left")
-            m.loc[keys.index, "home_goals_ht"] = fill["home_goals_ht"].to_numpy()
-            m.loc[keys.index, "away_goals_ht"] = fill["away_goals_ht"].to_numpy()
-
-        need = m["home_goals_ht"].isna() & m["home_goals"].notna()
-        if need.any():
-            _fill_ht(ht, m.loc[need, ["home", "away", "fecha"]].copy())
-        # ESPN spells European sides the way ClubElo does ("dortmund",
-        # "man city", "ath madrid") while the log uses foundation names
-        # ("borussia dortmund", "manchester city", "atletico madrid"), so the
-        # second pass bridges both sides through the Elo resolver.
-        need = m["home_goals_ht"].isna() & m["home_goals"].notna()
-        if need.any() and resolve is not None:
-            hte = ht.assign(home=ht["home"].astype(str).map(resolve),
-                            away=ht["away"].astype(str).map(resolve)
-                            ).dropna(subset=["home", "away"])
-            keys = m.loc[need, ["home", "away", "fecha"]].copy()
-            keys["home"] = keys["home"].astype(str).map(resolve)
-            keys["away"] = keys["away"].astype(str).map(resolve)
-            _fill_ht(hte, keys)
+    if "home_goals_ht" in m.columns:
+        _fill_from_espn(m, _espn_half_time(), ["home_goals_ht", "away_goals_ht"], resolve)
+    _fill_from_espn(m, _espn_uefa_events(), [c for cc in EVENT_COLS.values() for c in cc], resolve)
     return m
+
+
+def _one_row_per_european_tie(m: pd.DataFrame) -> pd.DataFrame:
+    """The first prediction of each European tie, and a `europeo` flag.
+
+    In September 2026 the fixture source changed and 23 ties were logged twice
+    under two spellings ("milan", "ac milan"), so they counted double. The
+    logger keeps the first prediction of a match; so does this.
+    """
+    resolve = _elo_resolver()
+    if resolve is None or not len(m):
+        return m.assign(europeo=False)
+    ties = set()
+    eu = _european_results()
+    if len(eu):
+        ties = set(zip(eu["home"], eu["away"], eu["fecha"]))
+    home, away = (m[c].astype(str).map(resolve).fillna(m[c]) for c in ("home", "away"))
+    fp = m["model_fp"].astype(str) if "model_fp" in m.columns else pd.Series("", index=m.index)
+    europe = fp.str.startswith("euro-") | pd.Series([k in ties for k in zip(home, away, m["fecha"])], index=m.index)
+    key = pd.DataFrame({"h": home, "a": away, "f": m["fecha"], "k": m["mercado"], "s": m["ambito"],
+                        "l": m["linea"].astype(str)})
+    when = m["logged_at"].astype(str) if "logged_at" in m.columns else pd.Series("", index=m.index)
+    order = when.sort_values(kind="stable").index
+    again = key.loc[order].duplicated().reindex(m.index)
+    return m.assign(europeo=europe)[~(europe & again)]
 
 
 def _plain_strings(frame: pd.DataFrame) -> pd.DataFrame:
@@ -589,7 +649,7 @@ def evaluate_log(df_clubs: pd.DataFrame,
             plk[(r.fecha, str(r.equipo), str(r.player))] = r
     find_player = _player_finder(plk)
 
-    m = _plain_strings(m.dropna(subset=["home_goals"]))
+    m = _plain_strings(_one_row_per_european_tie(m.dropna(subset=["home_goals"])))
     out = []
     for r in m.itertuples(index=False):
         mk = r.mercado
@@ -685,5 +745,7 @@ def evaluate_log(df_clubs: pd.DataFrame,
                     # loses the raw probability, and ranking needs both it and the
                     # fixture to sort players within a match
                     "es_jugador": mk.startswith("jug_"), "mercado_id": mk,
-                    "prob": float(r.prob), "partido": r.partido})
+                    "prob": float(r.prob), "partido": r.partido,
+                    # priced by another model (ClubElo), so judged apart
+                    "europeo": bool(r.europeo)})
     return pd.DataFrame(out)
