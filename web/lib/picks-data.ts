@@ -159,7 +159,7 @@ async function settle(
         eq(userPick.questionId, question.id), eq(userPick.userId, pick.userId),
       ));
       // A point is a point of experience, the same as in SquadLab.
-      if (points > 0) await addXp(pick.userId, points, tx);
+      if (points > 0) await addXp(pick.userId, [{ source: "pick", amount: points }], tx);
     }
     return picks.map((p) => p.userId);
   });
@@ -216,10 +216,9 @@ async function awardFor(userId: string): Promise<void> {
       .having(sql`count(*) filter (where ${pickQuestion.status} = 'open') = 0`),
   ]);
   const { best } = streaks(days, new Set(history.map((p) => p.day)), today);
-  const { xpEarned } = await awardAchievements(userId, detectPickAchievements(
+  await awardAchievements(userId, detectPickAchievements(
     settledOf(history), new Map(finished.map((d) => [d.day, d.settled])), best,
   ));
-  if (xpEarned > 0) await addXp(userId, xpEarned);
 }
 
 /** Bring the game up to date. Called before anything of it is read. */

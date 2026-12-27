@@ -14,7 +14,10 @@
     "openApp": "Open the app",
     "menu": "Menu",
     "close": "Close",
-    "picks": "Predictions"
+    "picks": "Predictions",
+    "ranking": "Rankings",
+    "skip": "Skip to content",
+    "label": "Main"
   },
   "account": {
     "label": "Account",
@@ -23,7 +26,9 @@
     "settings": "Settings",
     "favorites": "Favourites",
     "soon": "Coming soon",
-    "profile": "Profile & achievements"
+    "profile": "Profile & achievements",
+    "level": "Level",
+    "ranking": "Rankings"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -50,7 +55,6 @@
     "providerGoogle": "Google",
     "memberSince": "Account created",
     "privacyLink": "What data is kept, and how to delete it",
-    "nothingSavedYet": "The account keeps your favourites, your settings, your predictions and your SquadLab runs, with their progress, achievements and album. Settings has the detail.",
     "deleteTitle": "Delete this account",
     "deleteBody": "Deletes the account and everything saved in it. It cannot be undone. Backups expire after 14 days.",
     "deleteAccount": "Delete account",
@@ -68,7 +72,9 @@
       "sessionNotFresh": "Sign in again to confirm this, then try once more.",
       "unknown": "That did not work. Try again in a moment.",
       "invalidToken": "This link does not work or has expired. Ask for another.",
-      "wrongPassword": "That is not your current password."
+      "wrongPassword": "That is not your current password.",
+      "offline": "The server cannot be reached. Check your connection and try again.",
+      "tooMany": "Too many attempts in a row. Wait a minute."
     },
     "newPassword": "New password",
     "currentPassword": "Current password",
@@ -248,7 +254,10 @@
     "noneThisDay": "No fixtures in the covered leagues on this day.",
     "noFavoritesTitle": "You are not following anyone yet",
     "noFavoritesBody": "Tap the star beside any fixture and that team's matches gather here, whichever league they are in.",
-    "noFavoriteFixtures": "Your teams have nothing scheduled in the next two weeks."
+    "noFavoriteFixtures": "Your teams have nothing scheduled in the next two weeks.",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "matchesOnDay": "{n, plural, one {# match} other {# matches}}"
   },
   "match": {
     "back": "Matchday",
@@ -468,7 +477,7 @@
       "historic": "All-time Champions League",
       "historicLead": "36 sides from any era in today's format, each with its real Elo at the end of that season.",
       "daily": "Daily challenge",
-      "dailyLead": "The same cards for everyone, no re-rolls, one attempt a day."
+      "dailyLead": "The same cards and the same rules for everyone, no re-rolls, one attempt a day."
     },
     "saved": {
       "title": "Your saved runs",
@@ -557,7 +566,8 @@
       "sot": "On target",
       "corners": "Corners",
       "fouls": "Fouls",
-      "cards": "Yellow cards"
+      "cards": "Yellow cards",
+      "possession": "Possession"
     },
     "sheetKeeper": "Keeper",
     "shareSeason": "Share your season",
@@ -672,8 +682,6 @@
     "colWon": "W",
     "colDrawn": "D",
     "colLost": "L",
-    "achievementUnlocked": "New achievement unlocked",
-    "achievementsUnlocked": "{n} achievements unlocked",
     "mc": {
       "title": "Monte Carlo",
       "nSimulations": "{n} simulations",
@@ -706,13 +714,495 @@
       "playerImpact": "Player impact"
     },
     "daily": {
-      "note": "Champions League. The challenge changes at midnight, Madrid time, and is worth 50 extra XP.",
+      "note": "Champions League with two different rules each day, the same for everyone. Worth 50 extra XP, plus 10 for every day in a row, up to 70.",
       "signedOut": "Champions League. You can play without an account, but it is only saved and scored when signed in.",
       "played": "Today: {score} points, place {rank} of {players}",
       "streak": "{n} days in a row",
       "tomorrow": "Come back tomorrow",
       "saveNote": "It is saved when you play the Champions League. Leave before that and you pick again, from the same cards."
-    }
+    },
+    "special": {
+      "why": "Why this card exists",
+      "BD": {
+        "name": "Ballon d’Or",
+        "stat": "Ballon d’Or {when}",
+        "note": "Won the award with: {team}."
+      },
+      "GS": {
+        "name": "Golden Shoe",
+        "stat": "{n} goals",
+        "note": "European Golden Shoe in {when}, with: {team}."
+      },
+      "EA": {
+        "name": "Europe’s top assister",
+        "stat": "{n} assists",
+        "note": "Top assister of the big five leagues in {when}, with: {team}. By Understat’s count."
+      },
+      "YT": {
+        "name": "Yashin Trophy",
+        "stat": "Yashin Trophy {when}",
+        "note": "France Football’s best goalkeeper in the world, {when}. He played for: {team}."
+      },
+      "TS": {
+        "name": "League top scorer",
+        "stat": "{n} goals",
+        "note": "{league} top scorer in {when}."
+      },
+      "TA": {
+        "name": "League top assister",
+        "stat": "{n} assists",
+        "note": "{league} top assister in {when}, by Understat’s count."
+      },
+      "GG": {
+        "name": "League’s best keeper",
+        "stat": "{n} clean sheets",
+        "note": "{league} Golden Glove in {when}."
+      },
+      "ZM": {
+        "stat": "{n} goals conceded",
+        "note": "{league} Zamora Trophy in {when}.",
+        "name": "Zamora Trophy"
+      },
+      "MN": {
+        "name": "Historic performance",
+        "note": "{match}. {what} {date}."
+      },
+      "rarity": {
+        "rare": "Rare",
+        "epic": "Epic",
+        "mythic": "Mythic"
+      },
+      "moments": {
+        "maradona_1986": {
+          "mark": "55′",
+          "title": "Goal of the century",
+          "match": "World Cup, Argentina 2-1 England",
+          "what": "The Hand of God and, four minutes later, the goal of the century.",
+          "story": "Quarter-final at the Azteca. First he scored with his hand and the referee missed it. Four minutes later he picked the ball up in his own half, left half of England behind, rounded the keeper and scored the best remembered goal in World Cup history. Argentina went on to win it."
+        },
+        "baresi_1994": {
+          "mark": "120′",
+          "title": "The knee and the final",
+          "match": "World Cup final, Brazil 0-0 Italy",
+          "what": "Less than a month after meniscus surgery, he shut out Romário and Bebeto for 120 minutes.",
+          "story": "He hurt his knee in the group stage and had surgery with the tournament still on. He came straight back for the final, aged 34, and led a defence that kept Brazil out. Then he missed his penalty in the shoot-out, and Brazil won. The performance has outlived the defeat."
+        },
+        "roberto-carlos_1997": {
+          "mark": "21′",
+          "title": "The impossible free kick",
+          "match": "Tournoi de France, France 1-1 Brazil",
+          "what": "The free kick that started well wide and bent in off the post.",
+          "story": "A free kick from a long way out, a huge run-up and a strike with the outside of his left foot. The ball started so wide it looked gone, swerved in the air and went in off the post. Barthez did not move. Years later, physicists published a study to explain that curve."
+        },
+        "thuram_1998": {
+          "mark": "2-1",
+          "title": "Thuram's two",
+          "match": "World Cup semi-final, France 2-1 Croatia",
+          "what": "His only two goals in 142 games for France, both that night.",
+          "story": "Croatia went ahead just after half-time. Thuram, a defender who had never scored for France, equalised a minute later and then hit the second with his left foot. He celebrated on his knees, a finger to his lips. Four days later, France won their first World Cup."
+        },
+        "zidane_2002": {
+          "mark": "45′",
+          "title": "The Glasgow volley",
+          "match": "Champions League final, Leverkusen 1-2 Real Madrid",
+          "what": "The left-footed volley that won it.",
+          "story": "At 1-1, with half-time coming, Roberto Carlos hooked a very high ball towards the edge of the box. Zidane waited for it, swung round and volleyed it into the top corner with his left, his weaker foot. It won Real Madrid their ninth European Cup."
+        },
+        "ronaldo_2003": {
+          "mark": "4-3",
+          "title": "Ovation at Old Trafford",
+          "match": "Champions League, Manchester United 4-3 Real Madrid",
+          "what": "A hat-trick, and the home crowd on its feet for him.",
+          "story": "Second leg of the quarter-final. Madrid were defending a 3-1 lead, and each time United got closer Ronaldo scored again. He got three. When he was taken off, Old Trafford stood up to applaud the man who had just knocked their team out."
+        },
+        "dudek_2005": {
+          "mark": "3-3",
+          "title": "The hands of Istanbul",
+          "match": "Champions League final, Milan 3-3 Liverpool",
+          "what": "The double save from Shevchenko in extra time, and the one from his last penalty.",
+          "story": "Milan led 3-0 at half-time and Liverpool levelled it in six minutes. Then they had to hold on. Dudek stopped a point-blank Shevchenko effort and the rebound too, almost blind. In the shoot-out he danced on his line to put them off, saved two penalties, and the last, Shevchenko's again, won the Champions League."
+        },
+        "gerrard_2005": {
+          "mark": "54′",
+          "title": "The miracle of Istanbul",
+          "match": "Champions League final, Milan 3-3 Liverpool",
+          "what": "At 3-0 down, his header started the comeback.",
+          "story": "They were 3-0 down at half-time and the final looked over. In the 54th minute the captain headed in a Riise cross and ran back waving his arms to lift the crowd. Six minutes later it was 3-3. Liverpool won on penalties."
+        },
+        "ronaldinho_2005": {
+          "mark": "0-3",
+          "title": "The Bernabéu on its feet",
+          "match": "La Liga, Real Madrid 0-3 Barcelona",
+          "what": "Two solo runs, two goals, and applause from the home crowd.",
+          "story": "Twice he set off from the left, twice he left the Madrid defence behind and twice he beat Casillas. After his second goal, part of the Bernabéu stood to applaud a Barcelona player, something that had hardly ever happened. Days later he received the Ballon d'Or."
+        },
+        "xavi_2009": {
+          "mark": "2-6",
+          "title": "The Bernabéu masterclass",
+          "match": "La Liga, Real Madrid 2-6 Barcelona",
+          "what": "He ran the game and kept laying on the goals at the Bernabéu.",
+          "story": "Madrid were four points behind and needed a win to fight for the title. They scored first, and from then on Xavi had the ball and the game: he kept finding the free man while the goals went in. The 2-6 all but settled the league in Barcelona's treble year."
+        },
+        "puyol_2010": {
+          "mark": "73′",
+          "title": "The header in Durban",
+          "match": "World Cup semi-final, Germany 0-1 Spain",
+          "what": "His header put Spain in their first final.",
+          "story": "Spain were on top and could not score. In the 73rd minute Xavi took a corner from the left and Puyol came charging in from outside the box, rose above everyone and headed it with everything he had. Spain had never reached a World Cup final. Four days later they won it."
+        },
+        "casillas_2010": {
+          "mark": "62′",
+          "title": "Casillas's foot",
+          "match": "World Cup final, Netherlands 0-1 Spain",
+          "what": "One on one with Robben, he saved it with his foot.",
+          "story": "At 0-0, Sneijder sent Robben clean through with half the pitch ahead of him. Casillas came out, went down to one side and, already falling, left a leg behind: the ball hit the tip of his boot and went wide. Without that save there would have been no Iniesta goal."
+        },
+        "iniesta_2010": {
+          "mark": "116′",
+          "title": "Iniesta's goal",
+          "match": "World Cup final, Netherlands 0-1 Spain",
+          "what": "Minute 116: the goal that made Spain world champions.",
+          "story": "The final was heading for penalties. With four minutes of extra time left, Cesc found him in the box; he controlled it, let it bounce and drove it across goal. He took off his shirt to show a message for his late friend: \"Dani Jarque, always with us\". Spain were world champions for the first time."
+        },
+        "drogba_2012": {
+          "mark": "88′",
+          "title": "That night in Munich",
+          "match": "Champions League final, Bayern 1-1 Chelsea",
+          "what": "He headed the equaliser in the 88th minute and scored the winning penalty.",
+          "story": "Bayern were playing in their own stadium and scored in the 83rd minute. Five minutes later, from Chelsea's first corner, Drogba headed it in. In the shoot-out he had the fifth penalty: two steps, goal, and the club's first Champions League."
+        },
+        "ramos_2014": {
+          "mark": "92:48",
+          "title": "The header in Lisbon",
+          "match": "Champions League final, Real Madrid 4-1 Atlético",
+          "what": "The stoppage-time header that took the final to extra time.",
+          "story": "Atlético had led since the 36th minute and had a hand on the cup. Deep in stoppage time Modrić took a corner and Ramos headed it into the far corner. The clock said 92:48. Madrid scored three more in extra time and won their tenth European Cup, after twelve years of waiting."
+        },
+        "messi_2015": {
+          "mark": "80′",
+          "title": "Boateng goes down",
+          "match": "Champions League semi-final, Barcelona 3-0 Bayern",
+          "what": "Two goals in three minutes, the second after leaving Boateng on the floor.",
+          "story": "Semi-final against Guardiola's Bayern, and 0-0 until the 77th minute. Then Messi scored from outside the box. Three minutes later he ran at Boateng, feinted, left him sitting on the grass and chipped the ball over Neuer. A month later Barcelona won the Champions League."
+        },
+        "lewandowski_2015": {
+          "mark": "5",
+          "title": "Five in nine minutes",
+          "match": "Bundesliga, Bayern 5-1 Wolfsburg",
+          "what": "He came on at half-time and scored five in nine minutes.",
+          "story": "Bayern were 1-0 down at half-time and Guardiola brought him off the bench. Between the 51st and 60th minutes he scored five, the last a volley from the edge of the box. Guardiola put his hands on his head. Nobody had ever scored five so quickly in the Bundesliga."
+        },
+        "neymar_2017": {
+          "mark": "6-1",
+          "title": "La remontada",
+          "match": "Champions League, Barcelona 6-1 PSG",
+          "what": "Two goals and the pass for the sixth, all from the 88th minute on.",
+          "story": "Barcelona had lost 4-0 in Paris and, with two minutes to go, still needed three goals. Neymar scored one from a free kick and one from the spot. On the last play he looked up and lifted in the ball that Sergi Roberto turned home. Nobody had ever overturned a 4-0 in the Champions League."
+        },
+        "cristiano_2018": {
+          "mark": "64′",
+          "title": "The Turin overhead kick",
+          "match": "Champions League, Juventus 0-3 Real Madrid",
+          "what": "Two goals, the second an overhead kick that had the home crowd on its feet.",
+          "story": "First leg of the quarter-final. He had already scored after three minutes. In the 64th, Carvajal's cross came slightly behind him and he rose with his back to goal to hit an overhead kick, his foot above everyone's head. Buffon stood still. Juventus's crowd applauded, and that summer he joined them."
+        },
+        "alexander-arnold_2019": {
+          "mark": "79′",
+          "title": "Corner taken quickly",
+          "match": "Champions League semi-final, Liverpool 4-0 Barcelona",
+          "what": "Two assists, the last from the corner nobody saw coming.",
+          "story": "Liverpool had lost the first leg 3-0 and had already levelled the tie. In the 79th minute Alexander-Arnold, aged 20, put the ball down for a corner and began to walk away. He saw the Barcelona defence switched off, turned back and hit it low to Origi, alone in the box. It took them to the final, and they won it."
+        },
+        "lucas-moura_2019": {
+          "mark": "90+6′",
+          "title": "The miracle of Amsterdam",
+          "match": "Champions League semi-final, Ajax 2-3 Tottenham",
+          "what": "A second-half hat-trick, the last goal deep in stoppage time.",
+          "story": "Tottenham were 3-0 down in the tie at half-time. Lucas scored in the 55th and 59th minutes, but they needed one more. In the 96th, with time up, Dele Alli laid the ball to him in the box and he swept it across goal with his left. Tottenham reached the first Champions League final in their history."
+        },
+        "courtois_2022": {
+          "mark": "9",
+          "title": "The wall in Paris",
+          "match": "Champions League final, Liverpool 0-1 Real Madrid",
+          "what": "Nine saves and player of the match.",
+          "story": "Liverpool shot again and again and he was always there. He turned a Mané effort onto the post and stopped several from Salah, the last near the end, with an arm nobody expected. Madrid won with a single goal, from Vinícius. Few finals have been won so clearly by a goalkeeper."
+        },
+        "mbappe_2022": {
+          "mark": "3",
+          "title": "Three in a final",
+          "match": "World Cup final, Argentina 3-3 France",
+          "what": "A hat-trick that was not enough: Argentina won on penalties.",
+          "story": "France were 2-0 down and had done nothing for 80 minutes. He scored twice in under two, the second a volley, and got his third in extra time. Only one man had scored three in a World Cup final before: Geoff Hurst, in 1966. He scored in the shoot-out as well, and still lost."
+        },
+        "martinez_2022": {
+          "mark": "123′",
+          "title": "The save from Kolo Muani",
+          "match": "World Cup final, Argentina 3-3 France",
+          "what": "The save in the last minute of extra time, and one more in the shoot-out.",
+          "story": "The last minute of extra time, 3-3, and Kolo Muani alone in front of him with the World Cup at his feet. Martínez spread himself as wide as he could and stopped the shot with his left leg. Then he saved Coman's penalty in the shoot-out. Argentina were champions again after 36 years."
+        }
+      },
+      "seasonAll": "{when} season with: {club}, all competitions",
+      "seasonLeague": "{when} season, league only",
+      "figures": {
+        "matches": "Matches",
+        "clean": "Clean sheets",
+        "conceded": "Goals conceded",
+        "goals": "Goals",
+        "allGoals": "Goals in all",
+        "leagueGoals": "League goals",
+        "assists": "Assists",
+        "leagueAssists": "League assists",
+        "shots": "Shots",
+        "chances": "Chances created"
+      },
+      "facts": {
+        "lead": {
+          "goals": "He finished {lead, plural, one {one goal} other {# goals}} ahead of the next man.",
+          "assists": "He had {lead, plural, one {one assist} other {# assists}} more than the next man."
+        },
+        "shared": {
+          "goals": "He shared first place among the scorers.",
+          "assists": "He shared first place among the assisters."
+        },
+        "bestGoals": "He once scored {best} goals in one match, against {rival}.",
+        "hattricks": "{hattricks, plural, one {He scored three goals in one match, against {rival}.} other {He scored three goals in # matches.}}",
+        "streakGoals": "At one point he scored in {streak} of his matches in a row.",
+        "share": "He scored {share}% of his team’s goals in the matches he played.",
+        "bestAssists": "He gave {best} assists in one match, against {rival}.",
+        "shareAssists": "He assisted {share}% of his team’s goals in the matches he played.",
+        "partner": {
+          "goals": "Nobody set up more of them than {partner}: {together}.",
+          "assists": "His favourite partner was {partner}, with {together} goals from his passes."
+        },
+        "cleanStreak": "He went {streak} matches in a row without conceding.",
+        "clean": "He kept a clean sheet in {clean} of his {matches} matches."
+      },
+      "stories": {
+        "bd_jean-pierre-papin_1991": "He scored 36 goals for Marseille that season and took them to the European Cup final, lost on penalties to Red Star. His volleys were so much his own that France gave them a name: papinades.",
+        "bd_marco-van-basten_1992": "His third Ballon d'Or, after 1988 and 1989. With 25 goals from him, Milan won the Italian league without losing a match. Months later his ankle ended it all: he played his last game at 28.",
+        "bd_roberto-baggio_1993": "Il Divin Codino led Juventus to the UEFA Cup, with two goals in the first leg of the final in Dortmund. He scored 30 that season without being a centre-forward.",
+        "bd_hristo-stoichkov_1994": "He won La Liga with Cruyff's Dream Team and, that summer, took Bulgaria to the World Cup semi-finals. He was joint top scorer with six, including the free kick that helped knock out Germany.",
+        "bd_george-weah_1995": "Top scorer in the Champions League with PSG, he joined Milan that summer. It was the first year non-Europeans could win it, and he is still the only African who has. In 2018 he became president of Liberia.",
+        "bd_matthias-sammer_1996": "A sweeper who ran the game from the back and joined the attack. He won the Bundesliga with Dortmund and the Euros with Germany, as player of the tournament. No defender had won it since Beckenbauer in 1976.",
+        "bd_ronaldo-nazario_1997": "47 goals in 49 games in his only year at Barcelona, and then Inter paid his release clause. He was 21: nobody has won the Ballon d'Or younger.",
+        "bd_zinedine-zidane_1998": "Two of his headers in the final against Brazil gave France their first World Cup, in Paris. That same year he had won the Italian league with Juventus.",
+        "bd_rivaldo_1999": "He took Barcelona to a second straight league title with 24 goals from the left. That summer he won the Copa América with Brazil and was its best player.",
+        "bd_luis-figo_2000": "It came in the year of the most bitter transfer of all: in July he left Barcelona for Real Madrid. He won it mostly for what came before, at Barcelona and with Portugal, semi-finalists at the Euros.",
+        "bd_michael-owen_2001": "Liverpool won three cups that season. In the FA Cup final against Arsenal he turned it round on his own with two late goals. In September he scored three against Germany in Munich.",
+        "bd_ronaldo-nazario_2002": "His knee had kept him out for most of two years and many thought he was finished. At the World Cup he scored eight goals, both in the final among them. Few comebacks compare.",
+        "bd_pavel-nedved_2003": "He won the league with Juventus and sent them to the Champions League final with a goal against Real Madrid. That same night he picked up the booking that kept him out of it.",
+        "bd_andriy-shevchenko_2004": "His 24 goals won Milan the Italian league and made him its top scorer. He was the third Ukrainian to take the award, after Blokhin and Belanov.",
+        "bd_ronaldinho_2005": "He gave Barcelona their smile back after six years without a league title. In November the Bernabéu stood to applaud him after he scored twice against Real Madrid.",
+        "bd_fabio-cannavaro_2006": "Captain of Italy, world champions. They conceded only two goals in the whole tournament: an own goal and a penalty. That summer he moved from Juventus to Real Madrid.",
+        "bd_kaka_2007": "He won the Champions League with Milan as its top scorer, with ten. In the semi-final at Old Trafford he made two United defenders run into each other before scoring.",
+        "bd_cristiano-ronaldo_2008": "His first Ballon d'Or. 42 goals for Manchester United, the Premier League and the Champions League, with a header of his in the Moscow final.",
+        "bd_lionel-messi_2009": "His first Ballon d'Or. Guardiola's Barcelona won all six trophies they played for in 2009, and he scored with a header in the Champions League final in Rome.",
+        "bd_lionel-messi_2010": "The whole podium came through Barcelona's academy: Messi, Iniesta and Xavi. He had scored 47 goals that season, four of them against Arsenal in one night.",
+        "bd_lionel-messi_2011": "His third in a row. He scored in the Champions League final at Wembley against Manchester United, and Barcelona won La Liga too.",
+        "bd_lionel-messi_2012": "He scored 91 goals between January and December, Argentina's included. It was his fourth Ballon d'Or in a row, which nobody had done before.",
+        "bd_cristiano-ronaldo_2013": "Five years after his first. In November, with a World Cup place at stake, he scored three away to Sweden and sent Portugal through.",
+        "bd_cristiano-ronaldo_2014": "Real Madrid won their tenth European Cup, and he scored 17 goals in that Champions League: nobody has scored more in one edition.",
+        "bd_lionel-messi_2015": "His fifth. A treble with Barcelona alongside Neymar and Suárez, and a goal against Bayern remembered for the way it left Boateng on the floor.",
+        "bd_cristiano-ronaldo_2016": "He scored the penalty that won Real Madrid the Champions League in Milan. Six weeks later he won the Euros with Portugal, their first, though injury took him off early in the final.",
+        "bd_cristiano-ronaldo_2017": "His fifth, level with Messi. As the Champions League reached its end he scored five against Bayern, three against Atlético and two against Juventus in the final.",
+        "bd_luka-modric_2018": "He ended ten years of Messi and Ronaldo. He won a third straight Champions League with Real Madrid and led Croatia to the World Cup final, where he was named best player.",
+        "bd_lionel-messi_2019": "His sixth, one more than Ronaldo. 36 goals in La Liga, won by Barcelona, and a free kick into the top corner against Liverpool that was his 600th for the club.",
+        "bd_lionel-messi_2021": "His seventh. He finally won a title with the senior Argentina side: the Copa América, against Brazil at the Maracanã. A month later he left Barcelona for PSG.",
+        "bd_karim-benzema_2022": "Fifteen goals in the Champions League that Real Madrid won, ten of them in the knockouts. He put three past PSG in 17 minutes and three more past Chelsea away.",
+        "bd_lionel-messi_2023": "His eighth, for the one title he lacked: the World Cup in Qatar. He scored twice in the final against France, and Argentina's first in the shoot-out.",
+        "bd_rodri_2024": "A holding midfielder who hardly ever lost: he won the Premier League with City and the Euros with Spain, as player of the tournament. No Spaniard had won it since Luis Suárez in 1960.",
+        "bd_ousmane-dembele_2025": "Luis Enrique moved him from the wing to the middle of the attack and he scored 35 goals. PSG won the league, the cup and their first Champions League, beating Inter 5-0 in the final.",
+        "bd_harry-kane_2026": "61 goals for Bayern, who won league and cup, and third place at the World Cup with England. He is the first Englishman to win it since Owen in 2001.",
+        "gs_ronaldo-nazario_9697": "He arrived at 19 and stayed one season, but it was the season of 34 goals in 37 games. The one at Compostela, starting in his own half with half a team hanging off him, went round the world.",
+        "gs_nikos-machlas_9798": "The year before he had scored eight. This time he got 34 in 32 games for Vitesse, and became the first Greek to win the Golden Shoe.",
+        "gs_mario-jardel_9899": "More than a goal a game, nearly always inside the box and often with his head. Porto won their fifth league title in a row.",
+        "gs_kevin-phillips_9900": "Just promoted with Sunderland, he scored 30 goals in his first season in the top flight. He was the first Englishman to win the Golden Shoe, and the only one until Kane.",
+        "gs_henrik-larsson_0001": "A year earlier he had broken his leg. He came back with 53 goals in the season, 35 of them in the league, and Celtic won all three Scottish trophies.",
+        "gs_mario-jardel_0102": "His second Golden Shoe: 42 goals in only 30 games. Sporting won league and cup, and took 19 years to be champions again.",
+        "gs_roy-makaay_0203": "29 goals for a Deportivo side that finished third. In the Champions League he scored three at Bayern Munich, and Bayern signed him the next summer.",
+        "gs_thierry-henry_0304": "The Invincibles' Arsenal: 38 league games without defeat. Henry scored 30 of their goals, and 39 in the whole season.",
+        "gs_thierry-henry_0405": "A second Golden Shoe in a row, this time shared: he and Forlán both finished on 25 goals.",
+        "gs_diego-forlan_0405": "It had never quite worked at Manchester United. In his first year at Villarreal he scored 25 goals, shared the Shoe with Henry and the team reached the Champions League.",
+        "gs_luca-toni_0506": "31 goals for Fiorentina: nobody had scored as many in the Italian league since 1959. That summer he won the World Cup with Italy.",
+        "gs_francesco-totti_0607": "Spalletti played him up front though he was no striker, and at 30 he had the best scoring season of his life: 26 in the league and 32 in all. Roma won the Coppa Italia.",
+        "gs_cristiano-ronaldo_0708": "31 goals in 34 games, starting from the wing. United won the Premier League and the Champions League.",
+        "gs_diego-forlan_0809": "His second Golden Shoe, with 32 goals. Atlético qualified for the Champions League again, and in May he scored three against Athletic to seal the Pichichi.",
+        "gs_lionel-messi_0910": "His first Golden Shoe, with 34 goals. Barcelona needed 99 points to beat Real Madrid to the title.",
+        "gs_cristiano-ronaldo_1011": "40 goals in 34 games: nobody had reached 40 in a La Liga season. It was his second Shoe, and the first time anyone had won it in two different leagues.",
+        "gs_lionel-messi_1112": "50 goals in 37 games. It is the La Liga record. Across all competitions he scored 73 for Barcelona.",
+        "gs_lionel-messi_1213": "46 goals in 32 games. At one point he scored in 21 straight league matches, and along the way against all 19 other teams.",
+        "gs_luis-suarez_1314": "He missed the first five games through suspension and still scored 31 goals, none of them penalties. Liverpool finished two points off the title.",
+        "gs_cristiano-ronaldo_1314": "31 goals in 30 games, the same as Suárez in England: the Shoe went to both.",
+        "gs_cristiano-ronaldo_1415": "48 goals in 35 games, his best league season. He had eight games of three goals or more, one of them a five, against Granada.",
+        "gs_luis-suarez_1516": "He ended six years of Messi and Ronaldo. He scored 14 goals in the last five games, when Barcelona could not slip, and won them the league.",
+        "gs_lionel-messi_1617": "The year of the shirt held up at the Bernabéu: a stoppage-time goal for 3-2, his 500th for Barcelona.",
+        "gs_lionel-messi_1718": "34 goals, four of them against Eibar. Barcelona won the league and lost only once, in the last-but-one game.",
+        "gs_lionel-messi_1819": "His third in a row and sixth in all: nobody has as many. Away to Betis he scored three and the home crowd ended up chanting his name.",
+        "gs_ciro-immobile_1920": "36 goals, the same as Higuaín in 2016: the Italian league record. No player from that league had won the Shoe since Totti in 2007.",
+        "gs_robert-lewandowski_2021": "41 goals in 29 games. He broke Gerd Müller's record, set in 1972, with a goal in the last minute of the last matchday.",
+        "gs_robert-lewandowski_2122": "His second in a row, with 35 goals. It was his farewell to Bayern: that summer he left for Barcelona.",
+        "gs_erling-haaland_2223": "His first year in England: 36 goals, more than anyone in a Premier League season. City won league, cup and Champions League.",
+        "gs_harry-kane_2324": "36 goals in his first year in Germany. Bayern did not win a single trophy: Leverkusen were champions without losing a game.",
+        "gs_kylian-mbappe-lottin_2425": "31 goals in his first league season with Real Madrid. He scored three away to Barcelona, and his team still lost 4-3.",
+        "gs_harry-kane_2526": "His second Golden Shoe, with 36 goals in 31 games. He opened the league with three against Leipzig and closed it with three against Cologne.",
+        "ea_kevin-de-bruyne_1415": "Chelsea had let him go. At Wolfsburg he set up 20 goals, finished second in the league and won the German Cup. Manchester City signed him that summer.",
+        "ea_mesut-ozil_1516": "He created 146 chances in 35 games, more than four a match. Arsenal finished second in the year of Leicester.",
+        "ea_emil-forsberg_1617": "Leipzig had only just come up to the Bundesliga and finished second. Many of their goals began at the Swede's right foot.",
+        "ea_kevin-de-bruyne_1718": "The City of 100 points, the first team to reach that figure in the Premier League. He ran it all from midfield.",
+        "ea_eden-hazard_1819": "His last season at Chelsea, and the best in numbers: 16 goals and 15 assists. He said goodbye with two goals in the Europa League final.",
+        "ea_kevin-de-bruyne_1920": "20 assists, level with Henry in 2003: the Premier League record until Bruno Fernandes broke it in 2026.",
+        "ea_lionel-messi_1920": "25 goals and 20 assists in the same league season. He was top scorer and top assister at once.",
+        "ea_thomas-muller_1920": "When Flick took over he became a fixture again. Bayern won league, cup and Champions League, and Lewandowski scored eight from his passes.",
+        "ea_thomas-muller_2021": "In the year Lewandowski broke the Bundesliga scoring record, seven of his 41 came from Müller's passes.",
+        "ea_thomas-muller_2122": "A third season in a row as Europe's top assister. Bayern won their tenth straight league title.",
+        "ea_antoine-griezmann_2223": "From midfield forward he did it all: 15 goals and 16 assists. He was La Liga's top assister, with Atlético.",
+        "ea_kevin-de-bruyne_2223": "Haaland arrived and found his partner: eight of the Norwegian's league goals came from his passes. City won the treble.",
+        "ea_lionel-messi_2223": "Eleven of Mbappé's league goals came from his passes. It was his last season at PSG and in Europe, the same one in which he won the World Cup.",
+        "ea_alex-baena_2324": "14 assists for Villarreal, three of them in one game, against Rayo. That summer he won the Euros and Olympic gold with Spain.",
+        "ea_mohamed-salah_2425": "29 goals and 18 assists: a hand in 47, more than anyone in a 38-game Premier League season. Liverpool were champions.",
+        "ea_bruno-fernandes_2526": "21 assists, a Premier League record. He passed the 20 of Henry and De Bruyne on the last day, with a ball to Dorgu at Brighton.",
+        "yt_alisson-becker_2019": "The first keeper to win the award. He joined Liverpool in the summer of 2018 and a year later had the Champions League and the Copa América, where he conceded one goal, a penalty.",
+        "yt_gianluigi-donnarumma_2021": "European champion with Italy and player of the tournament. He saved a penalty from Spain in the semi-final and two from England in the final, at Wembley.",
+        "yt_thibaut-courtois_2022": "Nine saves against Liverpool in the Champions League final in Paris. Real Madrid won 1-0.",
+        "yt_emiliano-martinez_2023": "World champion with Argentina. In the last minute of extra time in the final he blocked Kolo Muani's shot with his foot, then saved a penalty in the shoot-out.",
+        "yt_emiliano-martinez_2024": "The first to win it twice. He saved two penalties against Ecuador on the way to another Copa América, and Aston Villa made the Champions League.",
+        "yt_gianluigi-donnarumma_2025": "PSG won their first Champions League and he held the knockouts together: at Anfield he saved two in the shoot-out. Even so, he left for Manchester City that summer.",
+        "yt_unai-simon_2026": "Spain won the World Cup and he conceded one goal in eight matches, against Belgium. He also won the tournament's Golden Glove."
+      }
+    },
+    "duel": {
+      "title": "Duel a friend",
+      "teaser": "Open a private room, draft at the same time and play the match.",
+      "lead": "You and a friend draft at the same time, each with your own cards. When both are done your teams play one match, with extra time and penalties if needed.",
+      "back": "Back to SquadLab",
+      "signedOut": "A duel needs an account: it is how we know who is who.",
+      "signIn": "Sign in",
+      "create": {
+        "title": "Open a room",
+        "lead": "You get a code for your friend.",
+        "submit": "Open room"
+      },
+      "join": {
+        "title": "Join a room",
+        "main": "Code",
+        "submit": "Join and start",
+        "lead": "The clock starts for both as you join."
+      },
+      "alias": "Your nickname",
+      "aliasHint": "It is all your rival will see.",
+      "errors": {
+        "badCode": "There is no open room with that code.",
+        "aliasTaken": "Your rival already uses that nickname. Pick another.",
+        "full": "That room already has two players.",
+        "unknown": "That did not work. Try again."
+      },
+      "rules": "{minutes} minutes for 18 cards, and {rerolls} new hands in total. If time runs out, empty slots get the worst card of each hand. Winning pays {win} XP and losing {loss}, in your first {paid} duels of the day.",
+      "mine": "Your duels",
+      "status": {
+        "waiting": "Waiting for a rival · {code}",
+        "drafting": "Drafting against {rival}"
+      },
+      "won": "Won",
+      "lost": "Lost",
+      "versus": "against {rival}",
+      "open": "Open",
+      "waitingTitle": "Room open",
+      "waitingLead": "Send this code to your friend. Stay on this page: the draft starts as soon as they join.",
+      "copyCode": "Copy the code {code}",
+      "copyLink": "Copy link",
+      "copied": "Copied",
+      "close": "Close the room",
+      "gone": "This room no longer exists.",
+      "offline": "No connection to the server. We keep trying; the clock does not stop.",
+      "timeLeft": "Time",
+      "rivalPicks": "{rival}: {n}/18",
+      "rivalReady": "{rival} is done",
+      "rerolls": "New hand ({n})",
+      "rejected": "That move could not be saved.",
+      "lineupTitle": "Your eleven for the duel",
+      "ready": "Ready",
+      "readyNote": "Once you confirm, nothing can be changed.",
+      "waitRival": "Your team is ready. Waiting for {rival}.",
+      "settling": "Playing the match…",
+      "loading": "Opening the room…",
+      "matchLabel": "Duel",
+      "winTitle": "You won",
+      "loseTitle": "You lost",
+      "earned": "+{xp} XP",
+      "noXp": "No XP: you have already played your paid duels today, or the clock picked most of your team.",
+      "replay": "Watch the match again",
+      "again": "Another duel",
+      "squadOf": "{name}’s eleven"
+    },
+    "modifiers": {
+      "title": "Modifiers",
+      "total": "+{n}% XP",
+      "lead": "Rules you take on for more XP. They add up.",
+      "level": "How good the cards are: one at most",
+      "others": "Other rules: as many as you like",
+      "cap82": {
+        "name": "Tight budget",
+        "rule": "Average of 82 at most, eleven and squad."
+      },
+      "stars88": {
+        "name": "No stars",
+        "rule": "No card above 88."
+      },
+      "cap79": {
+        "name": "Humble side",
+        "rule": "Average of 79 at most, eleven and squad."
+      },
+      "current": {
+        "name": "This season only",
+        "rule": "No primes, icons or special cards."
+      },
+      "no_icons": {
+        "name": "No legends",
+        "rule": "No icon cards."
+      },
+      "clubs": {
+        "name": "One per club",
+        "rule": "Eighteen players from eighteen clubs."
+      },
+      "bench70": {
+        "name": "Neighbourhood bench",
+        "rule": "Bench average of 70 at most."
+      },
+      "xi": "eleven",
+      "squad": "squad",
+      "bench": "bench",
+      "broken": "What is in red is not met yet. Swap a card to be able to play.",
+      "notAllowed": "Not allowed by the modifiers"
+    },
+    "table": {
+      "title": "Leaderboard",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "player": "Player",
+      "streak": "Streak",
+      "points": "Points",
+      "empty": "Nobody has played this challenge.",
+      "players": "{n, plural, one {One person has played it} other {# people have played it}}. This shows the top twenty with a nickname.",
+      "join": "Join the leaderboard with a nickname",
+      "nickname": "Your nickname",
+      "hint": "Anyone who visits the site will see it, with your level, in the overall rankings and the challenge table. You can play without one, but you will not be listed.",
+      "save": "Save",
+      "leave": "Leave",
+      "errors": {
+        "taken": "That nickname is taken.",
+        "failed": "It could not be saved. Try again."
+      },
+      "unnamed": "Nobody who played it has chosen a nickname.",
+      "general": "See the overall rankings"
+    },
+    "xpParts": {
+      "run": "Run",
+      "modifiers": "modifiers",
+      "daily": "challenge and streak",
+      "achievements": "achievements"
+    },
+    "chooseFor": "choose {position} {n}"
   },
   "profile": {
     "signedOutTitle": "Profile",
@@ -725,13 +1215,11 @@
     "statBestStage": "Best stage",
     "statBestRating": "Best rating",
     "statBestGoals": "Max goals",
-    "statLevel": "Level",
-    "album": "Card album",
-    "albumCards": "cards",
     "albumEmpty": "You have not collected any cards yet. Play a Draft run to get started.",
     "tab": {
       "achievements": "Achievements",
-      "album": "Album"
+      "album": "Album",
+      "progress": "Progress"
     },
     "category": {
       "tournament": "Tournament",
@@ -739,7 +1227,9 @@
       "squad": "Squad",
       "collection": "Collection",
       "picks": "Predictions",
-      "daily": "Daily challenge"
+      "daily": "Daily challenge",
+      "duel": "Duels",
+      "career": "Career"
     },
     "hiddenHint": "Keep playing to discover this one",
     "levelRewards": "Level rewards",
@@ -751,7 +1241,9 @@
       "veteran": "Veteran",
       "legend": "Legend",
       "master": "Master",
-      "myth": "Myth"
+      "myth": "Myth",
+      "immortal": "Immortal",
+      "eternal": "Eternal"
     },
     "level": "Level {n}",
     "rerolls": "{n} re-rolls",
@@ -760,7 +1252,54 @@
       "silver": "silver frame",
       "gold": "gold frame",
       "emerald": "emerald frame",
-      "diamond": "diamond frame"
+      "diamond": "diamond frame",
+      "ruby": "ruby frame"
+    },
+    "kinds": {
+      "premio": "Award",
+      "partido": "Historic",
+      "actual": "Current",
+      "icono": "Icon"
+    },
+    "special": {
+      "title": "Special collection",
+      "lead": "{have} of {total} award and match cards. Any draft can deal them, very rarely.",
+      "missing": "Missing: {name}"
+    },
+    "rewardTitle": "{title} title",
+    "rewardFormation": "{n, plural, one {{list} formation} other {{list} formations}}",
+    "seeAll": "See all achievements",
+    "nextReward": "{xp} XP to level {n}: {reward}.",
+    "ranking": "Rankings",
+    "earnedOf": "{have} of {total} achievements earned",
+    "almost": "Closest to finishing",
+    "earnedOn": "Earned on {date}",
+    "historyAchievement": "Achievement: {name}",
+    "historyEmpty": "From now on, this shows where each point of XP you earn comes from.",
+    "failed": "This could not be loaded. Check your connection.",
+    "retry": "Try again",
+    "albumTotal": "Cards",
+    "statXp": "Total XP",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "activity": "Activity",
+    "secret": "Secret achievement",
+    "noneEarned": "None yet. The first one usually comes with the first run.",
+    "filter": {
+      "label": "Which achievements to show",
+      "all": "All",
+      "earned": "Earned",
+      "missing": "To earn"
+    },
+    "start": {
+      "title": "Start here",
+      "lead": "Everything you play with your account adds experience and achievements.",
+      "picks": "Make a prediction",
+      "picksLead": "A few matches a day, one question each.",
+      "lab": "Build your team",
+      "labLead": "A draft and the whole Champions League, minute by minute.",
+      "duel": "Challenge a friend",
+      "duelLead": "You both draft at once, then play the match."
     }
   },
   "settings": {
@@ -783,7 +1322,7 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues and your progress (level, achievements and card album). The members of a league see your nickname and your points, never your name or your address. The site sets two cookies of its own: the session and the language.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements, card album, and where and when you earned each point of experience). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. If you choose a public nickname, anybody visiting the site will see it in the overall rankings, with your level and points, and in the daily challenge table, with your score and streak; you can remove it at any time. The site sets two cookies of its own: the session and the language.",
     "dataLogs": "Technical logs",
     "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account. Account emails (confirmation and password) may go out through an outside mail provider, which is given your address to deliver them.",
     "dataNotStored": "What is not stored",
@@ -964,5 +1503,59 @@
         "unknown": "That did not work. Try again in a moment."
       }
     }
+  },
+  "rewards": {
+    "title": "What you earned",
+    "close": "Close notice",
+    "levelUp": "Level {n}!",
+    "spoken": "You earned {xp} XP. You are at level {level}.",
+    "achievement": "{n, plural, one {Achievement unlocked} other {# achievements unlocked}}",
+    "achievements": "Achievements unlocked",
+    "more": "{n, plural, one {And one more achievement} other {And # more achievements}}",
+    "sources": {
+      "run": "Run",
+      "modifiers": "Modifiers",
+      "daily": "Challenge and streak",
+      "pick": "Predictions",
+      "duel": "Duel",
+      "achievement": "Achievements"
+    }
+  },
+  "ranking": {
+    "title": "Rankings",
+    "lead": "Who scores most in SquadLab, predictions and duels. Only people who chose a nickname are listed.",
+    "board": "Table",
+    "period": "Period",
+    "boards": {
+      "xp": "Experience",
+      "picks": "Predictions",
+      "duels": "Duels"
+    },
+    "periods": {
+      "week": "Week",
+      "month": "Month",
+      "all": "All time"
+    },
+    "about": {
+      "xp": "All XP counts: runs, challenges, predictions, duels and achievements.",
+      "picks": "Points from daily predictions already settled.",
+      "duels": "Duels won against other people."
+    },
+    "units": {
+      "xp": "XP",
+      "picks": "points",
+      "duels": "won"
+    },
+    "rank": "Rank",
+    "player": "Player",
+    "you": "you",
+    "empty": "Nobody has scored in this period yet. You could be the first.",
+    "unnamed": "The people who scored have not chosen a nickname.",
+    "mine": "You are number {rank} of {players}, with {score}.",
+    "mineUnnamed": "You are number {rank} of {players}, with {score}. Choose a nickname to appear in the table.",
+    "players": "{n, plural, one {One person has scored} other {# people have scored}}.",
+    "failed": "The rankings could not be loaded.",
+    "retry": "Try again",
+    "signedOut": "<link>Sign in</link> to earn XP and appear here."
   }
 }

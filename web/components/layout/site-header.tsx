@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { AccountMenu } from "@/components/ui/account-menu";
 import { buttonStyles } from "@/components/ui/button";
@@ -25,6 +25,9 @@ const NAV = [
   { href: "/results", key: "results" },
 ] as const;
 
+// The bar has no room for one more; the sheet does.
+const SHEET = [...NAV, { href: "/ranking", key: "ranking" }] as const;
+
 export function SiteHeader() {
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -32,6 +35,7 @@ export function SiteHeader() {
   // without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
   // Transparent over the hero, solid once you leave it — the header should not
   // draw a line across a full-bleed opening image.
   const [scrolled, setScrolled] = useState(false);
@@ -42,6 +46,17 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      toggle.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -57,13 +72,14 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
 
-        <nav className="hidden flex-1 items-center gap-1 lg:flex">
+        <nav aria-label={t("label")} className="hidden flex-1 items-center gap-1 lg:flex">
           {NAV.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 text-[0.855rem] font-medium transition-colors duration-200",
                   active ? "text-text" : "text-muted hover:text-text",
@@ -91,7 +107,9 @@ export function SiteHeader() {
           <ThemeToggle />
           <AccountMenu />
           <button
+            ref={toggle}
             type="button"
+            aria-controls="site-sheet"
             aria-label={open ? t("close") : t("menu")}
             aria-expanded={open}
             onClick={() => setOpenOn(open ? null : pathname)}
@@ -105,16 +123,21 @@ export function SiteHeader() {
       {/* Mobile sheet: height transition rather than display toggling, so it
           opens and closes instead of blinking. */}
       <div
+        id="site-sheet"
+        // Closed it is only squashed flat: without this its links still took
+        // the focus, eight invisible stops on every page.
+        inert={!open}
         className={cn(
-          "overflow-hidden border-border bg-bg-elevated transition-[max-height,opacity] duration-300 ease-[var(--ease-out-quint)] lg:hidden",
-          open ? "max-h-[30rem] border-b opacity-100" : "max-h-0 opacity-0",
+          "overflow-y-auto border-border bg-bg-elevated transition-[max-height,opacity] duration-300 ease-[var(--ease-out-quint)] lg:hidden",
+          open ? "max-h-[calc(100dvh-4rem)] border-b opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <nav className="mx-auto flex max-w-[1240px] flex-col gap-0.5 px-4 py-3">
-          {NAV.map((item) => (
+        <nav aria-label={t("label")} className="mx-auto flex max-w-[1240px] flex-col gap-0.5 px-4 py-3">
+          {SHEET.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname.startsWith(item.href) ? "page" : undefined}
               className={cn(
                 "rounded-lg px-3 py-2.5 text-[0.9rem] font-medium transition-colors",
                 pathname.startsWith(item.href)

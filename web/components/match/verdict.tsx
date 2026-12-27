@@ -44,7 +44,7 @@ export async function Verdict({ match }: { match: Match }) {
         {outcomes.map((o) => (
           <div
             key={o.key}
-            className="flex flex-col items-center justify-center text-white transition-[flex-grow] duration-700 ease-[var(--ease-out-quint)]"
+            className="flex flex-col items-center justify-center text-on-result transition-[flex-grow] duration-700 ease-[var(--ease-out-quint)]"
             style={{ flexGrow: o.p, flexBasis: 0, background: o.color }}
           >
             <span className="text-[1.15rem] font-semibold leading-none sm:text-[1.5rem]">

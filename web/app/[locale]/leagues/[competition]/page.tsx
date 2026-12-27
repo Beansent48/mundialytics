@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { PositionMatrix } from "@/components/leagues/position-matrix";
 import { Reveal } from "@/components/ui/reveal";
+import { TableScroll } from "@/components/ui/table-scroll";
 import { Link } from "@/i18n/navigation";
 import { api, type LeagueForecast } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -65,7 +66,7 @@ export default async function LeaguePage({ params }: { params: Params }) {
       <div className="flex items-center gap-3 text-[0.76rem] text-dim">
         <Link
           href="/leagues"
-          className="flex items-center gap-1.5 transition-colors hover:text-text"
+          className="flex items-center gap-1.5 py-1 transition-colors hover:text-text"
         >
           <ArrowLeft className="size-3.5" />
           {t("back")}
@@ -131,7 +132,7 @@ export default async function LeaguePage({ params }: { params: Params }) {
           <h2 className="font-display text-[1.5rem] leading-tight sm:text-[1.9rem]">
             {t("tableTitle")}
           </h2>
-          <div className="mt-5 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+          <TableScroll label={t("tableTitle")} className="mt-5 rounded-[var(--radius-card)] border border-border">
             <table className="w-full min-w-[640px] text-[0.85rem]">
               <thead>
                 <tr className="border-b border-border bg-surface-2 text-[0.64rem] uppercase tracking-[0.08em] text-dim">
@@ -185,7 +186,7 @@ export default async function LeaguePage({ params }: { params: Params }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
           <p className="mt-3 text-[0.78rem] text-dim">
             {t("tableNote", { leader: leader.team, remaining: data.remaining })}
           </p>

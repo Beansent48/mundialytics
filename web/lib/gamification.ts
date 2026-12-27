@@ -35,7 +35,7 @@ export function xpProgress(xp: number): [number, number] {
 // ── Level rewards ───────────────────────────────────────────────────────────
 
 /** The ring around the level badge. Purely decorative, and only ever earned. */
-export type Frame = "plain" | "bronze" | "silver" | "gold" | "emerald" | "diamond";
+export type Frame = "plain" | "bronze" | "silver" | "gold" | "emerald" | "diamond" | "ruby";
 
 export type LevelReward = {
   level: number;
@@ -64,7 +64,10 @@ export const LEVEL_REWARDS: LevelReward[] = [
   { level: 12, maxRerolls: 5 },
   { level: 15, titleKey: "legend", frame: "emerald" },
   { level: 20, titleKey: "master", frame: "diamond" },
+  { level: 25, frame: "ruby" },
   { level: 30, titleKey: "myth" },
+  { level: 40, titleKey: "immortal" },
+  { level: 50, titleKey: "eternal" },
 ];
 
 export type Rewards = {
@@ -107,8 +110,8 @@ const STAGE_XP: Record<string, number> = {
 
 const LEAGUE_POSITION_XP: Record<string, number> = {
   "Campeón": 350, "Champion": 350,
-  "Top 4": 200,
-  "Europa": 150,
+  "Clasificación Champions": 200,
+  "Europa League": 150,
   "Mitad de tabla": 100, "Mid-table": 100,
   "Salvación": 75, "Survived": 75,
   "Descenso": 50, "Relegated": 50,
@@ -121,6 +124,11 @@ export function xpForRun(stage: string, mode?: string): number {
 
 /** On top of the run's own XP, for playing the day's challenge. */
 export const CHALLENGE_XP = 50;
+
+/** And for every day in a row before this one, up to a week. */
+export function streakXp(streak: number): number {
+  return 10 * Math.min(Math.max(streak - 1, 0), 7);
+}
 
 const CHALLENGE_STAGES: Record<string, number> = {
   "Eliminado en playoff": 100,
@@ -151,13 +159,25 @@ export type AchievementCode = string;
 type Squad = Record<string, { player: string; kind: string; overall: number; team?: string; league?: string; position?: string }>;
 
 /**
+ * The eleven of a drafted squad: the slots that are not the bench's ("B_…").
+ *
+ * By name and not by position. The first eleven cards are the first eleven the
+ * person picked and, once stored, the ones Postgres puts first (jsonb sorts its
+ * keys), so neither order says who started.
+ */
+export function startersOf<T>(squad: Record<string, T>): T[] {
+  const xi = Object.entries(squad).filter(([slot]) => !slot.startsWith("B_"));
+  return xi.length === 11 ? xi.map(([, card]) => card) : [];
+}
+
+/**
  * Given a finished run's stored data, return the achievement codes it earns.
- * The caller intersects with what the user already has.
+ * The caller intersects with what the user already has. What takes many runs is
+ * counted apart, in `achievementProgress`.
  */
 export function detectAchievements(
   result: SquadSeason,
   squad: Squad,
-  allRuns?: { result: SquadSeason; squad: Squad }[],
 ): AchievementCode[] {
   const codes: AchievementCode[] = [];
   const matches = result.matches ?? [];
@@ -234,7 +254,7 @@ export function detectAchievements(
 
   // ── Squad ──
   const cards = Object.values(squad);
-  const xi = cards.filter((_, i) => i < 11);
+  const xi = startersOf(squad);
   const icons = cards.filter((c) => c.kind === "icono");
 
   if (icons.length >= 1) codes.push("draft_icon");
@@ -250,46 +270,6 @@ export function detectAchievements(
     if (leagues.size === 1) codes.push("mono_league");
   }
 
-  // ── Collection (need all runs) ──
-  if (allRuns) {
-    const allSquads = [...allRuns.map((r) => r.squad), squad];
-    const totalRuns = allSquads.length;
-    if (totalRuns >= 10) codes.push("runs_10");
-    if (totalRuns >= 50) codes.push("runs_50");
-    if (totalRuns >= 100) codes.push("runs_100");
-
-    const uniqueIcons = new Set<string>();
-    for (const s of allSquads) {
-      for (const c of Object.values(s)) {
-        if (c.kind === "icono") uniqueIcons.add(c.player);
-      }
-    }
-    if (uniqueIcons.size >= 10) codes.push("icons_10");
-
-    const winFormations = new Set<string>();
-    for (const r of allRuns) {
-      if (r.result.champion === r.result.teamName) {
-        const rXi = Object.values(r.squad).slice(0, 11);
-        const f = formationFromXi(rXi);
-        if (f) winFormations.add(f);
-      }
-    }
-    // Check current run too
-    if (isChampion) {
-      const f = formationFromXi(xi);
-      if (f) winFormations.add(f);
-    }
-    if (winFormations.size >= 5) codes.push("formations_5");
-
-    const allLeagues = new Set<string>();
-    for (const s of allSquads) {
-      for (const c of Object.values(s)) {
-        if (c.league) allLeagues.add(c.league);
-      }
-    }
-    if (allLeagues.size >= 10) codes.push("leagues_10");
-  }
-
   // Deduplicate
   return [...new Set(codes)];
 }
@@ -297,7 +277,6 @@ export function detectAchievements(
 export function detectLeagueAchievements(
   result: LeagueSeason,
   squad: Squad,
-  allRuns?: { result: SquadSeason | LeagueSeason; squad: Squad }[],
 ): AchievementCode[] {
   const codes: AchievementCode[] = [];
   const matches = result.matches ?? [];
@@ -370,19 +349,6 @@ export function detectLeagueAchievements(
     }
   }
 
-  // Five leagues achievement
-  if (allRuns) {
-    const leagueComps = new Set<string>();
-    for (const r of allRuns) {
-      const res = r.result as Record<string, unknown> | null;
-      if (res?.mode === "league" && typeof res?.competition === "string") {
-        leagueComps.add(res.competition);
-      }
-    }
-    if (result.competition) leagueComps.add(result.competition);
-    if (leagueComps.size >= 5) codes.push("five_leagues");
-  }
-
   // Match-level achievements (shared with Champions)
   for (const m of matches) {
     const home = m.home === teamName;
@@ -401,26 +367,10 @@ export function detectLeagueAchievements(
   if (avgOverall >= 85) codes.push("squad_85");
   if (isChampion && avgOverall < 75) codes.push("giant_killer");
 
-  // Collection achievements (shared)
-  if (allRuns) {
-    const allSquads = [...allRuns.map((r) => r.squad), squad];
-    const totalRuns = allSquads.length;
-    if (totalRuns >= 10) codes.push("runs_10");
-    if (totalRuns >= 50) codes.push("runs_50");
-    if (totalRuns >= 100) codes.push("runs_100");
-    const uniqueIcons = new Set<string>();
-    for (const s of allSquads) {
-      for (const c of Object.values(s)) {
-        if (c.kind === "icono") uniqueIcons.add(c.player);
-      }
-    }
-    if (uniqueIcons.size >= 10) codes.push("icons_10");
-  }
-
   return [...new Set(codes)];
 }
 
-function formationFromXi(
+export function formationFromXi(
   xi: { position?: string }[],
 ): string | null {
   const n = (p: string) => xi.filter((x) => x.position === p).length;
@@ -434,9 +384,16 @@ function formationFromXi(
 // ── Achievement catalogue ───────────────────────────────────────────────────
 
 export const ACHIEVEMENT_CATEGORIES = [
-  "tournament", "match", "squad", "collection", "picks", "daily",
+  "tournament", "match", "squad", "collection", "picks", "daily", "duel", "career",
 ] as const;
 export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number];
+
+/** What an achievement is worth, as a metal. */
+export type Tier = "bronze" | "silver" | "gold" | "platinum";
+
+export function tierOf(points: number): Tier {
+  return points >= 500 ? "platinum" : points >= 300 ? "gold" : points >= 150 ? "silver" : "bronze";
+}
 
 export type AchievementDef = {
   code: string;
@@ -480,6 +437,20 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
   { code: "formations_5", nameEs: "Camaleón", nameEn: "Chameleon", descEs: "Gana la Champions con 5 formaciones distintas", descEn: "Win the Champions League with 5 different formations", points: 300, category: "collection", icon: "layout-grid", hidden: 0 },
   { code: "leagues_10", nameEs: "Cosmopolita", nameEn: "Cosmopolitan", descEs: "Draftea jugadores de 10 ligas distintas", descEn: "Draft players from 10 different leagues", points: 150, category: "collection", icon: "globe", hidden: 0 },
 
+  { code: "award_first", nameEs: "Con premio", nameEn: "Prize Winner", descEs: "Consigue una carta de premio", descEn: "Collect an award card", points: 100, category: "collection", icon: "award", hidden: 0 },
+  { code: "award_ballon", nameEs: "Balón de Oro", nameEn: "Ballon d'Or", descEs: "Consigue una carta de Balón de Oro", descEn: "Collect a Ballon d'Or card", points: 300, category: "collection", icon: "trophy", hidden: 0 },
+  { code: "special_25", nameEs: "Vitrina", nameEn: "Trophy Cabinet", descEs: "Reúne 25 cartas especiales distintas", descEn: "Collect 25 different special cards", points: 300, category: "collection", icon: "library", hidden: 0 },
+
+  // ── Modifiers ──
+  { code: "mods_first", nameEs: "Con condiciones", nameEn: "Terms and Conditions", descEs: "Termina una partida con dos modificadores o más", descEn: "Finish a run with two or more modifiers", points: 75, category: "tournament", icon: "layout-grid", hidden: 0 },
+  { code: "mods_champion", nameEs: "Con lo puesto", nameEn: "Doing More With Less", descEs: "Gana la Champions o una liga con modificadores del 75 % o más", descEn: "Win the Champions League or a league with modifiers worth 75% or more", points: 300, category: "tournament", icon: "flame", hidden: 0 },
+  { code: "mods_champion_150", nameEs: "Contra todo", nameEn: "Against All Odds", descEs: "Gana la Champions o una liga con modificadores del 150 % o más", descEn: "Win the Champions League or a league with modifiers worth 150% or more", points: 750, category: "tournament", icon: "crown", hidden: 0 },
+
+  // ── Duels ──
+  { code: "duel_first", nameEs: "Primer duelo", nameEn: "First Duel", descEs: "Termina un duelo", descEn: "Finish a duel", points: 50, category: "duel", icon: "swords", hidden: 0 },
+  { code: "duel_win", nameEs: "Gana la amistad", nameEn: "Friends No More", descEs: "Gana un duelo", descEn: "Win a duel", points: 100, category: "duel", icon: "medal", hidden: 0 },
+  { code: "duel_wins_10", nameEs: "Invitación rechazada", nameEn: "Nobody Wants a Rematch", descEs: "Gana 10 duelos", descEn: "Win 10 duels", points: 300, category: "duel", icon: "trophy", hidden: 0 },
+
   // ── League mode ──
   { code: "league_champion", nameEs: "Campeón de liga", nameEn: "League Champion", descEs: "Gana una liga doméstica", descEn: "Win a domestic league", points: 300, category: "tournament", icon: "trophy", hidden: 0 },
   { code: "league_top4", nameEs: "Top 4", nameEn: "Top 4", descEs: "Termina en los 4 primeros de una liga", descEn: "Finish in the top 4 of a league", points: 100, category: "tournament", icon: "medal", hidden: 0 },
@@ -504,6 +475,81 @@ export const ACHIEVEMENT_CATALOGUE: AchievementDef[] = [
 
   // ── SquadLab's daily challenge ──
   { code: "daily_first", nameEs: "Reto aceptado", nameEn: "Challenge Accepted", descEs: "Juega tu primer reto diario", descEn: "Play your first daily challenge", points: 50, category: "daily", icon: "swords", hidden: 0 },
+  { code: "daily_streak_3", nameEs: "Le has cogido el gusto", nameEn: "Getting Into It", descEs: "Juega el reto diario 3 días seguidos", descEn: "Play the daily challenge 3 days in a row", points: 50, category: "daily", icon: "flame", hidden: 0 },
   { code: "daily_streak_7", nameEs: "Semana completa", nameEn: "Full Week", descEs: "Juega el reto diario 7 días seguidos", descEn: "Play the daily challenge 7 days in a row", points: 200, category: "daily", icon: "flame", hidden: 0 },
+  { code: "daily_streak_30", nameEs: "Un mes sin fallar", nameEn: "A Month Without Missing", descEs: "Juega el reto diario 30 días seguidos", descEn: "Play the daily challenge 30 days in a row", points: 750, category: "daily", icon: "flame", hidden: 0 },
   { code: "daily_champion", nameEs: "Mismas cartas, otro final", nameEn: "Same Cards, Better Ending", descEs: "Gana la Champions en un reto diario", descEn: "Win the Champions League in a daily challenge", points: 300, category: "daily", icon: "crown", hidden: 0 },
+
+  // ── The long run ──
+  { code: "titles_5", nameEs: "Sala de trofeos", nameEn: "Silverware", descEs: "Gana 5 títulos entre Champions y ligas", descEn: "Win 5 titles, Champions League or domestic", points: 300, category: "tournament", icon: "trophy", hidden: 0 },
+  { code: "titles_25", nameEs: "Dinastía", nameEn: "Dynasty", descEs: "Gana 25 títulos entre Champions y ligas", descEn: "Win 25 titles, Champions League or domestic", points: 1000, category: "tournament", icon: "crown", hidden: 0 },
+  { code: "album_100", nameEs: "Álbum abierto", nameEn: "Sticker Book", descEs: "Reúne 100 cartas distintas", descEn: "Collect 100 different cards", points: 100, category: "collection", icon: "library", hidden: 0 },
+  { code: "album_300", nameEs: "Álbum gordo", nameEn: "Thick Binder", descEs: "Reúne 300 cartas distintas", descEn: "Collect 300 different cards", points: 300, category: "collection", icon: "library", hidden: 0 },
+  { code: "album_1000", nameEs: "Archivo histórico", nameEn: "The Archive", descEs: "Reúne 1000 cartas distintas", descEn: "Collect 1,000 different cards", points: 750, category: "collection", icon: "gem", hidden: 0 },
+  { code: "special_75", nameEs: "Museo", nameEn: "Museum", descEs: "Reúne 75 cartas especiales distintas", descEn: "Collect 75 different special cards", points: 750, category: "collection", icon: "award", hidden: 0 },
+  { code: "picks_exact_10", nameEs: "Ojo clínico", nameEn: "Sharp Eye", descEs: "Clava 10 números exactos", descEn: "Get 10 exact numbers right", points: 300, category: "picks", icon: "target", hidden: 0 },
+  { code: "duel_wins_25", nameEs: "Temido", nameEn: "Feared", descEs: "Gana 25 duelos", descEn: "Win 25 duels", points: 500, category: "duel", icon: "crown", hidden: 0 },
+  { code: "level_5", nameEs: "Ya no eres nuevo", nameEn: "No Longer New", descEs: "Llega al nivel 5", descEn: "Reach level 5", points: 50, category: "career", icon: "chevrons-up", hidden: 0 },
+  { code: "level_10", nameEs: "Dos cifras", nameEn: "Double Digits", descEs: "Llega al nivel 10", descEn: "Reach level 10", points: 150, category: "career", icon: "medal", hidden: 0 },
+  { code: "level_20", nameEs: "Veinte escalones", nameEn: "Twenty Steps", descEs: "Llega al nivel 20", descEn: "Reach level 20", points: 300, category: "career", icon: "star", hidden: 0 },
+  { code: "level_30", nameEs: "De otra época", nameEn: "Of Another Era", descEs: "Llega al nivel 30", descEn: "Reach level 30", points: 500, category: "career", icon: "gem", hidden: 0 },
 ];
+
+// ── Achievements that take a while ──────────────────────────────────────────
+
+/** Everything an account has added up to, for the achievements that count. */
+export type Career = {
+  level: number;
+  runs: number;
+  titles: number;
+  icons: number;
+  formations: number;
+  cardLeagues: number;
+  leaguesPlayed: number;
+  cards: number;
+  specials: number;
+  dailyStreak: number;
+  picks: number;
+  exact: number;
+  picksStreak: number;
+  duelWins: number;
+};
+
+/** [how it counts, how many it takes]: the one place these numbers are. */
+const COUNTED: Record<string, [keyof Career, number]> = {
+  runs_10: ["runs", 10], runs_50: ["runs", 50], runs_100: ["runs", 100],
+  titles_5: ["titles", 5], titles_25: ["titles", 25],
+  icons_10: ["icons", 10],
+  formations_5: ["formations", 5],
+  leagues_10: ["cardLeagues", 10],
+  five_leagues: ["leaguesPlayed", 5],
+  album_100: ["cards", 100], album_300: ["cards", 300], album_1000: ["cards", 1000],
+  special_25: ["specials", 25], special_75: ["specials", 75],
+  daily_streak_3: ["dailyStreak", 3], daily_streak_7: ["dailyStreak", 7],
+  daily_streak_30: ["dailyStreak", 30],
+  picks_50: ["picks", 50], picks_250: ["picks", 250],
+  picks_exact_10: ["exact", 10],
+  picks_streak_3: ["picksStreak", 3], picks_streak_7: ["picksStreak", 7],
+  picks_streak_30: ["picksStreak", 30],
+  duel_wins_10: ["duelWins", 10], duel_wins_25: ["duelWins", 25],
+  level_5: ["level", 5], level_10: ["level", 10], level_20: ["level", 20], level_30: ["level", 30],
+};
+
+/** How far along each of them is, never past its goal. */
+export function achievementProgress(career: Career): Record<string, { have: number; need: number }> {
+  return Object.fromEntries(Object.entries(COUNTED).map(([code, [key, need]]) =>
+    [code, { have: Math.min(career[key], need), need }]));
+}
+
+/** The ones already reached. */
+export function reachedAchievements(career: Career): AchievementCode[] {
+  return Object.entries(COUNTED).flatMap(([code, [key, need]]) => (career[key] >= need ? [code] : []));
+}
+
+// ── Where experience comes from ─────────────────────────────────────────────
+
+export const XP_SOURCES = ["run", "modifiers", "daily", "pick", "duel", "achievement"] as const;
+export type XpSource = (typeof XP_SOURCES)[number];
+
+/** One payment. `code` is the achievement's, when that is what paid. */
+export type XpEntry = { source: XpSource; amount: number; code?: string };

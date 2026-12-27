@@ -4,15 +4,17 @@ import { Bot, Flame, Lock, Minus, Plus, Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { SignInLink } from "@/components/account/sign-in-link";
 import { LeaguesPanel } from "@/components/picks/leagues-panel";
 import { buttonStyles } from "@/components/ui/button";
 import { FirstVisit } from "@/components/ui/first-visit";
-import { Link } from "@/i18n/navigation";
+import { panelProps, Tabs } from "@/components/ui/tabs";
 import { useSession } from "@/lib/auth-client";
 import {
   BEAT_BONUS, MAX_ANSWER, NUMBER_POINTS, RESULT_POINTS, RESULTS, type Market,
 } from "@/lib/picks";
 import type { PicksPage, PickView } from "@/lib/picks-data";
+import { claimRewards } from "@/lib/rewards-client";
 import { cn } from "@/lib/utils";
 
 /** Where the stepper starts: an ordinary match, not the model's number. */
@@ -44,6 +46,8 @@ export function PicksBoard() {
       if (cancelled) return;
       if (next) setPage(next);
       setFailed(!next);
+      // Loading the board is what settles the matches that have finished.
+      if (next?.signedIn) void claimRewards();
     })();
     return () => { cancelled = true; };
   }, [user, reload]);
@@ -52,28 +56,12 @@ export function PicksBoard() {
     <>
       <FirstVisit id="picks" steps={3} />
 
-      <div role="tablist" aria-label={t("title")} className="flex gap-1 border-b border-border">
-        {(["play", "leagues"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={cn(
-              "relative min-h-11 px-4 text-[0.88rem] font-medium transition-colors",
-              tab === key ? "text-text" : "text-muted hover:text-text",
-            )}
-          >
-            {t(`tab.${key}`)}
-            {tab === key ? <span className="absolute inset-x-4 -bottom-px h-px bg-brand" /> : null}
-          </button>
-        ))}
-      </div>
+      <Tabs id="picks" label={t("title")} tabs={["play", "leagues"] as const} value={tab}
+        onChange={setTab} text={(key) => t(`tab.${key}`)} />
 
-      {tab === "leagues" ? <LeaguesPanel signedIn={user !== null} /> : null}
+      {tab === "leagues" ? <div {...panelProps("picks", "leagues")}><LeaguesPanel signedIn={user !== null} /></div> : null}
       {/* Hidden, not removed: a stepper holds the answer just tapped. */}
-      <div hidden={tab !== "play"}>
+      <div {...panelProps("picks", "play")} hidden={tab !== "play"}>
       {failed && !page ? (
         <div className="mt-8 rounded-[14px] border border-border bg-surface px-6 py-10 text-center">
           <p className="text-[0.9rem] text-muted">{t("failed")}</p>
@@ -121,7 +109,7 @@ function Play({ page, onLocked }: { page: PicksPage; onLocked: () => void }) {
       ) : (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-border bg-surface px-5 py-4">
           <p className="max-w-md text-[0.87rem] leading-relaxed text-muted">{t("signInBody")}</p>
-          <Link href="/sign-in" className={buttonStyles("primary", "md")}>{t("signIn")}</Link>
+          <SignInLink className={buttonStyles("primary", "md")}>{t("signIn")}</SignInLink>
         </div>
       )}
 

@@ -27,7 +27,9 @@ def _cards() -> pd.DataFrame:
     df = C.load_cards()
     if df.empty:
         pytest.skip("squadlab_cards.csv not built")
-    return df
+    # The rating model's cards. Awards are 99 or 100 by decree, so they are
+    # tested on their own (test_squadlab_special_cards.py).
+    return df[~df["kind"].isin(["partido", "premio"])].reset_index(drop=True)
 
 
 def _measurable(df: pd.DataFrame) -> pd.DataFrame:

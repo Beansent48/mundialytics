@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { FavoritesSync } from "@/components/account/favorites-sync";
 import { SettingsSync } from "@/components/account/settings-sync";
+import { RewardToasts } from "@/components/gamification/reward-toasts";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
   // Opts this branch into static rendering; without it every page becomes
   // dynamic the moment a translation is read.
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <html
@@ -99,9 +101,14 @@ export default async function LocaleLayout({
                 the hooks they feed are used by many components at a time. */}
             <FavoritesSync />
             <SettingsSync />
+            <a href="#main"
+              className="fixed left-3 top-3 z-[70] -translate-y-20 rounded-[10px] bg-brand px-4 py-2.5 text-[0.88rem] font-medium text-brand-contrast focus:translate-y-0">
+              {t("skip")}
+            </a>
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="overflow-x-clip flex-1 outline-none">{children}</main>
             <SiteFooter />
+            <RewardToasts />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

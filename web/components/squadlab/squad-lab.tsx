@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowLeftRight,
   BarChart3,
   ChevronLeft,
   ChevronRight,
@@ -10,23 +9,35 @@ import {
   Play,
   RotateCcw,
   Share2,
+  Swords,
   Trophy,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ChallengeTable } from "@/components/squadlab/challenge-table";
+import {
+  buildSlots, DraftBoard, LineupEditor, type Lineup, type Slot,
+} from "@/components/squadlab/draft-board";
 import { HistoricChampionsView } from "@/components/squadlab/historic-champions";
 import { LeagueSeasonView } from "@/components/squadlab/league-season-view";
 import { MonteCarloView } from "@/components/squadlab/monte-carlo-view";
 import { LiveMatch } from "@/components/squadlab/live-match";
-import { EmptyCard, PlayerCard } from "@/components/squadlab/player-card";
+import { DayRules, ModifierPicker, ModifierStatus } from "@/components/squadlab/modifiers";
+import { PlayerCard } from "@/components/squadlab/player-card";
+import { RunRewards } from "@/components/gamification/run-rewards";
 import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
 import { FirstVisit } from "@/components/ui/first-visit";
+import { TableScroll } from "@/components/ui/table-scroll";
+import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
 import { rewardsForLevel } from "@/lib/gamification";
+import {
+  allowsCard, brokenModifiers, dailyModifiers, MODIFIER_MODES, type ModifierCode,
+} from "@/lib/modifiers";
 import {
   finishRun,
   loadChallenge,
@@ -34,6 +45,8 @@ import {
   mintRunId,
   saveRun as saveRunToServer,
   type ChallengeStatus,
+  loadDailyChallenge,
+  type DailyChallenge,
   type GamificationResult,
 } from "@/lib/squadlab-runs";
 import {
@@ -47,6 +60,7 @@ import {
   type SquadPool,
   type SquadSeason,
 } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { cn, ordinal } from "@/lib/utils";
 
 type Mode = "daily" | "draft" | "sandbox" | "league" | "historic";
@@ -59,44 +73,8 @@ const COMPETITIONS = [
   { slug: "bundesliga", name: "Bundesliga", country: "Deutschland" },
   { slug: "ligue-1", name: "Ligue 1", country: "France" },
 ] as const;
-/** `bench` slots are the seven reserves; `dealIndex` seeds the server's deal
- *  (0-10 the eleven, 11-17 the bench) so no two slots are dealt alike. */
-type Slot = { position: string; index: number; key: string; bench: boolean; dealIndex: number };
-type Lineup = { xi: SquadPlayer[]; bench: SquadPlayer[] };
-
-/** Attack at the top, keeper at the bottom — the way a formation is written. */
-const PITCH_ROWS = ["Forward", "Midfielder", "Defender", "Goalkeeper"] as const;
 // Knockout rounds in the order a squad plays them.
 const ROUND_ORDER = ["playoff", "r16", "qf", "sf", "final"] as const;
-
-function buildSlots(
-  slots: Record<string, number>,
-  benchSlots: Record<string, number> = {},
-): Slot[] {
-  const out: Slot[] = [];
-  let n = 0;
-  for (const position of PITCH_ROWS) {
-    for (let i = 0; i < (slots[position] ?? 0); i++) {
-      out.push({ position, index: i, key: `${position}_${i}`, bench: false, dealIndex: n });
-      n += 1;
-    }
-  }
-  // the bench, keeper first, as a matchday sheet lists it
-  let b = 0;
-  for (const position of [...PITCH_ROWS].reverse()) {
-    for (let i = 0; i < (benchSlots[position] ?? 0); i++) {
-      out.push({ position, index: i, key: `B_${position}_${i}`, bench: true, dealIndex: 11 + b });
-      b += 1;
-    }
-  }
-  return out;
-}
-
-/** "4-3-3" for an eleven, keeper left out, the way a formation is written. */
-function formationOf(xi: SquadPlayer[]): string {
-  const n = (p: string) => xi.filter((x) => x.position === p).length;
-  return `${n("Defender")}-${n("Midfielder")}-${n("Forward")}`;
-}
 
 /** A fresh draft every time. The cards themselves are dealt by the server,
  *  which rolls card kind and then tier, so the rarities on the catalogue
@@ -132,6 +110,13 @@ export function SquadLab() {
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [mode, setMode] = useState<Mode>("draft");
+  const [chosenModifiers, setModifiers] = useState<ModifierCode[]>([]);
+  // The challenge's own, from the cards on the table.
+  const [dayModifiers, setDayModifiers] = useState<ModifierCode[]>([]);
+  const modifiers = useMemo(
+    () => (mode === "daily" ? dayModifiers : MODIFIER_MODES.includes(mode) ? chosenModifiers : []),
+    [mode, dayModifiers, chosenModifiers],
+  );
 
   const [pool, setPool] = useState<SquadPool | null>(null);
   const [poolError, setPoolError] = useState(false);
@@ -170,6 +155,11 @@ export function SquadLab() {
   const signedIn = Boolean(authSession);
   const [userLevel, setUserLevel] = useState(1);
   const [challenge, setChallenge] = useState<ChallengeStatus | null>(null);
+  const [daily, setDaily] = useState<DailyChallenge | null>(null);
+  const refreshDaily = useCallback(async () => {
+    const next = await loadDailyChallenge();
+    if (next) setDaily(next);
+  }, []);
   // The day of the cards on the table, which midnight does not change.
   const [challengeDay, setChallengeDay] = useState<string | null>(null);
 
@@ -181,6 +171,16 @@ export function SquadLab() {
     (async () => {
       const next = await loadChallenge();
       if (!cancelled) setChallenge(next);
+    })();
+    return () => { cancelled = true; };
+  }, [signedIn, phase]);
+
+  useEffect(() => {
+    if (phase !== "setup") return;
+    let cancelled = false;
+    (async () => {
+      const next = await loadDailyChallenge();
+      if (!cancelled && next) setDaily(next);
     })();
     return () => { cancelled = true; };
   }, [signedIn, phase]);
@@ -220,10 +220,11 @@ export function SquadLab() {
         rerolls,
         status: "in_progress",
         competition: competition ?? null,
+        modifiers,
       });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition]);
+  }, [signedIn, runId, picks, rerolls, mode, seed, season, competition, modifiers]);
 
   async function start() {
     if (mode === "historic") {
@@ -254,6 +255,7 @@ export function SquadLab() {
       if (mode === "daily") {
         const daily = await api.squadDaily();
         setChallengeDay(daily.day);
+        setDayModifiers(dailyModifiers(daily.day, daily.hands));
         setDealt(Object.fromEntries(
           Object.entries(daily.hands).map(([slot, cards]) => [`${slot}|0`, cards]),
         ));
@@ -329,6 +331,7 @@ export function SquadLab() {
       squad: picks,
       rerolls,
       lineup: { xi, bench },
+      modifiers,
       ...extra,
     });
     if (!res.ok) return null;
@@ -378,13 +381,21 @@ export function SquadLab() {
   const taken = useMemo(() => new Set(Object.values(picks).map((p) => p.player)), [picks]);
   const complete = slots.length > 0 && Object.keys(picks).length === slots.length;
 
+  /** Whether the rules let this card into this slot, next to the ones picked. */
+  const playable = useCallback((slotKey: string, card: SquadPlayer) =>
+    allowsCard(modifiers, card) && !(modifiers.includes("clubs")
+      && Object.entries(picks).some(([key, p]) => key !== slotKey && p.team === card.team)),
+  [modifiers, picks]);
+
   const candidates = useCallback(
     (slot: Slot): SquadPlayer[] => {
       if (!pool) return [];
       const free = (p: SquadPlayer) =>
         !taken.has(p.player) || picks[slot.key]?.player === p.player;
       if (mode === "sandbox") {
-        const all = (pool.players[slot.position] ?? []).filter(free);
+        // Everything is on offer here, so what the rules forbid is not shown.
+        const all = (pool.players[slot.position] ?? [])
+          .filter((p) => free(p) && playable(slot.key, p));
         const q = query.trim().toLowerCase();
         return (q ? all.filter((p) => p.display.toLowerCase().includes(q)) : all).slice(
           0,
@@ -395,7 +406,7 @@ export function SquadLab() {
       // the man in it was drafted somewhere else.
       return (dealt[`${slot.key}|${rerolls[slot.key] ?? 0}`] ?? []).filter(free);
     },
-    [pool, taken, picks, mode, query, rerolls, dealt],
+    [pool, taken, picks, mode, query, rerolls, dealt, playable],
   );
 
   // Ask for a hand when a slot opens, or when it is rerolled. Keyed by
@@ -428,7 +439,24 @@ export function SquadLab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, pool, openSlot, dealKey, seed, slots, dealt, competition]);
 
+  // The cards to choose from are under the pitch, off the screen on a phone, and
+  // the card just picked is gone from the page: bring the reader to the new hand.
+  // Not the first time, when the draft opens a slot by itself.
+  const hand = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current || !openSlot) return;
+    hand.current?.focus({ preventScroll: true });
+    hand.current?.scrollIntoView({ block: "nearest" });
+    // Again once dealt: until then the box is a single line.
+  }, [openSlot, dealt]);
+  function openHand(slot: string | null) {
+    moved.current = true;
+    setOpenSlot(slot);
+  }
+
   function pick(slotKey: string, player: SquadPlayer) {
+    moved.current = true;
     setPicks((prev) => ({ ...prev, [slotKey]: player }));
     setQuery("");
     // walk to the next empty slot so the draft flows without aiming
@@ -520,6 +548,7 @@ export function SquadLab() {
     setDealt({});
     setRunId(saved.id);
     setMode(saved.mode as Mode);
+    setModifiers(saved.modifiers);
     setSeed(saved.seed);
     // A league run is tied to its league: without it the pool below is the
     // all-competition one and the season never starts (it waits on
@@ -717,6 +746,7 @@ export function SquadLab() {
               <button
                 key={m}
                 type="button"
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
                 className={cn(
                   "rounded-[13px] border px-5 py-4 text-left transition-colors duration-200",
@@ -729,6 +759,7 @@ export function SquadLab() {
                 <span className="mt-1 block text-[0.83rem] leading-relaxed text-muted">
                   {t(`mode.${m}Lead`)}
                 </span>
+                {m === "daily" && daily ? <DayRules codes={daily.modifiers} /> : null}
                 {m === "daily" && challenge?.played ? (
                   <span className="mt-2 block text-[0.83rem] font-medium text-brand">
                     {t("daily.played", {
@@ -746,6 +777,13 @@ export function SquadLab() {
               </button>
             ))}
           </div>
+
+          {MODIFIER_MODES.includes(mode) ? (
+            <ModifierPicker value={modifiers} onChange={setModifiers} />
+          ) : null}
+          {mode === "daily" && daily ? (
+            <ChallengeTable daily={daily} signedIn={signedIn} onChange={refreshDaily} />
+          ) : null}
 
           <p className="mt-6 flex items-start gap-2 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.83rem] leading-relaxed text-muted">
             <Trophy className="mt-0.5 size-4 shrink-0 text-warning" />
@@ -765,6 +803,18 @@ export function SquadLab() {
           {mode === "historic" ? t("historic.start")
             : mode === "daily" && challenge?.played ? t("daily.tomorrow") : t("start")}
         </button>
+
+        <Link
+          href="/squadlab/duels"
+          className="mt-8 flex max-w-xl items-center gap-4 rounded-[13px] border border-border bg-surface px-5 py-4 transition-colors hover:border-brand"
+        >
+          <Swords className="size-5 shrink-0 text-brand" />
+          <span className="flex-1">
+            <span className="block text-[0.98rem] font-semibold">{t("duel.title")}</span>
+            <span className="mt-0.5 block text-[0.83rem] text-muted">{t("duel.teaser")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-dim" />
+        </Link>
 
         <SavedRuns signedIn={signedIn} onContinue={resume} />
 
@@ -796,6 +846,10 @@ export function SquadLab() {
         title={t(mode === "league" ? "lineupTitleLeague" : "lineupTitle")}
         playLabel={t(mode === "league" ? "toReplace" : "play")}
         error={seasonError}
+        meter={({ xi, bench }) => (
+          <ModifierStatus codes={modifiers} xi={xi} bench={bench} />
+        )}
+        blocked={brokenModifiers(modifiers, lineup.xi, lineup.bench).length > 0}
       />
     );
   }
@@ -841,94 +895,20 @@ export function SquadLab() {
         </div>
       ) : (
         <>
-          <div className="mv-pitch mt-8 px-4 py-6 sm:px-8 sm:py-9">
-            <div className="relative flex flex-col gap-5">
-              {PITCH_ROWS.map((position, rowIndex) => {
-                const row = slots.filter((s) => s.position === position && !s.bench);
-                if (!row.length) return null;
-                return (
-                  <div
-                    key={position}
-                    className="mx-auto flex w-full max-w-[42rem] justify-center gap-2 sm:gap-3"
-                  >
-                    {row.map((slot, i) => {
-                      const p = picks[slot.key];
-                      const delay = rowIndex * 90 + i * 70;
-                      return (
-                        <div key={slot.key} className="w-[4.9rem] sm:w-[7rem]">
-                          {p ? (
-                            <PlayerCard
-                              player={p}
-                              delay={delay}
-                              selected={openSlot === slot.key}
-                              roleWeights={pool.roleWeights}
-                              substatLabels={pool.substatLabels}
-                              onClick={() =>
-                                setOpenSlot(openSlot === slot.key ? null : slot.key)
-                              }
-                            />
-                          ) : (
-                            <EmptyCard
-                              label={t(`positionsShort.${position}`)}
-                              delay={delay}
-                              active={openSlot === slot.key}
-                              onClick={() =>
-                                setOpenSlot(openSlot === slot.key ? null : slot.key)
-                              }
-                            />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-4 sm:px-6">
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-muted">
-              {t("bench")}
-            </p>
-            <p className="mt-1 text-[0.78rem] text-dim">{t("benchLead")}</p>
-            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
-              {slots
-                .filter((s) => s.bench)
-                .map((slot, i) => {
-                  const p = picks[slot.key];
-                  return (
-                    <div key={slot.key}>
-                      {p ? (
-                        <PlayerCard
-                          player={p}
-                          delay={i * 50}
-                          selected={openSlot === slot.key}
-                          roleWeights={pool.roleWeights}
-                          substatLabels={pool.substatLabels}
-                          onClick={() =>
-                            setOpenSlot(openSlot === slot.key ? null : slot.key)
-                          }
-                        />
-                      ) : (
-                        <EmptyCard
-                          label={t(`positionsShort.${slot.position}`)}
-                          delay={i * 50}
-                          active={openSlot === slot.key}
-                          onClick={() =>
-                            setOpenSlot(openSlot === slot.key ? null : slot.key)
-                          }
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
+          <DraftBoard
+            slots={slots}
+            picks={picks}
+            openSlot={openSlot}
+            onOpen={openHand}
+            roleWeights={pool.roleWeights}
+            substatLabels={pool.substatLabels}
+          />
 
           {openSlotObj ? (
-            <div className="mt-5 rounded-[var(--radius-card)] border border-brand bg-surface p-5">
+            <div ref={hand} tabIndex={-1} role="group" aria-labelledby="hand-title"
+              className="mt-5 scroll-mt-20 rounded-[var(--radius-card)] border border-brand bg-surface p-5 outline-none">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[0.82rem] font-semibold">
+                <p id="hand-title" className="text-[0.82rem] font-semibold">
                   {openSlotObj.bench ? `${t("bench")} · ` : ""}
                   {t(`positions.${openSlotObj.position}`)} #{openSlotObj.index + 1}
                 </p>
@@ -964,8 +944,10 @@ export function SquadLab() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  type="search"
+                  aria-label={t("search")}
                   placeholder={t("search")}
-                  className="mt-4 w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] outline-none placeholder:text-dim focus:border-brand"
+                  className="mt-4 w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] placeholder:text-dim focus:border-brand"
                 />
               ) : null}
 
@@ -974,16 +956,22 @@ export function SquadLab() {
                 key={`${openSlotObj.key}-${rerolls[openSlotObj.key] ?? 0}-${query}`}
                 className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-6"
               >
-                {candidates(openSlotObj).map((p, i) => (
-                  <PlayerCard
-                    key={p.player}
-                    player={p}
-                    delay={i * 70}
-                    roleWeights={pool.roleWeights}
-                    substatLabels={pool.substatLabels}
-                    onClick={() => pick(openSlotObj.key, p)}
-                  />
-                ))}
+                {candidates(openSlotObj).map((p, i) => {
+                  const allowed = playable(openSlotObj.key, p);
+                  return (
+                    <div key={p.player} className={allowed ? undefined : "opacity-35"}>
+                      <PlayerCard
+                        player={p}
+                        delay={i * 70}
+                        dealt={mode !== "sandbox"}
+                        roleWeights={pool.roleWeights}
+                        substatLabels={pool.substatLabels}
+                        onClick={allowed ? () => pick(openSlotObj.key, p) : undefined}
+                      />
+                      {allowed ? null : <span className="sr-only">{t("modifiers.notAllowed")}</span>}
+                    </div>
+                  );
+                })}
                 {!candidates(openSlotObj).length ? (
                   <p className="col-span-full text-[0.83rem] text-dim">
                     {dealing ? t("dealing") : t("noCandidates")}
@@ -992,6 +980,12 @@ export function SquadLab() {
               </div>
             </div>
           ) : null}
+
+          <ModifierStatus
+            codes={modifiers}
+            xi={slots.filter((s) => !s.bench && picks[s.key]).map((s) => picks[s.key])}
+            bench={slots.filter((s) => s.bench && picks[s.key]).map((s) => picks[s.key])}
+          />
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
@@ -1032,157 +1026,6 @@ export function SquadLab() {
           </p>
         </>
       )}
-    </div>
-  );
-}
-
-/* ── The team sheet before kick-off ────────────────────────────────────────── */
-
-/**
- * Your eleven and your bench, swappable. Tap a starter and a reserve (either
- * order) to swap them. A swap across lines is allowed when it leaves a real
- * formation — a defender for a forward turns 4-3-3 into 5-3-2 — and refused
- * when it would not (two keepers, six at the back).
- */
-function LineupEditor({
-  lineup,
-  setLineup,
-  formations,
-  roleWeights,
-  substatLabels,
-  onBack,
-  onPlay,
-  title,
-  playLabel,
-  error,
-}: {
-  lineup: Lineup;
-  setLineup: (l: Lineup) => void;
-  formations: string[];
-  roleWeights: SquadPool["roleWeights"];
-  substatLabels: SquadPool["substatLabels"];
-  onBack: () => void;
-  onPlay: () => void;
-  title: string;
-  playLabel: string;
-  error: string | null;
-}) {
-  const t = useTranslations("squadlab");
-  const [picked, setPicked] = useState<{ group: "xi" | "bench"; i: number } | null>(null);
-  const [refused, setRefused] = useState(false);
-
-  const shape = formationOf(lineup.xi);
-  const avg = Math.round(
-    lineup.xi.reduce((a, p) => a + p.overall, 0) / Math.max(lineup.xi.length, 1),
-  );
-
-  function tap(group: "xi" | "bench", i: number) {
-    setRefused(false);
-    if (!picked || picked.group === group) {
-      setPicked(picked && picked.group === group && picked.i === i ? null : { group, i });
-      return;
-    }
-    const xiIdx = group === "xi" ? i : picked.i;
-    const benchIdx = group === "bench" ? i : picked.i;
-    const xi = lineup.xi.slice();
-    const bench = lineup.bench.slice();
-    const out = xi[xiIdx];
-    xi[xiIdx] = bench[benchIdx];
-    bench[benchIdx] = out;
-    const keepers = xi.filter((p) => p.position === "Goalkeeper").length;
-    if (keepers !== 1 || !formations.includes(formationOf(xi))) {
-      setRefused(true);
-      setPicked(null);
-      return;
-    }
-    setLineup({ xi, bench });
-    setPicked(null);
-  }
-
-  const card = (p: SquadPlayer, group: "xi" | "bench", i: number, delay: number) => (
-    <PlayerCard
-      player={p}
-      delay={delay}
-      selected={picked?.group === group && picked.i === i}
-      roleWeights={roleWeights}
-      substatLabels={substatLabels}
-      onClick={() => tap(group, i)}
-    />
-  );
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex h-9 items-center gap-2 rounded-[10px] border border-border px-3.5 text-[0.83rem] text-muted transition-colors hover:border-border-strong hover:text-text"
-        >
-          <ChevronLeft className="size-3.5" />
-          {t("backToDraft")}
-        </button>
-        <span className="text-[0.8rem] text-dim">
-          {t("formation", { f: shape })} · {t("sheetOverall")} {avg}
-        </span>
-      </div>
-
-      <div className="mt-5 max-w-2xl">
-        <p className="font-display text-[1.5rem] leading-tight">{title}</p>
-        <p className="mt-1.5 flex items-start gap-2 text-[0.85rem] leading-relaxed text-muted">
-          <ArrowLeftRight className="mt-0.5 size-4 shrink-0 text-brand" />
-          {t("lineupLead")}
-        </p>
-      </div>
-
-      <div className="mv-pitch mt-6 px-4 py-6 sm:px-8 sm:py-9">
-        <div className="relative flex flex-col gap-5">
-          {PITCH_ROWS.map((position, rowIndex) => {
-            const row = lineup.xi
-              .map((p, i) => ({ p, i }))
-              .filter(({ p }) => p.position === position);
-            if (!row.length) return null;
-            return (
-              <div
-                key={position}
-                className="mx-auto flex w-full max-w-[42rem] justify-center gap-2 sm:gap-3"
-              >
-                {row.map(({ p, i }, k) => (
-                  <div key={p.player} className="w-[4.9rem] sm:w-[7rem]">
-                    {card(p, "xi", i, rowIndex * 90 + k * 70)}
-                  </div>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-4 sm:px-6">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-muted">
-          {t("bench")}
-        </p>
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
-          {lineup.bench.map((p, i) => (
-            <div key={p.player}>{card(p, "bench", i, i * 50)}</div>
-          ))}
-        </div>
-      </div>
-
-      {refused ? (
-        <p className="mt-3 text-[0.83rem] text-negative">{t("invalidSwap")}</p>
-      ) : null}
-
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onPlay}
-          className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand px-6 text-[0.95rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover"
-        >
-          {playLabel}
-          <ChevronRight className="size-4" />
-        </button>
-      </div>
-      {error ? <p className="mt-4 text-[0.85rem] text-negative">{error}</p> : null}
     </div>
   );
 }
@@ -1272,7 +1115,7 @@ function SeasonView({
               {t("finalTitle")}
             </p>
             <p className="font-display relative mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
-              {season.stage}
+              {stageIn(locale, season.stage)}
             </p>
             <p className="relative mt-3 text-[0.95rem] text-muted">
               {t("leaguePhaseRankLine", {
@@ -1322,34 +1165,7 @@ function SeasonView({
         </div>
       ) : null}
 
-      {done && gamification ? (
-        <div className="mt-5 overflow-hidden rounded-[14px] border border-brand/30 bg-brand-ghost">
-          <div className="px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-brand/15">
-                <Trophy className="size-5 text-brand" />
-              </div>
-              <div>
-                <p className="text-[0.88rem] font-semibold">
-                  +{gamification.xpEarned} XP
-                  {gamification.levelUp ? (
-                    <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-[0.68rem] font-semibold text-brand-contrast">
-                      Lv. {gamification.newLevel}!
-                    </span>
-                  ) : null}
-                </p>
-                {gamification.newAchievements.length > 0 ? (
-                  <p className="mt-0.5 text-[0.78rem] text-muted">
-                    {gamification.newAchievements.length === 1
-                      ? t("achievementUnlocked")
-                      : t("achievementsUnlocked", { n: gamification.newAchievements.length })}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {done && gamification ? <RunRewards gamification={gamification} /> : null}
 
       {done && sharing ? (
         <ShareCard
@@ -1367,7 +1183,7 @@ function SeasonView({
           <LiveMatch
             key={revealed}
             fixture={current}
-            label={current.stageLabel}
+            label={stageIn(locale, current.stageLabel)}
             teamName={season.teamName}
             squadLabel={squadLabel}
             running={running}
@@ -1414,8 +1230,8 @@ function SeasonView({
           <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
             {t("leaguePhaseTable")}
           </h2>
-          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
-            <table className="w-full min-w-[22rem] text-[0.82rem]">
+          <TableScroll label={t("leaguePhaseTable")} className="mt-3 rounded-[var(--radius-card)] border border-border">
+            <table className="w-full min-w-[20rem] text-[0.82rem]">
               <thead>
                 <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
                   <th className="px-3 py-2 text-left font-semibold">#</th>
@@ -1474,7 +1290,7 @@ function SeasonView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
           <p className="mt-2 text-[0.7rem] text-dim">{t("tableLegend")}</p>
         </section>
         <section>
@@ -1639,7 +1455,7 @@ function SeasonView({
           <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
             {t("squadTotals")}
           </h2>
-          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+          <TableScroll label={t("squadTotals")} className="mt-3 rounded-[var(--radius-card)] border border-border">
             <table className="w-full min-w-[28rem] text-[0.82rem]">
               <thead>
                 <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -1678,7 +1494,7 @@ function SeasonView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </section>
       ) : null}
     </div>

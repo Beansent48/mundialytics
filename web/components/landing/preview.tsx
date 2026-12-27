@@ -98,7 +98,7 @@ export async function Preview() {
                   {outcomes.map((o) => (
                     <div
                       key={o.label}
-                      className="flex items-center justify-center text-[0.8rem] font-semibold text-white"
+                      className="flex items-center justify-center text-[0.8rem] font-semibold text-on-result"
                       style={{
                         width: `${o.p * 100}%`,
                         background: o.color,

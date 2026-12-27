@@ -42,12 +42,17 @@ export const userSettings = pgTable("user_settings", {
   // preference the person never expressed.
   locale: text("locale"),
   theme: text("theme"),
+  /** What the public rankings call them. Null: they are not in any. */
+  nickname: text("nickname"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
-});
+}, (table) => [
+  // Two people with one name would be one person pretending to be the other.
+  uniqueIndex("user_settings_nickname_idx").on(sql`lower(${table.nickname})`),
+]);
 
 /**
  * Followed teams and competitions.
@@ -125,6 +130,8 @@ export const squadlabRun = pgTable(
     challengeDay: text("challenge_day"),
     /** How a daily challenge went, as one comparable number. */
     challengeScore: integer("challenge_score"),
+    /** The rules it is played under; see lib/modifiers.ts. */
+    modifiers: text("modifiers").array().default([]).notNull(),
     /** What the engine looked like when it was played; see lib/engine-fingerprint.ts. */
     engineFingerprint: text("engine_fingerprint"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -183,6 +190,41 @@ export const userProgress = pgTable("user_progress", {
     .$onUpdate(() => new Date())
     .notNull(),
 });
+
+/**
+ * Every payment of XP, one row each.
+ *
+ * `user_progress` says how much somebody has; this says where it came from and
+ * when, which is what a week's ranking adds up. It is also the inbox: a match
+ * or a duel can be settled by somebody else's visit, so what was earned waits
+ * here, unseen, until its owner's browser asks for it.
+ */
+export const xpEvent = pgTable(
+  "xp_event",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    source: text("source").notNull(),
+    amount: integer("amount").notNull(),
+    /** The achievement, when one paid. */
+    code: text("code"),
+    seen: boolean("seen").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("xp_event_user_idx").on(table.userId, table.id),
+    index("xp_event_unseen_idx").on(table.userId).where(sql`not ${table.seen}`),
+    index("xp_event_created_idx").on(table.createdAt),
+    check(
+      "xp_event_source",
+      sql`${table.source} in ('run', 'modifiers', 'daily', 'pick', 'duel', 'achievement')`,
+    ),
+    check("xp_event_amount", sql`${table.amount} > 0`),
+    check("xp_event_code", sql`(${table.source} = 'achievement') = (${table.code} is not null)`),
+  ],
+);
 
 /** The catalogue of awards. Seeded at deploy time; not user data. */
 export const achievement = pgTable("achievement", {
@@ -339,5 +381,50 @@ export const pickLeagueMember = pgTable(
     primaryKey({ columns: [table.leagueId, table.userId] }),
     index("pick_league_member_user_idx").on(table.userId),
     uniqueIndex("pick_league_member_alias_idx").on(table.leagueId, sql`lower(${table.alias})`),
+  ],
+);
+
+/**
+ * A duel: two people drafting at the same time in a private room, one match.
+ *
+ * Both accounts are columns of the one row, so deleting either takes the whole
+ * duel with it, alias and all. Each draft is `DuelDraft` (lib/duels.ts), written
+ * only by its owner. The seeds never leave the server: they are every hand still
+ * to be dealt, and the match.
+ */
+export const squadlabDuel = pgTable(
+  "squadlab_duel",
+  {
+    id: text("id").primaryKey(),
+    code: text("code").notNull().unique(),
+    status: text("status").notNull(),
+    hostId: text("host_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    guestId: text("guest_id").references(() => user.id, { onDelete: "cascade" }),
+    hostAlias: text("host_alias").notNull(),
+    guestAlias: text("guest_alias"),
+    hostSeed: bigint("host_seed", { mode: "number" }).notNull(),
+    guestSeed: bigint("guest_seed", { mode: "number" }).notNull(),
+    matchSeed: bigint("match_seed", { mode: "number" }).notNull(),
+    hostDraft: jsonb("host_draft").notNull(),
+    guestDraft: jsonb("guest_draft").notNull(),
+    /** When the draft closes for both; null until somebody joins. */
+    deadline: timestamp("deadline", { withTimezone: true }),
+    result: jsonb("result"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("squadlab_duel_host_idx").on(table.hostId, table.createdAt),
+    index("squadlab_duel_guest_idx").on(table.guestId, table.createdAt),
+    check("squadlab_duel_status", sql`${table.status} in ('waiting', 'drafting', 'finished')`),
+    check("squadlab_duel_two_people", sql`${table.guestId} <> ${table.hostId}`),
+    check(
+      "squadlab_duel_started",
+      sql`(${table.status} = 'waiting') = (${table.guestId} is null)`,
+    ),
+    check(
+      "squadlab_duel_finished",
+      sql`(${table.status} = 'finished') = (${table.result} is not null)`,
+    ),
   ],
 );

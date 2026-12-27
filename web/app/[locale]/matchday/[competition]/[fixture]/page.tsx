@@ -70,7 +70,7 @@ export default async function MatchPage({ params }: { params: Params }) {
       <div className="flex items-center gap-3 text-[0.76rem] text-dim">
         <Link
           href="/matchday"
-          className="flex items-center gap-1.5 transition-colors hover:text-text"
+          className="flex items-center gap-1.5 py-1 transition-colors hover:text-text"
         >
           <ArrowLeft className="size-3.5" />
           {t("back")}

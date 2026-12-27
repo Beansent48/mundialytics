@@ -14,6 +14,10 @@ export async function generateMetadata({
   return { title: t("title"), description: t("lead") };
 }
 
+// Asked again every minute: an engine that was still warming up when the page was
+// built left the "warming up" card there for good.
+export const revalidate = 60;
+
 export default async function SquadLabPage({
   params,
 }: {

@@ -275,8 +275,8 @@ YELLOWS_RESET_BEFORE = "sf"
 
 def _person(name: str) -> str:
     """One man's key, so a drafted player is struck off his real club too."""
-    from mundialytics.identity.current_squads import short_key
-    return short_key(str(name))
+    from mundialytics.statistical_core.squadlab.cards import person_key
+    return person_key(str(name))
 
 
 @dataclass

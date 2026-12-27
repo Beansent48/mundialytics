@@ -8,9 +8,9 @@ import { DataPrivacy } from "@/components/account/data-privacy";
 import { DeleteAccount } from "@/components/account/delete-account";
 import { ChangePassword, ResendVerification } from "@/components/account/password-forms";
 import { PreferencesForm } from "@/components/account/preferences-form";
+import { SignInLink } from "@/components/account/sign-in-link";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { buttonStyles } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
 import { auth } from "@/lib/auth";
 import { canSendMail } from "@/lib/auth-config";
 import { getDb } from "@/lib/db/client";
@@ -31,10 +31,14 @@ export async function generateMetadata({
 
 export default async function SettingsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ error?: string | string[] }>;
 }) {
   const { locale } = await params;
+  // Where the link in the verification email ends up when it no longer works.
+  const { error } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("settings");
   const tAuth = await getTranslations("auth");
@@ -74,12 +78,11 @@ export default async function SettingsPage({
           <p className="mx-auto mt-2 max-w-sm text-[0.87rem] leading-relaxed text-muted">
             {t("signedOutBody")}
           </p>
-          <Link
-            href="/sign-in"
+          <SignInLink
             className={cn(buttonStyles("primary", "md"), "mt-5")}
           >
             {t("signIn")}
-          </Link>
+          </SignInLink>
         </div>
       </div>
     );
@@ -117,6 +120,10 @@ export default async function SettingsPage({
           <p className="truncate text-[0.87rem] text-muted">{user.email}</p>
         </div>
       </header>
+
+      {error ? (
+        <p role="alert" className="mt-7 text-[0.86rem] text-negative">{tAuth("errors.invalidToken")}</p>
+      ) : null}
 
       {!user.emailVerified ? (
         <p className="mt-7 flex items-start gap-2.5 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.84rem] leading-relaxed text-muted">

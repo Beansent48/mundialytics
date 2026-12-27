@@ -1,5 +1,99 @@
 # Changelog
 
+## Unreleased — Web audit: the visitor's whole path and accessibility (2026-12-27)
+
+### Added
+- A "skip to content" link, one-stop tabs moved with the arrows, tables that scroll with the
+  keyboard, and goals read out during a live match.
+- The profile opens on the achievements, with a filter (all, earned, to earn). Statistics,
+  level rewards and activity share a "Progress" tab, and a new account is told where to start.
+- The general ranking is in the phone menu.
+
+### Changed
+- Text colours of both themes reach the WCAG AA contrast (4.5:1), and the focus ring is solid.
+- Signing in goes back to the page it was started from, and an open session skips the form.
+- `/account` repeated Settings and now leads there.
+
+### Fixed
+- A friend who opened a duel's invitation signed out lost the room's code on signing in.
+- With the network down, the sign-in and password buttons kept spinning for ever.
+- A profile that failed to load was a blank page, and a loading one said "sign in".
+- Finishing a league from second to sixth paid 50 XP, less than mid-table: the web expected
+  other names than the engine's. It now pays 200 (Champions places) or 150 (Europa League).
+- In the light theme the empty bench slots were white on white.
+- The closed phone menu took eight invisible stops of the Tab key.
+- Rounds and finishes were in Spanish on the English site.
+- Scrolling a card's story on a phone closed it, and its button covered the player's name.
+- `/squadlab` could stay on "warming up" for good if it was built before the engine was ready.
+
+## Unreleased — Notices, achievements and a general ranking (2026-12-27)
+
+### Added
+- **Notices of what you earn**, on every page: the XP counting up on its bar, where it came
+  from, the achievements and, on a new level, what it unlocks. In SquadLab and duels they
+  wait for the final whistle. What was earned while away (a prediction settled, a duel
+  finished by the rival) is told on the next visit, once.
+- **General ranking** (`/ranking`): XP, predictions and duels won, for the week, the month
+  or all time. Only people with a public nickname are listed; anyone signed in is told their
+  own place.
+- **An XP ledger** (migration `0008`): each payment with its source and date. It feeds the
+  notices, the weekly and monthly tables and the profile's new activity tab.
+- Twelve achievements for the long run (titles, album, exact predictions, duels, levels), and
+  a progress bar on all that count something. Medals go from bronze to platinum by their XP.
+- Rewards at levels 25, 40 and 50. The account button shows the level, and the profile the
+  next reward.
+
+### Changed
+- The privacy page and the nickname form say that the nickname is also in the general ranking.
+
+### Fixed
+- "Purist" and "Chameleon" took the first eleven cards picked, or in database order, for the
+  starting eleven. They now read which slots are the bench's.
+- An achievement and its XP are saved together, so a failure cannot leave one without the other.
+
+## Unreleased — Special cards, modifiers and duels in SquadLab (2026-12-26)
+
+### Added
+- **Special cards**: 239 extra cards on top of the normal ones. Awards (Ballon d'Or at 100;
+  the best in Europe at 99: Golden Shoe, top assister and Yashin Trophy; the best in each
+  league at 95) and 24 historic
+  performances at 97, chosen by hand and from every line: Casillas's foot, Ramos's 92:48,
+  the 2-6... These have their own design, a night match with the figure each one is
+  remembered by, and their panel tells the story. Each card says why it exists. The album lists them all, owned or not. They come in
+  three rarities: on average a league award every 3 or 4 drafts, a historic performance
+  every 11, a European award every 18 and a Ballon d'Or every 47.
+- **What an award season was like**: the panel of every award card shows that season's figures
+  and tells its story. The 90 Ballon d'Or, European and Yashin cards have a text of their own;
+  the league ones are told with facts worked out match by match (lead over the second, hat-tricks,
+  scoring runs, favourite partner).
+- **Card redesign**: one trait per kind (matte bronze, brushed silver, polished gold, a cut
+  gem for 90+, year rings for primes, framed marble for icons, blue steel for
+  league awards, black and gold for European ones,
+  solid gold for the Ballon d'Or). A good card is dealt with a flash of light, and the
+  rarest with rays behind it. The ATT/DEF/CRE row moved to the card's panel.
+- **Modifiers** in draft, sandbox and league: seven rules (no icons, one player per club, an
+  average of at most 82 or 79, ...) that add between 25% and 150% to the run's XP. They
+  combine, except the four that limit how good the cards are. The server checks them.
+- **The daily challenge has rules and a leaderboard**: two modifiers a day, the same for
+  everyone, always possible with that day's cards; today's and yesterday's top twenty; and
+  10 more XP for each day in a row, up to 70. Only a nickname chosen for it is public.
+- **Duels** (`/squadlab/duels`): a private room by code, both drafting at once with eight
+  minutes and three re-rolls each, then one match with extra time and penalties. The server
+  deals, checks and plays; neither player can see the other's cards before the match.
+- Eleven achievements for all of it.
+
+### Changed
+- The sandbox also offers ordinary cards: with only the best, no squad fitted a cap.
+- Prime, icon and special cards name the club as this season's do (Man City, Paris SG).
+
+### Fixed
+- The same man under two spellings (Messi's short and full name) could be drafted twice.
+- The match statistics had no label for possession.
+
+### Deploying
+Migration `0007` (duels, a run's modifiers, nicknames). `data/curated/special_cards.csv` travels with the data directory; without
+it SquadLab works as before, with no special cards.
+
 ## Unreleased — Daily predictions, a daily challenge and private leagues (2026-12-26)
 
 ### Added

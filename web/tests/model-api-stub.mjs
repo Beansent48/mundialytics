@@ -18,14 +18,16 @@ const KINDS = ["actual", "prime", "icono"];
 const players = Object.fromEntries(
   Object.keys(SLOTS).map((position) => [
     position,
-    Array.from({ length: 8 }, (_, i) => ({
+    // From the ninth on, stars: a squad of them is over every cap a modifier sets.
+    Array.from({ length: 14 }, (_, i) => ({
       player: `stub_${position.toLowerCase()}_${i}`,
       display: `${position} ${i}`,
-      team: "Stub FC",
+      // A club each, until the ninth repeats the first's.
+      team: `${position} FC ${i % 8}`,
       league: "LaLiga",
       kind: KINDS[i % KINDS.length],
       position,
-      overall: 70 + i,
+      overall: i < 8 ? 70 + i : 90,
     })),
   ]),
 );
@@ -82,10 +84,44 @@ function dailyHands(day) {
       hands[`${prefix}${position}_${i}`] = [players[position][k]];
     }
   }
+  // One card that no squad under the day's rules can hold: a star, and from the
+  // reserve keeper's club.
+  hands.Goalkeeper_0.push(players.Goalkeeper[9]);
   return { day, hands };
 }
 
+/** Every slot's hand and its rerolls: other cards for another seed. */
+function duelHands(seed) {
+  const hands = {};
+  for (const [prefix, slots] of [["", SLOTS], ["B_", BENCH]]) {
+    for (const [position, n] of Object.entries(slots)) {
+      for (let i = 0; i < n; i++) {
+        const slot = `${prefix}${position}_${i}`;
+        hands[slot] = [0, 1, 2, 3].map((variant) => [0, 1, 2, 3, 4].map((k) => ({
+          ...players[position][0], kind: "actual", overall: 80 - k,
+          player: `duel_${seed}_${slot}_${variant}_${k}`,
+        })));
+      }
+    }
+  }
+  Object.assign(hands.Forward_0[0][0], { player: "pre_bd_stub_2020", kind: "premio", overall: 100 });
+  return hands;
+}
+
+/** The home side always wins, 2-1. */
+function duel({ home, away }) {
+  if ([home, away].some((t) => t.xi.length !== 11 || t.bench.length !== 7)) {
+    return [400, { detail: "not a team" }];
+  }
+  return [200, {
+    fixture: { stage: "duel", home: home.name, away: away.name, homeGoals: 2, awayGoals: 1, events: [] },
+    ratings: { home: [], away: [] }, winner: "home",
+  }];
+}
+
 const routes = {
+  "GET /squadlab/duel/hands": (_, url) => [200, { hands: duelHands(url.searchParams.get("seed")) }],
+  "POST /squadlab/duel": duel,
   "GET /picks/upcoming": () => [200, picks()],
   "GET /picks/results": (_, url) => [200, {
     results: Object.fromEntries(url.searchParams.getAll("fixture")

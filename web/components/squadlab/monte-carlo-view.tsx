@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, BarChart3, Check, ChevronLeft, RotateCcw, Zap } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
 
 import type {
@@ -13,6 +13,7 @@ import type {
   SquadAnalysis,
   TeamProb,
 } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 
 function isChampions(r: MonteCarloResult): r is MonteCarloChampions {
@@ -365,6 +366,7 @@ function ChampionsMC({
   onBack: () => void;
   onReset: () => void;
 }) {
+  const locale = useLocale();
   const reach = useMemo(() => {
     const order = ["Campeón", "Final", "Semifinales", "Cuartos", "Octavos", "Playoff"];
     return order
@@ -452,7 +454,7 @@ function ChampionsMC({
           <div className="space-y-1.5">
             {stages.map((s) => (
               <div key={s.stage} className="grid grid-cols-[140px_1fr] items-center gap-2">
-                <span className="truncate text-[0.78rem]">{s.stage}</span>
+                <span className="truncate text-[0.78rem]">{stageIn(locale, s.stage)}</span>
                 <ProbBar value={s.probability} max={maxStageProb} />
               </div>
             ))}
@@ -469,7 +471,7 @@ function ChampionsMC({
               <tbody>
                 {reach.map((r) => (
                   <tr key={r.round} className="border-b border-border last:border-0">
-                    <td className="px-3 py-2">{r.round}</td>
+                    <td className="px-3 py-2">{stageIn(locale, r.round)}</td>
                     <td className="px-3 py-2 text-right tabular-nums font-medium">
                       {(r.probability * 100).toFixed(1)}%
                     </td>

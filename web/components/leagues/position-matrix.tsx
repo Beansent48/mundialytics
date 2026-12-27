@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { Reveal } from "@/components/ui/reveal";
+import { TableScroll } from "@/components/ui/table-scroll";
 import type { LeagueForecast } from "@/lib/api";
 
 /**
@@ -31,7 +32,7 @@ export async function PositionMatrix({
         {t("matrixLead")}
       </p>
 
-      <div className="mt-6 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+      <TableScroll label={t("matrixTitle")} className="mt-6 rounded-[var(--radius-card)] border border-border">
         <table className="w-full min-w-[720px] border-collapse text-[0.7rem]">
           <thead>
             <tr className="bg-surface-2">
@@ -79,7 +80,7 @@ export async function PositionMatrix({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </Reveal>
   );
 }

@@ -1,0 +1,68 @@
+tag,season,player,club,position,value,league
+GG,14/15,Claudio Bravo,Barcelona,Goalkeeper,19,La Liga
+GG,15/16,Jan Oblak,Atletico Madrid,Goalkeeper,18,La Liga
+GG,16/17,Jan Oblak,Atletico Madrid,Goalkeeper,21,La Liga
+GG,17/18,Jan Oblak,Atletico Madrid,Goalkeeper,22,La Liga
+GG,18/19,Jan Oblak,Atletico Madrid,Goalkeeper,27,La Liga
+GG,19/20,Thibaut Courtois,Real Madrid,Goalkeeper,20,La Liga
+GG,20/21,Jan Oblak,Atletico Madrid,Goalkeeper,25,La Liga
+GG,21/22,Yassine Bounou,Sevilla,Goalkeeper,24,La Liga
+GG,22/23,Marc-André ter Stegen,Barcelona,Goalkeeper,20,La Liga
+GG,23/24,Unai Simón,Athletic Club,Goalkeeper,33,La Liga
+GG,24/25,Jan Oblak,Atletico Madrid,Goalkeeper,30,La Liga
+GG,25/26,Joan García,Barcelona,Goalkeeper,21,La Liga
+GG,14/15,Joe Hart,Manchester City,Goalkeeper,14,Premier League
+GG,15/16,Petr Čech,Arsenal,Goalkeeper,16,Premier League
+GG,16/17,Thibaut Courtois,Chelsea,Goalkeeper,16,Premier League
+GG,17/18,David de Gea,Manchester United,Goalkeeper,18,Premier League
+GG,18/19,Alisson Becker,Liverpool,Goalkeeper,21,Premier League
+GG,19/20,Ederson,Manchester City,Goalkeeper,16,Premier League
+GG,20/21,Ederson,Manchester City,Goalkeeper,19,Premier League
+GG,21/22,Alisson Becker,Liverpool,Goalkeeper,20,Premier League
+GG,21/22,Ederson,Manchester City,Goalkeeper,20,Premier League
+GG,22/23,David de Gea,Manchester United,Goalkeeper,17,Premier League
+GG,23/24,David Raya,Arsenal,Goalkeeper,16,Premier League
+GG,24/25,David Raya,Arsenal,Goalkeeper,13,Premier League
+GG,24/25,Matz Sels,Nottingham Forest,Goalkeeper,13,Premier League
+GG,25/26,David Raya,Arsenal,Goalkeeper,19,Premier League
+BD,2025,Ousmane Dembélé,Paris Saint-Germain,Forward,,
+BD,2026,Harry Kane,Bayern Munich,Forward,,
+GS,96/97,Ronaldo Nazário,Barcelona,Forward,34,La Liga
+GS,97/98,Nikos Machlas,Vitesse,Forward,34,Eredivisie
+GS,98/99,Mário Jardel,Porto,Forward,36,Primeira Liga
+GS,99/00,Kevin Phillips,Sunderland,Forward,30,Premier League
+GS,00/01,Henrik Larsson,Celtic,Forward,35,Scottish Premier League
+GS,01/02,Mário Jardel,Sporting CP,Forward,42,Primeira Liga
+GS,02/03,Roy Makaay,Deportivo La Coruña,Forward,29,La Liga
+GS,03/04,Thierry Henry,Arsenal,Forward,30,Premier League
+GS,04/05,Thierry Henry,Arsenal,Forward,25,Premier League
+GS,04/05,Diego Forlán,Villarreal,Forward,25,La Liga
+GS,05/06,Luca Toni,Fiorentina,Forward,31,Serie A
+GS,06/07,Francesco Totti,Roma,Forward,26,Serie A
+GS,07/08,Cristiano Ronaldo,Manchester United,Forward,31,Premier League
+GS,08/09,Diego Forlán,Atletico Madrid,Forward,32,La Liga
+GS,09/10,Lionel Messi,Barcelona,Forward,34,La Liga
+GS,10/11,Cristiano Ronaldo,Real Madrid,Forward,40,La Liga
+GS,11/12,Lionel Messi,Barcelona,Forward,50,La Liga
+GS,12/13,Lionel Messi,Barcelona,Forward,46,La Liga
+GS,13/14,Luis Suárez,Liverpool,Forward,31,Premier League
+GS,13/14,Cristiano Ronaldo,Real Madrid,Forward,31,La Liga
+GS,14/15,Cristiano Ronaldo,Real Madrid,Forward,48,La Liga
+GS,15/16,Luis Suárez,Barcelona,Forward,40,La Liga
+GS,16/17,Lionel Messi,Barcelona,Forward,37,La Liga
+GS,17/18,Lionel Messi,Barcelona,Forward,34,La Liga
+GS,18/19,Lionel Messi,Barcelona,Forward,36,La Liga
+GS,19/20,Ciro Immobile,Lazio,Forward,36,Serie A
+GS,20/21,Robert Lewandowski,Bayern Munich,Forward,41,Bundesliga
+GS,21/22,Robert Lewandowski,Bayern Munich,Forward,35,Bundesliga
+GS,22/23,Erling Haaland,Manchester City,Forward,36,Premier League
+GS,23/24,Harry Kane,Bayern Munich,Forward,36,Bundesliga
+GS,24/25,Kylian Mbappé,Real Madrid,Forward,31,La Liga
+GS,25/26,Harry Kane,Bayern Munich,Forward,36,Bundesliga
+YT,2019,Alisson Becker,Liverpool,Goalkeeper,,
+YT,2021,Gianluigi Donnarumma,Paris Saint-Germain,Goalkeeper,,
+YT,2022,Thibaut Courtois,Real Madrid,Goalkeeper,,
+YT,2023,Emiliano Martínez,Aston Villa,Goalkeeper,,
+YT,2024,Emiliano Martínez,Aston Villa,Goalkeeper,,
+YT,2025,Gianluigi Donnarumma,Paris Saint-Germain,Goalkeeper,,
+YT,2026,Unai Simón,Athletic Club,Goalkeeper,,

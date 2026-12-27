@@ -423,11 +423,11 @@ export function PlayedMatch({ match }: { match: Match }) {
                     key={o.id}
                     className={cn(
                       "relative flex flex-col items-center justify-center transition-[flex-grow] duration-700 ease-[var(--ease-out-quint)]",
-                      // The outcome that happened is full colour with white on top; the
+                      // The outcome that happened is full colour with solid text on top; the
                       // others are a pale tint of their colour with legible muted text —
                       // dimming the whole segment with opacity left white text unreadable
                       // over the pale result in the light theme.
-                      happened ? "text-white" : "text-muted",
+                      happened ? "text-on-result" : "text-muted",
                     )}
                     style={{
                       flexGrow: o.p,

@@ -4,15 +4,16 @@ import { Bot, Check, Copy, LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
+import { SignInLink } from "@/components/account/sign-in-link";
 import { Button, buttonStyles } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { TableScroll } from "@/components/ui/table-scroll";
 import type { LeagueRow, LeagueSummary } from "@/lib/leagues-data";
 import { cn } from "@/lib/utils";
 
 const ENDPOINT = "/api/user/leagues";
 const inputClass =
   "h-11 w-full rounded-[10px] border border-border bg-bg px-3.5 text-[0.95rem] " +
-  "outline-none placeholder:text-dim focus:border-brand";
+  "placeholder:text-dim focus:border-brand";
 
 type Table = { id: string; name: string; code: string; rows: LeagueRow[] };
 
@@ -71,7 +72,7 @@ export function LeaguesPanel({ signedIn }: { signedIn: boolean }) {
     return (
       <div className="mt-8 rounded-[14px] border border-border bg-surface px-6 py-10 text-center">
         <p className="mx-auto max-w-md text-[0.9rem] leading-relaxed text-muted">{t("signedOut")}</p>
-        <Link href="/sign-in" className={cn(buttonStyles("primary", "md"), "mt-5")}>{t("signIn")}</Link>
+        <SignInLink className={cn(buttonStyles("primary", "md"), "mt-5")}>{t("signIn")}</SignInLink>
       </div>
     );
   }
@@ -145,7 +146,7 @@ function LeagueTable({ table, onLeft }: { table: Table; onLeft: () => void }) {
           <span className="font-mono tracking-wider">{table.code}</span>
         </button>
       </div>
-      <div className="overflow-x-auto">
+      <TableScroll label={table.name}>
         <table className="w-full text-[0.86rem]">
           <thead>
             <tr className="border-y border-border text-left text-[0.72rem] text-muted">
@@ -174,7 +175,7 @@ function LeagueTable({ table, onLeft }: { table: Table; onLeft: () => void }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <div className="flex flex-wrap items-center gap-3 border-t border-border px-4 py-3 sm:px-5">
         <p className="flex-1 text-[0.76rem] text-muted">{t("since")}</p>
         {leaving ? (

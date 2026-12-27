@@ -240,13 +240,18 @@ def test_the_squad_shape_rewards_defence_and_attack_the_right_way():
 
 def test_every_card_has_match_rates():
     from mundialytics.statistical_core.squadlab.cards import load_cards
-    from mundialytics.statistical_core.squadlab.match_players import CARD_RATES
+    from mundialytics.statistical_core.squadlab.match_players import CARD_RATES, _rates
 
     if not CARD_RATES.exists():
         pytest.skip("card rates not built")
     cards = load_cards()
     rates = pd.read_csv(CARD_RATES)
-    assert set(cards["card_id"]) <= set(rates["card_id"])
+    # Award and match cards bring their own, in the file that defines them; their
+    # keepers have none and use the position's.
+    special = cards["kind"].isin(["partido", "premio"])
+    assert set(cards.loc[~special, "card_id"]) <= set(rates["card_id"])
+    outfield = cards[special & (cards["position"] != "Goalkeeper")]
+    assert set(outfield["card_id"]) <= set(_rates())
     for col in ("g", "a", "yc"):
         assert rates[col].notna().all() and (rates[col] >= 0).all()
     fw = rates.loc[rates["position"] == "Forward", "g"].mean()

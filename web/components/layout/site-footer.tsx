@@ -13,6 +13,7 @@ const NAV = [
   { href: "/awards", key: "awards" },
   { href: "/picks", key: "picks" },
   { href: "/squadlab", key: "lab" },
+  { href: "/ranking", key: "ranking" },
   { href: "/analytics", key: "analytics" },
   { href: "/results", key: "results" },
 ] as const;

@@ -1,0 +1,56 @@
+tag,when,player,season,club,matches,goals,league_goals
+BD,1991,Jean-Pierre Papin,90/91,Marseille,50,36,23
+BD,1992,Marco van Basten,91/92,Milan,38,29,25
+BD,1993,Roberto Baggio,92/93,Juventus,43,30,21
+BD,1994,Hristo Stoichkov,93/94,Barcelona,48,24,16
+BD,1995,George Weah,94/95,Paris Saint-Germain,53,18,7
+BD,1996,Matthias Sammer,95/96,Borussia Dortmund,32,4,3
+BD,1997,Ronaldo Nazário,96/97,Barcelona,49,47,34
+BD,1998,Zinedine Zidane,97/98,Juventus,49,11,7
+BD,1999,Rivaldo,98/99,Barcelona,48,29,24
+BD,2000,Luís Figo,99/00,Barcelona,51,14,9
+BD,2001,Michael Owen,00/01,Liverpool,46,24,16
+BD,2002,Ronaldo Nazário,01/02,Inter,16,7,7
+BD,2003,Pavel Nedvěd,02/03,Juventus,,14,9
+BD,2004,Andriy Shevchenko,03/04,Milan,45,29,24
+BD,2005,Ronaldinho,04/05,Barcelona,42,13,9
+BD,2006,Fabio Cannavaro,05/06,Juventus,48,4,4
+BD,2007,Kaká,06/07,Milan,48,18,8
+BD,2008,Cristiano Ronaldo,07/08,Manchester United,49,42,31
+BD,2009,Lionel Messi,08/09,Barcelona,51,38,23
+BD,2010,Lionel Messi,09/10,Barcelona,53,47,34
+BD,2011,Lionel Messi,10/11,Barcelona,55,53,31
+BD,2012,Lionel Messi,11/12,Barcelona,60,73,50
+BD,2013,Cristiano Ronaldo,12/13,Real Madrid,55,55,34
+BD,2014,Cristiano Ronaldo,13/14,Real Madrid,47,51,31
+BD,2015,Lionel Messi,14/15,Barcelona,57,58,43
+BD,2016,Cristiano Ronaldo,15/16,Real Madrid,48,51,35
+BD,2017,Cristiano Ronaldo,16/17,Real Madrid,46,42,25
+BD,2018,Luka Modrić,17/18,Real Madrid,43,2,1
+BD,2019,Lionel Messi,18/19,Barcelona,50,51,36
+BD,2021,Lionel Messi,20/21,Barcelona,47,38,30
+BD,2022,Karim Benzema,21/22,Real Madrid,46,44,27
+BD,2023,Lionel Messi,22/23,Paris Saint-Germain,41,21,16
+BD,2024,Rodri,23/24,Manchester City,50,9,8
+BD,2025,Ousmane Dembélé,24/25,Paris Saint-Germain,53,35,21
+BD,2026,Harry Kane,25/26,Bayern Munich,51,61,36
+GS,96/97,Ronaldo Nazário,96/97,Barcelona,37,47,34
+GS,97/98,Nikos Machlas,97/98,Vitesse,32,,34
+GS,98/99,Mário Jardel,98/99,Porto,32,38,36
+GS,99/00,Kevin Phillips,99/00,Sunderland,36,30,30
+GS,00/01,Henrik Larsson,00/01,Celtic,37,53,35
+GS,01/02,Mário Jardel,01/02,Sporting CP,30,55,42
+GS,02/03,Roy Makaay,02/03,Deportivo La Coruña,38,39,29
+GS,03/04,Thierry Henry,03/04,Arsenal,37,39,30
+GS,04/05,Thierry Henry,04/05,Arsenal,32,30,25
+GS,04/05,Diego Forlán,04/05,Villarreal,38,25,25
+GS,05/06,Luca Toni,05/06,Fiorentina,38,33,31
+GS,06/07,Francesco Totti,06/07,Roma,35,32,26
+GS,07/08,Cristiano Ronaldo,07/08,Manchester United,34,42,31
+GS,08/09,Diego Forlán,08/09,Atletico Madrid,33,35,32
+GS,09/10,Lionel Messi,09/10,Barcelona,35,47,34
+GS,10/11,Cristiano Ronaldo,10/11,Real Madrid,34,53,40
+GS,11/12,Lionel Messi,11/12,Barcelona,37,73,50
+GS,12/13,Lionel Messi,12/13,Barcelona,32,60,46
+GS,13/14,Luis Suárez,13/14,Liverpool,33,31,31
+GS,13/14,Cristiano Ronaldo,13/14,Real Madrid,30,51,31

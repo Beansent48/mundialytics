@@ -1690,6 +1690,49 @@ def squadlab_daily(day: str | None = None) -> dict:
     return data
 
 
+@app.get("/squadlab/specials")
+def squadlab_specials() -> dict:
+    """Every special card, for the album to show which ones are missing."""
+    from api import squadlab as sl
+
+    return sl.special_cards()
+
+
+@app.get("/squadlab/duel/hands")
+def squadlab_duel_hands(seed: int) -> dict:
+    """One player's hands in a duel, rerolls included. The web app keeps the seed,
+    and the hands not yet asked for, to itself."""
+    from api import squadlab as sl
+
+    data = sl.duel_hands(seed)
+    if not data["hands"]:
+        raise HTTPException(503, "No cards available to deal")
+    return data
+
+
+class DuelSide(BaseModel):
+    name: str = Field(min_length=1, max_length=40)
+    xi: list[str] = Field(min_length=11, max_length=11)
+    bench: list[str] = Field(default_factory=list, max_length=7)
+
+
+class DuelRequest(BaseModel):
+    home: DuelSide
+    away: DuelSide
+    seed: int = Field(ge=0)
+
+
+@app.post("/squadlab/duel")
+def squadlab_duel(req: DuelRequest) -> dict:
+    """One match between two drafted squads, played to a winner."""
+    from api import squadlab as sl
+
+    try:
+        return sl.play_duel(req.home.model_dump(), req.away.model_dump(), req.seed)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
 @app.get("/squadlab/historic")
 def squadlab_historic(pool: str = "campeones", seed: int = 7) -> dict:
     """A Champions League of sides from any era, rated by their real ClubElo.

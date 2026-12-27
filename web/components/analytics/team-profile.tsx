@@ -182,13 +182,13 @@ export function TeamProfile({ data }: { data: TeamProfileResponse }) {
                     </span>
                   </div>
                   <div className="mt-2 flex gap-4 text-[0.8rem]">
-                    <span className="text-green-600 dark:text-green-400">
+                    <span className="text-positive">
                       {t("wins")}: {wins}
                     </span>
                     <span className="text-dim">
                       {t("draws")}: {draws}
                     </span>
-                    <span className="text-red-500 dark:text-red-400">
+                    <span className="text-negative">
                       {t("losses")}: {losses}
                     </span>
                   </div>
@@ -202,10 +202,10 @@ export function TeamProfile({ data }: { data: TeamProfileResponse }) {
                             : "L";
                       const bg =
                         result === "W"
-                          ? "bg-green-600/20 text-green-700 dark:text-green-300"
+                          ? "bg-positive/10 text-positive"
                           : result === "D"
                             ? "bg-border text-dim"
-                            : "bg-red-500/20 text-red-600 dark:text-red-300";
+                            : "bg-negative/8 text-negative";
                       return (
                         <span
                           key={i}

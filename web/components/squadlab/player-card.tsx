@@ -1,10 +1,11 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { Goal, Hand, Handshake, Info, Star, Trophy, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { PlayerStatsPanel } from "@/components/squadlab/player-stats-popover";
+import { designOf, isSpecialEdition, rarityOf, useSpecialReason } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +34,27 @@ const POSITION_ABBR: Record<string, string> = {
   Forward: "FW",
 };
 
+/** The light behind a card; the kinds that have none are not worth a pause. */
+const AURA: Record<string, string | undefined> = {
+  elite: "#8b5cff",
+  prime: "#2fe0c6",
+  icono: "#e3c069",
+  liga: "#8fb4e8",
+  premio: "#ffcf4a",
+  bd: "#ffcf4a",
+  partido: "#3fd08a",
+};
+
+const AWARD_ICON: Record<string, LucideIcon | undefined> = {
+  BD: Trophy,
+  GS: Goal,
+  EA: Handshake,
+  YT: Hand,
+  TS: Goal,
+  TA: Handshake,
+  GG: Hand,
+};
+
 /** Every card is the same size, whatever the name — a taller Lucas Vázquez
  *  would break the formation the pitch is trying to draw. */
 const SIZE = {
@@ -43,8 +65,7 @@ const SIZE = {
     team: "text-[0.58rem]",
   },
   md: {
-    // Shorter on a phone, where the stats row is dropped: four defenders have
-    // to fit across a 360px screen.
+    // Shorter on a phone: four defenders have to fit across a 360px screen.
     box: "h-[7rem] sm:h-[8.6rem]",
     ovr: "text-[1.45rem] sm:text-[1.75rem]",
     name: "text-[0.76rem] sm:text-[0.84rem]",
@@ -58,6 +79,7 @@ export function PlayerCard({
   delay = 0,
   selected = false,
   size = "md",
+  dealt = false,
   roleWeights,
   substatLabels,
 }: {
@@ -66,6 +88,8 @@ export function PlayerCard({
   delay?: number;
   selected?: boolean;
   size?: "sm" | "md";
+  /** Just dealt by chance, so a good card gets its moment. */
+  dealt?: boolean;
   /** All role formulas; when given (with labels) the card gets a stats popover. */
   roleWeights?: Record<string, Record<string, number>>;
   substatLabels?: Record<string, string>;
@@ -73,25 +97,21 @@ export function PlayerCard({
   const overall = Math.round(player.overall);
   const tier = tierOf(overall);
   const s = SIZE[size];
+  const mark = cn(
+    "whitespace-nowrap pt-0.5 font-display text-[0.8rem] leading-none tracking-tight",
+    size === "md" && "sm:text-[1.45rem] sm:tracking-normal",
+  );
   const Tag = onClick ? "button" : "div";
 
-  // A prime or an icon wears its own design, not the tier colour, so it never
-  // reads as an ordinary current card. Primes also show their season on the face.
-  const isPrime = player.kind === "prime";
-  const isIcono = player.kind === "icono";
-  const kindClass = isPrime
-    ? "mv-card-prime"
-    : isIcono
-      ? "mv-card-icono"
-      : `mv-card-${tier}`;
-  const kindLabel = isPrime ? "PRIME" : isIcono ? "ICONO" : null;
-  const aura = isIcono
-    ? "#dfe6f2"
-    : isPrime
-      ? "#2fe0c6"
-      : tier === "elite"
-        ? "#8b5cff"
-        : null;
+  // Anything but a current card wears its own design, not the tier colour, so it
+  // never reads as an ordinary one.
+  const special = isSpecialEdition(player.kind) ? player.special ?? null : null;
+  const reason = useSpecialReason()(player);
+  const AwardIcon = special ? AWARD_ICON[special.tag] : undefined;
+  const design = player.kind === "actual" ? tier : designOf(player);
+  const aura = AURA[design];
+  // What a lucky deal looks like: light for a good card, rays for the rarest.
+  const rare = player.kind === "icono" || (special !== null && rarityOf(special.tag) !== "rare");
 
   const t = useTranslations("squadlab");
   const canInspect = !!substatLabels && !!roleWeights;
@@ -113,7 +133,10 @@ export function PlayerCard({
   useEffect(() => {
     if (!pinned) return;
     const onDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setPinned(false);
+      const at = e.target as Element;
+      // The panel lives in the body, outside the card: touching it to scroll a
+      // long story used to close it.
+      if (!wrapRef.current?.contains(at) && !at.closest("[data-stats-panel]")) setPinned(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -129,55 +152,49 @@ export function PlayerCard({
     };
   }, [pinned]);
 
-  // A keeper's defensive axis *is* their shot-stopping, so showing both would
-  // print the same number twice.
-  const stats =
-    player.position === "Goalkeeper"
-      ? ([["GK", player.attack]] as const)
-      : ([
-          ["ATT", player.attack],
-          ["DEF", player.defense],
-          ["CRE", player.creation],
-        ] as const);
-
   return (
-    <span ref={wrapRef} className="relative block">
-      {aura ? (
-        <span
-          aria-hidden
-          className="mv-aura"
-          style={
-            { "--deal-delay": `${delay}ms`, "--aura": aura } as CSSProperties
-          }
-        />
-      ) : null}
+    <span
+      ref={wrapRef}
+      className="relative block"
+      style={{ "--deal-delay": `${delay}ms`, "--aura": aura } as CSSProperties}
+    >
+      {aura ? <span aria-hidden className="mv-aura" /> : null}
+      {dealt && rare ? <span aria-hidden className="mv-rays" /> : null}
       <Tag
         type={onClick ? "button" : undefined}
         onClick={onClick}
         style={{ animationDelay: `${delay}ms` }}
         className={cn(
           "mv-card animate-deal text-left",
-          kindClass,
+          `mv-card-${design}`,
           s.box,
           selected && "mv-card-selected",
         )}
       >
         <span className="flex items-start justify-between gap-1.5">
-          <span className={cn("font-semibold leading-none", s.ovr)}>{overall}</span>
-          <span className="flex flex-col items-end gap-0.5">
-            <span className="rounded-[5px] bg-black/15 px-1.5 py-0.5 text-[0.55rem] font-bold tracking-[0.06em]">
+          <span className={cn("font-semibold leading-none", s.ovr, overall > 99 && "max-sm:text-[1.05rem] max-sm:tracking-tighter")}>{overall}</span>
+          <span className="flex flex-col items-end gap-1 pt-0.5">
+            <span className="text-[0.6rem] font-bold leading-none tracking-[0.06em] opacity-80">
               {POSITION_ABBR[player.position] ??
                 player.position.slice(0, 2).toUpperCase()}
             </span>
-            {kindLabel ? (
-              <span className="whitespace-nowrap rounded-[5px] bg-black/20 px-1 py-0.5 text-[0.5rem] font-bold tracking-[0.02em] sm:px-1.5 sm:tracking-[0.08em]">
-                {/* On a phone the season alone: the word does not fit, and the
-                    card's own design already says it is a prime. */}
-                <span className={cn(isPrime && player.season && "sr-only sm:not-sr-only")}>
-                  {kindLabel}
-                </span>
-                {isPrime && player.season ? ` ${player.season}` : ""}
+            {/* One mark under the position: which moment, which award, which season. */}
+            {reason?.moment ? (
+              <span className={cn(mark, "text-[#ffe9b8]")}>{reason.moment.mark}</span>
+            ) : AwardIcon ? (
+              <>
+                <AwardIcon className={cn("mt-0.5 size-4", size === "md" && "sm:size-5")} aria-hidden />
+                <span className="sr-only">{reason?.name} {player.season}</span>
+              </>
+            ) : player.kind === "prime" ? (
+              <span className={mark}>
+                <span className="sr-only">Prime </span>{player.season}
               </span>
+            ) : player.kind === "icono" ? (
+              <>
+                <Star className={cn("mt-0.5 size-3.5 text-[#b8892b]", size === "md" && "sm:size-4")} fill="currentColor" aria-hidden />
+                <span className="sr-only">Icono</span>
+              </>
             ) : null}
           </span>
         </span>
@@ -194,23 +211,7 @@ export function PlayerCard({
           {player.team}
         </span>
 
-        {size === "md" ? (
-          // Numbers, not bars. On a card this small a bar can only say "about
-          // half", and the whole point of a rating is that it is a figure you
-          // can compare across two cards side by side.
-          <span className="mt-1.5 hidden items-center justify-between gap-1 border-t border-current/20 pt-1.5 sm:flex">
-            {stats.map(([label, value]) => (
-              <span key={label} className="flex items-baseline gap-0.5">
-                <span className="text-[0.5rem] font-bold tracking-[0.04em] opacity-60">
-                  {label}
-                </span>
-                <span className="text-[0.7rem] font-semibold leading-none">
-                  {value == null ? "—" : Math.round(value)}
-                </span>
-              </span>
-            ))}
-          </span>
-        ) : null}
+        {dealt && aura ? <span aria-hidden className="mv-shine" /> : null}
       </Tag>
 
       {canInspect ? (
@@ -228,12 +229,17 @@ export function PlayerCard({
             // Above the bevel, not on it: .mv-card is clipped to a point at
             // 50% 100%, so the old bottom-1 right-1 sat in the cut-away corner.
             // On a phone it goes under the rating, where it covers no name.
-            "absolute left-2 top-9 sm:bottom-[25px] sm:left-auto sm:right-1.5 sm:top-auto z-10 flex size-6 items-center justify-center rounded-full",
-            "bg-black/45 text-white transition-colors hover:bg-black/70 sm:size-7",
-            pinned ? "bg-black/70 ring-1 ring-white/50" : "",
+            "absolute left-2 top-[2.05rem] sm:bottom-[19px] sm:left-auto sm:right-2 sm:top-auto z-10 flex size-6 items-center justify-center rounded-full",
+            "group text-white",
           )}
         >
-          <Info className="size-3.5" />
+          {/* 24px to tap, 18 to look at: more would sit on the rating or the name. */}
+          <span className={cn(
+            "flex size-[1.125rem] items-center justify-center rounded-full bg-black/35 transition-colors group-hover:bg-black/70",
+            pinned && "bg-black/70 ring-1 ring-white/50",
+          )}>
+            <Info className="size-3" aria-hidden />
+          </span>
         </button>
       ) : null}
 
@@ -251,11 +257,14 @@ export function PlayerCard({
 
 export function EmptyCard({
   label,
+  name,
   onClick,
   active = false,
   delay = 0,
 }: {
   label: string;
+  /** What a screen reader hears: "DEF" and a plus sign say little on their own. */
+  name?: string;
   onClick?: () => void;
   active?: boolean;
   delay?: number;
@@ -271,9 +280,10 @@ export function EmptyCard({
         active && "mv-card-selected",
       )}
     >
-      <span className="text-[1.4rem] leading-none opacity-60">+</span>
+      <span aria-hidden className="text-[1.4rem] leading-none opacity-60">+</span>
       <span className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.08em]">
         {label}
+        {name ? <span className="sr-only"> · {name}</span> : null}
       </span>
     </button>
   );

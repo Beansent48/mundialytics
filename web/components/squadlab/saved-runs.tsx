@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import { deleteRun, listRuns, type RunSummary } from "@/lib/squadlab-runs";
+import { stageIn } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 
 /**
@@ -82,7 +83,7 @@ export function SavedRuns({
                 <p className="truncate text-[0.88rem] font-medium">
                   {inProgress
                     ? t("saved.inProgress", { players: run.players })
-                    : (run.stage ?? t("saved.finished"))}
+                    : (run.stage ? stageIn(locale, run.stage) : t("saved.finished"))}
                 </p>
                 <p className="truncate text-[0.76rem] text-muted">
                   {t(`mode.${run.mode}`)} · {date.format(new Date(run.createdAt))}

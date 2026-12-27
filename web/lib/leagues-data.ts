@@ -21,7 +21,7 @@ const MAX_MEMBERS = 50;
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const CODE_LENGTH = 8;
 
-function clean(value: unknown, field: string, max: number): string {
+export function clean(value: unknown, field: string, max: number): string {
   // Control and zero-width characters would let two members look identical.
   const text = typeof value === "string"
     ? value.normalize("NFKC").replace(/[\p{C}]/gu, "").replace(/\s+/g, " ").trim()
@@ -32,7 +32,7 @@ function clean(value: unknown, field: string, max: number): string {
   return text;
 }
 
-function mintCode(): string {
+export function mintCode(): string {
   return Array.from({ length: CODE_LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 }
 

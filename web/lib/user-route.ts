@@ -86,3 +86,11 @@ export function stringList(value: unknown, field: string): string[] {
   }
   return Array.from(new Set(out));
 }
+
+/** Postgres refusing a second row with the same key. */
+export function isUniqueViolation(error: unknown): boolean {
+  for (let e = error; e && typeof e === "object"; e = (e as { cause?: unknown }).cause) {
+    if ((e as { code?: unknown }).code === "23505") return true;
+  }
+  return false;
+}

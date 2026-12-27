@@ -11,22 +11,28 @@ import {
 } from "react";
 
 import { tierOf } from "@/components/squadlab/player-card";
+import { designOf } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { ordinal } from "@/lib/utils";
 
 const SIZE = 1080;
 
 /** The card gradients, kept in step with the ones in globals.css. */
 const TIER_COLORS: Record<string, [string, string, string, string]> = {
-  elite: ["#b79bff", "#6d3fff", "#3c1d9e", "#ffffff"],
-  gold: ["#ffe08a", "#e0a52e", "#a97016", "#12141c"],
-  silver: ["#eef1f6", "#b8c0cf", "#8a93a5", "#12141c"],
-  bronze: ["#e6b98d", "#b9793f", "#8a5424", "#12141c"],
+  elite: ["#9a76ff", "#5a2fe0", "#3f1da8", "#ffffff"],
+  gold: ["#ffd970", "#e9b84d", "#d3962a", "#12141c"],
+  silver: ["#e9edf4", "#c8d0dc", "#a7b0c0", "#12141c"],
+  bronze: ["#cf9462", "#ba7e4e", "#a5693a", "#12141c"],
   // Special editions wear their own design, not the colour of their rating
   // (.mv-card-prime / .mv-card-icono). The share card is the thing people
   // post, so a drafted icon has to be recognisable in it as an icon.
-  prime: ["#7ff0dd", "#17a892", "#0c5f56", "#04201d"],
-  icono: ["#ffffff", "#dfe6f2", "#b3bed6", "#14161c"],
+  prime: ["#5fe3cd", "#3fc5af", "#1fa892", "#04201d"],
+  icono: ["#ffffff", "#f1f3f7", "#e3e7ef", "#1a1c24"],
+  premio: ["#4a390f", "#17130a", "#0d0b06", "#f8dc8a"],
+  liga: ["#3d4f70", "#1f2a40", "#141c2c", "#e6eefb"],
+  bd: ["#fff3bd", "#f2c230", "#d79c1c", "#2a1800"],
+  partido: ["#22336f", "#0c1433", "#14774a", "#ffffff"],
 };
 
 const mean = (xs: number[]) =>
@@ -112,12 +118,13 @@ export function ShareCard({
   const attack = Math.round(mean(outfield.map((p) => p.attack)));
   const defense = Math.round(mean(outfield.map((p) => p.defense)));
   const top = [...squad].sort((a, b) => b.overall - a.overall).slice(0, 3);
+  const stage = stageIn(locale, season.stage);
   const scorer = season.scorers.find((s) => s.isSquad) ?? season.scorers[0];
 
   const summary = [
     `${squadLabel} · ${competitionName}`,
     t("summaryFinish", {
-      stage: season.stage,
+      stage,
       rank: ordinal(season.leaguePhaseRank ?? 0, locale),
     }),
     scorer ? t("summaryScorer", { player: scorer.player, goals: scorer.goals }) : "",
@@ -169,12 +176,12 @@ export function ShareCard({
     // so the headline scales down to fit the width instead of clipping.
     let stageSize = 120;
     ctx.font = font(700, stageSize);
-    while (ctx.measureText(season.stage).width > SIZE - 120 && stageSize > 48) {
+    while (ctx.measureText(stage).width > SIZE - 120 && stageSize > 48) {
       stageSize -= 6;
       ctx.font = font(700, stageSize);
     }
     ctx.fillStyle = "#ffffff";
-    ctx.fillText(season.stage, SIZE / 2, 330);
+    ctx.fillText(stage, SIZE / 2, 330);
 
     ctx.font = font(500, 34);
     ctx.fillStyle = "#99a1b3";
@@ -229,7 +236,7 @@ export function ShareCard({
     let cx = (SIZE - (cw * 3 + cgap * 2)) / 2;
     for (const p of top) {
       const rounded = Math.round(p.overall);
-      const design = p.kind === "prime" || p.kind === "icono" ? p.kind : tierOf(rounded);
+      const design = p.kind !== "actual" ? designOf(p) : tierOf(rounded);
       const [c1, c2, c3, ink] = TIER_COLORS[design] ?? TIER_COLORS.bronze;
 
       const grad = ctx.createLinearGradient(cx, 690, cx + cw, 690 + ch);
@@ -255,6 +262,16 @@ export function ShareCard({
       ctx.textAlign = "left";
       ctx.font = font(700, 62);
       ctx.fillText(String(rounded), cx + 22, 772);
+
+      if (p.special?.moment) {
+        // The figure it is remembered by, as on the card itself.
+        ctx.textAlign = "right";
+        ctx.font = font(600, 34);
+        ctx.fillStyle = "#ffe9b8";
+        ctx.fillText(t(`special.moments.${p.special.moment}.mark`), cx + cw - 22, 768);
+        ctx.fillStyle = ink;
+        ctx.textAlign = "left";
+      }
 
       ctx.font = font(700, 26);
       ctx.fillText(fitText(ctx, p.display, cw - 44), cx + 22, 862);
@@ -289,7 +306,7 @@ export function ShareCard({
     squadLabel,
     competitionName,
     championLabel,
-    season.stage,
+    stage,
     season.leaguePhaseRank,
     overall,
     attack,

@@ -320,13 +320,55 @@ export type ScorerRace = {
   }[];
 };
 
+/** The season that won an award. What a card has depends on the award and the year. */
+export type AwardStats = {
+  /** Whether `matches` and `goals` count every competition or only the league. */
+  scope: "all" | "league";
+  season: string;
+  /** Only when it can differ from the club on the card. */
+  club?: string;
+  matches?: number;
+  goals?: number;
+  assists?: number;
+  shots?: number;
+  chances?: number;
+  leagueGoals?: number;
+  leagueAssists?: number;
+  conceded?: number;
+  clean?: number;
+  /** Ahead of the second in that league; 0 when shared. */
+  lead?: number;
+  /** % of his team's goals in the matches he played. */
+  share?: number;
+  streak?: number;
+  hattricks?: number;
+  best?: number;
+  rival?: string;
+  partner?: string;
+  together?: number;
+};
+
+export type SpecialReason = {
+  /** BD Ballon d'Or, TS top scorer, TA top assister, GG best keeper, MN a historic performance. */
+  tag: "BD" | "GS" | "EA" | "YT" | "TS" | "TA" | "GG" | "MN";
+  /** Its figure: goals, assists, goals conceded (Zamora) or clean sheets. */
+  value: number | null;
+  league: string | null;
+  /** MN only. */
+  /** Which one: its words are in messages, squadlab.special.moments. */
+  moment: string | null;
+  date: string | null;
+  /** An award's season in figures; null for a historic performance. */
+  stats: AwardStats | null;
+};
+
 export type SquadPlayer = {
   player: string;
   display: string;
   team: string;
   position: string;
   role: string;
-  /** "actual" | "prime" | "icono" — drives the card's design. */
+  /** "actual" | "prime" | "icono" | "partido" | "premio" — drives the card's design. */
   kind: string;
   /** Prime season label (e.g. "23/24"); null for actual/icono. */
   season: string | null;
@@ -340,6 +382,8 @@ export type SquadPlayer = {
   substats: Record<string, number> | null;
   /** Curated "why this card" line for prime/icono; null for actual. */
   highlight: { stat: string; note: string } | null;
+  /** Why an award or match card exists; null for the rest. */
+  special?: SpecialReason | null;
   /** The league the card belongs to (e.g. "LaLiga", "Premier League"). */
   league: string | null;
   /** Full name when different from display (e.g. "Lionel Andrés Messi Cuccittini"). */
@@ -790,7 +834,34 @@ export type PickOutcomes = Record<string, Partial<Record<Market, string>>>;
 /** The daily challenge's five cards per slot, the same for everybody. */
 export type DailyHands = { day: string; hands: Record<string, SquadPlayer[]> };
 
+/** One player's cards in a duel: per slot, the first hand and its rerolls. */
+export type DuelHands = Record<string, SquadPlayer[][]>;
+
+export type DuelMatch = {
+  fixture: SquadFixture;
+  ratings: { home: SquadPlayerRating[]; away: SquadPlayerRating[] };
+  winner: "home" | "away";
+};
+
 export const api = {
+  specialCards: async () =>
+    (await request<{ cards: SquadPlayer[] }>("/squadlab/specials", 3600)).cards,
+  duelHands: async (seed: number) =>
+    (await fresh<{ hands: DuelHands }>(`/squadlab/duel/hands?seed=${seed}`)).hands,
+  playDuel: async (
+    home: { name: string; xi: string[]; bench: string[] },
+    away: { name: string; xi: string[]; bench: string[] },
+    seed: number,
+  ) => {
+    const res = await fetch(`${apiBase()}/squadlab/duel`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ home, away, seed }),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new ApiError(`duel returned ${res.status}`, res.status);
+    return (await res.json()) as DuelMatch;
+  },
   picksUpcoming: () => fresh<{ sets: PickSet[]; next: string | null }>("/picks/upcoming"),
   picksResults: async (fixtures: string[]) => {
     const query = new URLSearchParams(fixtures.map((f) => ["fixture", f]));
