@@ -5,7 +5,8 @@
 - **Versión:** —
 - **Commits:** ninguno (es un registro, no un cambio)
 - **Capítulo de la memoria:** 6.5 (incidentes), 4.7 (amenazas a la validez) y 11 (trabajo futuro)
-- **Veredicto:** anotado, sin tocar
+- **Veredicto:** anotado, sin tocar. **Actualización:** los siete se corrigieron el
+  2026-11-11 en `ed1fcd6` (v0.67.1). El texto de abajo se conserva como se escribió.
 
 ## Contexto
 

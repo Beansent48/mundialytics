@@ -38,7 +38,7 @@ class CompetitionDiscipline:
     yellows_reset_before_md: int | None = None
 
 DISCIPLINE: dict[str, CompetitionDiscipline] = {
-    "La Liga":        CompetitionDiscipline((5,), 19),
+    "LaLiga":         CompetitionDiscipline((5,), 19),
     "Premier League": CompetitionDiscipline((5, 10), None),
     "Serie A":        CompetitionDiscipline((5,), 19),
     "Bundesliga":     CompetitionDiscipline((5,), None),
@@ -56,7 +56,10 @@ STAGE_LABELS = [
 ]
 
 
-def stage_for_position(pos: int) -> str:
+def stage_for_position(pos: int, n_teams: int = 20) -> str:
+    """The bottom three go down, in an 18-team league as in a 20-team one."""
+    if pos > n_teams - 3:
+        return STAGE_LABELS[-1][2]
     for lo, hi, label in STAGE_LABELS:
         if lo <= pos <= hi:
             return label
@@ -96,6 +99,7 @@ class LeagueRun:
         cards_df: pd.DataFrame | None = None,
         rng: np.random.Generator | None = None,
         discipline: CompetitionDiscipline | None = None,
+        sides_cache: dict[str, tuple] | None = None,
     ):
         from mundialytics.statistical_core.squadlab.match_engine import load_dynamics
         from mundialytics.statistical_core.squadlab.match_players import (
@@ -130,7 +134,8 @@ class LeagueRun:
         }
 
         self.state = SquadState(self.squad, self.bench, self.dyn)
-        self._sides_cache: dict[str, tuple] = {}
+        # Shared by every run of one squad in a Monte Carlo (see ChampionsRun).
+        self._sides_cache = {} if sides_cache is None else sides_cache
 
         # Typical gap for rating calibration.
         from mundialytics.statistical_core.squadlab.champions import typical_gap_cached
@@ -240,7 +245,7 @@ class LeagueRun:
             scorers=scorers,
             squad_totals=_totals_from_state(self.state),
             squad_position=squad_pos,
-            stage=stage_for_position(squad_pos),
+            stage=stage_for_position(squad_pos, len(self.teams)),
         )
 
     # ── live match (reuses ChampionsRun._play_live pattern) ───────────────────

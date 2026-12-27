@@ -32,10 +32,23 @@ from mundialytics.serving.track_record import (  # noqa: E402
 
 FOUND = ROOT / "data/processed/foundation_big5_multi_season.csv"
 
-# Published backtest reference, 10,080 Big 5 matches 2020/21-2025/26.
-BACKTEST_ENGINE = 0.1998
-BACKTEST_MARKET = 0.1946
-BACKTEST_BASE = 0.2308
+# Published backtest reference, read from the artifact the site and the README
+# quote. It was typed here by hand and stayed at 0.1998 after the engine moved.
+_BENCH = {r["key"]: r["rps"] for r in json.loads(
+    (ROOT / "web/data/benchmark_vs_bet365.json").read_text(encoding="utf-8"))["rows"]}
+BACKTEST_ENGINE = _BENCH["engine"]
+BACKTEST_MARKET = _BENCH["market"]
+BACKTEST_BASE = _BENCH["baseRates"]
+
+# What changed in the domestic 1X2, and when it reached master. A fingerprint
+# also changes on every refit, so grouping by it gives a dozen tiny samples;
+# these are the changes of MODEL. Each fingerprint belongs to the deployment in
+# force when it first logged a prediction.
+DEPLOYMENTS = [
+    ("", "motor anterior al nivel de goles externo"),
+    ("2026-10-19T09:52", "nivel de goles externo + afilado (v0.63.0)"),
+    ("2026-11-28T23:59", "peso de la tasa de xG 0.60 -> 0.70 (v0.75.0)"),
+]
 
 
 def rps_1x2(p: np.ndarray, outcome: np.ndarray) -> np.ndarray:
@@ -106,6 +119,17 @@ def load_settled() -> tuple[pd.DataFrame, dict]:
     settled["real"] = np.where(hg > ag, "1", np.where(hg == ag, "X", "2"))
     settled["is_europe"] = settled["model_fp"].astype(str).str.startswith("euro-")
     return settled, diag
+
+
+def deployment_of(settled: pd.DataFrame) -> pd.Series:
+    """Index into DEPLOYMENTS for every row, by its fingerprint's first log."""
+    log = pd.read_csv(PRED_LOG, usecols=["model_fp", "logged_at"], low_memory=False)
+    first = log.dropna().groupby("model_fp")["logged_at"].min()
+    seen = settled["model_fp"].map(first).astype(str)
+    out = pd.Series(0, index=settled.index)
+    for i, (start, _) in enumerate(DEPLOYMENTS):
+        out[seen >= start] = i
+    return out
 
 
 def base_rate_reference(settled: pd.DataFrame) -> float:
@@ -199,7 +223,19 @@ def main() -> int:
     print(outcome_bias(settled).to_string(index=False,
                                           float_format=lambda v: f"{v:.4f}"))
 
-    print("\n=== POR ERA DE MODELO ===")
+    print("\n=== POR DESPLIEGUE (ligas domesticas) ===")
+    dep = deployment_of(dom)
+    for i, (_, name) in enumerate(DEPLOYMENTS):
+        d = dom[dep == i]
+        if not len(d):
+            continue
+        r = d["rps"].to_numpy()
+        lo, hi = bootstrap_ci(r)
+        print(f"{name:<46} n={len(d):<4} RPS={r.mean():.4f} [{lo:.4f}, {hi:.4f}]  "
+              f"tasas base={base_rate_reference(d):.4f}  log loss={d['logloss'].mean():.4f}  "
+              f"huellas={d['model_fp'].nunique()}")
+
+    print("\n=== POR HUELLA (cambia tambien en cada reajuste) ===")
     print(f"{'model_fp':<14} {'n':>4}  {'RPS':>7}  {'IC 95%':>18}  {'log loss':>8}  ventana")
     for fp, d in settled.groupby("model_fp"):
         r = d["rps"].to_numpy()

@@ -220,3 +220,42 @@ predecible (0.1785). El sesgo del empate, que era significativo en el backtest
   ~30 s y el buffer no se vacía.
 - **ClubElo intermitente**: `_elo_resolver` depende de la tabla local de ClubElo
   que a veces cuelga al cargar; en una ejecución se necesitó reintentar.
+
+## Actualización del 2026-12-25
+
+Ejecutado con `scripts/tfg/score_live_track_record.py` sobre el registro del 25 de
+diciembre. Todo es 1X2, fuera de muestra; el intervalo es bootstrap al 95 %.
+
+| Muestra | n | RPS | IC 95 % | Log loss |
+|---|---|---|---|---|
+| Todo | 775 | 0.2008 | 0.1905–0.2115 | 0.9613 |
+| Ligas domésticas | 487 | 0.2038 | 0.1925–0.2155 | 0.9762 |
+| Europa | 288 | 0.1959 | 0.1766–0.2162 | 0.9360 |
+
+Las tasas base de esta misma muestra dan 0.2336. El sesgo del empate no es
+significativo (z = −0.68).
+
+Ligas domésticas por despliegue del modelo:
+
+| Despliegue | n | RPS | IC 95 % | Tasas base |
+|---|---|---|---|---|
+| Anterior al nivel de goles externo | 177 | 0.2006 | 0.1832–0.2188 | 0.2296 |
+| Nivel de goles externo y afilado (v0.63.0) | 214 | 0.2060 | 0.1884–0.2243 | 0.2332 |
+| Peso de la tasa de xG a 0.70 (v0.75.0) | 96 | 0.2047 | 0.1800–0.2306 | 0.2322 |
+
+Los intervalos se solapan casi por completo: **esta muestra no permite decir que un
+despliegue sea mejor que otro**.
+
+### Contra el criterio escrito el 11 de noviembre
+
+| Criterio | Resultado | ¿Se cumple? |
+|---|---|---|
+| RPS global ≤ 0.2050 | 0.2008 | sí |
+| Ninguna era con RPS > 0.2200 | `57fa95d2e4cc` 0.2281 (n = 45) y `be5c2da12ac1` 0.2521 (n = 4) | **no** |
+| ECE < 0.04 | 0.0120 | sí |
+
+El segundo se incumple tal como se escribió. Las dos eras son muestras pequeñas y
+el intervalo de la primera (0.1900–0.2693) incluye el valor global, pero el criterio
+no fijaba un tamaño mínimo y hay que decirlo. Por despliegue ninguno pasa de 0.2200;
+esa agrupación se decidió **después** de ver los datos, así que no sustituye al
+criterio.

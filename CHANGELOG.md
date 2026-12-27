@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased — SquadLab's league mode works, Monte Carlo answers in time (2026-12-25)
+
+### Fixed
+- **League mode had never worked.** It read `team_competition_`, an attribute the
+  engine does not have, and looked for "La Liga" where the data says "LaLiga".
+  The clubs now come from the results the engine was fitted on.
+- **A league draft dealt only legends.** The deal filtered current players by the
+  site's slug, which matches no league name, so none was left. LaLiga's pool had
+  6 cards per position instead of 40 for the same reason.
+- **Relegation in 18-team leagues** used the places of a 20-team one.
+
+### Performance
+- **A league season takes 6-7 s, from 98 s under the profiler.** It priced the
+  shots, corners, fouls and cards of 342 fixtures between real clubs and threw
+  them away. Goal lambdas are identical; the engine's code is untouched.
+- **Monte Carlo stops after 12 s** and reports how many runs it played (at least
+  20). Rival elevens are built once per request, not once per tournament (30 runs:
+  8.5 s to 6.0 s, same output). One runs at a time; the next waits 10 s, then 429.
+- **The API warms SquadLab after start-up** (37 s in the background, last), so the
+  first league does not pay the loading.
+
+### Docs
+- `docs/tfg/` brought up to date: figures at the cut and now, 25 corrected defects,
+  the submitted 14-chapter index, and the live evaluation re-run (775 matches,
+  RPS 0.2008; one of its three criteria is not met).
+- `score_live_track_record.py` reads the benchmark from its artifact and also
+  groups by deployment.
+
 ## Unreleased — accounts: vulnerable packages, forgeable achievements, false privacy text (2026-12-25)
 
 ### Security

@@ -35,6 +35,7 @@ import {
 } from "@/lib/squadlab-runs";
 import {
   api,
+  ApiError,
   type BracketTie,
   type LeagueSeason,
   type LeagueTeam,
@@ -456,8 +457,9 @@ export function SquadLab() {
         replaced ?? undefined,
       );
       setMcResult(result);
-    } catch {
-      setSeasonError(t("seasonFailed"));
+    } catch (error) {
+      const busy = error instanceof ApiError && error.status === 429;
+      setSeasonError(t(busy ? "mcBusy" : "seasonFailed"));
     } finally {
       setMcRunning(false);
     }

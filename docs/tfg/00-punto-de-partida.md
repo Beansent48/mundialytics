@@ -52,20 +52,25 @@ git tag -a tfg-baseline a9c90c8 -m "Punto de partida del TFG"
 Cifras del `README.md` en el corte, sobre 10 080 partidos de las cinco grandes
 ligas (2020/21–2025/26) contra el cierre de Bet365:
 
-| Métrica | En el corte (20-10-2026) | Hoy |
+| Métrica | En el corte (20-10-2026) | Hoy (benchmark del 4-12-2026) |
 |---|---|---|
-| RPS 1X2 | 0.1998 | 0.1998 |
-| Log loss 1X2 | 0.9846 | 0.9846 |
-| Log loss O/U 2.5 | 0.6793 | 0.6793 |
-| Brecha cubierta | 86 % | 86 % |
+| RPS 1X2 | 0.1998 | 0.1993 |
+| Log loss 1X2 | 0.9846 | 0.9832 |
+| Log loss O/U 2.5 | 0.6793 | 0.6791 |
+| Brecha cubierta | 86 % | 87 % |
 
 Referencias: el cierre de Bet365 da 0.1946, las tasas base dan 0.2308 y el reparto
 uniforme 0.2356. La brecha alcanzable entre las tasas base y Bet365 es de
-**0.0362 de RPS**, y el motor recorre el 85,7 % de ella.
+**0.0362 de RPS**, y el motor recorría el 85,7 % de ella en el corte.
 
-**Las dos columnas son idénticas, y eso es la decisión más importante de este
-corte.** El último despliegue de modelo (v0.63.0, el afilado al contraste) cayó
-el 19 de octubre, un día antes del corte. Consecuencias:
+**La diferencia entre las dos columnas es un solo cambio, posterior al corte:** el
+peso de la tasa de xG pasó de 0.60 a 0.70 (`271167f`, v0.75.0, 28 de noviembre).
+Mejora en 6 de 6 temporadas, pero el peso se eligió mirando esas mismas seis
+temporadas y no consta un pre-registro. Si lo cuentas en la memoria, cuéntalo como
+reajuste de un parámetro, no como el experimento de O5.
+
+El último despliegue anterior al corte (v0.63.0, el afilado al contraste) cayó el
+19 de octubre, un día antes. Consecuencias:
 
 - El TFG **no hereda** ninguna mejora de métrica: cualquier ganancia de RPS hay
   que producirla dentro del alcance, partiendo de 0.1998.
@@ -84,6 +89,10 @@ Lo que sería grave es escribir el capítulo 1 prometiendo una mejora de métric
 llegar al capítulo de resultados sin ella.
 
 ### Tres series de RPS que no se deben mezclar
+
+Cifras en el corte. Con el motor de hoy, la primera es 0.1993 y la segunda 0.1998
+(sobre 10 403 partidos): **0.1998 ya nombra dos cosas distintas**, así que di
+siempre serie y fecha.
 
 - **0.1998** — backtest sobre los 10 080 partidos con referencia de Bet365. Es la
   cifra de portada y la única comparable con Bet365.
@@ -144,7 +153,7 @@ computación de datos— pero no se reclama como trabajo de TFG.
 
 ## Qué entra: la aportación del TFG
 
-Hecho a 11 de noviembre de 2026:
+Hecho a 25 de diciembre de 2026:
 
 1. **Arranque en frío** (21-oct, v0.64.0). De 28-56 s a 5-14 s por endpoint, y un
    cambio de motor de 115 s en la primera visita a 0.06 s. Medido con cronómetro,
@@ -166,17 +175,27 @@ Hecho a 11 de noviembre de 2026:
 5. **Auditoría de liquidación** (3-4 nov, v0.66.3, #36). Las predicciones
    comprobadas pasaron de 192 a 309 de 412 (cero sin comprobar con resultado
    disponible). Seis bugs de liquidación corregidos: ficha en
-   `registro/2026-11-03-liquidacion-predicciones.md`. Siete hallazgos más
-   catalogados y sin corregir: ficha en
+   `registro/2026-11-03-liquidacion-predicciones.md`.
+6. **Siete hallazgos del arranque en frío, corregidos** (11-nov, v0.67.1,
+   `ed1fcd6`). Catalogados el 4 de noviembre en
    `registro/2026-11-04-hallazgos-sin-arreglar.md`.
+7. **Contenerización** (v0.67.0, #35): API, web, base de datos y refresco en una
+   pila de Docker Compose. Ficha en `registro/2026-11-03-dockerizacion-despliegue.md`.
+8. **Operación en la nube** (24-nov en adelante). La pasada diaria corre en GitHub
+   Actions, que es quien escribe el registro de predicciones y publica el informe
+   de deriva.
+9. **Auditoría de diciembre** (4 a 7-dic, #45 a #57). Pronósticos de equipo y
+   jugador recuperados, pronósticos europeos en la nube y tiempos de la API.
+10. **Cuentas y modo liga** (25-dic). Logros que no se pueden falsear, privacidad
+    y modo liga de SquadLab: fichas del 25 de diciembre.
 
 Por hacer:
 
-6. **Contenerización completa** y composición reproducible de todo el sistema
-   (PR #35 abierto, con conflictos por resolver).
-7. **Publicación de la web** en un VPS, con lo que eso arrastra: dominio, TLS,
-   copias de seguridad, secretos, despliegue repetible.
-8. **Los tres pilares** de la sección anterior.
+1. **Publicación de la web** en un VPS, con lo que eso arrastra: dominio, TLS,
+   copias de seguridad, secretos, despliegue repetible. No está entre los objetivos
+   O1 a O6, así que no debe bloquear la memoria.
+2. **Los tres pilares** de la sección anterior. El tercero, el experimento
+   pre-registrado, está sin empezar.
 
 ## Volumen, con honestidad
 
@@ -186,7 +205,7 @@ las que vengan) y las fichas del registro de trabajo en `docs/tfg/registro/`.
 
 ## La tesis: un sistema prometedor con huecos, endurecido para producción
 
-Este es el hilo que une todo el TFG, y conviene enunciarlo en el apartado 1.4
+Este es el hilo que une todo el TFG, y conviene enunciarlo en el capítulo 2
 porque reordena lo que cuenta como resultado.
 
 El punto de partida es un motor **que funciona**: 0.1998 de RPS, el 86 % de la
@@ -219,20 +238,29 @@ con su medición:
 | Ningún partido europeo podía liquidar primera parte | 172 de 519 sin marcador al descanso | el pronóstico seguía puntuando, con menos partidos |
 | Siete clubes europeos inencontrables por nombre | `københavn` se escribía `k benhavn` | `ä` sí se transliteraba, así que parecía arbitrario |
 | 25 partidos europeos registrados dos veces | `porto vs man city` y `fc porto vs manchester city` | un control de duplicados por texto no ve ninguno |
+| El aviso de «calentando» se cacheaba como página | una página regenerada durante el refresco podía servir el error hasta una hora | la petición siguiente a la API ya respondía bien |
+| Un checkout borraba la caché de nivel de goles de los demás | 28,5 s de recálculo en cada arranque | solo parecía lento |
+| El calendario temporal tenía un nombre fijo | dos procesos podían mezclar escrituras | solo en la ventana del refresco |
+| La versión de los datos se leía dos veces por petición | una petición podía pagar el ajuste completo | solo si el refresco caía entre las dos lecturas |
+| El calendario cacheado se compartía sin copiar | quien lo modificara lo alteraba para todos | nadie lo modificaba todavía |
+| Pronósticos de equipo y jugador caídos del 25-nov al 4-dic | fichas sin esos pronósticos y registro sin ellos | la API capturaba el error y servía el resto |
+| La nube no pronosticaba partidos europeos | ninguna fila europea en su pasada | la ejecución salía en verde |
+| El draft de liga de SquadLab solo repartía leyendas | 60 de 60 cartas sin un jugador actual | siempre había cinco cartas que elegir |
 
-Esta tabla es solo de defectos **corregidos**. Hay además **siete hallazgos
-anotados y vivos**, con mecanismo y escenario de fallo, en
-[`registro/2026-11-04-hallazgos-sin-arreglar.md`](registro/2026-11-04-hallazgos-sin-arreglar.md):
-cinco del mismo patrón silencioso y dos de puro desperdicio. Van aparte a
-propósito, porque sumarlos aquí daría una cuenta falsa de lo corregido. Para la
-memoria alimentan el 4.7 (amenazas a la validez) y el trabajo futuro, no el 5.0.
+Son 25 defectos **corregidos**. Los cinco que siguen al de los partidos duplicados
+se catalogaron el 4 de noviembre en
+[`registro/2026-11-04-hallazgos-sin-arreglar.md`](registro/2026-11-04-hallazgos-sin-arreglar.md)
+y se corrigieron el 11 (`ed1fcd6`), junto con dos de puro desperdicio que no se
+cuentan aquí. Se encontraron leyendo el código y varios no se manifestaban con el
+tráfico de entonces: cuéntalos como riesgos corregidos, no como incidentes.
 
 El patrón se repite y es el material de la memoria: **ninguno de estos fallos
-levantaba una excepción**. Todos dejaban el sistema respondiendo con una cifra
-creíble. Por eso la respuesta no puede ser «arreglarlos», sino construir lo que
-los detecta —registro pre-partido con huella de modelo, garantía de cobertura,
-auditoría de liquidación en dos niveles, informe de deriva, tests como verja— y
-eso es ingeniería de datos y MLOps, no fontanería.
+avisó a quien podía arreglarlo**. O no levantaban una excepción, o alguien la
+capturaba, y el sistema seguía respondiendo con algo creíble. Por eso la respuesta
+no puede ser «arreglarlos», sino construir lo que los detecta —registro
+pre-partido con huella de modelo, garantía de cobertura, auditoría de liquidación
+en dos niveles, informe de deriva, tests como verja— y eso es ingeniería de datos
+y MLOps, no fontanería.
 
 Dos corolarios que también son resultado:
 
@@ -240,5 +268,5 @@ Dos corolarios que también son resultado:
    falta modelo, falta información. Siete experimentos lo sostienen con cifras,
    y el único nivel de goles que valida es el **externo**, el que implica Bet365.
 2. **Un sistema vale lo que vale su medición.** Es la frase que conecta el
-   capítulo 4 con el 7: la validación en vivo solo significa algo porque antes
+   capítulo 4 con el 8: la validación en vivo solo significa algo porque antes
    se arregló lo que la medía.
