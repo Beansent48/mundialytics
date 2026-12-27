@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — Notices, achievements and a general ranking (2026-12-27)
+
+### Added
+- **Notices of what you earn**, on every page: the XP counting up on its bar, where it came
+  from, the achievements and, on a new level, what it unlocks. In SquadLab and duels they
+  wait for the final whistle. What was earned while away (a prediction settled, a duel
+  finished by the rival) is told on the next visit, once.
+- **General ranking** (`/ranking`): XP, predictions and duels won, for the week, the month
+  or all time. Only people with a public nickname are listed; anyone signed in is told their
+  own place.
+- **An XP ledger** (migration `0008`): each payment with its source and date. It feeds the
+  notices, the weekly and monthly tables and the profile's new activity tab.
+- Twelve achievements for the long run (titles, album, exact predictions, duels, levels), and
+  a progress bar on all that count something. Medals go from bronze to platinum by their XP.
+- Rewards at levels 25, 40 and 50. The account button shows the level, and the profile the
+  next reward.
+
+### Changed
+- The privacy page and the nickname form say that the nickname is also in the general ranking.
+
+### Fixed
+- "Purist" and "Chameleon" took the first eleven cards picked, or in database order, for the
+  starting eleven. They now read which slots are the bench's.
+- An achievement and its XP are saved together, so a failure cannot leave one without the other.
+
 ## Unreleased — Special cards, modifiers and duels in SquadLab (2026-12-26)
 
 ### Added
