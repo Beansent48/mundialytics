@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-27
 - **Tipo:** diagnóstico
-- **Commits:** `@@`
+- **Commits:** `6e05fc1`
 - **Capítulo de la memoria:** 7 (deriva) y 8
 - **Veredicto:** causa encontrada; el modelo desplegado no se ha tocado
 
