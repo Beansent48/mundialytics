@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-28
 - **Tipo:** defecto
-- **Commits:** `@@`
+- **Commits:** `91046d9`
 - **Capítulo de la memoria:** 7 y 8
 - **Veredicto:** corregido
 
