@@ -25,6 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from mundialytics.serving.deployments import DEPLOYMENTS, deployment_index  # noqa: E402
 from mundialytics.serving.track_record import (  # noqa: E402
     PRED_LOG,
     attach_results,
@@ -39,17 +40,6 @@ _BENCH = {r["key"]: r["rps"] for r in json.loads(
 BACKTEST_ENGINE = _BENCH["engine"]
 BACKTEST_MARKET = _BENCH["market"]
 BACKTEST_BASE = _BENCH["baseRates"]
-
-# What changed in the domestic 1X2, and when it reached master. A fingerprint
-# also changes on every refit, so grouping by it gives a dozen tiny samples;
-# these are the changes of MODEL. Each fingerprint belongs to the deployment in
-# force when it first logged a prediction.
-DEPLOYMENTS = [
-    ("", "motor anterior al nivel de goles externo"),
-    ("2026-10-19T09:52", "nivel de goles externo + afilado (v0.63.0)"),
-    ("2026-11-28T23:59", "peso de la tasa de xG 0.60 -> 0.70 (v0.75.0)"),
-]
-
 
 def rps_1x2(p: np.ndarray, outcome: np.ndarray) -> np.ndarray:
     """Ranked probability score per match for ordered categories (1, X, 2).
@@ -124,12 +114,7 @@ def load_settled() -> tuple[pd.DataFrame, dict]:
 def deployment_of(settled: pd.DataFrame) -> pd.Series:
     """Index into DEPLOYMENTS for every row, by its fingerprint's first log."""
     log = pd.read_csv(PRED_LOG, usecols=["model_fp", "logged_at"], low_memory=False)
-    first = log.dropna().groupby("model_fp")["logged_at"].min()
-    seen = settled["model_fp"].map(first).astype(str)
-    out = pd.Series(0, index=settled.index)
-    for i, (start, _) in enumerate(DEPLOYMENTS):
-        out[seen >= start] = i
-    return out
+    return deployment_index(settled["model_fp"], log)
 
 
 def base_rate_reference(settled: pd.DataFrame) -> float:

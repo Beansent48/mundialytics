@@ -305,6 +305,13 @@ jobs:
             data/processed
           key: data-${{ github.run_id }}
 
+      # The drift report only wrote a JSON, so a drifting market left the run
+      # green and nobody told. Never fails the run: it informs.
+      - name: Avisos de deriva
+        if: always()
+        continue-on-error: true
+        run: python scripts/report_market_drift.py --announce
+
       # ── Summary ───────────────────────────────────────────────────────
       - name: Resumen
         if: always()

@@ -25,14 +25,21 @@ longer serves anything. Split by the `model_fp` the log carries since PR #25,
 fouls went -4.20pp -> -0.59, shots +2.54 -> -0.19 and corners -2.62 -> +0.34:
 the v0.56-0.60 work had already fixed them, and the pooled window kept
 crediting them to the live board. So every pooled alert now carries a verdict
-against the LATEST era that has settled results for that same market -- live,
-already fixed, or not yet decidable -- under `verdict` in the JSON. A window of
+against the LATEST deployment that has settled results for that same market --
+live, already fixed, or not yet decidable -- under `verdict` in the JSON. A
+deployment is a change of model (serving/deployments.py); until 2026-12-27 this
+used the fingerprint, which every refit changes, and nearly every verdict was
+"undecided" for lack of matches.
+
+The `deployment` window reads only the model in force, and says of each alert
+whether it is worth a refit: live, on the same side in both halves by date, and
+large enough to matter. Proposing is not deploying. A window of
 calendar days cannot do this: October fixtures logged before PR #25 are priced
 by the September model, so match date is not model version.
 
     python scripts/report_market_drift.py
     python scripts/report_market_drift.py --as-of 2026-08-31   # what it said then
-    python scripts/report_market_drift.py --by-era             # full per-era tables
+    python scripts/report_market_drift.py --announce           # last report's alerts, for the CI run page
 """
 
 import argparse
@@ -46,12 +53,18 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from mundialytics.serving.deployments import DEPLOYMENTS, deployment_index  # noqa: E402
 from mundialytics.serving.track_record import PRED_LOG, evaluate_log  # noqa: E402
 
 FOUND = ROOT / "data/processed/foundation_big5_multi_season.csv"
 OUT = ROOT / "data/processed/logs/market_drift.json"
 Z_ALERT = 3.0
 MIN_N = 60
+# When a live alert becomes "propose a refit". Fixed before it was simulated:
+# docs/tfg/registro/2026-12-27-criterio-reajuste.md
+Z_HALF = 2.0        # both halves by date, same side
+MIN_PP = 0.02       # a probability off by two points
+MIN_REL = 0.03      # a per-match count off by 3%
 # expectation column pairs in the log -> actual column pairs in the foundation.
 # For the five event counts the log carries two expectations: tp_* from
 # TeamPropsModel (the model the board is actually priced with) and exp_* from the
@@ -113,23 +126,14 @@ def attach_era(ev: pd.DataFrame, log: pd.DataFrame) -> pd.DataFrame:
     """`ev` plus the `era` (model_fp) and `logged_at` of the row that served it."""
     if ev.empty:
         return ev.assign(era=pd.Series(dtype=str), logged_at=pd.Series(dtype=str))
-    cols = [c for c in ("model_fp", "logged_at") if c in log.columns]
+    cols = [c for c in ("model_fp", "logged_at", "fecha") if c in log.columns]
     right = pd.concat([_era_key(log), log[cols]], axis=1).drop_duplicates(ERA_KEY)
     out = pd.concat([ev.reset_index(drop=True),
                      _era_key(ev).reset_index(drop=True)[["_amb", "_lin"]]], axis=1)
     out = out.merge(right, on=ERA_KEY, how="left")
     out["era"] = out["model_fp"].fillna(ERA_NONE) if "model_fp" in out else ERA_NONE
+    out["deploy"] = deployment_index(out["model_fp"], log) if "model_fp" in out else 0
     return out
-
-
-def era_order(ev: pd.DataFrame) -> list[str]:
-    """Eras oldest-first, by when they were logged (ERA_NONE is always oldest)."""
-    if ev.empty or "era" not in ev.columns:
-        return []
-    when = (ev.groupby("era")["logged_at"].max() if "logged_at" in ev.columns
-            else pd.Series(dtype=str))
-    return sorted(ev["era"].unique(),
-                  key=lambda e: ("" if e == ERA_NONE else str(when.get(e, ""))))
 
 
 def count_drift(log: pd.DataFrame, found: pd.DataFrame) -> pd.DataFrame:
@@ -177,49 +181,85 @@ def calibration_drift(ev: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def deployment_table(e: pd.DataFrame, log: pd.DataFrame, found: pd.DataFrame, i: int) -> pd.DataFrame:
+    """Both kinds of row for deployment `i` alone. `e` comes from `attach_era`."""
+    sub_e = e[e["deploy"] == i]
+    parts = [calibration_drift(sub_e) if len(sub_e) else pd.DataFrame()]
+    if len(found) and "date" in found.columns and "model_fp" in log.columns:
+        sub_l = log[deployment_index(log["model_fp"], log) == i]
+        if len(sub_l):
+            parts.append(count_drift(sub_l, found))
+    parts = [p for p in parts if len(p)]
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def _halves(row: dict, e: pd.DataFrame, log: pd.DataFrame, found: pd.DataFrame, i: int) -> list[float]:
+    """z of the first and second half by date of one row of `deployment_table`."""
+    if row["kind"] == "calibration":
+        g = e[(e["deploy"] == i) & ~e["mercado_id"].isin(PICK_ONE)]
+        scope = np.where(g["es_jugador"], "players", g["ambito"].astype(str))
+        name = (g["mercado_id"].astype(str) + " " + g["linea"].astype(str)).str.strip()
+        g = g[(name == row["market"]) & (scope == row["scope"])].sort_values("fecha", kind="stable")
+        half, table = len(g) // 2, calibration_drift
+    else:
+        g = log[(log["mercado"] == "1X2") & (deployment_index(log["model_fp"], log) == i)]
+        if row["scope"] != "all":
+            found = found[found["competition"] == row["scope"]]
+        played = set(zip(found["home_team"], found["away_team"], found["date"].astype(str).str[:10]))
+        g = g[[k in played for k in zip(g["home"], g["away"], g["fecha"])]].sort_values("fecha", kind="stable")
+        half = len(g) // 2
+
+        def table(part: pd.DataFrame) -> pd.DataFrame:
+            c = count_drift(part, found)
+            return c[(c["market"] == row["market"]) & (c["scope"] == row["scope"])] if len(c) else c
+    out = []
+    for part in (g.iloc[:half], g.iloc[half:]):
+        t = table(part)
+        out.append(float(t["z"].iloc[0]) if len(t) else 0.0)
+    return out
+
+
+def refit_reasons(row: dict, halves: list[float]) -> dict:
+    """`persistent`, `sized` and the action they lead to, for one live alert."""
+    off = row["actual"] - row["expected"]
+    sized = abs(off) >= (MIN_PP if row["kind"] == "calibration" else MIN_REL * row["expected"])
+    side = np.sign(off)
+    persistent = all(np.sign(z) == side and abs(z) >= Z_HALF for z in halves)
+    return {"halves": halves, "persistent": bool(persistent), "sized": bool(sized),
+            "action": "refit" if persistent and sized else "watch"}
+
+
 def era_verdicts(alerts: list[dict], ev: pd.DataFrame, log: pd.DataFrame,
                  found: pd.DataFrame) -> list[dict]:
-    """For each pooled alert: is it still there on the newest model that has results?
+    """For each pooled alert: is it still there on the model in force?
 
-    `status` is "live" when the latest era with at least MIN_N settled
-    observations of that market still has |z| >= Z_ALERT, "fixed" when that era
-    is quiet, and "undecided" when no era has enough of them yet -- which is the
-    honest answer for a count alert in a round of 47 matches, not a clean bill.
+    `status` is "live" when the newest deployment that priced that market still
+    has |z| >= Z_ALERT on at least MIN_N observations, "fixed" when it is quiet,
+    and "undecided" when it has too few -- which is the honest answer, not a
+    clean bill.
     """
     out = []
     if not alerts:
         return out
     e = attach_era(ev, log)
-    order = era_order(e)
-    # per-era tables, both kinds. A match's era is the one its 1X2 row was
-    # logged under, which is what carries the count expectations too.
-    log_era = log.assign(_era=log["model_fp"].fillna(ERA_NONE)
-                         if "model_fp" in log.columns else ERA_NONE)
-    per_era: dict[str, pd.DataFrame] = {}
-    for era in order:
-        sub_e, sub_l = e[e["era"] == era], log_era[log_era["_era"] == era]
-        parts = [calibration_drift(sub_e) if len(sub_e) else pd.DataFrame()]
-        if len(sub_l) and len(found) and "date" in found.columns:
-            parts.append(count_drift(sub_l, found))
-        per_era[era] = pd.concat([p for p in parts if len(p)], ignore_index=True) \
-            if any(len(p) for p in parts) else pd.DataFrame()
+    tables = {i: deployment_table(e, log, found, i) for i in range(len(DEPLOYMENTS))}
     for a in alerts:
         row = {"kind": a["kind"], "market": a["market"], "scope": a["scope"],
                "pooled_n": a["n"], "pooled_z": a["z"],
-               "era": None, "n": 0, "z": None, "status": "undecided"}
-        # The NEWEST era that priced this market at all, and only that one. No
-        # falling back to an older era: doing so is how a pooled alert gets
+               "deployment": None, "n": 0, "z": None, "status": "undecided"}
+        # The NEWEST deployment that priced this market at all, and only that one.
+        # No falling back to an older one: doing so is how a pooled alert gets
         # blamed on a model that no longer serves it, which is the whole bug.
-        for era in reversed(order):
-            t = per_era.get(era)
-            if t is None or t.empty:
+        for i in reversed(range(len(DEPLOYMENTS))):
+            t = tables[i]
+            if t.empty:
                 continue
             hit = t[(t["kind"] == a["kind"]) & (t["market"] == a["market"])
                     & (t["scope"] == a["scope"])]
             if hit.empty:
                 continue
             r = hit.iloc[0]
-            row.update(era=era, n=int(r["n"]), z=float(r["z"]))
+            row.update(deployment=DEPLOYMENTS[i][1], n=int(r["n"]), z=float(r["z"]))
             if int(r["n"]) >= MIN_N:
                 row["status"] = "live" if abs(float(r["z"])) >= Z_ALERT else "fixed"
             break
@@ -257,6 +297,17 @@ def report(as_of: pd.Timestamp | None = None) -> dict:
         out["windows"][window] = {"rows": t.to_dict("records"), "alerts": alerts}
         if window == "season":
             out["verdict"] = era_verdicts(alerts, e, lg, found)
+    if len(ev):
+        e, last = attach_era(ev, log), len(DEPLOYMENTS) - 1
+        t = deployment_table(e, log, found, last)
+        alerts = []
+        if len(t):
+            t["alert"] = (t["z"].abs() >= Z_ALERT) & (t["n"] >= MIN_N)
+            alerts = t[t["alert"]].sort_values("z", key=abs, ascending=False).to_dict("records")
+        for a in alerts:
+            a.update(refit_reasons(a, _halves(a, e, log, found, last)))
+        out["windows"]["deployment"] = {"since": DEPLOYMENTS[last][0], "model": DEPLOYMENTS[last][1],
+                                        "rows": t.to_dict("records"), "alerts": alerts}
     out["eras"] = (attach_era(ev, log)
                    .groupby("era")
                    .agg(n=("acierto", "size"), partidos=("partido", "nunique"),
@@ -265,11 +316,29 @@ def report(as_of: pd.Timestamp | None = None) -> dict:
     return out
 
 
+def announce(r: dict) -> list[str]:
+    """The alerts of the model in force as GitHub annotations: a green run whose
+    only trace of a drift is a JSON file is a drift nobody reads."""
+    w = r["windows"].get("deployment") or {"alerts": []}
+    lines = []
+    for a in w["alerts"]:
+        refit = a["action"] == "refit"
+        lines.append(f"::{'warning' if refit else 'notice'} title={'Deriva: proponer reajuste' if refit else 'Deriva vigente'}::"
+                     f"{a['market']} ({a['scope']}): dice {a['expected']:g}, pasa {a['actual']:g}, "
+                     f"n={a['n']}, z={a['z']:+.1f}, resultados hasta {r['as_of']}")
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Market drift report over the pre-kickoff log.")
     ap.add_argument("--as-of", default=None, help="only results up to this date (YYYY-MM-DD)")
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--announce", action="store_true",
+                    help="print the last report's alerts as GitHub annotations, computing nothing")
     args = ap.parse_args()
+    if args.announce:
+        print("\n".join(announce(json.loads(OUT.read_text(encoding="utf-8")))) or "Sin derivas en el modelo vigente.")
+        return 0
     as_of = pd.Timestamp(args.as_of) if args.as_of else None
     r = report(as_of)
     for window, w in r["windows"].items():
@@ -288,21 +357,21 @@ def main() -> int:
             print(f"  ALERTA: {len(w['alerts'])} deriva(s) con |z| >= {Z_ALERT:g}")
             for a in w["alerts"][:12]:
                 print(f"    {a['kind']:11s} {a['market']:22s} {a['scope']:16s} n={a['n']:<5} "
-                      f"dice {a['expected']:.3f} / pasa {a['actual']:.3f}  z={a['z']:+.1f}")
+                      f"dice {a['expected']:.3f} / pasa {a['actual']:.3f}  z={a['z']:+.1f}"
+                      + ({"refit": "  -> PROPONER REAJUSTE", "watch": "  -> vigilar"}.get(a.get("action"), "")))
         else:
             print("  sin derivas")
     v = r.get("verdict") or []
     if v:
         lab = {"live": "VIGENTE", "fixed": "ya arreglada", "undecided": "sin datos aun"}
         live = sum(1 for x in v if x["status"] == "live")
-        print(f"\n== veredicto por version de modelo ({live} de {len(v)} vigentes) ==")
-        print("  la alerta agrupada mezcla modelos; esto la juzga en la era mas nueva"
+        print(f"\n== veredicto en el modelo vigente ({live} de {len(v)} vigentes) ==")
+        print("  la alerta agrupada mezcla modelos; esto la juzga en el despliegue mas nuevo"
               " que tenga resultados")
         for x in sorted(v, key=lambda y: {"live": 0, "undecided": 1, "fixed": 2}[y["status"]]):
             z = f"z={x['z']:+.1f}" if x["z"] is not None else "z=--"
-            era = x["era"] or "-"
             print(f"    {lab[x['status']]:14s} {x['market']:22s} {x['scope']:16s} "
-                  f"agrupada z={x['pooled_z']:+.1f} -> era {era:14s} n={x['n']:<5} {z}")
+                  f"agrupada z={x['pooled_z']:+.1f} -> n={x['n']:<5} {z}  [{x['deployment'] or '-'}]")
     for e in r.get("eras") or []:
         print(f"  era {e['era']:14s} n={e['n']:<6} partidos={e['partidos']:<4} "
               f"ultimo log {str(e['logged_last'])[:16]}")
