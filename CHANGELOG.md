@@ -7,7 +7,8 @@ Diagnosis only (`scripts/player_shots/diagnose.py`); no model change.
 - Matches have 28.2 shots this season against about 25 before, and players are
   priced mostly on career rates.
 - The attack factor multiplies every price by about 0.95 on average, in past
-  seasons too: its 1.40 goals constant predates the deployed engine.
+  seasons too: its reference xG averages every season since 2014 (1.40 per
+  team) while teams now create about 1.55.
 - Removing both takes "over 1.5 shots" from 1.17 observed/published to 1.00.
   Expected minutes and the ESPN source are ruled out.
 

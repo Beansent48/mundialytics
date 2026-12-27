@@ -48,9 +48,14 @@ la subida. Ocurre en las cinco ligas.
 
 El precio se multiplica por (goles esperados / 1,40) / (xG habitual del equipo / media)
 elevado a 0,7. Debería rondar 1 y en promedio vale **0,94 en 2026/27 y 0,95 en el
-control**. El 1,40 es una constante de julio, y los goles esperados del motor desplegado
-son hoy más bajos que los del motor de entonces. En los controles casi no se notaba
-porque otro error pequeño, de signo contrario, lo tapaba.
+control**. La causa es la media de xG de referencia: se calcula desde 2014 (1,40 por
+equipo) y los equipos generan hoy 1,55, así que casi todos parecen por encima de lo
+normal y su precio baja. Con los goles esperados del motor de julio (1,49) se compensaba
+en parte; con los del motor desplegado (1,39 a 1,48), no. En los controles casi no se
+notaba porque otro error pequeño, de signo contrario, lo tapaba.
+
+> **Corrección del mismo día:** la primera versión de esta ficha culpaba a la constante
+> 1,40 de los goles. Los números no cambian; la explicación, sí.
 
 ## Descartado
 
