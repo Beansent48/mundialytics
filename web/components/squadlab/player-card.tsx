@@ -170,8 +170,12 @@ export function PlayerCard({
                 player.position.slice(0, 2).toUpperCase()}
             </span>
             {kindLabel ? (
-              <span className="rounded-[5px] bg-black/20 px-1.5 py-0.5 text-[0.5rem] font-bold tracking-[0.08em]">
-                {kindLabel}
+              <span className="whitespace-nowrap rounded-[5px] bg-black/20 px-1 py-0.5 text-[0.5rem] font-bold tracking-[0.02em] sm:px-1.5 sm:tracking-[0.08em]">
+                {/* On a phone the season alone: the word does not fit, and the
+                    card's own design already says it is a prime. */}
+                <span className={cn(isPrime && player.season && "sr-only sm:not-sr-only")}>
+                  {kindLabel}
+                </span>
                 {isPrime && player.season ? ` ${player.season}` : ""}
               </span>
             ) : null}
@@ -223,7 +227,8 @@ export function PlayerCard({
           className={cn(
             // Above the bevel, not on it: .mv-card is clipped to a point at
             // 50% 100%, so the old bottom-1 right-1 sat in the cut-away corner.
-            "absolute bottom-[25px] right-1.5 z-10 flex size-6 items-center justify-center rounded-full",
+            // On a phone it goes under the rating, where it covers no name.
+            "absolute left-2 top-9 sm:bottom-[25px] sm:left-auto sm:right-1.5 sm:top-auto z-10 flex size-6 items-center justify-center rounded-full",
             "bg-black/45 text-white transition-colors hover:bg-black/70 sm:size-7",
             pinned ? "bg-black/70 ring-1 ring-white/50" : "",
           )}

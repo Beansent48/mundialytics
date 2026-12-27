@@ -24,13 +24,16 @@ import { EmptyCard, PlayerCard } from "@/components/squadlab/player-card";
 import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
+import { FirstVisit } from "@/components/ui/first-visit";
 import { useSession } from "@/lib/auth-client";
 import { rewardsForLevel } from "@/lib/gamification";
 import {
   finishRun,
+  loadChallenge,
   loadRun,
   mintRunId,
   saveRun as saveRunToServer,
+  type ChallengeStatus,
   type GamificationResult,
 } from "@/lib/squadlab-runs";
 import {
@@ -46,7 +49,7 @@ import {
 } from "@/lib/api";
 import { cn, ordinal } from "@/lib/utils";
 
-type Mode = "draft" | "sandbox" | "league" | "historic";
+type Mode = "daily" | "draft" | "sandbox" | "league" | "historic";
 type Phase = "setup" | "competition" | "building" | "lineup" | "replace" | "season" | "historic";
 
 const COMPETITIONS = [
@@ -166,6 +169,21 @@ export function SquadLab() {
   const { data: authSession } = useSession();
   const signedIn = Boolean(authSession);
   const [userLevel, setUserLevel] = useState(1);
+  const [challenge, setChallenge] = useState<ChallengeStatus | null>(null);
+  // The day of the cards on the table, which midnight does not change.
+  const [challengeDay, setChallengeDay] = useState<string | null>(null);
+
+  // On the setup screen only, and again on every return to it: a challenge just
+  // played has to show its score, but not before its season has been watched.
+  useEffect(() => {
+    if (!signedIn || phase !== "setup") return;
+    let cancelled = false;
+    (async () => {
+      const next = await loadChallenge();
+      if (!cancelled) setChallenge(next);
+    })();
+    return () => { cancelled = true; };
+  }, [signedIn, phase]);
 
   useEffect(() => {
     if (!signedIn) return;
@@ -190,7 +208,8 @@ export function SquadLab() {
   // changes in a row, and a failure is ignored on purpose: the next edit saves
   // again, and a toast over a card picker would be noise about nothing.
   useEffect(() => {
-    if (!signedIn || !runId || season) return;
+    // The challenge is one sitting: it is saved when it is played.
+    if (!signedIn || !runId || season || mode === "daily") return;
     if (Object.keys(picks).length === 0) return;
     const timer = setTimeout(() => {
       void saveRunToServer({
@@ -231,6 +250,14 @@ export function SquadLab() {
     setRunId(signedIn ? mintRunId() : null);
     setGamification(null);
     try {
+      // The hands first: `openSlot` with a pool and no hand would show it empty.
+      if (mode === "daily") {
+        const daily = await api.squadDaily();
+        setChallengeDay(daily.day);
+        setDealt(Object.fromEntries(
+          Object.entries(daily.hands).map(([slot, cards]) => [`${slot}|0`, cards]),
+        ));
+      }
       setPool(await api.squadPool());
       setOpenSlot("Forward_0");
     } catch {
@@ -293,6 +320,7 @@ export function SquadLab() {
     mode: string;
     competition: string | null;
     replaced?: string;
+    challengeDay?: string;
   }): Promise<R | null> {
     if (!signedIn || !runId) return null;
     const res = await finishRun<R>({
@@ -428,7 +456,11 @@ export function SquadLab() {
     try {
       // A finished run keeps its own outcome, and the row is final once it
       // lands: playing again cannot recreate this tournament.
-      let result = await finishOnServer<SquadSeason>(xi, bench, { mode, competition: null });
+      let result = await finishOnServer<SquadSeason>(xi, bench, {
+        mode,
+        competition: null,
+        challengeDay: mode === "daily" ? challengeDay ?? undefined : undefined,
+      });
       if (!result) {
         result = await api.playChampions(xi, mode, bench);
         setUnsaved(signedIn);
@@ -675,12 +707,13 @@ export function SquadLab() {
   if (phase === "setup") {
     return (
       <div>
+        <FirstVisit id="squadlab" steps={3} />
         <div className="max-w-xl">
           <p className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-dim">
             {t("stepMode")}
           </p>
           <div className="mt-3 flex flex-col gap-2">
-            {(["draft", "sandbox", "league", "historic"] as const).map((m) => (
+            {(["daily", "draft", "sandbox", "league", "historic"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
@@ -696,23 +729,41 @@ export function SquadLab() {
                 <span className="mt-1 block text-[0.83rem] leading-relaxed text-muted">
                   {t(`mode.${m}Lead`)}
                 </span>
+                {m === "daily" && challenge?.played ? (
+                  <span className="mt-2 block text-[0.83rem] font-medium text-brand">
+                    {t("daily.played", {
+                      score: challenge.played.score,
+                      rank: challenge.played.rank,
+                      players: challenge.played.players,
+                    })}
+                  </span>
+                ) : null}
+                {m === "daily" && challenge && challenge.streak > 1 ? (
+                  <span className="mt-1 block text-[0.8rem] text-muted">
+                    {t("daily.streak", { n: challenge.streak })}
+                  </span>
+                ) : null}
               </button>
             ))}
           </div>
 
           <p className="mt-6 flex items-start gap-2 rounded-[12px] border border-border bg-surface px-4 py-3 text-[0.83rem] leading-relaxed text-muted">
             <Trophy className="mt-0.5 size-4 shrink-0 text-warning" />
-            {mode === "league" ? t("leagueNote") : t("championsNote")}
+            {mode === "daily"
+              ? t(signedIn ? "daily.note" : "daily.signedOut")
+              : mode === "league" ? t("leagueNote") : t("championsNote")}
           </p>
         </div>
 
         <button
           type="button"
           onClick={start}
-          className="mt-8 inline-flex h-13 items-center gap-2 rounded-[12px] bg-brand px-8 py-3.5 text-[1rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover"
+          disabled={mode === "daily" && Boolean(challenge?.played)}
+          className="mt-8 disabled:pointer-events-none disabled:opacity-40 inline-flex h-13 items-center gap-2 rounded-[12px] bg-brand px-8 py-3.5 text-[1rem] font-medium text-brand-contrast transition-all duration-200 hover:bg-brand-hover"
         >
           <Play className="size-4" />
-          {mode === "historic" ? t("historic.start") : t("start")}
+          {mode === "historic" ? t("historic.start")
+            : mode === "daily" && challenge?.played ? t("daily.tomorrow") : t("start")}
         </button>
 
         <SavedRuns signedIn={signedIn} onContinue={resume} />
@@ -759,7 +810,7 @@ export function SquadLab() {
   // Derived, not stored: a hand is "on its way" exactly while its key has no
   // entry yet, and an effect that sets state on its own way in trips the
   // set-state-in-effect rule.
-  const dealing = mode === "draft" && !!dealKey && dealt[dealKey] === undefined;
+  const dealing = (mode === "draft" || mode === "league") && !!dealKey && dealt[dealKey] === undefined;
 
   return (
     <div>
@@ -882,7 +933,7 @@ export function SquadLab() {
                   {t(`positions.${openSlotObj.position}`)} #{openSlotObj.index + 1}
                 </p>
                 <div className="flex items-center gap-2">
-                  {mode === "draft" ? (
+                  {mode === "draft" || mode === "league" ? (
                     <button
                       type="button"
                       onClick={() =>
@@ -975,7 +1026,9 @@ export function SquadLab() {
               about whether it kept your work is worse than one that keeps
               nothing. */}
           <p className="mt-6 text-[0.76rem] leading-relaxed text-dim">
-            {signedIn ? t("autoSaveNote") : t("noSaveWarning")}
+            {mode === "daily"
+              ? t(signedIn ? "daily.saveNote" : "daily.signedOut")
+              : signedIn ? t("autoSaveNote") : t("noSaveWarning")}
           </p>
         </>
       )}
@@ -1368,8 +1421,8 @@ function SeasonView({
                   <th className="px-3 py-2 text-left font-semibold">#</th>
                   <th className="px-3 py-2 text-left font-semibold">{t("colTeam")}</th>
                   <th className="px-2 py-2 text-right font-semibold">{t("colPlayed")}</th>
-                  <th className="px-2 py-2 text-right font-semibold">{t("colFor")}</th>
-                  <th className="px-2 py-2 text-right font-semibold">{t("colAgainst")}</th>
+                  <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colFor")}</th>
+                  <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colAgainst")}</th>
                   <th className="px-2 py-2 text-right font-semibold">{t("colDiff")}</th>
                   <th className="px-3 py-2 text-right font-semibold">{t("colPoints")}</th>
                 </tr>
@@ -1396,10 +1449,10 @@ function SeasonView({
                     <td className="px-2 py-2 text-right tabular-nums text-muted">
                       {r.played}
                     </td>
-                    <td className="px-2 py-2 text-right tabular-nums text-muted">
+                    <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">
                       {r.goalsFor}
                     </td>
-                    <td className="px-2 py-2 text-right tabular-nums text-muted">
+                    <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">
                       {r.goalsAgainst}
                     </td>
                     <td

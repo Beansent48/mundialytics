@@ -241,6 +241,9 @@ export type RunInput = {
   result: unknown | null;
   competition: string | null;
   engineFingerprint: string | null;
+  /** Only for a daily challenge. */
+  challengeDay?: string | null;
+  challengeScore?: number | null;
 };
 
 /**
@@ -268,6 +271,8 @@ export async function saveRun(userId: string, input: RunInput) {
     result: input.result,
     competition: input.competition,
     engineFingerprint: input.engineFingerprint,
+    challengeDay: input.challengeDay ?? null,
+    challengeScore: input.challengeScore ?? null,
   };
   const stored = await getDb()
     .insert(squadlabRun)
@@ -296,6 +301,32 @@ export async function deleteRun(userId: string, id: string): Promise<boolean> {
     .where(and(eq(squadlabRun.userId, userId), eq(squadlabRun.id, id)))
     .returning({ id: squadlabRun.id });
   return deleted.length > 0;
+}
+
+/**
+ * How a person's challenge of that day went, and where it stands among
+ * everybody's. Null when they have not played it.
+ */
+export async function readChallenge(userId: string, day: string) {
+  const [own] = await getDb()
+    .select({ score: squadlabRun.challengeScore, result: squadlabRun.result })
+    .from(squadlabRun)
+    .where(and(eq(squadlabRun.userId, userId), eq(squadlabRun.challengeDay, day)));
+  if (!own) return null;
+  const score = own.score ?? 0;
+  const [standing] = await getDb()
+    .select({
+      players: sql<number>`count(*)::int`,
+      above: sql<number>`count(*) filter (where ${squadlabRun.challengeScore} > ${score})::int`,
+    })
+    .from(squadlabRun)
+    .where(eq(squadlabRun.challengeDay, day));
+  return {
+    score,
+    stage: (own.result as { stage?: string } | null)?.stage ?? null,
+    rank: (standing?.above ?? 0) + 1,
+    players: standing?.players ?? 1,
+  };
 }
 
 export { EMPTY as NO_FAVORITES };

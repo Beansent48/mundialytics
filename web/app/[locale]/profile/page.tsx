@@ -2,6 +2,9 @@
 
 import {
   BookOpen,
+  Award,
+  Cpu,
+  Crosshair,
   Crown,
   Flag,
   Flame,
@@ -10,7 +13,9 @@ import {
   Infinity,
   LayoutGrid,
   Library,
+  HeartPulse,
   Lock,
+  Map as MapIcon,
   Medal,
   Repeat,
   RotateCcw,
@@ -29,7 +34,9 @@ import { useEffect, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
-import { ACHIEVEMENT_CATALOGUE } from "@/lib/gamification";
+import {
+  ACHIEVEMENT_CATALOGUE, ACHIEVEMENT_CATEGORIES, LEVEL_REWARDS, type Frame, type Rewards,
+} from "@/lib/gamification";
 import { cn } from "@/lib/utils";
 
 // Names and descriptions come from the catalogue in the page's own language.
@@ -43,11 +50,7 @@ type ProfileData = {
     level: number;
     xpInLevel: number;
     xpNeeded: number;
-    title: string;
-    titleKey: string;
-    formations: string[];
-    maxRerolls: number;
-  };
+  } & Rewards;
   achievements: {
     code: string;
     name: string;
@@ -75,6 +78,15 @@ type ProfileData = {
   };
 };
 
+const FRAMES: Record<Frame, string> = {
+  plain: "border-brand",
+  bronze: "border-orange-700",
+  silver: "border-slate-400",
+  gold: "border-amber-400",
+  emerald: "border-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.45)]",
+  diamond: "border-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.6)]",
+};
+
 const ICON_MAP: Record<string, React.ElementType> = {
   trophy: Trophy,
   medal: Medal,
@@ -97,6 +109,11 @@ const ICON_MAP: Record<string, React.ElementType> = {
   library: Library,
   "layout-grid": LayoutGrid,
   globe: Globe,
+  cpu: Cpu,
+  crosshair: Crosshair,
+  award: Award,
+  map: MapIcon,
+  "heart-pulse": HeartPulse,
 };
 
 function AchievementIcon({ name, className }: { name: string; className?: string }) {
@@ -165,13 +182,15 @@ export default function ProfilePage() {
 
   const { progress, achievements, stats, album } = data;
   const pct = progress.xpNeeded > 0 ? (progress.xpInLevel / progress.xpNeeded) * 100 : 100;
-  const categories = ["tournament", "match", "squad", "collection"] as const;
 
   return (
     <div className="mx-auto max-w-[780px] px-5 py-14 sm:px-7 sm:py-20">
       {/* ── Level + XP header ──────────────────────────────────────────── */}
       <div className="flex items-center gap-4">
-        <div className="flex size-16 items-center justify-center rounded-full border-2 border-brand bg-brand-ghost">
+        <div className={cn(
+          "flex size-16 shrink-0 items-center justify-center rounded-full border-[3px] bg-brand-ghost",
+          FRAMES[progress.frame],
+        )}>
           <span className="text-[1.4rem] font-bold text-brand">{progress.level}</span>
         </div>
         <div className="min-w-0 flex-1">
@@ -268,13 +287,13 @@ export default function ProfilePage() {
 
       {tab === "achievements" ? (
         <div className="mt-6 space-y-8">
-          {categories.map((cat) => {
+          {ACHIEVEMENT_CATEGORIES.map((cat) => {
             const inCat = achievements.filter((a) => a.category === cat);
             if (!inCat.length) return null;
             return (
               <section key={cat}>
                 <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-dim">
-                  {t(`category.${cat}`)}
+                  {t(`category.${cat}`)} · {inCat.filter((a) => a.awardedAt).length}/{inCat.length}
                 </h3>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {inCat.map((a) => {
@@ -334,15 +353,15 @@ export default function ProfilePage() {
           {t("levelRewards")}
         </h2>
         <div className="mt-3 flex flex-col gap-1.5">
-          {[
-            { level: 1, label: t("titles.novice"), detail: "4-3-3, 4-4-2, 3-5-2 · 3 re-rolls" },
-            { level: 3, label: t("titles.aspirant"), detail: "+ 3-4-3" },
-            { level: 5, label: t("titles.competitor"), detail: "+ 5-3-2" },
-            { level: 7, label: t("titles.strategist"), detail: "+ 5-2-3" },
-            { level: 10, label: t("titles.veteran"), detail: "+ 4-5-1 · 4 re-rolls" },
-            { level: 15, label: t("titles.legend"), detail: "5 re-rolls" },
-            { level: 20, label: t("titles.master"), detail: "" },
-          ].map(({ level, label, detail }) => (
+          {LEVEL_REWARDS.map((reward) => {
+            const { level, titleKey, formations, maxRerolls, frame } = reward;
+            const label = titleKey ? t(`titles.${titleKey}`) : t("level", { n: level });
+            const detail = [
+              formations?.join(", "),
+              maxRerolls ? t("rerolls", { n: maxRerolls }) : null,
+              frame && frame !== "plain" ? t(`frames.${frame}`) : null,
+            ].filter(Boolean).join(" · ");
+            return (
             <div
               key={level}
               className={cn(
@@ -357,10 +376,11 @@ export default function ProfilePage() {
               </span>
               <span className="flex-1 text-[0.84rem] font-medium">{label}</span>
               {detail ? (
-                <span className="text-[0.72rem] text-dim">{detail}</span>
+                <span className="text-right text-[0.72rem] text-muted">{detail}</span>
               ) : null}
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

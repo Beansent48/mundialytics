@@ -47,7 +47,7 @@ async function reachable() {
  * (`MISSING_OR_NULL_ORIGIN`, 403) and a browser always sends it. Leaving it off
  * here would be testing a client no browser resembles.
  */
-async function signUp() {
+async function signUp(retry = true) {
   const email = `test-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`;
   const password = "a-password-long-enough";
   const res = await fetch(`${BASE}/api/auth/sign-up/email`, {
@@ -55,6 +55,11 @@ async function signUp() {
     headers: { "content-type": "application/json", origin: BASE },
     body: JSON.stringify({ name: "Test Account", email, password }),
   });
+  if (res.status === 429 && retry) {
+    // The other test files sign up too; the window is ten seconds.
+    await new Promise((resolve) => setTimeout(resolve, 11_000));
+    return signUp(false);
+  }
   if (res.status === 429) {
     // Better Auth rate-limits its own endpoints, which is a property worth
     // having and makes this file flaky when it is run repeatedly. Say so,

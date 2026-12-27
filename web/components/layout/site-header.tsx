@@ -19,6 +19,7 @@ const NAV = [
   { href: "/leagues", key: "leagues" },
   { href: "/competitions", key: "competitions" },
   { href: "/awards", key: "awards" },
+  { href: "/picks", key: "picks" },
   { href: "/squadlab", key: "lab" },
   { href: "/analytics", key: "analytics" },
   { href: "/results", key: "results" },
@@ -64,7 +65,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.855rem] font-medium transition-colors duration-200",
+                  "relative whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 text-[0.855rem] font-medium transition-colors duration-200",
                   active ? "text-text" : "text-muted hover:text-text",
                 )}
               >
@@ -106,7 +107,7 @@ export function SiteHeader() {
       <div
         className={cn(
           "overflow-hidden border-border bg-bg-elevated transition-[max-height,opacity] duration-300 ease-[var(--ease-out-quint)] lg:hidden",
-          open ? "max-h-96 border-b opacity-100" : "max-h-0 opacity-0",
+          open ? "max-h-[30rem] border-b opacity-100" : "max-h-0 opacity-0",
         )}
       >
         <nav className="mx-auto flex max-w-[1240px] flex-col gap-0.5 px-4 py-3">

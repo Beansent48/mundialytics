@@ -184,7 +184,11 @@ export function SignInForm({
           />
           {signingUp ? (
             <p className="text-[0.76rem] text-dim">{t("passwordHint")}</p>
-          ) : null}
+          ) : (
+            <Link href="/forgot-password" className="inline-block py-1 text-[0.8rem] text-brand hover:underline">
+              {t("forgot.link")}
+            </Link>
+          )}
         </div>
 
         {error ? (

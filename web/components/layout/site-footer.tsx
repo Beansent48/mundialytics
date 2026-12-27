@@ -11,6 +11,7 @@ const NAV = [
   { href: "/leagues", key: "leagues" },
   { href: "/competitions", key: "competitions" },
   { href: "/awards", key: "awards" },
+  { href: "/picks", key: "picks" },
   { href: "/squadlab", key: "lab" },
   { href: "/analytics", key: "analytics" },
   { href: "/results", key: "results" },

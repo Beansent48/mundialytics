@@ -269,11 +269,11 @@ export function LeagueSeasonView({
                     <th className="px-3 py-2 text-left font-semibold">#</th>
                     <th className="px-3 py-2 text-left font-semibold">{t("colTeam")}</th>
                     <th className="px-2 py-2 text-right font-semibold">{t("colPlayed")}</th>
-                    <th className="px-2 py-2 text-right font-semibold">{t("colWon")}</th>
-                    <th className="px-2 py-2 text-right font-semibold">{t("colDrawn")}</th>
-                    <th className="px-2 py-2 text-right font-semibold">{t("colLost")}</th>
-                    <th className="px-2 py-2 text-right font-semibold">{t("colFor")}</th>
-                    <th className="px-2 py-2 text-right font-semibold">{t("colAgainst")}</th>
+                    <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colWon")}</th>
+                    <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colDrawn")}</th>
+                    <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colLost")}</th>
+                    <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colFor")}</th>
+                    <th className="hidden sm:table-cell px-2 py-2 text-right font-semibold">{t("colAgainst")}</th>
                     <th className="px-2 py-2 text-right font-semibold">{t("colDiff")}</th>
                     <th className="px-3 py-2 text-right font-semibold">{t("colPoints")}</th>
                   </tr>
@@ -295,11 +295,11 @@ export function LeagueSeasonView({
                         {label(r.team)}
                       </td>
                       <td className="px-2 py-2 text-right tabular-nums text-muted">{r.played}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-muted">{r.won}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-muted">{r.drawn}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-muted">{r.lost}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-muted">{r.goalsFor}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-muted">{r.goalsAgainst}</td>
+                      <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">{r.won}</td>
+                      <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">{r.drawn}</td>
+                      <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">{r.lost}</td>
+                      <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">{r.goalsFor}</td>
+                      <td className="hidden sm:table-cell px-2 py-2 text-right tabular-nums text-muted">{r.goalsAgainst}</td>
                       <td
                         className={cn(
                           "px-2 py-2 text-right tabular-nums",

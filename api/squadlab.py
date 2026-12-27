@@ -380,7 +380,10 @@ def champions_pool(limit_per_position: int = 40) -> dict:
 # the draft into "keep spinning until the icon shows up", which is the same as
 # having no rarity at all.
 CANDIDATES_PER_SLOT = 5
-MAX_REROLLS = 3
+# The most any level unlocks (web/lib/gamification.ts, LEVEL_REWARDS). The page
+# shows each person their own allowance, three to start with; at three here, the
+# fourth and fifth that levels 10 and 15 promise were refused.
+MAX_REROLLS = 5
 
 
 def _deal_rng(seed: int, position: str, index: int, reroll: int):
@@ -445,6 +448,34 @@ def deal_slot(seed: int, position: str, index: int = 0, reroll: int = 0,
         "candidates": sorted((_card_entry(c) for c in cards),
                              key=lambda x: -x["overall"]),
     }
+
+
+@lru_cache(maxsize=2)
+def daily_hands(day: str) -> dict:
+    """The daily challenge: eighteen hands of five cards, fixed by the date.
+
+    Unlike `deal_slot`, a hand does not depend on what was drafted before it:
+    that is what makes the challenge the same for everybody, and lets the web
+    server check a squad by looking each card up in its slot's hand. No man
+    appears in two hands, in any of his cards, so no squad can hold him twice.
+    """
+    from mundialytics.statistical_core.squadlab.cards import DraftPool, load_cards
+
+    df = load_cards()
+    if df.empty:
+        return {"day": day, "hands": {}}
+    pool = DraftPool(df, _deal_rng(0, f"daily|{day}", 0, 0))
+    # The page's own slot keys: `Forward_0` on the pitch, `B_Forward_0` off it.
+    slots = [(f"{prefix}{position}_{i}", position)
+             for prefix, counts in (("", SLOTS), ("B_", BENCH_SLOTS))
+             for position, n in counts.items() for i in range(n)]
+    hands: dict[str, list[dict]] = {}
+    for key, position in slots:
+        cards = pool.deal(position, CANDIDATES_PER_SLOT)
+        for c in cards:
+            pool.take_player(c.player)
+        hands[key] = sorted((_card_entry(c) for c in cards), key=lambda x: -x["overall"])
+    return {"day": day, "hands": hands}
 
 
 @lru_cache(maxsize=1)

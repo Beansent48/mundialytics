@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   bigint,
+  boolean,
   check,
   index,
   integer,
@@ -9,6 +10,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 import { user } from "./schema";
@@ -119,6 +121,10 @@ export const squadlabRun = pgTable(
     result: jsonb("result"),
     /** The competition slug for league-mode runs (e.g. "laliga"); null for Champions. */
     competition: text("competition"),
+    /** The day of a daily challenge ("2026-12-26"); null for every other mode. */
+    challengeDay: text("challenge_day"),
+    /** How a daily challenge went, as one comparable number. */
+    challengeScore: integer("challenge_score"),
     /** What the engine looked like when it was played; see lib/engine-fingerprint.ts. */
     engineFingerprint: text("engine_fingerprint"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -130,13 +136,19 @@ export const squadlabRun = pgTable(
   (table) => [
     // Every read is "this person's runs, newest first".
     index("squadlab_run_user_idx").on(table.userId, table.createdAt),
+    // One attempt a day. Nulls are distinct, so this binds only the challenge.
+    uniqueIndex("squadlab_run_challenge_idx").on(table.userId, table.challengeDay),
+    check(
+      "squadlab_run_challenge",
+      sql`(${table.mode} = 'daily') = (${table.challengeDay} is not null)`,
+    ),
     // Three, not the two the design sketched: `squad-lab.tsx` has had a
     // `sandbox` mode all along, where you pick freely instead of being dealt
     // cards. A constraint written from the design document rather than from
     // the code would have rejected every sandbox run at the database.
     check(
       "squadlab_run_mode",
-      sql`${table.mode} in ('draft', 'sandbox', 'historic', 'league')`,
+      sql`${table.mode} in ('draft', 'sandbox', 'historic', 'league', 'daily')`,
     ),
     check(
       "squadlab_run_status",
@@ -225,4 +237,107 @@ export const userAchievement = pgTable(
     awardedAt: timestamp("awarded_at").defaultNow().notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.code] })],
+);
+
+/**
+ * The daily prediction game: one question about one match.
+ *
+ * Frozen the first time anybody opens that day. The engine keeps learning and
+ * the log keeps growing, so asking the API again could draw other matches or
+ * give the model another answer, after people had already played.
+ */
+export const pickQuestion = pgTable(
+  "pick_question",
+  {
+    /** `${day}/${fixture}`. */
+    id: text("id").primaryKey(),
+    /** The day in Madrid, as "2026-12-26". */
+    day: text("day").notNull(),
+    /** The API's name for the match: `laliga/2026-2027/betis-vs-sevilla`. */
+    fixture: text("fixture").notNull(),
+    competition: text("competition").notNull(),
+    competitionName: text("competition_name").notNull(),
+    slug: text("slug").notNull(),
+    home: text("home").notNull(),
+    away: text("away").notNull(),
+    /** Nothing can be answered from this moment on. */
+    kickoff: timestamp("kickoff", { withTimezone: true }).notNull(),
+    market: text("market").notNull(),
+    /** A derby, in the draw whatever the dice said. */
+    featured: boolean("featured").default(false).notNull(),
+    modelAnswer: text("model_answer").notNull(),
+    modelPoints: integer("model_points"),
+    /** The right answer, once known. */
+    actual: text("actual"),
+    status: text("status").default("open").notNull(),
+    /** When the result was last asked for, so that it is not asked every view. */
+    checkedAt: timestamp("checked_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("pick_question_day_idx").on(table.day),
+    index("pick_question_status_idx").on(table.status, table.kickoff),
+    check("pick_question_market", sql`${table.market} in ('result', 'goals', 'corners', 'cards')`),
+    check("pick_question_status", sql`${table.status} in ('open', 'settled', 'void')`),
+    check(
+      "pick_question_settled_has_actual",
+      sql`${table.status} <> 'settled' or ${table.actual} is not null`,
+    ),
+  ],
+);
+
+/** What one person answered. `points` stays null until the match is settled. */
+export const userPick = pgTable(
+  "user_pick",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    questionId: text("question_id")
+      .notNull()
+      .references(() => pickQuestion.id, { onDelete: "cascade" }),
+    answer: text("answer").notNull(),
+    points: integer("points"),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.questionId] }),
+    index("user_pick_question_idx").on(table.questionId),
+  ],
+);
+
+/**
+ * A private league: a name, a code to get in, and a table.
+ *
+ * It has no owner. An owner would either take the league with them when they
+ * delete their account or have to be replaced; without one, the league simply
+ * ends when its last member leaves.
+ */
+export const pickLeague = pgTable("pick_league", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  code: text("code").notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const pickLeagueMember = pgTable(
+  "pick_league_member",
+  {
+    leagueId: text("league_id")
+      .notNull()
+      .references(() => pickLeague.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** What the others see. Never the account's name or address. */
+    alias: text("alias").notNull(),
+    joinedAt: timestamp("joined_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.leagueId, table.userId] }),
+    index("pick_league_member_user_idx").on(table.userId),
+    uniqueIndex("pick_league_member_alias_idx").on(table.leagueId, sql`lower(${table.alias})`),
+  ],
 );

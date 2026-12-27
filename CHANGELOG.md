@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — Daily predictions, a daily challenge and private leagues (2026-12-26)
+
+### Added
+- **`/picks`: predictions against the model.** Up to five matches a day from the big five
+  leagues, drawn at random and the same for everyone (derbies always in), each asking one
+  thing: result, goals, corners or yellow cards. Locked at kick-off, settled from the real
+  result. The model's answer is hidden until then. Points only.
+- **SquadLab daily challenge**: the same cards for everyone, no re-rolls, one attempt.
+- **Private leagues** by code, with the model as one more row. Members see nicknames only.
+- **Password recovery and change**, and email over SMTP (`SMTP_URL`, `MAIL_FROM`).
+- Twelve achievements, a guide for the first visit, and the two games on the home page.
+
+### Changed
+- **Levels come sooner** (level 10 at 3,600 XP instead of 13,500) and reward more often.
+  Nobody loses a level.
+
+### Fixed
+- **The 4 and 5 re-rolls promised at higher levels were never granted**: the API capped them
+  at 3. League drafts had no re-roll button at all.
+- **"Survivor" was judged with a 20-team table** in leagues of 18.
+- On a phone, SquadLab cards cut off their labels and the table hid the points column.
+
+### Deploying
+Migration `0006`. New optional variables: `SMTP_URL`, `MAIL_FROM`, `MAIL_TO_LOG`.
+
 ## Unreleased — O5: pre-registered improvement experiments (2026-12-26)
 
 Nothing deployed. Scripts in `scripts/o5/`, results in

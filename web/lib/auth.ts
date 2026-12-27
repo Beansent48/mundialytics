@@ -5,6 +5,7 @@ import { nextCookies } from "better-auth/next-js";
 import { googleConfigured } from "@/lib/auth-config";
 import { getDb } from "@/lib/db/client";
 import * as schema from "@/lib/db/schema";
+import { deleteEmptyLeagues } from "@/lib/leagues-cleanup";
 import { send } from "@/lib/mail";
 
 /**
@@ -46,14 +47,30 @@ export const auth = betterAuth({
     enabled: true,
     // Off by default because the only way to reach a verification link in
     // development is the server log (see lib/mail.ts). Set
-    // AUTH_REQUIRE_EMAIL_VERIFICATION=1 once a mail transport exists.
+    // AUTH_REQUIRE_EMAIL_VERIFICATION=1 once SMTP_URL is set.
     requireEmailVerification: process.env.AUTH_REQUIRE_EMAIL_VERIFICATION === "1",
+    sendResetPassword: async ({ user, url }) => {
+      await send({
+        to: user.email,
+        subject: "Nueva contraseña / New password",
+        text: "Abre este enlace para elegir otra contraseña. Caduca en una hora. Si no lo has pedido tú, ignora este mensaje.\n\n"
+          + "Open this link to choose a new password. It expires in an hour. If you did not ask for it, ignore this message.",
+        url,
+      });
+    },
+    // Whoever had the old password, or a session opened with it, is out.
+    revokeSessionsOnPasswordReset: true,
   },
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
-      await send({ to: user.email, subject: "Verify your email", url });
+      await send({
+        to: user.email,
+        subject: "Confirma tu correo / Confirm your email",
+        text: "Abre este enlace para confirmar tu dirección.\nOpen this link to confirm your address.",
+        url,
+      });
     },
   },
   socialProviders: google,
@@ -61,7 +78,13 @@ export const auth = betterAuth({
     // The account has to be deletable, and deletable for real: every table
     // keyed on a user id cascades, and tests/account-cascade.test.mjs proves
     // it against a live database.
-    deleteUser: { enabled: true },
+    deleteUser: {
+      enabled: true,
+      // Its league memberships cascade; a league left with nobody in it does not.
+      afterDelete: async () => {
+        await deleteEmptyLeagues();
+      },
+    },
   },
   databaseHooks: {
     session: {
