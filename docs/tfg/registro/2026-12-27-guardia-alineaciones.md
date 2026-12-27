@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-27
 - **Tipo:** defecto
-- **Commits:** `@@`
+- **Commits:** `4ee7989`
 - **Capítulo de la memoria:** 7 (operación)
 - **Veredicto:** corregido y simulado; falta verlo funcionar en la nube
 
