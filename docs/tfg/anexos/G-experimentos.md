@@ -75,6 +75,9 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 26-12 | O5-C: lesionados conocidos por la mañana | Sin fuente permitida | No ejecutado | [dosier](../03-dosier-o5.md) |
 | 27-12 | Regla de reajuste, primera versión | 21,9 % de falsas alarmas; se exigía el 5 % | Rechazada | [ficha](../registro/2026-12-27-criterio-reajuste.md) |
 | 27-12 | Regla de reajuste, segunda versión | 3,3 % de falsas alarmas; 95 % de detección | Adoptada | [ficha](../registro/2026-12-27-criterio-reajuste.md) |
+| 28-12 | Nivel europeo en tiros a puerta | −0,0073, 3/3 | Candidato, sin desplegar | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
+| 28-12 | El mismo nivel en tiros | −0,0041, 3/3, el intervalo incluye el cero | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
+| 28-12 | El mismo nivel en córners | +0,0020, 1/3 | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 
 Fuera de la tabla: un recalibrado del 1 de diciembre sobre 2026/27, negativo, cuyo
 guion no está en el repositorio. Si lo quieres citar, súbelo antes.
