@@ -2,7 +2,7 @@
 
 ## Unreleased — Why player shots run short (2026-12-27)
 
-Diagnosis only (`scripts/player_shots/diagnose.py`); no model change.
+Diagnosis (`scripts/player_shots/diagnose.py`) and experiment; no model change.
 
 - Matches have 28.2 shots this season against about 25 before, and players are
   priced mostly on career rates.
@@ -11,6 +11,10 @@ Diagnosis only (`scripts/player_shots/diagnose.py`); no model change.
   team) while teams now create about 1.55.
 - Removing both takes "over 1.5 shots" from 1.17 observed/published to 1.00.
   Expected minutes and the ESPN source are ruled out.
+- Both corrections together pass a criterion fixed beforehand on six seasons
+  (`scripts/player_shots/experiment.py`): log loss -0.0052 this season, -0.0002
+  in normal ones, assists slightly worse. Not deployed: to be confirmed on
+  matches from 28 December to 28 February.
 
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 
