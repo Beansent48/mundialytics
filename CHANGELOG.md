@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — The cloud lineup pass reaches the matches (2026-12-27)
+
+### Fixed
+- **The lineup pass reached 7 of 147 matches since it moved to the cloud**
+  (4 to 27 December). It was scheduled 44 times a day with a 75-minute window,
+  but GitHub starts two or three of those runs, hours late, and each ended
+  green. A start now stays on shift (`scripts/lineup_shift.py`): it waits for
+  the lineups, publishes before kick-off and hands over to a new run. The daily
+  run, which is on time, starts the first shift. Replayed on the real start
+  times of 16 to 27 December, 48 of 49 matches are reached.
+- A queued start reads the branch, not the commit that queued it, so it cannot
+  log a match twice.
+
+### Added
+- The daily run warns about matches played without a lineup pass.
+
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 
 ### Fixed
