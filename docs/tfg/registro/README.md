@@ -50,5 +50,6 @@ registro existe para que la memoria no herede ese problema.
 | 2026-11-24 | [Ampliación de líneas de goles](2026-11-24-lineas-goles-ampliadas.md) | desplegado |
 | 2026-12-25 | [Cuentas: dependencias, logros y privacidad](2026-12-25-cuentas-logros-privacidad.md) | verificado en local |
 | 2026-12-25 | [Modo liga y Monte Carlo de SquadLab](2026-12-25-modo-liga-montecarlo.md) | verificado en local |
+| 2026-12-25 | [Tests de la web en la integración continua y repaso del modo liga](2026-12-25-ci-web-modo-liga.md) | reproducido en local |
 
 Mantén la tabla al día: es el borrador del anexo A.

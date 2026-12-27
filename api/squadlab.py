@@ -886,10 +886,7 @@ def monte_carlo_league(
     ad = engine.ad_model_
 
     if replaced is None:
-        def _team_strength(t):
-            idx = ad.team_index_[t]
-            return float(ad.attack_[idx]) - float(ad.defense_[idx])
-        replaced = min(teams, key=_team_strength)
+        replaced = min(teams, key=lambda t: _club_strength(ad, t))
 
     if replaced not in teams:
         raise ValueError(f"{replaced} not found in {comp}")
@@ -1326,6 +1323,14 @@ def _league_field(competition_slug: str):
     raise ValueError(f"Not enough teams for {comp}")
 
 
+def _club_strength(ad, team: str) -> float:
+    """Attack plus defence: a HIGH defence is a good one in this model, because
+    it is subtracted from what the opponent scores. (attack - defence is the
+    model's "balance", how offensive a side is.)"""
+    i = ad.team_index_[team]
+    return float(ad.attack_[i]) + float(ad.defense_[i])
+
+
 @lru_cache(maxsize=1)
 def _real_source(engine):
     """Goal lambdas between real clubs, kept for as long as the engine is.
@@ -1367,7 +1372,7 @@ def league_teams(competition_slug: str) -> list[dict]:
             "teamId": team,
             "attack": round(att, 3),
             "defense": round(defe, 3),
-            "strength": round(att - defe, 3),
+            "strength": round(_club_strength(ad, team), 3),
         })
 
     league_teams_list.sort(key=lambda x: x["strength"], reverse=True)
@@ -1398,10 +1403,7 @@ def play_league(
     ad = engine.ad_model_
 
     if replaced is None:
-        def _team_strength(t):
-            idx = ad.team_index_[t]
-            return float(ad.attack_[idx]) - float(ad.defense_[idx])
-        replaced = min(teams, key=_team_strength)
+        replaced = min(teams, key=lambda t: _club_strength(ad, t))
 
     if replaced not in teams:
         raise ValueError(f"{replaced} not found in {comp}")

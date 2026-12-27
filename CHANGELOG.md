@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — CI builds and tests the web's account layer (2026-12-25)
+
+### Added
+- **A `web-accounts` CI job**: migrations on an empty Postgres, a production build
+  and the account tests, with a stand-in for the model API. A skipped test fails
+  the job; before, CI ran none of them. `npm test` runs them locally.
+- **Monte Carlo states its margin** (95%, worst case) and is reachable from a
+  league season, which had no button for it.
+
+### Fixed
+- **Club strength in league mode subtracted the defence.** A high defence is a good
+  one in this model, so Atlético came out 15th in LaLiga and the club replaced by
+  default was not the weakest.
+- The league screens said "Play the Champions League" and promised 38 matchdays in
+  leagues of 34; "Play the league" now shows it is working; a busy or failed Monte
+  Carlo shows its message.
+
 ## Unreleased — SquadLab's league mode works, Monte Carlo answers in time (2026-12-25)
 
 ### Fixed

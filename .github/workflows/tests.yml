@@ -55,6 +55,65 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+  # The account layer against a real Postgres and a production build. The model
+  # API is a stand-in, because the real one needs data git does not carry; what
+  # it predicts is covered by the pytest job. The data pages therefore build from
+  # their "no data" branch, so this build is for these tests and never shipped.
+  web-accounts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+      BETTER_AUTH_SECRET: ci-only-secret-that-signs-nothing-real
+      BETTER_AUTH_URL: http://localhost:3000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Migrate an empty database
+        run: npm run db:migrate
+
+      - name: Build against the stand-in API
+        run: |
+          node tests/model-api-stub.mjs > /tmp/api.log 2>&1 &
+          npm run build
+
+      - name: Test the running app
+        run: |
+          npm start > /tmp/web.log 2>&1 &
+          curl -sf --retry 30 --retry-delay 1 --retry-all-errors \
+            http://localhost:3000/api/auth/get-session
+          npm test
+
+      - name: Server logs
+        if: failure()
+        run: tail -n 200 /tmp/api.log /tmp/web.log
+
   # The images, so a Dockerfile cannot rot unnoticed between deployments.
   #
   # What is NOT built here, and why: the web image's final stage runs

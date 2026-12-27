@@ -19,6 +19,12 @@ function isChampions(r: MonteCarloResult): r is MonteCarloChampions {
   return !("mode" in r && r.mode === "league");
 }
 
+/**
+ * How far a percentage here can be from the true one, in points: the 95% margin
+ * at 50%, where it is widest. The API stops on the clock, so `n` varies.
+ */
+const marginPoints = (n: number) => Math.ceil(98 / Math.sqrt(Math.max(n, 1)));
+
 function ProbBar({ value, max }: { value: number; max: number }) {
   const pct = max > 0 ? (value / max) * 100 : 0;
   return (
@@ -410,6 +416,9 @@ function ChampionsMC({
           <p className="font-display relative mt-2 text-[2rem] leading-tight sm:text-[2.4rem]">
             {t("mc.nSimulations", { n: result.n })}
           </p>
+          <p className="relative mt-2 text-[0.78rem] text-muted">
+            {t("mc.margin", { pts: marginPoints(result.n) })}
+          </p>
           <p className="relative mt-2 text-[0.88rem] text-muted">
             Elo {Math.round(result.squadElo)}
           </p>
@@ -417,7 +426,7 @@ function ChampionsMC({
           {/* Headline stats */}
           <dl className="relative mx-auto mt-7 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-[12px] border border-border bg-border">
             {[
-              { label: t("mc.pChampion"), value: `${(reach.find((r) => r.round === "Campeón")?.probability ?? 0) * 100}%` },
+              { label: t("mc.pChampion"), value: `${((reach.find((r) => r.round === "Campeón")?.probability ?? 0) * 100).toFixed(1)}%` },
               { label: t("mc.avgPoints"), value: result.averagePoints.toFixed(1) },
               { label: t("mc.avgGF"), value: result.averageGoalsFor.toFixed(1) },
             ].map((s) => (
@@ -543,6 +552,9 @@ function LeagueMC({
           </p>
           <p className="font-display relative mt-2 text-[2rem] leading-tight sm:text-[2.4rem]">
             {t("mc.nSimulations", { n: result.n })}
+          </p>
+          <p className="relative mt-2 text-[0.78rem] text-muted">
+            {t("mc.margin", { pts: marginPoints(result.n) })}
           </p>
 
           <dl className="relative mx-auto mt-7 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-[12px] border border-border bg-border">

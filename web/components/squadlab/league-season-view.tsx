@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   ChevronRight,
   RotateCcw,
   Share2,
@@ -25,6 +26,8 @@ export function LeagueSeasonView({
   revealed,
   setRevealed,
   onReset,
+  onMonteCarlo,
+  mcRunning,
   gamification,
 }: {
   season: LeagueSeason;
@@ -32,6 +35,8 @@ export function LeagueSeasonView({
   revealed: number;
   setRevealed: (n: number) => void;
   onReset: () => void;
+  onMonteCarlo: () => void;
+  mcRunning: boolean;
   gamification: GamificationResult;
 }) {
   const t = useTranslations("squadlab");
@@ -153,6 +158,15 @@ export function LeagueSeasonView({
             >
               <Share2 className="size-4" />
               {t("shareSeason")}
+            </button>
+            <button
+              type="button"
+              onClick={onMonteCarlo}
+              disabled={mcRunning}
+              className="relative mt-3 inline-flex h-11 items-center gap-2 rounded-[10px] border border-border px-5 text-[0.88rem] font-medium text-muted transition-colors hover:border-border-strong hover:text-text disabled:opacity-50 sm:ml-3"
+            >
+              <BarChart3 className="size-4" />
+              {mcRunning ? t("mc.running") : t("mc.runMC", { n: 200 })}
             </button>
           </div>
         </div>
