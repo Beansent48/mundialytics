@@ -13,6 +13,7 @@ import {
 import { tierOf } from "@/components/squadlab/player-card";
 import { designOf } from "@/components/squadlab/special";
 import type { SquadPlayer } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { ordinal } from "@/lib/utils";
 
 const SIZE = 1080;
@@ -117,12 +118,13 @@ export function ShareCard({
   const attack = Math.round(mean(outfield.map((p) => p.attack)));
   const defense = Math.round(mean(outfield.map((p) => p.defense)));
   const top = [...squad].sort((a, b) => b.overall - a.overall).slice(0, 3);
+  const stage = stageIn(locale, season.stage);
   const scorer = season.scorers.find((s) => s.isSquad) ?? season.scorers[0];
 
   const summary = [
     `${squadLabel} · ${competitionName}`,
     t("summaryFinish", {
-      stage: season.stage,
+      stage,
       rank: ordinal(season.leaguePhaseRank ?? 0, locale),
     }),
     scorer ? t("summaryScorer", { player: scorer.player, goals: scorer.goals }) : "",
@@ -174,12 +176,12 @@ export function ShareCard({
     // so the headline scales down to fit the width instead of clipping.
     let stageSize = 120;
     ctx.font = font(700, stageSize);
-    while (ctx.measureText(season.stage).width > SIZE - 120 && stageSize > 48) {
+    while (ctx.measureText(stage).width > SIZE - 120 && stageSize > 48) {
       stageSize -= 6;
       ctx.font = font(700, stageSize);
     }
     ctx.fillStyle = "#ffffff";
-    ctx.fillText(season.stage, SIZE / 2, 330);
+    ctx.fillText(stage, SIZE / 2, 330);
 
     ctx.font = font(500, 34);
     ctx.fillStyle = "#99a1b3";
@@ -304,7 +306,7 @@ export function ShareCard({
     squadLabel,
     competitionName,
     championLabel,
-    season.stage,
+    stage,
     season.leaguePhaseRank,
     overall,
     attack,

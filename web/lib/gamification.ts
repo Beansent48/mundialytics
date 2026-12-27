@@ -110,8 +110,8 @@ const STAGE_XP: Record<string, number> = {
 
 const LEAGUE_POSITION_XP: Record<string, number> = {
   "Campeón": 350, "Champion": 350,
-  "Top 4": 200,
-  "Europa": 150,
+  "Clasificación Champions": 200,
+  "Europa League": 150,
   "Mitad de tabla": 100, "Mid-table": 100,
   "Salvación": 75, "Survived": 75,
   "Descenso": 50, "Relegated": 50,

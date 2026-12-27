@@ -3,10 +3,10 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
+import { SignInLink } from "@/components/account/sign-in-link";
 import { LevelBadge } from "@/components/gamification/badges";
 import { Nickname } from "@/components/squadlab/challenge-table";
 import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
 import type { Board, Period, Ranking } from "@/lib/ranking-data";
 import { cn } from "@/lib/utils";
@@ -104,7 +104,7 @@ export function RankingBoard() {
       {user ? <Nickname onSaved={refresh} /> : (
         <p className="mt-5 text-[0.86rem] text-muted">
           {t.rich("signedOut", {
-            link: (text) => <Link href="/sign-in" className="font-medium text-brand hover:underline">{text}</Link>,
+            link: (text) => <SignInLink className="font-medium text-brand hover:underline">{text}</SignInLink>,
           })}
         </p>
       )}

@@ -88,6 +88,7 @@ export function DraftBoard({
                       ) : (
                         <EmptyCard
                           label={t(`positionsShort.${position}`)}
+                          name={t("chooseFor", { position: t(`positions.${position}`), n: slot.index + 1 })}
                           delay={delay}
                           active={openSlot === slot.key}
                           onClick={() =>
@@ -130,6 +131,7 @@ export function DraftBoard({
                   ) : (
                     <EmptyCard
                       label={t(`positionsShort.${slot.position}`)}
+                          name={t("chooseFor", { position: t(`positions.${slot.position}`), n: slot.index + 1 })}
                       delay={i * 50}
                       active={openSlot === slot.key}
                       onClick={() =>

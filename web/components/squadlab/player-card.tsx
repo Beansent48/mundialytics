@@ -133,7 +133,10 @@ export function PlayerCard({
   useEffect(() => {
     if (!pinned) return;
     const onDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setPinned(false);
+      const at = e.target as Element;
+      // The panel lives in the body, outside the card: touching it to scroll a
+      // long story used to close it.
+      if (!wrapRef.current?.contains(at) && !at.closest("[data-stats-panel]")) setPinned(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -226,12 +229,17 @@ export function PlayerCard({
             // Above the bevel, not on it: .mv-card is clipped to a point at
             // 50% 100%, so the old bottom-1 right-1 sat in the cut-away corner.
             // On a phone it goes under the rating, where it covers no name.
-            "absolute left-2 top-[2.4rem] sm:bottom-[19px] sm:left-auto sm:right-2 sm:size-5 sm:top-auto z-10 flex size-6 items-center justify-center rounded-full",
-            "bg-black/35 text-white transition-colors hover:bg-black/70",
-            pinned ? "bg-black/70 ring-1 ring-white/50" : "",
+            "absolute left-2 top-[2.05rem] sm:bottom-[19px] sm:left-auto sm:right-2 sm:top-auto z-10 flex size-6 items-center justify-center rounded-full",
+            "group text-white",
           )}
         >
-          <Info className="size-3.5" />
+          {/* 24px to tap, 18 to look at: more would sit on the rating or the name. */}
+          <span className={cn(
+            "flex size-[1.125rem] items-center justify-center rounded-full bg-black/35 transition-colors group-hover:bg-black/70",
+            pinned && "bg-black/70 ring-1 ring-white/50",
+          )}>
+            <Info className="size-3" aria-hidden />
+          </span>
         </button>
       ) : null}
 
@@ -249,11 +257,14 @@ export function PlayerCard({
 
 export function EmptyCard({
   label,
+  name,
   onClick,
   active = false,
   delay = 0,
 }: {
   label: string;
+  /** What a screen reader hears: "DEF" and a plus sign say little on their own. */
+  name?: string;
   onClick?: () => void;
   active?: boolean;
   delay?: number;
@@ -269,9 +280,10 @@ export function EmptyCard({
         active && "mv-card-selected",
       )}
     >
-      <span className="text-[1.4rem] leading-none opacity-60">+</span>
+      <span aria-hidden className="text-[1.4rem] leading-none opacity-60">+</span>
       <span className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.08em]">
         {label}
+        {name ? <span className="sr-only"> · {name}</span> : null}
       </span>
     </button>
   );

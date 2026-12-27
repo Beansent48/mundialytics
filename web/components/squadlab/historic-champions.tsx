@@ -4,6 +4,7 @@ import { Dices, Loader2, RotateCcw, Star, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { TableScroll } from "@/components/ui/table-scroll";
 import { api, type BracketTie, type HistoricChampions } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -181,7 +182,7 @@ function HistoricResult({ result }: { result: HistoricChampions }) {
         <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
           {t("leaguePhaseTable")}
         </h2>
-        <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+        <TableScroll label={t("leaguePhaseTable")} className="mt-3 rounded-[var(--radius-card)] border border-border">
           <table className="w-full min-w-[20rem] text-[0.82rem]">
             <thead>
               <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -218,7 +219,7 @@ function HistoricResult({ result }: { result: HistoricChampions }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="mt-2 text-[0.7rem] text-dim">{t("tableLegend")}</p>
       </section>
     </div>

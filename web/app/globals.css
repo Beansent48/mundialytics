@@ -41,21 +41,25 @@
 
   --text: #0c0e14;
   --text-muted: #5a6274;
-  --text-dim: #868d9d;
+  --text-dim: #5d6577;
 
   --brand: #6d3fff;
   --brand-hover: #5a2ff0;
+  /* The accent as ink: the button violet is too light for small text on a tint. */
+  --brand-text: #5a2ff0;
   --brand-contrast: #ffffff;
   --brand-ghost: rgba(109, 63, 255, 0.09);
   --brand-ring: rgba(109, 63, 255, 0.32);
 
-  --positive: #00875a;
+  --positive: #007049;
   --warning: #b45309;
   --negative: #d1293d;
 
   --home: #1e5fd6;
   --draw: #6b7280;
   --away: #d1293d;
+  /* Text on top of a home/draw/away bar. */
+  --on-result: #ffffff;
 
   /* A yellow card is a real object: it must read as yellow in both themes, so it
      is a literal here and is NOT redefined under .dark (which would tint it). The
@@ -88,10 +92,11 @@
 
   --text: #f2f4f8;
   --text-muted: #99a1b3;
-  --text-dim: #6b7385;
+  --text-dim: #8b93a6;
 
   --brand: #8b5cff;
   --brand-hover: #9d75ff;
+  --brand-text: #a98aff;
   --brand-contrast: #0a0b0f;
   --brand-ghost: rgba(139, 92, 255, 0.14);
   --brand-ring: rgba(139, 92, 255, 0.4);
@@ -103,6 +108,7 @@
   --home: #4d8dff;
   --draw: #7b8394;
   --away: #ff5d6c;
+  --on-result: #0a0b0f;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45);
@@ -134,6 +140,7 @@
   --color-dim: var(--text-dim);
 
   --color-brand: var(--brand);
+  --text-color-brand: var(--brand-text);
   --color-brand-hover: var(--brand-hover);
   --color-brand-contrast: var(--brand-contrast);
   --color-brand-ghost: var(--brand-ghost);
@@ -145,6 +152,7 @@
 
   --color-home: var(--home);
   --color-draw: var(--draw);
+  --color-on-result: var(--on-result);
   --color-away: var(--away);
 }
 
@@ -158,6 +166,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    /* What takes the focus must not end up under the sticky header. */
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -174,7 +184,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-ring);
+    outline: 2px solid var(--brand-text);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -457,21 +467,33 @@
   /* An empty slot keeps the silhouette so the pitch reads as eleven cards from
      the first frame — a ghost, not a dashed box. */
   .mv-card-empty {
+    background: var(--surface-3);
+    color: var(--text-muted);
+  }
+  /* White on grass; on the bench's white panel that was invisible. */
+  .mv-pitch .mv-card-empty {
     background: rgba(255, 255, 255, 0.07);
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(255, 255, 255, 0.72);
   }
   .mv-card-empty::after,
   .mv-card-empty::before {
     display: none;
   }
-  .mv-card-empty:hover {
+  .mv-pitch .mv-card-empty:hover {
     background: rgba(255, 255, 255, 0.13);
     color: #ffffff;
+  }
+  .mv-card-empty:hover {
     transform: translateY(-2px);
     filter: none;
   }
   .mv-card-empty.mv-card-selected,
   .mv-card-empty.mv-card-selected:hover {
+    background: color-mix(in srgb, var(--brand) 34%, transparent);
+    color: var(--text);
+  }
+  .mv-pitch .mv-card-empty.mv-card-selected,
+  .mv-pitch .mv-card-empty.mv-card-selected:hover {
     background: color-mix(in srgb, var(--brand) 34%, transparent);
     color: #ffffff;
   }

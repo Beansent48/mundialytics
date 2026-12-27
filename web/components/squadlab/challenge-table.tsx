@@ -1,12 +1,13 @@
 "use client";
 
 import { Flame } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { DailyChallenge } from "@/lib/squadlab-runs";
+import { stageIn } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 
 /** The day's table, and the nickname that puts you in it. */
@@ -17,6 +18,7 @@ export function ChallengeTable({ daily, signedIn, onChange }: {
 }) {
   const t = useTranslations("squadlab.table");
   const [which, setWhich] = useState<"today" | "yesterday">("today");
+  const locale = useLocale();
   const table = daily[which];
   return (
     <section className="mt-6 rounded-[14px] border border-border bg-surface px-4 py-4 sm:px-5" aria-labelledby="table-title">
@@ -53,7 +55,7 @@ export function ChallengeTable({ daily, signedIn, onChange }: {
                 <td className="py-2 tabular-nums text-muted">{row.rank}</td>
                 <td className="py-2 pr-2">
                   <span className="block break-words">{row.name}</span>
-                  <span className="block text-[0.74rem] font-normal text-muted">{row.stage}</span>
+                  <span className="block text-[0.74rem] font-normal text-muted">{stageIn(locale, row.stage)}</span>
                 </td>
                 <td className="py-2 text-right tabular-nums">
                   {row.streak > 1 ? (
@@ -135,7 +137,7 @@ export function Nickname({ onSaved }: { onSaved: () => void }) {
         <input
           id="nickname" required minLength={2} maxLength={20} autoComplete="off"
           aria-describedby="nickname-hint" value={text} onChange={(e) => setText(e.target.value)}
-          className="h-10 min-w-0 flex-1 rounded-[10px] border border-border bg-bg px-3 text-[0.9rem] outline-none focus:border-brand"
+          className="h-10 min-w-0 flex-1 rounded-[10px] border border-border bg-bg px-3 text-[0.9rem]  focus:border-brand"
         />
         <Button size="md" type="submit" disabled={busy || text.trim() === (saved ?? "")}>{t("save")}</Button>
         {saved ? (

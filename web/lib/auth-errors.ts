@@ -18,6 +18,8 @@ const KEYS: Record<string, string> = {
   PASSWORD_TOO_LONG: "passwordTooLong",
   EMAIL_NOT_VERIFIED: "emailNotVerified",
   INVALID_TOKEN: "invalidToken",
+  OFFLINE: "offline",
+  TOO_MANY_REQUESTS: "tooMany",
   SESSION_NOT_FRESH: "sessionNotFresh",
 };
 

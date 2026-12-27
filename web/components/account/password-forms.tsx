@@ -7,12 +7,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link, getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { attempt } from "@/lib/auth-attempt";
 import { authClient } from "@/lib/auth-client";
 import { errorKey } from "@/lib/auth-errors";
 
 const inputClass =
   "w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.95rem] " +
-  "outline-none placeholder:text-dim focus:border-brand";
+  "placeholder:text-dim focus:border-brand";
 const labelClass = "block text-[0.78rem] font-medium text-muted";
 
 function PasswordField({ id, label, value, onChange, current }: {
@@ -57,10 +58,10 @@ export function ForgotPasswordForm() {
     setBusy(true);
     setError(null);
     setNotice(null);
-    const result = await authClient.requestPasswordReset({
+    const result = await attempt(authClient.requestPasswordReset({
       email,
       redirectTo: getPathname({ href: "/reset-password", locale }),
-    });
+    }));
     if (result.error) setError(t(`errors.${errorKey(result.error.code)}`));
     else setNotice(t("forgot.sent"));
     setBusy(false);
@@ -94,7 +95,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     event.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await authClient.resetPassword({ newPassword: password, token });
+    const result = await attempt(authClient.resetPassword({ newPassword: password, token }));
     if (result.error) setError(t(`errors.${errorKey(result.error.code)}`));
     else setDone(true);
     setBusy(false);
@@ -137,9 +138,9 @@ export function ChangePassword() {
     event.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await authClient.changePassword({
+    const result = await attempt(authClient.changePassword({
       currentPassword: current, newPassword: next, revokeOtherSessions: true,
-    });
+    }));
     if (result.error) {
       setError(t(result.error.code === "INVALID_PASSWORD"
         ? "errors.wrongPassword" : `errors.${errorKey(result.error.code)}`));
@@ -184,15 +185,15 @@ export function ResendVerification({ email }: { email: string }) {
 
   async function resend() {
     setState("busy");
-    const result = await authClient.sendVerificationEmail({
-      email, callbackURL: getPathname({ href: "/account", locale }),
-    });
+    const result = await attempt(authClient.sendVerificationEmail({
+      email, callbackURL: getPathname({ href: "/settings", locale }),
+    }));
     setState(result.error ? "failed" : "sent");
   }
 
   return (
     <button type="button" onClick={resend} disabled={state === "busy" || state === "sent"}
-      className="mt-1.5 block font-medium text-brand hover:underline disabled:no-underline disabled:opacity-70">
+      className="mt-1 block min-h-9 font-medium text-brand hover:underline disabled:no-underline disabled:opacity-70">
       {t(`resend.${state}`)}
     </button>
   );

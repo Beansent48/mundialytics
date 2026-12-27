@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { rarityOf, useSpecialReason } from "@/components/squadlab/special";
@@ -63,6 +63,12 @@ export function PlayerStatsPanel({
     setPos({ left, top });
   }, [anchor]);
 
+  // Once in place it takes the focus, so it is read out; Escape gives it back.
+  const placed = pos !== null;
+  useEffect(() => {
+    if (placed) panelRef.current?.focus({ preventScroll: true });
+  }, [placed]);
+
   const weights = roleWeights ?? {};
   const weighted = Object.entries(weights).sort((a, b) => b[1] - a[1]);
   const weightedCodes = new Set(weighted.map(([c]) => c));
@@ -102,14 +108,18 @@ export function PlayerStatsPanel({
     <div
       ref={panelRef}
       role="dialog"
+      data-stats-panel
+      tabIndex={-1}
       aria-label={player.display}
       style={{
         position: "fixed",
         left: pos?.left ?? -9999,
         top: pos?.top ?? -9999,
-        visibility: pos ? "visible" : "hidden",
+        // Not `visibility`: with reduced motion it changes a moment later, and
+        // what is still hidden cannot take the focus below.
+        opacity: pos ? 1 : 0,
       }}
-      className="z-[60] w-[20rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[14px] border border-border-strong bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
+      className="z-[60] outline-none w-[20rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[14px] border border-border-strong bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
     >
       {moment ? (
         <div className="mv-moment px-4 pb-3.5 pt-3">
@@ -158,7 +168,7 @@ export function PlayerStatsPanel({
             {moment ? null : isSpecial ? (
               <>
                 <span className="text-dim">·</span>
-                <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.6rem] font-semibold">
+                <span className="rounded-[5px] bg-surface-3 px-1.5 py-0.5 text-[0.6rem] font-semibold">
                   {reason ? `${reason.name} · ${t(`special.rarity.${rarityOf(player.special!.tag)}`)}`
                     : isPrime ? `PRIME${player.season ? ` ${player.season}` : ""}` : "ICONO"}
                 </span>
@@ -193,7 +203,7 @@ export function PlayerStatsPanel({
       ) : null}
 
       {moment ? (
-        <p className="max-h-[16rem] overflow-y-auto border-b border-border px-4 py-3 text-[0.83rem] leading-relaxed text-text">
+        <p tabIndex={0} className="max-h-[16rem] overflow-y-auto border-b border-border px-4 py-3 text-[0.83rem] leading-relaxed text-text">
           {moment.story}
         </p>
       ) : null}
@@ -230,7 +240,7 @@ export function PlayerStatsPanel({
       </div>
 
       {/* ── Substats / highlight ── */}
-      <div className={cn("overflow-y-auto px-4 py-3", award ? "max-h-[26rem]" : "max-h-[18rem]", moment && "hidden")}>
+      <div tabIndex={0} className={cn("overflow-y-auto px-4 py-3", award ? "max-h-[26rem]" : "max-h-[18rem]", moment && "hidden")}>
         {isSpecial ? (
           highlight && (highlight.stat || highlight.note) ? (
             <>

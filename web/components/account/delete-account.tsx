@@ -6,12 +6,13 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
+import { attempt } from "@/lib/auth-attempt";
 import { deleteUser } from "@/lib/auth-client";
 import { errorKey } from "@/lib/auth-errors";
 
 const inputClass =
   "w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] " +
-  "outline-none placeholder:text-dim focus:border-brand";
+  "placeholder:text-dim focus:border-brand";
 
 /**
  * Delete the account, for real.
@@ -43,7 +44,7 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
     setError(null);
     setBusy(true);
 
-    const result = await deleteUser(hasPassword ? { password } : {});
+    const result = await attempt(deleteUser(hasPassword ? { password } : {}));
 
     if (result.error) {
       setError(t(`errors.${errorKey(result.error.code)}`));
@@ -113,7 +114,7 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
           type="submit"
           size="sm"
           disabled={busy}
-          className="bg-negative text-white hover:bg-negative hover:opacity-90"
+          className="bg-negative text-on-result hover:bg-negative hover:opacity-90"
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
           {t("deleteForever")}

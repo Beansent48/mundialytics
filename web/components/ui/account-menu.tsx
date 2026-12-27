@@ -17,9 +17,11 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
+import { SignInLink } from "@/components/account/sign-in-link";
 import { XpBar } from "@/components/gamification/badges";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_NAMES, routing, type Locale } from "@/i18n/routing";
+import { attempt } from "@/lib/auth-attempt";
 import { signOut, useSession } from "@/lib/auth-client";
 import { levelFromXp, xpProgress } from "@/lib/gamification";
 import { useRewards } from "@/lib/rewards-client";
@@ -139,7 +141,7 @@ export function AccountMenu() {
               <DropdownMenu.Item
                 className={itemClass}
                 onSelect={async () => {
-                  await signOut();
+                  if ((await attempt(signOut())).error) return;
                   router.push("/");
                   router.refresh();
                 }}
@@ -152,25 +154,27 @@ export function AccountMenu() {
             <>
               <div className={labelClass}>{t("label")}</div>
               <DropdownMenu.Item className={itemClass} asChild>
-                <Link href="/sign-in">
+                <SignInLink>
                   <LogIn className="size-4" />
                   {t("signIn")}
-                </Link>
+                </SignInLink>
               </DropdownMenu.Item>
               <DropdownMenu.Item className={itemClass} asChild>
-                <Link href="/sign-up">
+                <SignInLink href="/sign-up">
                   <UserPlus className="size-4" />
                   {t("signUp")}
-                </Link>
+                </SignInLink>
               </DropdownMenu.Item>
             </>
           )}
           <DropdownMenu.Separator className="my-1.5 h-px bg-border" />
 
           <div className={labelClass}>{tTheme("label")}</div>
+          <DropdownMenu.RadioGroup value={mounted ? theme : undefined} aria-label={tTheme("label")}>
           {themes.map(({ value, label, icon: Icon }) => (
-            <DropdownMenu.Item
+            <DropdownMenu.RadioItem
               key={value}
+              value={value}
               className={itemClass}
               onSelect={() => {
                 setTheme(value);
@@ -184,15 +188,18 @@ export function AccountMenu() {
               {mounted && theme === value ? (
                 <Check className="ml-auto size-3.5 text-brand" />
               ) : null}
-            </DropdownMenu.Item>
+            </DropdownMenu.RadioItem>
           ))}
+          </DropdownMenu.RadioGroup>
 
           <DropdownMenu.Separator className="my-1.5 h-px bg-border" />
 
           <div className={labelClass}>{tLang("label")}</div>
+          <DropdownMenu.RadioGroup value={locale} aria-label={tLang("label")}>
           {routing.locales.map((code) => (
-            <DropdownMenu.Item
+            <DropdownMenu.RadioItem
               key={code}
+              value={code}
               className={itemClass}
               onSelect={() => {
                 router.replace(pathname, { locale: code });
@@ -206,8 +213,9 @@ export function AccountMenu() {
               {locale === code ? (
                 <Check className="ml-auto size-3.5 text-brand" />
               ) : null}
-            </DropdownMenu.Item>
+            </DropdownMenu.RadioItem>
           ))}
+          </DropdownMenu.RadioGroup>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

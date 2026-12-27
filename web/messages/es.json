@@ -15,7 +15,9 @@
     "menu": "Menú",
     "close": "Cerrar",
     "picks": "Pronósticos",
-    "ranking": "Clasificación"
+    "ranking": "Clasificación",
+    "skip": "Saltar al contenido",
+    "label": "Principal"
   },
   "account": {
     "label": "Cuenta",
@@ -53,7 +55,6 @@
     "providerGoogle": "Google",
     "memberSince": "Cuenta creada",
     "privacyLink": "Qué datos se guardan y cómo borrarlos",
-    "nothingSavedYet": "La cuenta guarda tus favoritos, tus ajustes, tus pronósticos y tus partidas de SquadLab, con su progreso, logros y álbum. En Ajustes tienes el detalle.",
     "deleteTitle": "Borrar esta cuenta",
     "deleteBody": "Borra la cuenta y todo lo que haya guardado en ella. No se puede deshacer. Las copias de seguridad caducan a los 14 días.",
     "deleteAccount": "Borrar cuenta",
@@ -71,7 +72,9 @@
       "sessionNotFresh": "Vuelve a iniciar sesión para confirmarlo e inténtalo otra vez.",
       "unknown": "No ha funcionado. Inténtalo de nuevo en un momento.",
       "invalidToken": "Este enlace no sirve o ya ha caducado. Pide otro.",
-      "wrongPassword": "Esa no es tu contraseña actual."
+      "wrongPassword": "Esa no es tu contraseña actual.",
+      "offline": "No hay conexión con el servidor. Comprueba tu red e inténtalo otra vez.",
+      "tooMany": "Demasiados intentos seguidos. Espera un minuto."
     },
     "newPassword": "Contraseña nueva",
     "currentPassword": "Contraseña actual",
@@ -251,7 +254,10 @@
     "noneThisDay": "No hay partidos de las ligas cubiertas este día.",
     "noFavoritesTitle": "Todavía no sigues a nadie",
     "noFavoritesBody": "Pulsa la estrella al lado de cualquier partido y los de ese equipo se juntan aquí, esté en la liga que esté.",
-    "noFavoriteFixtures": "Tus equipos no tienen nada programado en las próximas dos semanas."
+    "noFavoriteFixtures": "Tus equipos no tienen nada programado en las próximas dos semanas.",
+    "previousDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "matchesOnDay": "{n, plural, one {# partido} other {# partidos}}"
   },
   "match": {
     "back": "Jornada",
@@ -1195,7 +1201,8 @@
       "modifiers": "modificadores",
       "daily": "reto y racha",
       "achievements": "logros"
-    }
+    },
+    "chooseFor": "elegir {position} {n}"
   },
   "profile": {
     "signedOutTitle": "Perfil",
@@ -1208,14 +1215,11 @@
     "statBestStage": "Mejor ronda",
     "statBestRating": "Mejor media",
     "statBestGoals": "Máx. goles",
-    "statLevel": "Nivel",
-    "album": "Álbum de cartas",
-    "albumCards": "cartas",
     "albumEmpty": "Todavía no has coleccionado ninguna carta. Juega una partida de Draft para empezar.",
     "tab": {
       "achievements": "Logros",
       "album": "Álbum",
-      "history": "Actividad"
+      "progress": "Progreso"
     },
     "category": {
       "tournament": "Torneo",
@@ -1253,7 +1257,9 @@
     },
     "kinds": {
       "premio": "Premio",
-      "partido": "Histórica"
+      "partido": "Histórica",
+      "actual": "Actual",
+      "icono": "Icono"
     },
     "special": {
       "title": "Colección especial",
@@ -1269,7 +1275,32 @@
     "almost": "Los que tienes más cerca",
     "earnedOn": "Conseguido el {date}",
     "historyAchievement": "Logro: {name}",
-    "historyEmpty": "Aquí verás de dónde sale cada punto de XP que ganes a partir de ahora."
+    "historyEmpty": "Aquí verás de dónde sale cada punto de XP que ganes a partir de ahora.",
+    "failed": "No se ha podido cargar. Comprueba tu conexión.",
+    "retry": "Reintentar",
+    "albumTotal": "Cartas",
+    "statXp": "XP total",
+    "unlocked": "Conseguido",
+    "locked": "Por conseguir",
+    "activity": "Actividad",
+    "secret": "Logro secreto",
+    "noneEarned": "Todavía no tienes ninguno. El primero suele caer en la primera partida.",
+    "filter": {
+      "label": "Qué logros ver",
+      "all": "Todos",
+      "earned": "Conseguidos",
+      "missing": "Por conseguir"
+    },
+    "start": {
+      "title": "Empieza por aquí",
+      "lead": "Todo lo que juegues con la cuenta suma experiencia y logros.",
+      "picks": "Haz un pronóstico",
+      "picksLead": "Unos partidos al día, una pregunta en cada uno.",
+      "lab": "Monta tu equipo",
+      "labLead": "Un draft y la Champions entera, minuto a minuto.",
+      "duel": "Reta a un amigo",
+      "duelLead": "Los dos hacéis el draft a la vez y jugáis el partido."
+    }
   },
   "settings": {
     "title": "Ajustes",

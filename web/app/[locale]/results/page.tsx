@@ -4,6 +4,7 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Calibration } from "@/components/results/calibration";
 import { RpsLadder } from "@/components/results/rps-ladder";
 import { Reveal } from "@/components/ui/reveal";
+import { TableScroll } from "@/components/ui/table-scroll";
 import { api, type TrackRecord } from "@/lib/api";
 import { cn, formatNumber } from "@/lib/utils";
 
@@ -124,7 +125,7 @@ export default async function ResultsPage({
                 <h3 className="mt-12 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
                   {t("byMarket")}
                 </h3>
-                <div className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+                <TableScroll label={t("byMarket")} className="mt-4 rounded-[var(--radius-card)] border border-border">
                   <table className="w-full min-w-[420px] text-[0.86rem]">
                     <thead>
                       <tr className="border-b border-border bg-surface-2 text-left text-[0.66rem] uppercase tracking-[0.09em] text-dim">
@@ -164,7 +165,7 @@ export default async function ResultsPage({
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </TableScroll>
               </>
             ) : (
               <p className="mt-8 rounded-[var(--radius-card)] border border-border bg-surface px-5 py-8 text-[0.88rem] text-muted">

@@ -15,7 +15,9 @@
     "menu": "Menu",
     "close": "Close",
     "picks": "Predictions",
-    "ranking": "Rankings"
+    "ranking": "Rankings",
+    "skip": "Skip to content",
+    "label": "Main"
   },
   "account": {
     "label": "Account",
@@ -53,7 +55,6 @@
     "providerGoogle": "Google",
     "memberSince": "Account created",
     "privacyLink": "What data is kept, and how to delete it",
-    "nothingSavedYet": "The account keeps your favourites, your settings, your predictions and your SquadLab runs, with their progress, achievements and album. Settings has the detail.",
     "deleteTitle": "Delete this account",
     "deleteBody": "Deletes the account and everything saved in it. It cannot be undone. Backups expire after 14 days.",
     "deleteAccount": "Delete account",
@@ -71,7 +72,9 @@
       "sessionNotFresh": "Sign in again to confirm this, then try once more.",
       "unknown": "That did not work. Try again in a moment.",
       "invalidToken": "This link does not work or has expired. Ask for another.",
-      "wrongPassword": "That is not your current password."
+      "wrongPassword": "That is not your current password.",
+      "offline": "The server cannot be reached. Check your connection and try again.",
+      "tooMany": "Too many attempts in a row. Wait a minute."
     },
     "newPassword": "New password",
     "currentPassword": "Current password",
@@ -251,7 +254,10 @@
     "noneThisDay": "No fixtures in the covered leagues on this day.",
     "noFavoritesTitle": "You are not following anyone yet",
     "noFavoritesBody": "Tap the star beside any fixture and that team's matches gather here, whichever league they are in.",
-    "noFavoriteFixtures": "Your teams have nothing scheduled in the next two weeks."
+    "noFavoriteFixtures": "Your teams have nothing scheduled in the next two weeks.",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "matchesOnDay": "{n, plural, one {# match} other {# matches}}"
   },
   "match": {
     "back": "Matchday",
@@ -1195,7 +1201,8 @@
       "modifiers": "modifiers",
       "daily": "challenge and streak",
       "achievements": "achievements"
-    }
+    },
+    "chooseFor": "choose {position} {n}"
   },
   "profile": {
     "signedOutTitle": "Profile",
@@ -1208,14 +1215,11 @@
     "statBestStage": "Best stage",
     "statBestRating": "Best rating",
     "statBestGoals": "Max goals",
-    "statLevel": "Level",
-    "album": "Card album",
-    "albumCards": "cards",
     "albumEmpty": "You have not collected any cards yet. Play a Draft run to get started.",
     "tab": {
       "achievements": "Achievements",
       "album": "Album",
-      "history": "Activity"
+      "progress": "Progress"
     },
     "category": {
       "tournament": "Tournament",
@@ -1253,7 +1257,9 @@
     },
     "kinds": {
       "premio": "Award",
-      "partido": "Historic"
+      "partido": "Historic",
+      "actual": "Current",
+      "icono": "Icon"
     },
     "special": {
       "title": "Special collection",
@@ -1269,7 +1275,32 @@
     "almost": "Closest to finishing",
     "earnedOn": "Earned on {date}",
     "historyAchievement": "Achievement: {name}",
-    "historyEmpty": "From now on, this shows where each point of XP you earn comes from."
+    "historyEmpty": "From now on, this shows where each point of XP you earn comes from.",
+    "failed": "This could not be loaded. Check your connection.",
+    "retry": "Try again",
+    "albumTotal": "Cards",
+    "statXp": "Total XP",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "activity": "Activity",
+    "secret": "Secret achievement",
+    "noneEarned": "None yet. The first one usually comes with the first run.",
+    "filter": {
+      "label": "Which achievements to show",
+      "all": "All",
+      "earned": "Earned",
+      "missing": "To earn"
+    },
+    "start": {
+      "title": "Start here",
+      "lead": "Everything you play with your account adds experience and achievements.",
+      "picks": "Make a prediction",
+      "picksLead": "A few matches a day, one question each.",
+      "lab": "Build your team",
+      "labLead": "A draft and the whole Champions League, minute by minute.",
+      "duel": "Challenge a friend",
+      "duelLead": "You both draft at once, then play the match."
+    }
   },
   "settings": {
     "title": "Settings",

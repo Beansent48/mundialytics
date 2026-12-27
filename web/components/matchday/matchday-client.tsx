@@ -49,6 +49,7 @@ export function MatchdayClient({
             <button
               key={v}
               type="button"
+              aria-pressed={tab === v}
               onClick={() => setMatchdaySelection({ tab: v })}
               className={cn(
                 "flex shrink-0 items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-[0.83rem] font-medium transition-colors duration-200",
@@ -96,6 +97,7 @@ function DateStrip({
   counts: Record<string, number>;
   onSelect: (d: string) => void;
 }) {
+  const t = useTranslations("matchday");
   const locale = useLocale();
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -119,7 +121,7 @@ function DateStrip({
       <button
         type="button"
         onClick={() => shift(-1)}
-        aria-label="−1"
+        aria-label={t("previousDay")}
         className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-border text-muted transition-colors hover:border-border-strong hover:text-text"
       >
         <ChevronLeft className="size-4" />
@@ -138,11 +140,11 @@ function DateStrip({
             <button
               key={d}
               type="button"
-              aria-label={new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date)}
+              aria-pressed={isSelected}
               data-selected={isSelected}
               onClick={() => onSelect(d)}
               className={cn(
-                "flex w-[3.6rem] shrink-0 flex-col items-center rounded-[11px] border px-1 py-2 transition-colors duration-200",
+                "relative flex w-[3.6rem] shrink-0 flex-col items-center rounded-[11px] border px-1 py-2 transition-colors duration-200",
                 isSelected
                   ? "border-brand bg-brand-ghost"
                   : "border-border bg-surface hover:border-border-strong",
@@ -164,6 +166,10 @@ function DateStrip({
               >
                 {date.getDate()}
               </span>
+              <span className="sr-only">
+                {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(date)}
+                {n ? `, ${t("matchesOnDay", { n })}` : ""}
+              </span>
               {/* a dot, not a count: the strip answers "is there football", and
                   the number belongs next to the fixtures themselves */}
               <span
@@ -180,7 +186,7 @@ function DateStrip({
       <button
         type="button"
         onClick={() => shift(1)}
-        aria-label="+1"
+        aria-label={t("nextDay")}
         className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-border text-muted transition-colors hover:border-border-strong hover:text-text"
       >
         <ChevronRight className="size-4" />

@@ -31,7 +31,7 @@ export default async function PrivacyPage({
       <h1 className="font-display text-[2rem] leading-tight sm:text-[2.5rem]">
         {t("dataSection")}
       </h1>
-      <DataPrivacy />
+      <DataPrivacy heading="h2" />
     </div>
   );
 }

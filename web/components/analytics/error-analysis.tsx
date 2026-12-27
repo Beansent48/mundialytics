@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
+import { TableScroll } from "@/components/ui/table-scroll";
 import type { ErrorAnalysisResponse } from "@/lib/api";
 
 const TIER_COLORS: Record<string, string> = {
@@ -184,7 +185,7 @@ export function ErrorAnalysis({ data }: { data: ErrorAnalysisResponse }) {
               ? "< 0.001"
               : data.scoreline_gof.p.toFixed(4)}
           </p>
-          <div className="mt-4 overflow-x-auto">
+          <TableScroll label={t("gofTitle")} className="mt-4">
             <table className="w-full min-w-[400px] text-[0.78rem]">
               <thead>
                 <tr className="border-b border-border text-left text-dim">
@@ -214,7 +215,7 @@ export function ErrorAnalysis({ data }: { data: ErrorAnalysisResponse }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </div>
       )}
     </div>

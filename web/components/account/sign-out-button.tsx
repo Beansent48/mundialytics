@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
+import { attempt } from "@/lib/auth-attempt";
 import { signOut } from "@/lib/auth-client";
 
 export function SignOutButton() {
@@ -19,7 +20,11 @@ export function SignOutButton() {
       disabled={busy}
       onClick={async () => {
         setBusy(true);
-        await signOut();
+        const { error } = await attempt(signOut());
+        if (error) {
+          setBusy(false);
+          return;
+        }
         // Home rather than this page: /account would render its signed-out
         // state, which reads like something went wrong. `refresh` drops the
         // cached signed-in header on the way out.

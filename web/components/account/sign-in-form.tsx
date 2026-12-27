@@ -2,18 +2,20 @@
 
 import { Loader2, Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Link, getPathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { signIn, signUp } from "@/lib/auth-client";
+import { forgetPlace, placeToReturn } from "@/lib/after-sign-in";
+import { attempt } from "@/lib/auth-attempt";
+import { signIn, signUp, useSession } from "@/lib/auth-client";
 import { errorKey } from "@/lib/auth-errors";
 import { cn } from "@/lib/utils";
 
 const inputClass =
   "w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] " +
-  "outline-none placeholder:text-dim focus:border-brand";
+  "placeholder:text-dim focus:border-brand";
 
 const labelClass =
   "block text-[0.7rem] font-semibold uppercase tracking-[0.11em] text-dim";
@@ -49,6 +51,23 @@ export function SignInForm({
   const [busy, setBusy] = useState(false);
 
   const signingUp = mode === "signUp";
+  const { data: session } = useSession();
+  const left = useRef(false);
+
+  // Back to what they were doing: the sign-in that just worked, or a session
+  // that was already open, in which case this form has nothing to offer.
+  function leave() {
+    if (left.current) return;
+    left.current = true;
+    // `refresh` as well: the router cache would otherwise hand back the
+    // signed-out version of a page rendered on the server.
+    router.replace(placeToReturn());
+    router.refresh();
+    forgetPlace();
+  }
+  useEffect(() => {
+    if (session) leave();
+  });
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -57,8 +76,8 @@ export function SignInForm({
     setBusy(true);
 
     const result = signingUp
-      ? await signUp.email({ name, email, password })
-      : await signIn.email({ email, password });
+      ? await attempt(signUp.email({ name, email, password }))
+      : await attempt(signIn.email({ email, password }));
 
     if (result.error) {
       setError(t(`errors.${errorKey(result.error.code)}`));
@@ -76,21 +95,18 @@ export function SignInForm({
       return;
     }
 
-    // `refresh` as well as `push`: the account page renders on the server and
-    // the router cache would otherwise hand back its signed-out version.
-    router.push("/account");
-    router.refresh();
+    leave();
   }
 
   async function onGoogle() {
     setError(null);
     setBusy(true);
     // The callback is computed for the locale the visitor is reading in, so a
-    // Spanish visitor comes back to /es/account rather than to English.
-    const result = await signIn.social({
+    // Spanish visitor comes back to /es/… rather than to English.
+    const result = await attempt(signIn.social({
       provider: "google",
-      callbackURL: getPathname({ href: "/account", locale }),
-    });
+      callbackURL: getPathname({ href: placeToReturn(), locale }),
+    }));
     if (result.error) {
       setError(t(`errors.${errorKey(result.error.code)}`));
       setBusy(false);
@@ -178,12 +194,13 @@ export function SignInForm({
             autoComplete={signingUp ? "new-password" : "current-password"}
             required
             minLength={8}
+            aria-describedby={signingUp ? "password-hint" : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className={inputClass}
           />
           {signingUp ? (
-            <p className="text-[0.76rem] text-dim">{t("passwordHint")}</p>
+            <p id="password-hint" className="text-[0.76rem] text-dim">{t("passwordHint")}</p>
           ) : (
             <Link href="/forgot-password" className="inline-block py-1 text-[0.8rem] text-brand hover:underline">
               {t("forgot.link")}
@@ -214,7 +231,7 @@ export function SignInForm({
 
       {signingUp ? (
         <p className="mt-4 text-center text-[0.76rem] text-dim">
-          <Link href="/privacy" className="hover:underline">
+          <Link href="/privacy" className="inline-block py-1 underline">
             {t("privacyLink")}
           </Link>
         </p>

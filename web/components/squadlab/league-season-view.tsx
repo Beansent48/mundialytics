@@ -13,12 +13,14 @@ import { useCallback, useMemo, useState } from "react";
 import { LiveMatch } from "@/components/squadlab/live-match";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { RunRewards } from "@/components/gamification/run-rewards";
+import { TableScroll } from "@/components/ui/table-scroll";
 import type { GamificationResult } from "@/lib/squadlab-runs";
 import type {
   LeagueSeason,
   LeagueStandingsRow,
   SquadPlayer,
 } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { cn, ordinal } from "@/lib/utils";
 
 export function LeagueSeasonView({
@@ -141,7 +143,7 @@ export function LeagueSeasonView({
               {t("leagueFinish")}
             </p>
             <p className="font-display relative mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
-              {season.stage}
+              {stageIn(locale, season.stage)}
             </p>
             <p className="relative mt-3 text-[0.95rem] text-muted">
               {t("leagueFinishLine", {
@@ -236,7 +238,7 @@ export function LeagueSeasonView({
             {done ? t("finalTable") : settled > 0 ? t("tableSoFar") : t("finalTable")}
           </h2>
           {tableRows.length > 0 ? (
-            <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+            <TableScroll label={t("finalTable")} className="mt-3 rounded-[var(--radius-card)] border border-border">
               <table className="w-full min-w-[30rem] text-[0.82rem]">
                 <thead>
                   <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -293,7 +295,7 @@ export function LeagueSeasonView({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           ) : (
             <p className="mt-3 text-[0.83rem] text-muted">{t("notStarted")}</p>
           )}
@@ -356,7 +358,7 @@ export function LeagueSeasonView({
             <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
               {t("topScorers")}
             </h2>
-            <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+            <TableScroll label={t("topScorers")} className="mt-3 rounded-[var(--radius-card)] border border-border">
               <table className="w-full min-w-[22rem] text-[0.82rem]">
                 <thead>
                   <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -389,7 +391,7 @@ export function LeagueSeasonView({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </section>
         ) : null}
 
@@ -399,7 +401,7 @@ export function LeagueSeasonView({
             <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
               {t("squadTotals")}
             </h2>
-            <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+            <TableScroll label={t("squadTotals")} className="mt-3 rounded-[var(--radius-card)] border border-border">
               <table className="w-full min-w-[28rem] text-[0.82rem]">
                 <thead>
                   <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -437,7 +439,7 @@ export function LeagueSeasonView({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </section>
         ) : null}
       </div>

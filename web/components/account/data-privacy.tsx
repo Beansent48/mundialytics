@@ -17,7 +17,7 @@ const BLOCKS = [
  * The contact is PRIVACY_CONTACT_EMAIL, read per request; with none set the
  * line is left out rather than pointing at an address that is not there.
  */
-export async function DataPrivacy() {
+export async function DataPrivacy({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const t = await getTranslations("settings");
   const contact = process.env.PRIVACY_CONTACT_EMAIL;
 
@@ -27,7 +27,7 @@ export async function DataPrivacy() {
       <div className="mt-7 space-y-6">
         {BLOCKS.map(([title, body]) => (
           <div key={title}>
-            <h3 className="text-[0.82rem] font-semibold">{t(title)}</h3>
+            <Heading className="text-[0.88rem] font-semibold">{t(title)}</Heading>
             <p className="mt-1 text-[0.84rem] leading-relaxed text-muted">{t(body)}</p>
           </div>
         ))}

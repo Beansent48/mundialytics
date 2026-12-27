@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChallengeTable } from "@/components/squadlab/challenge-table";
 import {
@@ -31,6 +31,7 @@ import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
 import { FirstVisit } from "@/components/ui/first-visit";
+import { TableScroll } from "@/components/ui/table-scroll";
 import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
 import { rewardsForLevel } from "@/lib/gamification";
@@ -59,6 +60,7 @@ import {
   type SquadPool,
   type SquadSeason,
 } from "@/lib/api";
+import { stageIn } from "@/lib/stage";
 import { cn, ordinal } from "@/lib/utils";
 
 type Mode = "daily" | "draft" | "sandbox" | "league" | "historic";
@@ -437,7 +439,24 @@ export function SquadLab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, pool, openSlot, dealKey, seed, slots, dealt, competition]);
 
+  // The cards to choose from are under the pitch, off the screen on a phone, and
+  // the card just picked is gone from the page: bring the reader to the new hand.
+  // Not the first time, when the draft opens a slot by itself.
+  const hand = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current || !openSlot) return;
+    hand.current?.focus({ preventScroll: true });
+    hand.current?.scrollIntoView({ block: "nearest" });
+    // Again once dealt: until then the box is a single line.
+  }, [openSlot, dealt]);
+  function openHand(slot: string | null) {
+    moved.current = true;
+    setOpenSlot(slot);
+  }
+
   function pick(slotKey: string, player: SquadPlayer) {
+    moved.current = true;
     setPicks((prev) => ({ ...prev, [slotKey]: player }));
     setQuery("");
     // walk to the next empty slot so the draft flows without aiming
@@ -727,6 +746,7 @@ export function SquadLab() {
               <button
                 key={m}
                 type="button"
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
                 className={cn(
                   "rounded-[13px] border px-5 py-4 text-left transition-colors duration-200",
@@ -879,15 +899,16 @@ export function SquadLab() {
             slots={slots}
             picks={picks}
             openSlot={openSlot}
-            onOpen={setOpenSlot}
+            onOpen={openHand}
             roleWeights={pool.roleWeights}
             substatLabels={pool.substatLabels}
           />
 
           {openSlotObj ? (
-            <div className="mt-5 rounded-[var(--radius-card)] border border-brand bg-surface p-5">
+            <div ref={hand} tabIndex={-1} role="group" aria-labelledby="hand-title"
+              className="mt-5 scroll-mt-20 rounded-[var(--radius-card)] border border-brand bg-surface p-5 outline-none">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[0.82rem] font-semibold">
+                <p id="hand-title" className="text-[0.82rem] font-semibold">
                   {openSlotObj.bench ? `${t("bench")} · ` : ""}
                   {t(`positions.${openSlotObj.position}`)} #{openSlotObj.index + 1}
                 </p>
@@ -923,8 +944,10 @@ export function SquadLab() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  type="search"
+                  aria-label={t("search")}
                   placeholder={t("search")}
-                  className="mt-4 w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] outline-none placeholder:text-dim focus:border-brand"
+                  className="mt-4 w-full rounded-[10px] border border-border bg-bg px-3.5 py-2.5 text-[0.88rem] placeholder:text-dim focus:border-brand"
                 />
               ) : null}
 
@@ -1092,7 +1115,7 @@ function SeasonView({
               {t("finalTitle")}
             </p>
             <p className="font-display relative mt-2 text-[2rem] leading-tight sm:text-[2.6rem]">
-              {season.stage}
+              {stageIn(locale, season.stage)}
             </p>
             <p className="relative mt-3 text-[0.95rem] text-muted">
               {t("leaguePhaseRankLine", {
@@ -1160,7 +1183,7 @@ function SeasonView({
           <LiveMatch
             key={revealed}
             fixture={current}
-            label={current.stageLabel}
+            label={stageIn(locale, current.stageLabel)}
             teamName={season.teamName}
             squadLabel={squadLabel}
             running={running}
@@ -1207,8 +1230,8 @@ function SeasonView({
           <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
             {t("leaguePhaseTable")}
           </h2>
-          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
-            <table className="w-full min-w-[22rem] text-[0.82rem]">
+          <TableScroll label={t("leaguePhaseTable")} className="mt-3 rounded-[var(--radius-card)] border border-border">
+            <table className="w-full min-w-[20rem] text-[0.82rem]">
               <thead>
                 <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
                   <th className="px-3 py-2 text-left font-semibold">#</th>
@@ -1267,7 +1290,7 @@ function SeasonView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
           <p className="mt-2 text-[0.7rem] text-dim">{t("tableLegend")}</p>
         </section>
         <section>
@@ -1432,7 +1455,7 @@ function SeasonView({
           <h2 className="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
             {t("squadTotals")}
           </h2>
-          <div className="mt-3 overflow-x-auto rounded-[var(--radius-card)] border border-border">
+          <TableScroll label={t("squadTotals")} className="mt-3 rounded-[var(--radius-card)] border border-border">
             <table className="w-full min-w-[28rem] text-[0.82rem]">
               <thead>
                 <tr className="border-b border-border bg-bg-elevated text-[0.6rem] uppercase tracking-[0.07em] text-dim">
@@ -1471,7 +1494,7 @@ function SeasonView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </section>
       ) : null}
     </div>

@@ -4,9 +4,10 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { SignInLink } from "@/components/account/sign-in-link";
 import { DuelRoom } from "@/components/squadlab/duel-room";
 import { Button, buttonStyles } from "@/components/ui/button";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
 import {
   DRAFT_MINUTES, DUEL_REROLLS, DUEL_XP, PAID_DUELS_A_DAY, type DuelSummary,
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
 const ENDPOINT = "/api/user/squadlab/duels";
 const inputClass =
   "mt-1 h-11 w-full rounded-[10px] border border-border bg-bg px-3.5 text-[0.95rem] " +
-  "outline-none placeholder:text-dim focus:border-brand";
+  "placeholder:text-dim focus:border-brand";
 
 /** The server's refusals, as message keys. */
 const ERRORS: Record<string, string> = {
@@ -54,7 +55,7 @@ export function Duels() {
     return (
       <div className="mt-8 rounded-[14px] border border-border bg-surface px-6 py-10 text-center">
         <p className="mx-auto max-w-md text-[0.9rem] leading-relaxed text-muted">{t("signedOut")}</p>
-        <Link href="/sign-in" className={cn(buttonStyles("primary", "md"), "mt-5")}>{t("signIn")}</Link>
+        <SignInLink className={cn(buttonStyles("primary", "md"), "mt-5")}>{t("signIn")}</SignInLink>
       </div>
     );
   }

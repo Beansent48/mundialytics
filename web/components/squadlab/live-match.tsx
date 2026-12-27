@@ -105,6 +105,15 @@ export function LiveMatch({
           </span>
         ) : null}
 
+        {/* The clock ticks far too fast to be read out: only goals and the end. */}
+        <p role="status" className="sr-only">
+          {justScored
+            ? `${t("goalShout")} ${justScored.player}, ${justScored.minute}'. ${homeGoals}–${awayGoals}`
+            : done && running
+              ? `${t("fullTime")}: ${homeIsSquad ? squadLabel : fixture.home} ${homeGoals}–${awayGoals} ${homeIsSquad ? fixture.away : squadLabel}`
+              : ""}
+        </p>
+
         <div className="flex items-center gap-3">
           <span
             className={cn(
