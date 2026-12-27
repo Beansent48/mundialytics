@@ -245,7 +245,7 @@ async function settle(row: Row): Promise<Row> {
     if (won) {
       const pay = [[row.hostId, result.xp.home], [row.guestId!, result.xp.away]] as const;
       for (const [userId, amount] of [...pay].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-        if (amount) await addXp(userId, amount, tx);
+        if (amount) await addXp(userId, [{ source: "duel", amount }], tx);
       }
     }
     return won;
@@ -276,7 +276,5 @@ async function reward(userId: string, own: number, squad: SquadPlayer[]): Promis
   ));
   const codes = ["duel_first", ...await albumAchievements(userId)];
   if (wins >= 1) codes.push("duel_win");
-  if (wins >= 10) codes.push("duel_wins_10");
-  const { xpEarned } = await awardAchievements(userId, codes);
-  if (xpEarned) await addXp(userId, xpEarned);
+  await awardAchievements(userId, codes);
 }

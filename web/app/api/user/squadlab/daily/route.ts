@@ -1,4 +1,4 @@
-import { challengeStreak } from "@/lib/gamification-data";
+import { challengeStreak } from "@/lib/career-data";
 import { gameDay } from "@/lib/picks";
 import { readChallenge } from "@/lib/user-data";
 import { withUser } from "@/lib/user-route";

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { FavoritesSync } from "@/components/account/favorites-sync";
 import { SettingsSync } from "@/components/account/settings-sync";
+import { RewardToasts } from "@/components/gamification/reward-toasts";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -102,6 +103,7 @@ export default async function LocaleLayout({
             <SiteHeader />
             <main className="overflow-x-clip flex-1">{children}</main>
             <SiteFooter />
+            <RewardToasts />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

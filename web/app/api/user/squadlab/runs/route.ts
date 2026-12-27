@@ -243,10 +243,9 @@ export const POST = withUser(async (userId, request) => {
     try {
       gamification = await processFinishedRun(
         userId,
-        id,
         mode,
-        result as Parameters<typeof processFinishedRun>[3],
-        squad as Parameters<typeof processFinishedRun>[4],
+        result as Parameters<typeof processFinishedRun>[2],
+        squad as Parameters<typeof processFinishedRun>[3],
         modifiers,
       );
     } catch (err) {

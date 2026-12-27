@@ -3,6 +3,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   Check,
+  ListOrdered,
   LogIn,
   LogOut,
   Monitor,
@@ -16,9 +17,12 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
+import { XpBar } from "@/components/gamification/badges";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_NAMES, routing, type Locale } from "@/i18n/routing";
 import { signOut, useSession } from "@/lib/auth-client";
+import { levelFromXp, xpProgress } from "@/lib/gamification";
+import { useRewards } from "@/lib/rewards-client";
 import { saveSettings } from "@/lib/settings-client";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
@@ -52,6 +56,8 @@ export function AccountMenu() {
   const router = useRouter();
   const { data: session } = useSession();
   const pathname = usePathname();
+  const { xp } = useRewards();
+  const level = session && xp !== null ? levelFromXp(xp) : null;
 
   // The server cannot know the stored theme, so the checkmark is only rendered
   // once mounted; otherwise the first paint disagrees with the DOM.
@@ -67,15 +73,20 @@ export function AccountMenu() {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button
-          aria-label={t("label")}
+          aria-label={level ? `${t("label")}, ${t("level")} ${level}` : t("label")}
           className={cn(
-            "flex size-9 items-center justify-center rounded-full border border-border",
+            "relative flex size-9 items-center justify-center rounded-full border border-border",
             "bg-surface text-muted transition-colors duration-200",
             "hover:border-border-strong hover:text-text",
             "data-[state=open]:border-brand data-[state=open]:text-brand",
           )}
         >
           <UserRound className="size-[1.05rem]" />
+          {level ? (
+            <span className="absolute -bottom-1 -right-1 flex h-[1.1rem] min-w-[1.1rem] items-center justify-center rounded-full bg-brand px-1 text-[0.63rem] font-bold tabular-nums text-brand-contrast">
+              {level}
+            </span>
+          ) : null}
         </button>
       </DropdownMenu.Trigger>
 
@@ -99,10 +110,24 @@ export function AccountMenu() {
               <div className="truncate px-2.5 pb-1 pt-2 text-[0.72rem] text-dim">
                 {session.user.email}
               </div>
+              {xp !== null ? (
+                <div className="px-2.5 pb-2 pt-1">
+                  <div className="mb-1 flex justify-between text-[0.72rem] tabular-nums text-muted">
+                    <span>{t("level")} {level}</span><span>{xpProgress(xp).join(" / ")} XP</span>
+                  </div>
+                  <XpBar value={xpProgress(xp)[0]} max={xpProgress(xp)[1]} label={t("level")} className="h-1.5" />
+                </div>
+              ) : null}
               <DropdownMenu.Item className={itemClass} asChild>
                 <Link href="/profile">
                   <Trophy className="size-4" />
                   {t("profile")}
+                </Link>
+              </DropdownMenu.Item>
+              <DropdownMenu.Item className={itemClass} asChild>
+                <Link href="/ranking">
+                  <ListOrdered className="size-4" />
+                  {t("ranking")}
                 </Link>
               </DropdownMenu.Item>
               <DropdownMenu.Item className={itemClass} asChild>

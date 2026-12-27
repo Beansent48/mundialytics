@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, like, ne, sql } from "drizzle-orm";
+import { and, desc, eq, like, sql } from "drizzle-orm";
 
 import {
   achievement,
@@ -6,11 +6,12 @@ import {
   userAchievement,
   userCard,
   userProgress,
+  xpEvent,
 } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
 import type { LeagueSeason, SquadSeason } from "@/lib/api";
 import { modifierBonus, type ModifierCode } from "@/lib/modifiers";
-import { gameDay, streaks, daysBefore } from "@/lib/picks";
+import { challengeStreak, readCareer } from "@/lib/career-data";
 import {
   detectAchievements,
   detectLeagueAchievements,
@@ -21,7 +22,11 @@ import {
   ACHIEVEMENT_CATALOGUE,
   CHALLENGE_XP,
   streakXp,
+  achievementProgress,
+  reachedAchievements,
   type Rewards,
+  type XpEntry,
+  type XpSource,
 } from "@/lib/gamification";
 
 // ── Progress ────────────────────────────────────────────────────────────────
@@ -54,34 +59,68 @@ export async function readProgress(userId: string): Promise<UserProgressData> {
   return { xp, level, xpInLevel, xpNeeded, ...rewards };
 }
 
-async function ensureProgress(userId: string, db: Executor): Promise<void> {
-  await db
-    .insert(userProgress)
-    .values({ userId, xp: 0, level: 1 })
-    .onConflictDoNothing();
+/**
+ * Pays, and writes down what for. Together or not at all: the ledger is what
+ * the rankings add up and what the person is told they earned.
+ */
+export async function addXp(
+  userId: string, entries: XpEntry[], db: Executor = getDb(),
+): Promise<{ xp: number; level: number }> {
+  const paid = entries.filter((e) => e.amount > 0);
+  const amount = paid.reduce((sum, e) => sum + e.amount, 0);
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .insert(userProgress)
+      .values({ userId, xp: amount, level: levelFromXp(amount) })
+      .onConflictDoUpdate({
+        target: userProgress.userId,
+        set: { xp: sql`${userProgress.xp} + ${amount}` },
+      })
+      .returning({ xp: userProgress.xp });
+    const level = levelFromXp(row.xp);
+    await tx.update(userProgress).set({ level }).where(eq(userProgress.userId, userId));
+    if (paid.length) {
+      await tx.insert(xpEvent).values(
+        paid.map(({ source, amount: xp, code }) => ({ userId, source, amount: xp, code: code ?? null })));
+    }
+    return { xp: row.xp, level };
+  });
 }
 
-export async function addXp(
-  userId: string, amount: number, db: Executor = getDb(),
-): Promise<{ xp: number; level: number }> {
-  await ensureProgress(userId, db);
-  const [row] = await db
-    .update(userProgress)
-    .set({
-      xp: sql`${userProgress.xp} + ${amount}`,
-    })
-    .where(eq(userProgress.userId, userId))
-    .returning({ xp: userProgress.xp });
+export type XpEventRow = XpEntry & { at: string };
 
-  const newXp = row?.xp ?? amount;
-  const newLevel = levelFromXp(newXp);
+/** The last payments, newest first. */
+export async function readXpHistory(userId: string, limit = 25): Promise<XpEventRow[]> {
+  const rows = await getDb().select().from(xpEvent)
+    .where(eq(xpEvent.userId, userId)).orderBy(desc(xpEvent.id)).limit(limit);
+  return rows.map((r) => ({
+    source: r.source as XpSource, amount: r.amount, code: r.code ?? undefined,
+    at: r.createdAt.toISOString(),
+  }));
+}
 
-  await db
-    .update(userProgress)
-    .set({ level: newLevel })
-    .where(eq(userProgress.userId, userId));
+export type Rewarded = {
+  /** What was earned since this was last asked, oldest first. */
+  events: XpEntry[];
+  /** The total now, all of that included. */
+  xp: number;
+};
 
-  return { xp: newXp, level: newLevel };
+/**
+ * What this person has earned and not been told. Asking is what marks it as
+ * told, in one statement, so two tabs never announce the same thing twice.
+ */
+export async function claimRewards(userId: string): Promise<Rewarded> {
+  const claimed = await getDb().update(xpEvent).set({ seen: true })
+    .where(and(eq(xpEvent.userId, userId), eq(xpEvent.seen, false)))
+    .returning({ id: xpEvent.id, source: xpEvent.source, amount: xpEvent.amount, code: xpEvent.code });
+  const { xp } = await readProgress(userId);
+  return {
+    events: claimed.sort((a, b) => a.id - b.id).map((e) => ({
+      source: e.source as XpSource, amount: e.amount, code: e.code ?? undefined,
+    })),
+    xp,
+  };
 }
 
 // ── Achievements ────────────────────────────────────────────────────────────
@@ -95,10 +134,13 @@ export type UserAchievementRow = {
   icon: string;
   hidden: number;
   awardedAt: string | null;
+  /** For the ones that add up: how many of how many. */
+  progress: { have: number; need: number } | null;
 };
 
 export async function readAchievements(userId: string): Promise<UserAchievementRow[]> {
   await ensureCatalogue();
+  const progress = achievementProgress(await readCareer(userId));
   const rows = await getDb()
     .select({
       code: achievement.code,
@@ -123,47 +165,52 @@ export async function readAchievements(userId: string): Promise<UserAchievementR
   return rows.map((r) => ({
     ...r,
     awardedAt: r.awardedAt?.toISOString() ?? null,
+    progress: progress[r.code] ?? null,
   }));
 }
 
+const POINTS = new Map(ACHIEVEMENT_CATALOGUE.map((a) => [a.code, a.points]));
+
+/**
+ * Gives the achievements in `codes`, plus every counted one already reached,
+ * and pays for the ones that are new. Safe to call twice.
+ */
 export async function awardAchievements(
   userId: string,
   codes: string[],
 ): Promise<{ newCodes: string[]; xpEarned: number }> {
-  if (!codes.length) return { newCodes: [], xpEarned: 0 };
-
   // The award references the catalogue row, so an unseeded database would
   // refuse it and the run would lose its XP with it.
   await ensureCatalogue();
+  const career = await readCareer(userId);
+  const newCodes: string[] = [];
+  let xpEarned = 0;
 
-  const existing = await getDb()
-    .select({ code: userAchievement.code })
-    .from(userAchievement)
-    .where(
-      and(
-        eq(userAchievement.userId, userId),
-        inArray(userAchievement.code, codes),
-      ),
-    );
-
-  const owned = new Set(existing.map((r) => r.code));
-  const newCodes = codes.filter((c) => !owned.has(c));
-  if (!newCodes.length) return { newCodes: [], xpEarned: 0 };
-
-  // Only what this call inserted pays: two runs finishing at once can both
-  // find the same achievement missing.
-  const inserted = await getDb()
-    .insert(userAchievement)
-    .values(newCodes.map((code) => ({ userId, code })))
-    .onConflictDoNothing()
-    .returning({ code: userAchievement.code });
-  const awarded = inserted.map((row) => row.code);
-
-  // Sum up XP from the catalogue
-  const catalogue = new Map(ACHIEVEMENT_CATALOGUE.map((a) => [a.code, a.points]));
-  const xpEarned = awarded.reduce((sum, c) => sum + (catalogue.get(c) ?? 0), 0);
-
-  return { newCodes: awarded, xpEarned };
+  // An achievement pays XP, XP can raise the level, and a level can be an
+  // achievement: round again until nothing new comes out.
+  let wanted = [...codes, ...reachedAchievements(career)];
+  while (wanted.length) {
+    // Sorted, so that two of these at once cannot lock each other out.
+    const values = [...new Set(wanted)].sort().map((code) => ({ userId, code }));
+    const paid = await getDb().transaction(async (tx) => {
+      // Only what this call inserted pays: two runs finishing at once can both
+      // find the same achievement missing.
+      const inserted = await tx.insert(userAchievement).values(values)
+        .onConflictDoNothing().returning({ code: userAchievement.code });
+      if (!inserted.length) return null;
+      const entries = inserted.map(({ code }): XpEntry => (
+        { source: "achievement", amount: POINTS.get(code) ?? 0, code }));
+      return { entries, ...(await addXp(userId, entries, tx)) };
+    });
+    if (!paid) break;
+    newCodes.push(...paid.entries.map((e) => e.code!));
+    xpEarned += paid.entries.reduce((sum, e) => sum + e.amount, 0);
+    wanted = paid.level > career.level
+      ? reachedAchievements({ ...career, level: paid.level }).filter((c) => !newCodes.includes(c))
+      : [];
+    career.level = paid.level;
+  }
+  return { newCodes, xpEarned };
 }
 
 // ── Album ───────────────────────────────────────────────────────────────────
@@ -226,12 +273,11 @@ export async function albumStats(userId: string): Promise<{
   };
 }
 
-/** What an album has earned, special cards being its only goal. */
+/** What the award cards in an album have earned; how many there are is counted in readCareer. */
 export async function albumAchievements(userId: string): Promise<string[]> {
-  const { partido, premio } = await albumStats(userId);
+  const { premio } = await albumStats(userId);
   const codes: string[] = [];
   if (premio >= 1) codes.push("award_first");
-  if (partido + premio >= 25) codes.push("special_25");
   // The catalogue's ids say what the award is; they are stable (see
   // scripts/build_squadlab_special_cards.py).
   const ballons = await getDb().$count(
@@ -359,21 +405,6 @@ export async function readProfileStats(userId: string): Promise<ProfileStats> {
   };
 }
 
-/** Calendar days in a row with the challenge played: it is there every day. */
-export async function challengeStreak(userId: string): Promise<{ current: number; best: number }> {
-  const rows = await getDb()
-    .select({ day: squadlabRun.challengeDay })
-    .from(squadlabRun)
-    .where(and(eq(squadlabRun.userId, userId), eq(squadlabRun.mode, "daily")));
-  const played = new Set(rows.flatMap((r) => r.day ?? []));
-  if (!played.size) return { current: 0, best: 0 };
-  const today = gameDay();
-  const first = [...played].sort()[0];
-  const days: string[] = [];
-  for (let day = today; day >= first; day = daysBefore(day, 1)) days.unshift(day);
-  return streaks(days, played, today);
-}
-
 // ── Post-run hook ───────────────────────────────────────────────────────────
 
 export type PostRunResult = {
@@ -383,7 +414,6 @@ export type PostRunResult = {
   newLevel: number;
   levelUp: boolean;
   newAchievements: string[];
-  albumNew: number;
 };
 
 /**
@@ -392,7 +422,6 @@ export type PostRunResult = {
  */
 export async function processFinishedRun(
   userId: string,
-  runId: string,
   mode: string,
   result: SquadSeason | LeagueSeason,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number; league?: string }>,
@@ -405,40 +434,16 @@ export async function processFinishedRun(
   // 1. Collect cards into the album
   await collectCards(userId, squad);
 
-  // 2. Load the OTHER finished runs for collection achievements. This one is
-  // already stored, and the detectors add it themselves: loading it too counted
-  // it twice, so "10 runs" was awarded on the ninth.
-  const allRunRows = await getDb()
-    .select({ result: squadlabRun.result, squad: squadlabRun.squad })
-    .from(squadlabRun)
-    .where(
-      and(
-        eq(squadlabRun.userId, userId),
-        eq(squadlabRun.status, "finished"),
-        ne(squadlabRun.id, runId),
-      ),
-    );
-
-  const allRuns = allRunRows
-    .filter((r) => r.result)
-    .map((r) => ({
-      result: r.result as SquadSeason,
-      squad: r.squad as Record<string, { player: string; kind: string; overall: number; league?: string }>,
-    }));
-
-  // 3. Detect achievements — route by mode
+  // 2. Detect achievements — route by mode. The ones that take many runs are
+  // counted by awardAchievements, with this one already stored.
   const detected = isLeague
-    ? detectLeagueAchievements(result as LeagueSeason, squad, allRuns)
-    : detectAchievements(result as SquadSeason, squad, allRuns);
+    ? detectLeagueAchievements(result as LeagueSeason, squad)
+    : detectAchievements(result as SquadSeason, squad);
   let streakBonus = 0;
   if (mode === "daily") {
     detected.push("daily_first");
     if (result.champion === result.teamName) detected.push("daily_champion");
-    const { current, best } = await challengeStreak(userId);
-    streakBonus = streakXp(current);
-    if (best >= 3) detected.push("daily_streak_3");
-    if (best >= 7) detected.push("daily_streak_7");
-    if (best >= 30) detected.push("daily_streak_30");
+    streakBonus = streakXp((await challengeStreak(userId)).current);
   }
   detected.push(...await albumAchievements(userId));
   const won = isLeague
@@ -448,29 +453,25 @@ export async function processFinishedRun(
   if (modifiers.length >= 2) detected.push("mods_first");
   if (won && bonus >= 75) detected.push("mods_champion");
   if (won && bonus >= 150) detected.push("mods_champion_150");
-  const { newCodes, xpEarned: achievementXp } = await awardAchievements(userId, detected);
 
-  // 4. Award XP (run + achievements)
+  // 3. Pay: the run first, so that what it adds up to counts for the rest
   const runXp = xpForRun(result.stage, isLeague ? "league" : undefined);
   const modifierXp = Math.round((runXp * bonus) / 100);
   const dailyXp = mode === "daily" ? CHALLENGE_XP + streakBonus : 0;
-  const totalXp = runXp + modifierXp + dailyXp + achievementXp;
-  const { level: newLevel } = await addXp(userId, totalXp);
-
-  // 5. Count newly collected cards (cards with count=1 that were just inserted)
-  // Approximate — counts all cards with count=1, not just new ones.
-  await getDb()
-    .select({ count: sql<number>`count(*)` })
-    .from(userCard)
-    .where(and(eq(userCard.userId, userId), eq(userCard.count, 1)));
+  await addXp(userId, [
+    { source: "run", amount: runXp },
+    { source: "modifiers", amount: modifierXp },
+    { source: "daily", amount: dailyXp },
+  ]);
+  const { newCodes, xpEarned: achievementXp } = await awardAchievements(userId, detected);
+  const { level: newLevel } = await readProgress(userId);
 
   return {
-    xpEarned: totalXp,
+    xpEarned: runXp + modifierXp + dailyXp + achievementXp,
     parts: { run: runXp, modifiers: modifierXp, daily: dailyXp, achievements: achievementXp },
     newLevel,
     levelUp: newLevel > oldProgress.level,
     newAchievements: newCodes,
-    albumNew: 0, // The UI can show new card count from the response
   };
 }
 

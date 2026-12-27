@@ -2,7 +2,7 @@ import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
 
 import { squadlabRun, userSettings } from "@/lib/db/app-schema";
 import { getDb } from "@/lib/db/client";
-import { challengeStreak } from "@/lib/gamification-data";
+import { challengeStreak } from "@/lib/career-data";
 
 export type Leaderboard = {
   day: string;

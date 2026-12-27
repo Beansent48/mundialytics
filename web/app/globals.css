@@ -614,6 +614,52 @@
   animation: mv-deal 0.45s var(--ease-spring) backwards;
 }
 
+/* ── Notices of what was earned ──────────────────────────────────────────── */
+@keyframes mv-notice {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-notice {
+  animation: mv-notice 0.45s var(--ease-out-quint) backwards;
+}
+
+@keyframes mv-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-pop {
+  animation: mv-pop 0.5s var(--ease-spring) backwards;
+}
+
+/* The card rays again, behind the new level. */
+.mv-levelup::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3.25rem;
+  width: 26rem;
+  aspect-ratio: 1;
+  margin: -13rem 0 0 -13rem;
+  background: repeating-conic-gradient(var(--brand) 0 8deg, transparent 8deg 24deg);
+  mask-image: radial-gradient(closest-side, black, transparent);
+  opacity: 0;
+  animation: mv-rays 2.2s var(--ease-out-quint);
+}
+
 /* ── Live match ──────────────────────────────────────────────────────────── */
 @keyframes mv-goal-flash {
   0% {

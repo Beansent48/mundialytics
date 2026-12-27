@@ -13,6 +13,7 @@ import {
   BEAT_BONUS, MAX_ANSWER, NUMBER_POINTS, RESULT_POINTS, RESULTS, type Market,
 } from "@/lib/picks";
 import type { PicksPage, PickView } from "@/lib/picks-data";
+import { claimRewards } from "@/lib/rewards-client";
 import { cn } from "@/lib/utils";
 
 /** Where the stepper starts: an ordinary match, not the model's number. */
@@ -44,6 +45,8 @@ export function PicksBoard() {
       if (cancelled) return;
       if (next) setPage(next);
       setFailed(!next);
+      // Loading the board is what settles the matches that have finished.
+      if (next?.signedIn) void claimRewards();
     })();
     return () => { cancelled = true; };
   }, [user, reload]);

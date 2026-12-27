@@ -14,7 +14,8 @@
     "openApp": "Open the app",
     "menu": "Menu",
     "close": "Close",
-    "picks": "Predictions"
+    "picks": "Predictions",
+    "ranking": "Rankings"
   },
   "account": {
     "label": "Account",
@@ -23,7 +24,9 @@
     "settings": "Settings",
     "favorites": "Favourites",
     "soon": "Coming soon",
-    "profile": "Profile & achievements"
+    "profile": "Profile & achievements",
+    "level": "Level",
+    "ranking": "Rankings"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -673,8 +676,6 @@
     "colWon": "W",
     "colDrawn": "D",
     "colLost": "L",
-    "achievementUnlocked": "New achievement unlocked",
-    "achievementsUnlocked": "{n} achievements unlocked",
     "mc": {
       "title": "Monte Carlo",
       "nSimulations": "{n} simulations",
@@ -1179,14 +1180,15 @@
       "players": "{n, plural, one {One person has played it} other {# people have played it}}. This shows the top twenty with a nickname.",
       "join": "Join the leaderboard with a nickname",
       "nickname": "Your nickname",
-      "hint": "Anybody visiting the site will see it. Without one you still play, but you are not listed.",
+      "hint": "Anyone who visits the site will see it, with your level, in the overall rankings and the challenge table. You can play without one, but you will not be listed.",
       "save": "Save",
       "leave": "Leave",
       "errors": {
         "taken": "That nickname is taken.",
         "failed": "It could not be saved. Try again."
       },
-      "unnamed": "Nobody who played it has chosen a nickname."
+      "unnamed": "Nobody who played it has chosen a nickname.",
+      "general": "See the overall rankings"
     },
     "xpParts": {
       "run": "Run",
@@ -1212,7 +1214,8 @@
     "albumEmpty": "You have not collected any cards yet. Play a Draft run to get started.",
     "tab": {
       "achievements": "Achievements",
-      "album": "Album"
+      "album": "Album",
+      "history": "Activity"
     },
     "category": {
       "tournament": "Tournament",
@@ -1221,7 +1224,8 @@
       "collection": "Collection",
       "picks": "Predictions",
       "daily": "Daily challenge",
-      "duel": "Duels"
+      "duel": "Duels",
+      "career": "Career"
     },
     "hiddenHint": "Keep playing to discover this one",
     "levelRewards": "Level rewards",
@@ -1233,7 +1237,9 @@
       "veteran": "Veteran",
       "legend": "Legend",
       "master": "Master",
-      "myth": "Myth"
+      "myth": "Myth",
+      "immortal": "Immortal",
+      "eternal": "Eternal"
     },
     "level": "Level {n}",
     "rerolls": "{n} re-rolls",
@@ -1242,7 +1248,8 @@
       "silver": "silver frame",
       "gold": "gold frame",
       "emerald": "emerald frame",
-      "diamond": "diamond frame"
+      "diamond": "diamond frame",
+      "ruby": "ruby frame"
     },
     "kinds": {
       "premio": "Award",
@@ -1252,7 +1259,17 @@
       "title": "Special collection",
       "lead": "{have} of {total} award and match cards. Any draft can deal them, very rarely.",
       "missing": "Missing: {name}"
-    }
+    },
+    "rewardTitle": "{title} title",
+    "rewardFormation": "{n, plural, one {{list} formation} other {{list} formations}}",
+    "seeAll": "See all achievements",
+    "nextReward": "{xp} XP to level {n}: {reward}.",
+    "ranking": "Rankings",
+    "earnedOf": "{have} of {total} achievements earned",
+    "almost": "Closest to finishing",
+    "earnedOn": "Earned on {date}",
+    "historyAchievement": "Achievement: {name}",
+    "historyEmpty": "From now on, this shows where each point of XP you earn comes from."
   },
   "settings": {
     "title": "Settings",
@@ -1274,7 +1291,7 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements and card album). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. If you choose a nickname for the daily challenge's leaderboard, anybody visiting the site will see it with your score and your streak. The site sets two cookies of its own: the session and the language.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs, your predictions, your private leagues, your duels and your progress (level, achievements, card album, and where and when you earned each point of experience). The members of a league see your nickname and your points, and your rival in a duel sees your nickname and your team; never your name or your address. If you choose a public nickname, anybody visiting the site will see it in the overall rankings, with your level and points, and in the daily challenge table, with your score and streak; you can remove it at any time. The site sets two cookies of its own: the session and the language.",
     "dataLogs": "Technical logs",
     "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account. Account emails (confirmation and password) may go out through an outside mail provider, which is given your address to deliver them.",
     "dataNotStored": "What is not stored",
@@ -1455,5 +1472,59 @@
         "unknown": "That did not work. Try again in a moment."
       }
     }
+  },
+  "rewards": {
+    "title": "What you earned",
+    "close": "Close notice",
+    "levelUp": "Level {n}!",
+    "spoken": "You earned {xp} XP. You are at level {level}.",
+    "achievement": "{n, plural, one {Achievement unlocked} other {# achievements unlocked}}",
+    "achievements": "Achievements unlocked",
+    "more": "{n, plural, one {And one more achievement} other {And # more achievements}}",
+    "sources": {
+      "run": "Run",
+      "modifiers": "Modifiers",
+      "daily": "Challenge and streak",
+      "pick": "Predictions",
+      "duel": "Duel",
+      "achievement": "Achievements"
+    }
+  },
+  "ranking": {
+    "title": "Rankings",
+    "lead": "Who scores most in SquadLab, predictions and duels. Only people who chose a nickname are listed.",
+    "board": "Table",
+    "period": "Period",
+    "boards": {
+      "xp": "Experience",
+      "picks": "Predictions",
+      "duels": "Duels"
+    },
+    "periods": {
+      "week": "Week",
+      "month": "Month",
+      "all": "All time"
+    },
+    "about": {
+      "xp": "All XP counts: runs, challenges, predictions, duels and achievements.",
+      "picks": "Points from daily predictions already settled.",
+      "duels": "Duels won against other people."
+    },
+    "units": {
+      "xp": "XP",
+      "picks": "points",
+      "duels": "won"
+    },
+    "rank": "Rank",
+    "player": "Player",
+    "you": "you",
+    "empty": "Nobody has scored in this period yet. You could be the first.",
+    "unnamed": "The people who scored have not chosen a nickname.",
+    "mine": "You are number {rank} of {players}, with {score}.",
+    "mineUnnamed": "You are number {rank} of {players}, with {score}. Choose a nickname to appear in the table.",
+    "players": "{n, plural, one {One person has scored} other {# people have scored}}.",
+    "failed": "The rankings could not be loaded.",
+    "retry": "Try again",
+    "signedOut": "<link>Sign in</link> to earn XP and appear here."
   }
 }

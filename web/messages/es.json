@@ -14,7 +14,8 @@
     "openApp": "Entrar en la app",
     "menu": "Menú",
     "close": "Cerrar",
-    "picks": "Pronósticos"
+    "picks": "Pronósticos",
+    "ranking": "Clasificación"
   },
   "account": {
     "label": "Cuenta",
@@ -23,7 +24,9 @@
     "settings": "Ajustes",
     "favorites": "Favoritos",
     "soon": "Muy pronto",
-    "profile": "Perfil y logros"
+    "profile": "Perfil y logros",
+    "level": "Nivel",
+    "ranking": "Clasificación"
   },
   "auth": {
     "signInTitle": "Iniciar sesión",
@@ -673,8 +676,6 @@
     "colWon": "PG",
     "colDrawn": "PE",
     "colLost": "PP",
-    "achievementUnlocked": "Nuevo logro desbloqueado",
-    "achievementsUnlocked": "{n} logros desbloqueados",
     "mc": {
       "title": "Monte Carlo",
       "nSimulations": "{n} simulaciones",
@@ -1179,14 +1180,15 @@
       "players": "{n, plural, one {Lo ha jugado una persona} other {Lo han jugado # personas}}. Aquí salen las veinte primeras con apodo.",
       "join": "Sal en la clasificación con un apodo",
       "nickname": "Tu apodo",
-      "hint": "Lo verá cualquiera que entre en la web. Sin apodo juegas igual, pero no sales.",
+      "hint": "Lo verá cualquiera que entre en la web, junto a tu nivel, en la clasificación general y en la del reto. Sin apodo juegas igual, pero no sales.",
       "save": "Guardar",
       "leave": "Quitarme",
       "errors": {
         "taken": "Ese apodo ya está cogido.",
         "failed": "No se ha podido guardar. Inténtalo de nuevo."
       },
-      "unnamed": "Quienes lo han jugado no han elegido apodo."
+      "unnamed": "Quienes lo han jugado no han elegido apodo.",
+      "general": "Ver la clasificación general"
     },
     "xpParts": {
       "run": "Partida",
@@ -1212,7 +1214,8 @@
     "albumEmpty": "Todavía no has coleccionado ninguna carta. Juega una partida de Draft para empezar.",
     "tab": {
       "achievements": "Logros",
-      "album": "Álbum"
+      "album": "Álbum",
+      "history": "Actividad"
     },
     "category": {
       "tournament": "Torneo",
@@ -1221,7 +1224,8 @@
       "collection": "Colección",
       "picks": "Pronósticos",
       "daily": "Reto diario",
-      "duel": "Duelos"
+      "duel": "Duelos",
+      "career": "Trayectoria"
     },
     "hiddenHint": "Sigue jugando para descubrirlo",
     "levelRewards": "Recompensas por nivel",
@@ -1233,7 +1237,9 @@
       "veteran": "Veterano",
       "legend": "Leyenda",
       "master": "Maestro",
-      "myth": "Mito"
+      "myth": "Mito",
+      "immortal": "Inmortal",
+      "eternal": "Eterno"
     },
     "level": "Nivel {n}",
     "rerolls": "{n} cambios de carta",
@@ -1242,7 +1248,8 @@
       "silver": "marco de plata",
       "gold": "marco de oro",
       "emerald": "marco esmeralda",
-      "diamond": "marco de diamante"
+      "diamond": "marco de diamante",
+      "ruby": "marco de rubí"
     },
     "kinds": {
       "premio": "Premio",
@@ -1252,7 +1259,17 @@
       "title": "Colección especial",
       "lead": "{have} de {total} cartas de premio y de partido. Salen muy de vez en cuando en cualquier draft.",
       "missing": "Te falta: {name}"
-    }
+    },
+    "rewardTitle": "título de {title}",
+    "rewardFormation": "{n, plural, one {formación {list}} other {formaciones {list}}}",
+    "seeAll": "Ver todos los logros",
+    "nextReward": "Te faltan {xp} XP para el nivel {n}: {reward}.",
+    "ranking": "Clasificación",
+    "earnedOf": "{have} de {total} logros conseguidos",
+    "almost": "Los que tienes más cerca",
+    "earnedOn": "Conseguido el {date}",
+    "historyAchievement": "Logro: {name}",
+    "historyEmpty": "Aquí verás de dónde sale cada punto de XP que ganes a partir de ahora."
   },
   "settings": {
     "title": "Ajustes",
@@ -1274,7 +1291,7 @@
     "dataSection": "Tus datos y privacidad",
     "dataLead": "Mundialytics es un proyecto personal sin ánimo de lucro. No hay publicidad, no hay seguimiento de terceros y no se venden datos.",
     "dataStored": "Qué se guarda",
-    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas, tus duelos y tu progreso (nivel, logros y álbum de cartas). Los miembros de una liga ven tu apodo y tus puntos, y tu rival en un duelo, tu apodo y tu equipo; nunca tu nombre ni tu correo. Si eliges un apodo para la clasificación del reto diario, cualquiera que visite la web lo verá junto a tu puntuación y tu racha. Se usan dos cookies propias: la de sesión y la de idioma.",
+    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab, tus pronósticos, tus ligas privadas, tus duelos y tu progreso (nivel, logros, álbum de cartas y de dónde y cuándo ganaste cada punto de experiencia). Los miembros de una liga ven tu apodo y tus puntos, y tu rival en un duelo, tu apodo y tu equipo; nunca tu nombre ni tu correo. Si eliges un apodo público, cualquiera que visite la web lo verá en la clasificación general, con tu nivel y tus puntos, y en la del reto diario, con tu puntuación y tu racha; puedes quitarlo cuando quieras. Se usan dos cookies propias: la de sesión y la de idioma.",
     "dataLogs": "Registros técnicos",
     "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta. Los correos de la cuenta (confirmación y contraseña) pueden salir por un proveedor de correo externo, que recibe tu dirección para entregarlos.",
     "dataNotStored": "Qué no se guarda",
@@ -1455,5 +1472,59 @@
         "unknown": "No ha funcionado. Inténtalo de nuevo en un momento."
       }
     }
+  },
+  "rewards": {
+    "title": "Lo que has ganado",
+    "close": "Cerrar aviso",
+    "levelUp": "¡Nivel {n}!",
+    "spoken": "Has ganado {xp} XP. Estás en el nivel {level}.",
+    "achievement": "{n, plural, one {Logro conseguido} other {# logros conseguidos}}",
+    "achievements": "Logros conseguidos",
+    "more": "{n, plural, one {Y un logro más} other {Y # logros más}}",
+    "sources": {
+      "run": "Partida",
+      "modifiers": "Modificadores",
+      "daily": "Reto y racha",
+      "pick": "Pronósticos",
+      "duel": "Duelo",
+      "achievement": "Logros"
+    }
+  },
+  "ranking": {
+    "title": "Clasificación",
+    "lead": "Quién suma más en SquadLab, los pronósticos y los duelos. Solo salen quienes han elegido un apodo.",
+    "board": "Tabla",
+    "period": "Periodo",
+    "boards": {
+      "xp": "Experiencia",
+      "picks": "Pronósticos",
+      "duels": "Duelos"
+    },
+    "periods": {
+      "week": "Semana",
+      "month": "Mes",
+      "all": "Siempre"
+    },
+    "about": {
+      "xp": "Toda la XP cuenta: partidas, retos, pronósticos, duelos y logros.",
+      "picks": "Puntos de los pronósticos diarios ya resueltos.",
+      "duels": "Duelos ganados a otras personas."
+    },
+    "units": {
+      "xp": "XP",
+      "picks": "puntos",
+      "duels": "ganados"
+    },
+    "rank": "Puesto",
+    "player": "Jugador",
+    "you": "tú",
+    "empty": "Nadie ha puntuado todavía en este periodo. Puedes ser el primero.",
+    "unnamed": "Quienes han puntuado no han elegido apodo.",
+    "mine": "Vas en el puesto {rank} de {players}, con {score}.",
+    "mineUnnamed": "Vas en el puesto {rank} de {players}, con {score}. Elige un apodo y saldrás en la tabla.",
+    "players": "{n, plural, one {Ha puntuado una persona} other {Han puntuado # personas}}.",
+    "failed": "No se ha podido cargar la clasificación.",
+    "retry": "Reintentar",
+    "signedOut": "<link>Inicia sesión</link> para sumar XP y aparecer aquí."
   }
 }

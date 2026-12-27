@@ -57,6 +57,13 @@
       "when": 1798302755406,
       "tag": "0007_squadlab_duels",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798374501988,
+      "tag": "0008_xp_ledger",
+      "breakpoints": true
     }
   ]
 }

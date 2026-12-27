@@ -10,6 +10,7 @@ import { PlayerCard } from "@/components/squadlab/player-card";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { api, type SquadPlayer, type SquadPool } from "@/lib/api";
 import { rerollsLeft, type DuelDraft, type DuelResult, type DuelView } from "@/lib/duels";
+import { announceRewards } from "@/lib/rewards-client";
 import { cn } from "@/lib/utils";
 
 const POLL_MS = 3_000;
@@ -386,6 +387,8 @@ function Finished({ view, result, live, onLeave }: {
   const mine = view.side === "host" ? "home" : "away";
   const theirs = mine === "home" ? "away" : "home";
   const won = result.winner === mine;
+  // Not while the match runs: the notice would say who won.
+  useEffect(() => { if (!running) announceRewards(); }, [running]);
   const xp = result.xp[mine];
   const fixture = useMemo(
     () => ({ ...result.fixture, ratings: result.ratings[mine] }), [result, mine]);

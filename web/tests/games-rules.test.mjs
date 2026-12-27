@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  ACHIEVEMENT_CATALOGUE, challengeScore, detectLeagueAchievements, LEVEL_REWARDS, levelFromXp,
-  rewardsForLevel, streakXp, totalXpForLevel, xpProgress,
+  ACHIEVEMENT_CATALOGUE, achievementProgress, challengeScore, detectAchievements,
+  detectLeagueAchievements, LEVEL_REWARDS, levelFromXp, reachedAchievements, rewardsForLevel,
+  startersOf, streakXp, totalXpForLevel, xpProgress,
 } from "../lib/gamification.ts";
 import {
   closeDraft, EMPTY_DRAFT, rerollsLeft, withLineup, withPick, withReroll,
@@ -70,6 +71,31 @@ test("rewards only add up", () => {
   // What api/squadlab.py accepts at most (MAX_REROLLS).
   assert.equal(Math.max(...LEVEL_REWARDS.map((r) => r.maxRerolls ?? 0)), 5);
   assert.equal(new Set(ACHIEVEMENT_CATALOGUE.map((a) => a.code)).size, ACHIEVEMENT_CATALOGUE.length);
+});
+
+const CAREER = {
+  level: 1, runs: 0, titles: 0, icons: 0, formations: 0, cardLeagues: 0, leaguesPlayed: 0,
+  cards: 0, specials: 0, dailyStreak: 0, picks: 0, exact: 0, picksStreak: 0, duelWins: 0,
+};
+
+test("a counted achievement is reached exactly at its number", () => {
+  assert.deepEqual(reachedAchievements(CAREER), []);
+  assert.deepEqual(reachedAchievements({ ...CAREER, runs: 9, cards: 99 }), []);
+  assert.deepEqual(reachedAchievements({ ...CAREER, runs: 50 }), ["runs_10", "runs_50"]);
+  const progress = achievementProgress({ ...CAREER, runs: 70 });
+  assert.deepEqual([progress.runs_50, progress.runs_100], [{ have: 50, need: 50 }, { have: 70, need: 100 }]);
+  const known = new Set(ACHIEVEMENT_CATALOGUE.map((a) => a.code));
+  for (const code of Object.keys(progress)) assert.ok(known.has(code), code);
+});
+
+test("the starters are the slots off the bench, whatever order they come in", () => {
+  const xi = Array.from({ length: 11 }, (_, i) => [`Midfielder_${i}`, { league: "A", overall: 80 }]);
+  const bench = [["B_Forward_0", { league: "B", overall: 80 }]];
+  const squad = Object.fromEntries([...bench, ...xi]);
+  assert.equal(startersOf(squad).length, 11);
+  const season = { teamName: "Us", champion: "Them", stage: "", matches: [] };
+  assert.ok(detectAchievements(season, squad).includes("mono_league"));
+  assert.deepEqual(startersOf(Object.fromEntries(xi.slice(1))), []);
 });
 
 /** A league where our side has `pos30` clubs' worth of points at matchday 30. */

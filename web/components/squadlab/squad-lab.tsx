@@ -26,7 +26,7 @@ import { MonteCarloView } from "@/components/squadlab/monte-carlo-view";
 import { LiveMatch } from "@/components/squadlab/live-match";
 import { DayRules, ModifierPicker, ModifierStatus } from "@/components/squadlab/modifiers";
 import { PlayerCard } from "@/components/squadlab/player-card";
-import { XpParts } from "@/components/squadlab/xp-parts";
+import { RunRewards } from "@/components/gamification/run-rewards";
 import { SavedRuns } from "@/components/squadlab/saved-runs";
 import { ShareCard } from "@/components/squadlab/share-card";
 import { TeamSheet } from "@/components/squadlab/team-sheet";
@@ -1142,35 +1142,7 @@ function SeasonView({
         </div>
       ) : null}
 
-      {done && gamification ? (
-        <div className="mt-5 overflow-hidden rounded-[14px] border border-brand/30 bg-brand-ghost">
-          <div className="px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-brand/15">
-                <Trophy className="size-5 text-brand" />
-              </div>
-              <div>
-                <p className="text-[0.88rem] font-semibold">
-                  +{gamification.xpEarned} XP
-                  {gamification.levelUp ? (
-                    <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-[0.68rem] font-semibold text-brand-contrast">
-                      Lv. {gamification.newLevel}!
-                    </span>
-                  ) : null}
-                </p>
-                <XpParts parts={gamification.parts} />
-                {gamification.newAchievements.length > 0 ? (
-                  <p className="mt-0.5 text-[0.78rem] text-muted">
-                    {gamification.newAchievements.length === 1
-                      ? t("achievementUnlocked")
-                      : t("achievementsUnlocked", { n: gamification.newAchievements.length })}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {done && gamification ? <RunRewards gamification={gamification} /> : null}
 
       {done && sharing ? (
         <ShareCard

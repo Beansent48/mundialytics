@@ -42,7 +42,7 @@ export const userSettings = pgTable("user_settings", {
   // preference the person never expressed.
   locale: text("locale"),
   theme: text("theme"),
-  /** What the daily challenge's table calls them. Null: they are not in it. */
+  /** What the public rankings call them. Null: they are not in any. */
   nickname: text("nickname"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
@@ -190,6 +190,41 @@ export const userProgress = pgTable("user_progress", {
     .$onUpdate(() => new Date())
     .notNull(),
 });
+
+/**
+ * Every payment of XP, one row each.
+ *
+ * `user_progress` says how much somebody has; this says where it came from and
+ * when, which is what a week's ranking adds up. It is also the inbox: a match
+ * or a duel can be settled by somebody else's visit, so what was earned waits
+ * here, unseen, until its owner's browser asks for it.
+ */
+export const xpEvent = pgTable(
+  "xp_event",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    source: text("source").notNull(),
+    amount: integer("amount").notNull(),
+    /** The achievement, when one paid. */
+    code: text("code"),
+    seen: boolean("seen").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("xp_event_user_idx").on(table.userId, table.id),
+    index("xp_event_unseen_idx").on(table.userId).where(sql`not ${table.seen}`),
+    index("xp_event_created_idx").on(table.createdAt),
+    check(
+      "xp_event_source",
+      sql`${table.source} in ('run', 'modifiers', 'daily', 'pick', 'duel', 'achievement')`,
+    ),
+    check("xp_event_amount", sql`${table.amount} > 0`),
+    check("xp_event_code", sql`(${table.source} = 'achievement') = (${table.code} is not null)`),
+  ],
+);
 
 /** The catalogue of awards. Seeded at deploy time; not user data. */
 export const achievement = pgTable("achievement", {

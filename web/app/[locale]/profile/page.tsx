@@ -1,49 +1,21 @@
 "use client";
 
-import {
-  BookOpen,
-  Award,
-  Cpu,
-  Crosshair,
-  Crown,
-  Flag,
-  Flame,
-  Gem,
-  Globe,
-  Infinity,
-  LayoutGrid,
-  Library,
-  HeartPulse,
-  Lock,
-  Map as MapIcon,
-  Medal,
-  Repeat,
-  RotateCcw,
-  Shield,
-  ShieldCheck,
-  Siren,
-  Sparkles,
-  Star,
-  Swords,
-  Target,
-  Trophy,
-  Zap,
-} from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { BookOpen, ListOrdered, Lock, Trophy } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
-import { Link } from "@/i18n/navigation";
+import {
+  AchievementIcon, LevelBadge, TIER_MEDAL, useAchievement, XpBar,
+} from "@/components/gamification/badges";
+import { useRewardText } from "@/components/gamification/level-rewards";
 import { SpecialCollection } from "@/components/squadlab/special-collection";
+import { Link } from "@/i18n/navigation";
 import { useSession } from "@/lib/auth-client";
 import {
-  ACHIEVEMENT_CATALOGUE, ACHIEVEMENT_CATEGORIES, LEVEL_REWARDS, type Frame, type Rewards,
+  ACHIEVEMENT_CATEGORIES, LEVEL_REWARDS, tierOf, totalXpForLevel, type Rewards, type XpEntry,
 } from "@/lib/gamification";
+import { claimRewards } from "@/lib/rewards-client";
 import { cn } from "@/lib/utils";
-
-// Names and descriptions come from the catalogue in the page's own language.
-// The database row holds whichever language it was seeded in (Spanish), so
-// reading `a.name` showed Spanish names on /en.
-const CATALOGUE = new Map(ACHIEVEMENT_CATALOGUE.map((a) => [a.code, a]));
 
 type ProfileData = {
   progress: {
@@ -61,6 +33,7 @@ type ProfileData = {
     icon: string;
     hidden: number;
     awardedAt: string | null;
+    progress: { have: number; need: number } | null;
   }[];
   stats: {
     totalRuns: number;
@@ -79,58 +52,16 @@ type ProfileData = {
     partido: number;
     premio: number;
   };
+  history: (XpEntry & { at: string })[];
 };
-
-const FRAMES: Record<Frame, string> = {
-  plain: "border-brand",
-  bronze: "border-orange-700",
-  silver: "border-slate-400",
-  gold: "border-amber-400",
-  emerald: "border-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.45)]",
-  diamond: "border-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.6)]",
-};
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  trophy: Trophy,
-  medal: Medal,
-  target: Target,
-  swords: Swords,
-  "shield-check": ShieldCheck,
-  flame: Flame,
-  zap: Zap,
-  "chevrons-up": Zap,
-  shield: Shield,
-  "rotate-ccw": RotateCcw,
-  star: Star,
-  sparkles: Sparkles,
-  crown: Crown,
-  siren: Siren,
-  flag: Flag,
-  repeat: Repeat,
-  infinity: Infinity,
-  gem: Gem,
-  library: Library,
-  "layout-grid": LayoutGrid,
-  globe: Globe,
-  cpu: Cpu,
-  crosshair: Crosshair,
-  award: Award,
-  map: MapIcon,
-  "heart-pulse": HeartPulse,
-};
-
-function AchievementIcon({ name, className }: { name: string; className?: string }) {
-  const Icon = ICON_MAP[name] ?? Trophy;
-  return <Icon className={className} />;
-}
 
 export default function ProfilePage() {
   const t = useTranslations("profile");
-  const en = useLocale() === "en";
+  const rewardText = useRewardText();
   const { data: session } = useSession();
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"achievements" | "album">("achievements");
+  const [tab, setTab] = useState<"achievements" | "album" | "history">("achievements");
 
   useEffect(() => {
     if (!session) {
@@ -140,7 +71,9 @@ export default function ProfilePage() {
     let cancelled = false;
     fetch("/api/user/profile", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((json) => { if (!cancelled && json) setData(json); })
+      .then((json) => { if (!cancelled && json) setData(json);
+        void claimRewards();
+      })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [session]);
@@ -183,19 +116,14 @@ export default function ProfilePage() {
 
   if (!data) return null;
 
-  const { progress, achievements, stats, album } = data;
-  const pct = progress.xpNeeded > 0 ? (progress.xpInLevel / progress.xpNeeded) * 100 : 100;
+  const { progress, achievements, stats, album, history } = data;
+  const next = LEVEL_REWARDS.find((r) => r.level > progress.level);
 
   return (
     <div className="mx-auto max-w-[780px] px-5 py-14 sm:px-7 sm:py-20">
       {/* ── Level + XP header ──────────────────────────────────────────── */}
       <div className="flex items-center gap-4">
-        <div className={cn(
-          "flex size-16 shrink-0 items-center justify-center rounded-full border-[3px] bg-brand-ghost",
-          FRAMES[progress.frame],
-        )}>
-          <span className="text-[1.4rem] font-bold text-brand">{progress.level}</span>
-        </div>
+        <LevelBadge level={progress.level} size="lg" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <h1 className="font-display text-[1.7rem] leading-tight">
@@ -206,17 +134,27 @@ export default function ProfilePage() {
             </span>
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
-              <div
-                className="h-full rounded-full bg-brand transition-all duration-500"
-                style={{ width: `${Math.min(pct, 100)}%` }}
-              />
-            </div>
+            <XpBar value={progress.xpInLevel} max={progress.xpNeeded}
+              label={t("level", { n: progress.level })} className="flex-1" />
             <span className="shrink-0 text-[0.72rem] tabular-nums text-dim">
               {progress.xpInLevel} / {progress.xpNeeded} XP
             </span>
           </div>
         </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.82rem] text-muted">
+        {next ? (
+          <p>
+            {t("nextReward", {
+              xp: totalXpForLevel(next.level) - progress.xp, n: next.level,
+              reward: rewardText(next).join(", "),
+            })}
+          </p>
+        ) : <span />}
+        <Link href="/ranking" className="inline-flex min-h-9 items-center gap-1.5 font-medium text-brand hover:underline">
+          <ListOrdered className="size-4" aria-hidden />{t("ranking")}
+        </Link>
       </div>
 
       {/* ── Stats grid ─────────────────────────────────────────────────── */}
@@ -272,7 +210,7 @@ export default function ProfilePage() {
 
       {/* ── Tabs: achievements / album ─────────────────────────────────── */}
       <div className="mt-9 flex gap-1 border-b border-border">
-        {(["achievements", "album"] as const).map((key) => (
+        {(["achievements", "album", "history"] as const).map((key) => (
           <button
             key={key}
             type="button"
@@ -290,67 +228,9 @@ export default function ProfilePage() {
         ))}
       </div>
 
-      {tab === "achievements" ? (
-        <div className="mt-6 space-y-8">
-          {ACHIEVEMENT_CATEGORIES.map((cat) => {
-            const inCat = achievements.filter((a) => a.category === cat);
-            if (!inCat.length) return null;
-            return (
-              <section key={cat}>
-                <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-dim">
-                  {t(`category.${cat}`)} · {inCat.filter((a) => a.awardedAt).length}/{inCat.length}
-                </h3>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {inCat.map((a) => {
-                    const earned = Boolean(a.awardedAt);
-                    const isHidden = a.hidden && !earned;
-                    const def = CATALOGUE.get(a.code);
-                    const name = def ? (en ? def.nameEn : def.nameEs) : a.name;
-                    const description = def ? (en ? def.descEn : def.descEs) : a.description;
-                    return (
-                      <div
-                        key={a.code}
-                        className={cn(
-                          "flex items-start gap-3 rounded-[12px] border px-4 py-3.5 transition-colors",
-                          earned
-                            ? "border-brand/30 bg-brand-ghost"
-                            : "border-border bg-surface opacity-60",
-                        )}
-                      >
-                        <div
-                          className={cn(
-                            "flex size-9 shrink-0 items-center justify-center rounded-full",
-                            earned ? "bg-brand/15 text-brand" : "bg-surface-2 text-dim",
-                          )}
-                        >
-                          {isHidden ? (
-                            <Lock className="size-4" />
-                          ) : (
-                            <AchievementIcon name={a.icon} className="size-4" />
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[0.84rem] font-semibold leading-tight">
-                            {isHidden ? "???" : name}
-                          </p>
-                          <p className="mt-0.5 text-[0.76rem] leading-relaxed text-muted">
-                            {isHidden ? t("hiddenHint") : description}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[0.7rem] font-semibold tabular-nums text-dim">
-                          {a.points} XP
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      ) : (
-        <AlbumView />
-      )}
+      {tab === "achievements" ? <Achievements list={achievements} /> : null}
+      {tab === "album" ? <AlbumView /> : null}
+      {tab === "history" ? <History events={history} /> : null}
 
       {/* ── Unlocks ────────────────────────────────────────────────────── */}
       <section className="mt-10">
@@ -359,13 +239,7 @@ export default function ProfilePage() {
         </h2>
         <div className="mt-3 flex flex-col gap-1.5">
           {LEVEL_REWARDS.map((reward) => {
-            const { level, titleKey, formations, maxRerolls, frame } = reward;
-            const label = titleKey ? t(`titles.${titleKey}`) : t("level", { n: level });
-            const detail = [
-              formations?.join(", "),
-              maxRerolls ? t("rerolls", { n: maxRerolls }) : null,
-              frame && frame !== "plain" ? t(`frames.${frame}`) : null,
-            ].filter(Boolean).join(" · ");
+            const { level } = reward;
             return (
             <div
               key={level}
@@ -379,16 +253,123 @@ export default function ProfilePage() {
               <span className="w-10 shrink-0 text-center text-[0.75rem] font-bold tabular-nums text-brand">
                 Lv.{level}
               </span>
-              <span className="flex-1 text-[0.84rem] font-medium">{label}</span>
-              {detail ? (
-                <span className="text-right text-[0.72rem] text-muted">{detail}</span>
-              ) : null}
+              <span className="flex-1 text-[0.84rem]">{rewardText(reward).join(" · ")}</span>
             </div>
             );
           })}
         </div>
       </section>
     </div>
+  );
+}
+
+type Earnable = ProfileData["achievements"][number];
+
+const share = (a: Earnable) => (a.progress ? a.progress.have / a.progress.need : 0);
+
+function Achievements({ list }: { list: Earnable[] }) {
+  const t = useTranslations("profile");
+  const earned = list.filter((a) => a.awardedAt);
+  // What is nearest to being earned, once it has been started.
+  const close = list.filter((a) => !a.awardedAt && !a.hidden && share(a) > 0)
+    .sort((a, b) => share(b) - share(a)).slice(0, 4);
+  return (
+    <div className="mt-6 space-y-8">
+      <div>
+        <p className="mb-2 text-[0.86rem] text-muted">{t("earnedOf", { have: earned.length, total: list.length })}</p>
+        <XpBar value={earned.length} max={list.length} label={t("tab.achievements")} />
+      </div>
+      {close.length ? (
+        <section>
+          <h3 className="text-[0.95rem] font-semibold">{t("almost")}</h3>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {close.map((a) => <Achievement key={a.code} row={a} />)}
+          </div>
+        </section>
+      ) : null}
+      {ACHIEVEMENT_CATEGORIES.map((cat) => {
+        const inCat = list.filter((a) => a.category === cat);
+        if (!inCat.length) return null;
+        const have = inCat.filter((a) => a.awardedAt);
+        return (
+          <section key={cat}>
+            <h3 className="text-[0.95rem] font-semibold">
+              {t(`category.${cat}`)}{" "}
+              <span className="font-normal tabular-nums text-muted">{have.length}/{inCat.length}</span>
+            </h3>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {[...have, ...inCat.filter((a) => !a.awardedAt)].map((a) => <Achievement key={a.code} row={a} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function Achievement({ row }: { row: Earnable }) {
+  const t = useTranslations("profile");
+  const format = useFormatter();
+  const def = useAchievement()(row.code);
+  const earned = Boolean(row.awardedAt);
+  const secret = Boolean(row.hidden) && !earned;
+  const { progress } = row;
+  return (
+    <div className={cn("flex items-start gap-3 rounded-[12px] border px-4 py-3.5",
+      earned ? "border-brand/30 bg-brand-ghost" : "border-border bg-surface")}>
+      <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full",
+        earned ? TIER_MEDAL[tierOf(row.points)] : "bg-surface-3 text-dim")}>
+        {secret ? <Lock className="size-4" aria-hidden /> : <AchievementIcon name={row.icon} className="size-5" />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[0.86rem] font-semibold leading-tight">{secret ? "???" : (def?.name ?? row.name)}</p>
+        <p className="mt-0.5 text-[0.77rem] leading-relaxed text-muted">
+          {secret ? t("hiddenHint") : (def?.description ?? row.description)}
+        </p>
+        {earned ? (
+          <p className="mt-1 text-[0.74rem] text-brand">
+            {t("earnedOn", { date: format.dateTime(new Date(row.awardedAt!), { dateStyle: "medium" }) })}
+          </p>
+        ) : progress && !secret ? (
+          <div className="mt-2 flex items-center gap-2">
+            <XpBar value={progress.have} max={progress.need} label={def?.name ?? row.name} className="h-1.5 flex-1" />
+            <span className="text-[0.72rem] tabular-nums text-muted">{progress.have}/{progress.need}</span>
+          </div>
+        ) : null}
+      </div>
+      <span className="shrink-0 text-[0.74rem] font-semibold tabular-nums text-muted">{row.points} XP</span>
+    </div>
+  );
+}
+
+function History({ events }: { events: ProfileData["history"] }) {
+  const t = useTranslations("profile");
+  const sources = useTranslations("rewards.sources");
+  const format = useFormatter();
+  const achievement = useAchievement();
+  if (!events.length) {
+    return (
+      <p className="mt-6 rounded-[12px] border border-border bg-surface px-5 py-10 text-center text-[0.85rem] text-muted">
+        {t("historyEmpty")}
+      </p>
+    );
+  }
+  return (
+    <ul className="mt-4">
+      {events.map((e, i) => (
+        <li key={i} className="flex items-baseline gap-3 border-b border-border py-2.5 text-[0.86rem]">
+          <span className="min-w-0 flex-1">
+            {e.code
+              ? t("historyAchievement", { name: achievement(e.code)?.name ?? e.code })
+              : sources(e.source)}
+          </span>
+          <time dateTime={e.at} className="shrink-0 text-[0.76rem] text-muted">
+            {format.dateTime(new Date(e.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+          </time>
+          <span className="w-16 shrink-0 text-right font-semibold tabular-nums text-brand">+{e.amount}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

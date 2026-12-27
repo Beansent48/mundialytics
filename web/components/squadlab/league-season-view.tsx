@@ -12,7 +12,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import { LiveMatch } from "@/components/squadlab/live-match";
 import { ShareCard } from "@/components/squadlab/share-card";
-import { XpParts } from "@/components/squadlab/xp-parts";
+import { RunRewards } from "@/components/gamification/run-rewards";
 import type { GamificationResult } from "@/lib/squadlab-runs";
 import type {
   LeagueSeason,
@@ -173,35 +173,7 @@ export function LeagueSeasonView({
         </div>
       ) : null}
 
-      {done && gamification ? (
-        <div className="mt-5 overflow-hidden rounded-[14px] border border-brand/30 bg-brand-ghost">
-          <div className="px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-brand/15">
-                <Trophy className="size-5 text-brand" />
-              </div>
-              <div>
-                <p className="text-[0.88rem] font-semibold">
-                  +{gamification.xpEarned} XP
-                  {gamification.levelUp ? (
-                    <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-[0.68rem] font-semibold text-brand-contrast">
-                      Lv. {gamification.newLevel}!
-                    </span>
-                  ) : null}
-                </p>
-                <XpParts parts={gamification.parts} />
-                {gamification.newAchievements.length > 0 ? (
-                  <p className="mt-0.5 text-[0.78rem] text-muted">
-                    {gamification.newAchievements.length === 1
-                      ? t("achievementUnlocked")
-                      : t("achievementsUnlocked", { n: gamification.newAchievements.length })}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {done && gamification ? <RunRewards gamification={gamification} /> : null}
 
       {done && sharing ? (
         <ShareCard

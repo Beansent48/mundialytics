@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { DailyChallenge } from "@/lib/squadlab-runs";
 import { cn } from "@/lib/utils";
 
@@ -70,12 +71,16 @@ export function ChallengeTable({ daily, signedIn, onChange }: {
       {table.players ? (
         <p className="mt-3 text-[0.76rem] text-muted">{t("players", { n: table.players })}</p>
       ) : null}
+      <Link href="/ranking" className="mt-2 inline-flex min-h-9 items-center text-[0.8rem] font-medium text-brand hover:underline">
+        {t("general")}
+      </Link>
       {signedIn ? <Nickname onSaved={onChange} /> : null}
     </section>
   );
 }
 
-function Nickname({ onSaved }: { onSaved: () => void }) {
+/** The name the public rankings show. Without one you are in none of them. */
+export function Nickname({ onSaved }: { onSaved: () => void }) {
   const t = useTranslations("squadlab.table");
   const [saved, setSaved] = useState<string | null | undefined>(undefined);
   const [text, setText] = useState("");

@@ -84,6 +84,7 @@ test("the daily games", async (t) => {
   const tag = `finished-${Date.now()}`;
   const a = await signUp();
   const b = await signUp();
+  const claim = async (who) => (await who.call("POST", "/api/user/rewards")).body;
   const progress = async (who) => (await who.call("GET", "/api/user/progress")).body;
 
   try {
@@ -155,6 +156,17 @@ test("the daily games", async (t) => {
       const after = await progress(a);
       // 50 points, "First Call" (25) and "Spot On" (100).
       assert.equal(after.xp - before.xp, 175);
+      // Two tabs asking at once: each thing is announced in one of them.
+      const told = await Promise.all([claim(a), claim(a)]);
+      const events = told.flatMap((r) => r.events);
+      assert.deepEqual(events.map((e) => [e.source, e.amount, e.code ?? null]).sort(), [
+        ["achievement", 100, "picks_exact"], ["achievement", 25, "picks_first"], ["pick", 50, null],
+      ]);
+      assert.equal(told[0].xp, after.xp);
+      assert.deepEqual((await claim(a)).events, [], "and only once");
+      const { achievements, history } = (await a.call("GET", "/api/user/profile")).body;
+      assert.equal(history.reduce((sum, e) => sum + e.amount, 0), after.xp, "the history adds up");
+      assert.deepEqual(achievements.find((x) => x.code === "picks_50").progress, { have: 1, need: 50 });
       const rows = (await a.call("GET", `/api/user/leagues/${league.id}`)).body.rows;
       assert.equal(rows.find((r) => r.me).points, 50);
       assert.equal(rows.find((r) => r.alias === "Bea").points, 0);
@@ -218,6 +230,45 @@ test("the daily games", async (t) => {
       const left = await table();
       assert.ok(!left.rows.some((r) => r.name === nick));
       assert.equal(left.players, before.players);
+    });
+
+    await t.test("the ranking shows only nicknames, and tells you your own place", async () => {
+      const table = async (who, query) => (who
+        ? (await who.call("GET", `/api/ranking?${query}`)).body
+        : await (await fetch(`${BASE}/api/ranking?${query}`)).json());
+      for (const board of ["xp", "picks", "duels"]) {
+        for (const period of ["week", "month", "all"]) {
+          const got = await table(a, `board=${board}&period=${period}`);
+          assert.ok(Array.isArray(got.rows), `${board} ${period}`);
+        }
+      }
+      assert.equal((await fetch(`${BASE}/api/ranking?board=nope`)).status, 400);
+      const { xp, level } = await progress(a);
+      const unnamed = await table(a, "board=xp&period=all");
+      assert.deepEqual([unnamed.me.score, unnamed.me.named], [xp, false]);
+      assert.ok(!unnamed.rows.some((r) => r.me));
+      const nick = `Rank ${tag}`.slice(0, 20);
+      await a.call("PUT", "/api/user/settings", { nickname: nick });
+      const named = await table(a, "board=xp&period=week");
+      const mine = named.rows.find((r) => r.name === nick);
+      assert.deepEqual([mine.score, mine.level, mine.me, mine.rank], [xp, level, true, named.me.rank]);
+      const open = await table(null, "board=xp&period=week");
+      assert.equal(open.me, null);
+      assert.equal(open.players, named.players);
+      const raw = JSON.stringify(open);
+      for (const secret of ["Secret Name", a.email, a.id]) assert.ok(!raw.includes(secret));
+      await a.call("PUT", "/api/user/settings", { nickname: null });
+    });
+
+    await t.test("an achievement reached before it existed is given on opening the profile", async () => {
+      await claim(b);
+      await db.query("update user_progress set xp = 1100 where user_id = $1", [b.id]);
+      const { achievements, progress: now } = (await b.call("GET", "/api/user/profile")).body;
+      assert.ok(achievements.find((x) => x.code === "level_5").awardedAt);
+      assert.equal(now.xp, 1150);
+      assert.deepEqual((await claim(b)).events.map((e) => e.code), ["level_5"]);
+      await b.call("GET", "/api/user/profile");
+      assert.deepEqual((await claim(b)).events, []);
     });
 
     const RUNS = "/api/user/squadlab/runs";
@@ -313,6 +364,7 @@ test("the daily games", async (t) => {
     });
 
     await t.test("the match is played once and pays both", async () => {
+      await Promise.all([claim(a), claim(b)]);
       const before = [await progress(a), await progress(b)];
       const [one, two] = await Promise.all([draft(a, duel.id), draft(b, duel.id)]);
       const ready = (who, lineup) => who.call("POST", `${DUELS}/${duel.id}`, { action: "ready", ...lineup });
@@ -329,11 +381,18 @@ test("the daily games", async (t) => {
       // The achievements land just after the match does, for whoever settled it.
       await new Promise((resolve) => setTimeout(resolve, 1500));
       const after = [await progress(a), await progress(b)];
-      const points = (codes) => codes.reduce(
-        (sum, code) => sum + ACHIEVEMENT_CATALOGUE.find((x) => x.code === code).points, 0);
       const cards = ["award_first", "award_ballon"];
-      assert.equal(after[0].xp - before[0].xp, 150 + points(["duel_first", "duel_win", ...cards]));
-      assert.equal(after[1].xp - before[1].xp, 75 + points(["duel_first", ...cards]));
+      for (const [i, who, xp, codes] of [
+        [0, a, 150, ["duel_first", "duel_win", ...cards]], [1, b, 75, ["duel_first", ...cards]],
+      ]) {
+        const { events } = await claim(who);
+        assert.equal(events.find((e) => e.source === "duel").amount, xp);
+        const got = events.flatMap((e) => e.code ?? []);
+        // Whatever else the XP itself brought is a level or a full album.
+        assert.deepEqual(got.filter((c) => !/^(level|album)_/.test(c)).sort(), codes.sort());
+        const points = got.reduce((sum, code) => sum + ACHIEVEMENT_CATALOGUE.find((x) => x.code === code).points, 0);
+        assert.equal(after[i].xp - before[i].xp, xp + points);
+      }
       const [lost] = (await b.call("GET", DUELS)).body;
       assert.deepEqual(lost.outcome, { won: false, score: "1-2" });
       assert.equal(lost.rival, "Ana");
