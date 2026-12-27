@@ -4,7 +4,7 @@
 - **Tipo:** componente
 - **Commits:** `@@`
 - **Capítulo de la memoria:** 7 (apartado 7.4)
-- **Veredicto:** en curso
+- **Veredicto:** adoptada la segunda versión; la primera no cumplió
 
 ## Contexto
 
@@ -92,3 +92,54 @@ Objetivos: el mismo 5 % de falsas alarmas, ahora con líneas y recuentos juntos;
 detectar antes de 250 partidos, el 80 % de las veces, un sesgo de 2,2 tiros por
 partido, el que tenía el modelo en septiembre. Si vuelve a fallar no habrá tercera
 versión sobre estos datos.
+
+## Resultado de la segunda versión: cumple
+
+Mismo guion, 1.000 temporadas, 64 líneas y 36 recuentos juntos:
+
+| Objetivo | Exigido | Medido |
+|---|---|---|
+| Temporadas con una falsa propuesta de reajuste | ≤ 5 % | **3,3 %** |
+| Sesgo de 2,2 tiros por partido detectado antes de 250 partidos | ≥ 80 % | **95,1 %** (85,4 % a los 200) |
+
+El aviso simple (|z| ≥ 3) salta por azar en el 56,2 % de las temporadas. Por eso
+se queda en «vigilar».
+
+![Detección](../figuras/tfg-3-deteccion-deriva.png)
+
+## Criterio adoptado
+
+| Estado | Condición, sobre el despliegue vigente | Qué se hace |
+|---|---|---|
+| Sin datos | menos de 60 casos | esperar |
+| Tranquilo | \|z\| < 3 | nada |
+| Vigilar | \|z\| ≥ 3 | aviso informativo en la ejecución diaria |
+| Proponer reajuste | \|z\| ≥ 4 **y** 2 puntos (o un 3 % en un recuento) | aviso destacado; se abre un experimento |
+
+## Qué dice hoy
+
+Con los datos del PC, y separando por despliegue, de los 10 avisos de la temporada:
+
+- **2 siguen vigentes y proponen reajuste:** los tiros de jugador. Más de 1,5 tiros:
+  se publica un 22,2 % y ocurre un 28,8 % (n = 833, z = +5,1). Más de 2,5: 10,2 %
+  frente a 14,6 % (z = +4,6).
+- **7 están tranquilos** en el último despliegue con resultados. Es el
+  anterior al vigente (v0.63.0), porque los tiros de equipo del PC llegan al 3 de
+  diciembre.
+- **1 sigue sin datos** (faltas en la Serie A, 36 partidos).
+
+Antes del cambio eran 2 vigentes y 8 sin decidir.
+
+## Qué quedó fuera
+
+- **Los jugadores de un mismo partido se simulan como independientes.** No lo son,
+  así que las falsas alarmas reales en sus líneas serán algo más frecuentes que el 3,3 %.
+- El 1X2 no pasa por esta regla: lo vigila `score_live_track_record.py`.
+- La simulación usa los datos con los que se diseñó la segunda versión. Los umbrales
+  salen de la teoría, pero la comprobación limpia será la próxima temporada.
+- El reajuste de los tiros de jugador, sin abrir.
+
+## Por qué no saltó ninguna alarma
+
+El informe funcionaba y se publicaba cada día. Solo que juzgaba por huella, y una
+huella dura una semana: «sin datos aún» parecía prudencia y era un defecto.

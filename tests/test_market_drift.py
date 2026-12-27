@@ -121,28 +121,13 @@ def test_a_refit_does_not_restart_the_count():
     assert v["n"] == 400 and v["status"] == "live"
 
 
-def _refit(first, second, p=0.6, n=300):
-    ev = pd.concat([_ev(p, first, n=n), _ev(p, second, n=n)], ignore_index=True)
-    ev["partido"] = [f"m{i}" for i in range(2 * n)]
-    log = _log(ev["partido"], "shots", "Total", 24.5, "fp", CURRENT)
-    log["fecha"] = pd.date_range("2027-01-01", periods=2 * n).strftime("%Y-%m-%d")
-    e = rmd.attach_era(ev, log)
-    row = rmd.calibration_drift(ev).to_dict("records")[0]
-    last = len(rmd.DEPLOYMENTS) - 1
-    return rmd.refit_reasons(row, rmd._halves(row, e, log, pd.DataFrame(), last))
-
-
-def test_a_refit_needs_the_drift_in_both_halves():
-    assert _refit(0.75, 0.75)["action"] == "refit"
-    burst = _refit(0.85, 0.60)                  # a bad spell that ended
-    assert not burst["persistent"] and burst["action"] == "watch"
-
-
-def test_a_significant_but_tiny_bias_is_not_worth_a_refit():
-    row = {"kind": "calibration", "expected": 0.300, "actual": 0.310}
-    assert rmd.refit_reasons(row, [4.0, 4.0])["action"] == "watch"
-    row = {"kind": "count", "expected": 26.0, "actual": 28.0}
-    assert rmd.refit_reasons(row, [4.0, 4.0])["action"] == "refit"
+def test_a_refit_needs_both_strength_and_size():
+    line = {"kind": "calibration", "expected": 0.30, "actual": 0.36}
+    count = {"kind": "count", "expected": 26.0, "actual": 28.0}
+    assert rmd.action({**line, "z": 4.2}) == rmd.action({**count, "z": -4.2}) == "refit"
+    assert rmd.action({**line, "z": 3.5}) == "watch"                     # one season in two has one by luck
+    assert rmd.action({**line, "actual": 0.31, "z": 4.2}) == "watch"     # sure, and too small to matter
+    assert rmd.action({**count, "actual": 26.5, "z": 4.2}) == "watch"
 
 
 def test_the_daily_run_says_the_drift_out_loud():
@@ -151,4 +136,5 @@ def test_the_daily_run_says_the_drift_out_loud():
         {**a, "action": "refit"}, {**a, "action": "watch"}]}}}
     out = rmd.announce(r)
     assert out[0].startswith("::warning") and out[1].startswith("::notice")
-    assert rmd.announce({"as_of": "", "windows": {}}) == []
+    assert rmd.announce({"as_of": "", "windows": {"deployment": {"alerts": []}}}) == []
+    assert "no se ha juzgado" in rmd.announce({"as_of": "", "windows": {}})[0]   # missing is not quiet

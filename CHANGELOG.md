@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
+
+### Fixed
+- **Nearly every drift verdict was "undecided".** The report judged an alert on
+  the newest `model_fp`, which every refit changes, so it never had the 60
+  observations it asks for. It now groups by deployment
+  (`serving/deployments.py`, shared with the live evaluation): 8 of 10 alerts
+  undecided becomes 1. A test fails when the engine's parameters change and
+  nobody adds the deployment.
+- **A drifting market left the daily run green and silent.** The run now prints
+  the alerts of the model in force as annotations. It never fails the run.
+
+### Added
+- **A rule for proposing a refit:** |z| >= 4 and at least two points (3% for a
+  per-match count). Simulated on this season's log, it is wrong in 3.3% of
+  seasons and sees September's shots bias within 250 matches 95% of the time.
+  The first version, fixed beforehand, missed both targets and is on record.
+- TFG material: source inventory, experiment history, and the live calibration
+  and RPS figures (`scripts/tfg/figures.py`).
+
+### Known
+- Player shots drift on the deployed model: over 1.5 is published at 22.2% and
+  happens 28.8% of the time (n = 833, z = +5.1). Not fixed here.
+
 ## Unreleased — Web audit: the visitor's whole path and accessibility (2026-12-27)
 
 ### Added

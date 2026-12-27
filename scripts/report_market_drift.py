@@ -32,8 +32,7 @@ used the fingerprint, which every refit changes, and nearly every verdict was
 "undecided" for lack of matches.
 
 The `deployment` window reads only the model in force, and says of each alert
-whether it is worth a refit: live, on the same side in both halves by date, and
-large enough to matter. Proposing is not deploying. A window of
+whether it is worth a refit: |z| >= 4 and large enough to matter. Proposing is not deploying. A window of
 calendar days cannot do this: October fixtures logged before PR #25 are priced
 by the September model, so match date is not model version.
 
@@ -60,9 +59,10 @@ FOUND = ROOT / "data/processed/foundation_big5_multi_season.csv"
 OUT = ROOT / "data/processed/logs/market_drift.json"
 Z_ALERT = 3.0
 MIN_N = 60
-# When a live alert becomes "propose a refit". Fixed before it was simulated:
+# When a live alert becomes "propose a refit": z over 100 rows read every week,
+# and a size that matters. Why these, and the version that failed first:
 # docs/tfg/registro/2026-12-27-criterio-reajuste.md
-Z_HALF = 2.0        # both halves by date, same side
+Z_REFIT = 4.0
 MIN_PP = 0.02       # a probability off by two points
 MIN_REL = 0.03      # a per-match count off by 3%
 # expectation column pairs in the log -> actual column pairs in the foundation.
@@ -193,40 +193,11 @@ def deployment_table(e: pd.DataFrame, log: pd.DataFrame, found: pd.DataFrame, i:
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 
 
-def _halves(row: dict, e: pd.DataFrame, log: pd.DataFrame, found: pd.DataFrame, i: int) -> list[float]:
-    """z of the first and second half by date of one row of `deployment_table`."""
-    if row["kind"] == "calibration":
-        g = e[(e["deploy"] == i) & ~e["mercado_id"].isin(PICK_ONE)]
-        scope = np.where(g["es_jugador"], "players", g["ambito"].astype(str))
-        name = (g["mercado_id"].astype(str) + " " + g["linea"].astype(str)).str.strip()
-        g = g[(name == row["market"]) & (scope == row["scope"])].sort_values("fecha", kind="stable")
-        half, table = len(g) // 2, calibration_drift
-    else:
-        g = log[(log["mercado"] == "1X2") & (deployment_index(log["model_fp"], log) == i)]
-        if row["scope"] != "all":
-            found = found[found["competition"] == row["scope"]]
-        played = set(zip(found["home_team"], found["away_team"], found["date"].astype(str).str[:10]))
-        g = g[[k in played for k in zip(g["home"], g["away"], g["fecha"])]].sort_values("fecha", kind="stable")
-        half = len(g) // 2
-
-        def table(part: pd.DataFrame) -> pd.DataFrame:
-            c = count_drift(part, found)
-            return c[(c["market"] == row["market"]) & (c["scope"] == row["scope"])] if len(c) else c
-    out = []
-    for part in (g.iloc[:half], g.iloc[half:]):
-        t = table(part)
-        out.append(float(t["z"].iloc[0]) if len(t) else 0.0)
-    return out
-
-
-def refit_reasons(row: dict, halves: list[float]) -> dict:
-    """`persistent`, `sized` and the action they lead to, for one live alert."""
-    off = row["actual"] - row["expected"]
-    sized = abs(off) >= (MIN_PP if row["kind"] == "calibration" else MIN_REL * row["expected"])
-    side = np.sign(off)
-    persistent = all(np.sign(z) == side and abs(z) >= Z_HALF for z in halves)
-    return {"halves": halves, "persistent": bool(persistent), "sized": bool(sized),
-            "action": "refit" if persistent and sized else "watch"}
+def action(row: dict) -> str:
+    """"refit" for an alert worth opening an experiment over, else "watch"."""
+    sized = abs(row["actual"] - row["expected"]) >= (
+        MIN_PP if row["kind"] == "calibration" else MIN_REL * row["expected"])
+    return "refit" if sized and abs(row["z"]) >= Z_REFIT else "watch"
 
 
 def era_verdicts(alerts: list[dict], ev: pd.DataFrame, log: pd.DataFrame,
@@ -305,7 +276,7 @@ def report(as_of: pd.Timestamp | None = None) -> dict:
             t["alert"] = (t["z"].abs() >= Z_ALERT) & (t["n"] >= MIN_N)
             alerts = t[t["alert"]].sort_values("z", key=abs, ascending=False).to_dict("records")
         for a in alerts:
-            a.update(refit_reasons(a, _halves(a, e, log, found, last)))
+            a["action"] = action(a)
         out["windows"]["deployment"] = {"since": DEPLOYMENTS[last][0], "model": DEPLOYMENTS[last][1],
                                         "rows": t.to_dict("records"), "alerts": alerts}
     out["eras"] = (attach_era(ev, log)
@@ -319,7 +290,9 @@ def report(as_of: pd.Timestamp | None = None) -> dict:
 def announce(r: dict) -> list[str]:
     """The alerts of the model in force as GitHub annotations: a green run whose
     only trace of a drift is a JSON file is a drift nobody reads."""
-    w = r["windows"].get("deployment") or {"alerts": []}
+    w = r["windows"].get("deployment")
+    if w is None:       # not the same as quiet, and must not read like it
+        return ["::warning title=Deriva::El informe no trae el modelo vigente: no se ha juzgado nada."]
     lines = []
     for a in w["alerts"]:
         refit = a["action"] == "refit"
