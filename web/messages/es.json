@@ -48,7 +48,8 @@
     "providerEmail": "Correo",
     "providerGoogle": "Google",
     "memberSince": "Cuenta creada",
-    "nothingSavedYet": "Hoy la cuenta no guarda más que tu nombre y tu dirección. Los favoritos, los ajustes y el progreso de SquadLab vienen después.",
+    "privacyLink": "Qué datos se guardan y cómo borrarlos",
+    "nothingSavedYet": "La cuenta guarda tus favoritos, tus ajustes y tus partidas de SquadLab, con su progreso, logros y álbum. En Ajustes tienes el detalle.",
     "deleteTitle": "Borrar esta cuenta",
     "deleteBody": "Borra la cuenta y todo lo que haya guardado en ella. No se puede deshacer y no se queda ninguna copia.",
     "deleteAccount": "Borrar cuenta",
@@ -139,6 +140,7 @@
       "note": "Sin cuenta. Sin instalar nada."
     },
     "footer": {
+      "privacy": "Privacidad",
       "built": "Construido y operado en solitario.",
       "rights": "Todos los derechos reservados.",
       "disclaimer": "Para análisis y entretenimiento. No es consejo de apuestas. +18."
@@ -713,12 +715,14 @@
     "dataSection": "Tus datos y privacidad",
     "dataLead": "Mundialytics es un proyecto personal sin ánimo de lucro. No hay publicidad, no hay seguimiento de terceros y no se venden datos.",
     "dataStored": "Qué se guarda",
-    "dataStoredBody": "Tu nombre, tu correo, el proveedor de inicio de sesión (Google o contraseña), preferencias de idioma, tema y formato de cuotas, los equipos que sigas, las partidas de SquadLab y tu progreso (nivel, logros y álbum de cartas). Nada más.",
+    "dataStoredBody": "Tu nombre, tu correo y, si entras con Google, tu foto y las claves de acceso que Google nos da; si usas contraseña, solo su resumen cifrado. También tus preferencias de idioma y tema, los equipos y competiciones que sigas, las partidas de SquadLab y tu progreso (nivel, logros y álbum de cartas). Se usan dos cookies propias: la de sesión y la de idioma.",
+    "dataLogs": "Registros técnicos",
+    "dataLogsBody": "Como cualquier servidor web, el nuestro anota cada petición con su dirección IP, el navegador y la página pedida, y el registro de correos incluye la dirección a la que se envían. Sirve para detectar fallos y abusos, y no se cruza con tu actividad en la cuenta.",
     "dataNotStored": "Qué no se guarda",
-    "dataNotStoredBody": "No se registra tu navegación por el sitio, no se guardan cookies de terceros, no se recoge información del dispositivo y no hay ningún píxel de seguimiento ni herramienta de analítica.",
+    "dataNotStoredBody": "Tu sesión no guarda la IP ni el navegador. No hay cookies de terceros, píxeles de seguimiento ni herramientas de analítica.",
     "dataRights": "Tus derechos",
-    "dataRightsBody": "Puedes borrar tu cuenta en cualquier momento desde esta misma página. El borrado es inmediato, completo y sin copia: todas las tablas que referencian tu identidad se eliminan en cascada. No conservamos ningún dato después del borrado.",
-    "dataContact": "Si tienes preguntas sobre el tratamiento de tus datos, escribe a la dirección que aparece al pie de la página.",
+    "dataRightsBody": "Puedes borrar tu cuenta en cualquier momento desde Ajustes. El borrado en la base de datos es inmediato y arrastra todo lo que cuelga de tu cuenta. Las copias de seguridad se conservan unos 14 días, así que tus datos pueden seguir en ellas hasta que caduquen.",
+    "dataContact": "Para cualquier pregunta sobre tus datos, escribe a",
     "deleteSection": "Borrar esta cuenta",
     "dangerZone": "Zona irreversible"
   },

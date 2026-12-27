@@ -1636,6 +1636,27 @@ def squadlab_historic(pool: str = "campeones", seed: int = 7) -> dict:
         raise HTTPException(400, str(exc)) from exc
 
 
+class CardsRequest(BaseModel):
+    # a full squad: the eleven and the seven reserves
+    cards: list[str] = Field(min_length=1, max_length=18)
+
+
+@app.post("/squadlab/cards")
+def squadlab_cards(req: CardsRequest) -> dict:
+    """The catalogue's own version of these cards, by id.
+
+    The web app scores a finished run (achievements, album) on what a card IS,
+    not on what the browser says it is. An unknown id is a 400: a squad with one
+    in it was not drafted here.
+    """
+    from api import squadlab as sl
+
+    found = sl.resolve_cards(req.cards)
+    if len(found) != len(req.cards):
+        raise HTTPException(400, "The squad has a card the catalogue does not know")
+    return {"cards": [sl._card_entry(c) for c in found]}
+
+
 @app.post("/squadlab/season")
 def squadlab_season(req: SeasonRequest) -> dict:
     """Play the whole Champions League once with the chosen eleven and bench.

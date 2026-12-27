@@ -821,6 +821,19 @@ export const api = {
     }
     return (await res.json()) as SquadDeal;
   },
+  // The catalogue's own cards, by id: what the server scores a finished run on.
+  squadCards: async (cards: string[]) => {
+    const res = await fetch(`${apiBase()}/squadlab/cards`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ cards }),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      throw new ApiError(`cards returned ${res.status}`, res.status);
+    }
+    return ((await res.json()) as { cards: SquadPlayer[] }).cards;
+  },
   playChampions: async (squad: string[], mode: string, bench: string[] = [], seed?: number) => {
     // A POST carrying a squad the user just invented: nothing to cache, since
     // no two visitors send the same body, and each play takes a random slot in

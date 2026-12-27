@@ -48,7 +48,8 @@
     "providerEmail": "Email",
     "providerGoogle": "Google",
     "memberSince": "Account created",
-    "nothingSavedYet": "The account holds nothing but your name and address today. Favourites, settings and SquadLab progress move here next.",
+    "privacyLink": "What data is kept, and how to delete it",
+    "nothingSavedYet": "The account keeps your favourites, your settings and your SquadLab runs, with their progress, achievements and album. Settings has the detail.",
     "deleteTitle": "Delete this account",
     "deleteBody": "It deletes the account and everything stored against it. There is no undo, and no copy kept.",
     "deleteAccount": "Delete account",
@@ -139,6 +140,7 @@
       "note": "No account needed. Nothing to install."
     },
     "footer": {
+      "privacy": "Privacy",
       "built": "Built and operated solo.",
       "rights": "All rights reserved.",
       "disclaimer": "For analysis and entertainment. Not betting advice. 18+."
@@ -713,12 +715,14 @@
     "dataSection": "Your data and privacy",
     "dataLead": "Mundialytics is a personal, non-commercial project. There is no advertising, no third-party tracking and no data sold.",
     "dataStored": "What is stored",
-    "dataStoredBody": "Your name, email, sign-in provider (Google or password), language, theme and odds-format preferences, teams you follow, SquadLab runs and your progress (level, achievements and card album). Nothing else.",
+    "dataStoredBody": "Your name, your email and, if you sign in with Google, your picture and the access tokens Google gives us; if you use a password, only its hash. Also your language and theme preferences, the teams and competitions you follow, your SquadLab runs and your progress (level, achievements and card album). The site sets two cookies of its own: the session and the language.",
+    "dataLogs": "Technical logs",
+    "dataLogsBody": "Like any web server, ours notes each request with its IP address, browser and the page asked for, and the mail log includes the address a message goes to. They are there to find faults and abuse, and are not matched with what you do in your account.",
     "dataNotStored": "What is not stored",
-    "dataNotStoredBody": "Your browsing on this site is not tracked, no third-party cookies are set, no device information is collected and there is no tracking pixel or analytics tool.",
+    "dataNotStoredBody": "Your session does not store your IP or browser. There are no third-party cookies, tracking pixels or analytics tools.",
     "dataRights": "Your rights",
-    "dataRightsBody": "You can delete your account at any time from this very page. Deletion is immediate, complete and leaves no copy behind: every table that references your identity is dropped in a cascade. No data is retained after deletion.",
-    "dataContact": "If you have questions about how your data is handled, write to the address at the bottom of the page.",
+    "dataRightsBody": "You can delete your account at any time from Settings. Deletion from the database is immediate and takes everything attached to your account. Backups are kept for about 14 days, so your data may remain in them until they expire.",
+    "dataContact": "For any question about your data, write to",
     "deleteSection": "Delete this account",
     "dangerZone": "Irreversible zone"
   },

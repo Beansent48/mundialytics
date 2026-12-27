@@ -208,6 +208,14 @@ export function SignInForm({
         </Button>
       </form>
 
+      {signingUp ? (
+        <p className="mt-4 text-center text-[0.76rem] text-dim">
+          <Link href="/privacy" className="hover:underline">
+            {t("privacyLink")}
+          </Link>
+        </p>
+      ) : null}
+
       <p className="mt-6 text-center text-[0.84rem] text-muted">
         {signingUp ? t("haveAccount") : t("noAccount")}{" "}
         <Link

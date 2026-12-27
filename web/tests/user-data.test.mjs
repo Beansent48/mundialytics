@@ -280,6 +280,85 @@ test("the account layer keeps each account to its own rows", async (t) => {
     assert.equal((await post({ lineup: short })).status, 400, "ten men");
   });
 
+  await t.test("the cards are the catalogue's, whatever the browser says", async () => {
+    const before = (await (await b.call("/api/user/profile")).json()).achievements;
+    assert.ok(before.length > 0, "the catalogue seeds itself on a new database");
+
+    // The same real squad, relabelled as eighteen 99-rated icons.
+    const forged = Object.fromEntries(
+      Object.entries(squad).map(([slot, card]) => [
+        slot,
+        { ...card, kind: "icono", overall: 99, display: "Forged" },
+      ]),
+    );
+    const id = crypto.randomUUID();
+    const res = await b.call("/api/user/squadlab/runs", {
+      method: "POST",
+      ...json({ id, mode: "sandbox", seed: 1, squad: forged, rerolls: {}, status: "finished", lineup }),
+    });
+    assert.equal(res.status, 200);
+    const { gamification } = await res.json();
+    assert.ok(gamification, "the run is scored");
+    const icons = Object.values(squad).filter((c) => c.kind === "icono").length;
+    assert.equal(gamification.newAchievements.includes("draft_two_icons"), icons >= 2);
+
+    const album = await (await b.call("/api/user/album")).json();
+    const real = new Map(Object.values(squad).map((c) => [c.player, c]));
+    assert.equal(album.length, real.size);
+    for (const card of album) {
+      assert.equal(card.kind, real.get(card.cardId).kind);
+      assert.equal(card.overall, Math.round(real.get(card.cardId).overall));
+      assert.notEqual(card.display, "Forged");
+    }
+    const run = await (await b.call(`/api/user/squadlab/runs/${id}`)).json();
+    assert.deepEqual(
+      Object.values(run.squad).map((c) => c.overall).sort(),
+      Object.values(squad).map((c) => c.overall).sort(),
+      "the stored squad is the catalogue's too",
+    );
+  });
+
+  await t.test("a squad with an invented or repeated card is refused", async () => {
+    const [first, second] = Object.keys(squad);
+    const reserve = Object.keys(squad).find((slot) => lineup.bench.includes(squad[slot].player));
+    const post = (cards) =>
+      b.call("/api/user/squadlab/runs", {
+        method: "POST",
+        ...json({
+          id: crypto.randomUUID(), mode: "sandbox", seed: 1, squad: cards, rerolls: {},
+          status: "finished", lineup: { xi: lineup.xi, bench: [] },
+        }),
+      });
+    const invented = { ...squad, [reserve]: { player: "no_such_card", kind: "icono", overall: 99 } };
+    assert.equal((await post(invented)).status, 400, "an unknown id");
+    assert.equal((await post({ ...squad, [reserve]: squad[first] })).status, 400, "a repeated card");
+    assert.equal((await post({ ...squad, extra: squad[second] })).status, 400, "nineteen cards");
+  });
+
+  await t.test("finishing the same run twice at once scores it once", async () => {
+    const xpOf = async () => (await (await b.call("/api/user/progress")).json()).xp;
+    const before = await xpOf();
+    const body = json({
+      id: crypto.randomUUID(), mode: "sandbox", seed: 1, squad, rerolls: {},
+      status: "finished", lineup,
+    });
+    const answers = await Promise.all(
+      [1, 2, 3].map(async () =>
+        (await b.call("/api/user/squadlab/runs", { method: "POST", ...body })).json(),
+      ),
+    );
+    const scored = answers.filter((x) => x.gamification);
+    assert.equal(scored.length, 1);
+    assert.equal(await xpOf(), before + scored[0].gamification.xpEarned);
+    assert.equal(new Set(answers.map((x) => x.result.stage)).size, 1, "one season, not three");
+  });
+
+  await t.test("a session keeps neither the IP nor the browser", async () => {
+    const { session } = await (await a.call("/api/auth/get-session")).json();
+    assert.ok(!session.ipAddress);
+    assert.ok(!session.userAgent);
+  });
+
   await t.test("another account's run is a 404, not a 403", async () => {
     // 403 would confirm it exists, which is itself the leak.
     assert.equal((await b.call(`/api/user/squadlab/runs/${runId}`)).status, 404);

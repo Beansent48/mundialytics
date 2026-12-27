@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 
 import {
   achievement,
@@ -89,6 +89,7 @@ export type UserAchievementRow = {
 };
 
 export async function readAchievements(userId: string): Promise<UserAchievementRow[]> {
+  await ensureCatalogue();
   const rows = await getDb()
     .select({
       code: achievement.code,
@@ -122,6 +123,10 @@ async function awardAchievements(
 ): Promise<{ newCodes: string[]; xpEarned: number }> {
   if (!codes.length) return { newCodes: [], xpEarned: 0 };
 
+  // The award references the catalogue row, so an unseeded database would
+  // refuse it and the run would lose its XP with it.
+  await ensureCatalogue();
+
   const existing = await getDb()
     .select({ code: userAchievement.code })
     .from(userAchievement)
@@ -136,16 +141,20 @@ async function awardAchievements(
   const newCodes = codes.filter((c) => !owned.has(c));
   if (!newCodes.length) return { newCodes: [], xpEarned: 0 };
 
-  await getDb()
+  // Only what this call inserted pays: two runs finishing at once can both
+  // find the same achievement missing.
+  const inserted = await getDb()
     .insert(userAchievement)
     .values(newCodes.map((code) => ({ userId, code })))
-    .onConflictDoNothing();
+    .onConflictDoNothing()
+    .returning({ code: userAchievement.code });
+  const awarded = inserted.map((row) => row.code);
 
   // Sum up XP from the catalogue
   const catalogue = new Map(ACHIEVEMENT_CATALOGUE.map((a) => [a.code, a.points]));
-  const xpEarned = newCodes.reduce((sum, c) => sum + (catalogue.get(c) ?? 0), 0);
+  const xpEarned = awarded.reduce((sum, c) => sum + (catalogue.get(c) ?? 0), 0);
 
-  return { newCodes, xpEarned };
+  return { newCodes: awarded, xpEarned };
 }
 
 // ── Album ───────────────────────────────────────────────────────────────────
@@ -261,6 +270,7 @@ export async function readProfileStats(userId: string): Promise<ProfileStats> {
   let bestMatchGoals = 0;
 
   const stageRank: Record<string, number> = {
+    "Eliminado en la fase liga": 1,
     "Eliminado en fase de liga": 1,
     "Eliminated in league phase": 1,
     "Eliminado en playoff": 2,
@@ -336,6 +346,7 @@ export type PostRunResult = {
  */
 export async function processFinishedRun(
   userId: string,
+  runId: string,
   mode: string,
   result: SquadSeason | LeagueSeason,
   squad: Record<string, { player: string; kind: string; display: string; position: string; overall: number; league?: string }>,
@@ -347,11 +358,19 @@ export async function processFinishedRun(
   // 1. Collect cards into the album
   await collectCards(userId, squad);
 
-  // 2. Load all finished runs for collection achievements
+  // 2. Load the OTHER finished runs for collection achievements. This one is
+  // already stored, and the detectors add it themselves: loading it too counted
+  // it twice, so "10 runs" was awarded on the ninth.
   const allRunRows = await getDb()
     .select({ result: squadlabRun.result, squad: squadlabRun.squad })
     .from(squadlabRun)
-    .where(and(eq(squadlabRun.userId, userId), eq(squadlabRun.status, "finished")));
+    .where(
+      and(
+        eq(squadlabRun.userId, userId),
+        eq(squadlabRun.status, "finished"),
+        ne(squadlabRun.id, runId),
+      ),
+    );
 
   const allRuns = allRunRows
     .filter((r) => r.result)
@@ -388,6 +407,23 @@ export async function processFinishedRun(
 }
 
 // ── Seed achievements ───────────────────────────────────────────────────────
+
+let catalogueReady: Promise<void> | null = null;
+
+/**
+ * Bring the catalogue table in line with the code, once per process.
+ *
+ * It used to be a POST somebody had to remember after each deployment, and on a
+ * database where nobody had, every award failed on its foreign key. A failure
+ * is not remembered, so the next request tries again.
+ */
+function ensureCatalogue(): Promise<void> {
+  catalogueReady ??= seedAchievements("es").catch((error) => {
+    catalogueReady = null;
+    throw error;
+  });
+  return catalogueReady;
+}
 
 export async function seedAchievements(locale: "es" | "en" = "es"): Promise<void> {
   const rows = ACHIEVEMENT_CATALOGUE.map((a) => ({

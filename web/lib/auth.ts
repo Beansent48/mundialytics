@@ -63,6 +63,18 @@ export const auth = betterAuth({
     // it against a live database.
     deleteUser: { enabled: true },
   },
+  databaseHooks: {
+    session: {
+      create: {
+        // Better Auth stores the IP and the browser of every session. Nothing
+        // here reads them and the privacy page says they are not kept, so they
+        // are not. The rate limiter is unaffected: it reads the request.
+        before: async (session) => ({
+          data: { ...session, ipAddress: null, userAgent: null },
+        }),
+      },
+    },
+  },
   account: {
     accountLinking: {
       // Signing up with an address and later using Google on the same address

@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 
 import {
   squadlabRun,
@@ -251,11 +251,12 @@ export type RunInput = {
  * final: once `status` is `finished` the result it recorded is never
  * overwritten, because the run cannot be replayed into the same tournament
  * after the data moves under it.
+ *
+ * `written` says whether THIS call stored the row. The check is in the upsert's
+ * own WHERE, so of two requests finishing the same run at once exactly one gets
+ * `true`, and only that one may award XP for it.
  */
 export async function saveRun(userId: string, input: RunInput) {
-  const existing = await readRun(userId, input.id);
-  if (existing?.status === "finished") return existing;
-
   const values = {
     id: input.id,
     userId,
@@ -268,7 +269,7 @@ export async function saveRun(userId: string, input: RunInput) {
     competition: input.competition,
     engineFingerprint: input.engineFingerprint,
   };
-  await getDb()
+  const stored = await getDb()
     .insert(squadlabRun)
     .values(values)
     .onConflictDoUpdate({
@@ -281,11 +282,12 @@ export async function saveRun(userId: string, input: RunInput) {
         competition: values.competition,
         engineFingerprint: values.engineFingerprint,
       },
-      // Belt and braces next to the ownership check above: a conflict on a
-      // primary key someone else owns must not update their row.
-      where: eq(squadlabRun.userId, userId),
-    });
-  return readRun(userId, input.id);
+      // A conflict on a primary key someone else owns must not update their
+      // row, and a finished run is never overwritten.
+      where: and(eq(squadlabRun.userId, userId), ne(squadlabRun.status, "finished")),
+    })
+    .returning({ id: squadlabRun.id });
+  return { run: await readRun(userId, input.id), written: stored.length > 0 };
 }
 
 export async function deleteRun(userId: string, id: string): Promise<boolean> {

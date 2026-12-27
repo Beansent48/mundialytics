@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 
+import { DataPrivacy } from "@/components/account/data-privacy";
 import { DeleteAccount } from "@/components/account/delete-account";
 import { PreferencesForm } from "@/components/account/preferences-form";
 import { SignOutButton } from "@/components/account/sign-out-button";
@@ -179,31 +180,7 @@ export default async function SettingsPage({
             {t("dataSection")}
           </h2>
         </div>
-        <p className="mt-3 text-[0.87rem] leading-relaxed text-muted">
-          {t("dataLead")}
-        </p>
-
-        <div className="mt-7 space-y-6">
-          <div>
-            <h3 className="text-[0.82rem] font-semibold">{t("dataStored")}</h3>
-            <p className="mt-1 text-[0.84rem] leading-relaxed text-muted">
-              {t("dataStoredBody")}
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[0.82rem] font-semibold">{t("dataNotStored")}</h3>
-            <p className="mt-1 text-[0.84rem] leading-relaxed text-muted">
-              {t("dataNotStoredBody")}
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[0.82rem] font-semibold">{t("dataRights")}</h3>
-            <p className="mt-1 text-[0.84rem] leading-relaxed text-muted">
-              {t("dataRightsBody")}
-            </p>
-          </div>
-          <p className="text-[0.82rem] text-dim">{t("dataContact")}</p>
-        </div>
+        <DataPrivacy />
       </section>
 
       <hr className="my-10 border-border" />
