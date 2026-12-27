@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased — Web audit: the visitor's whole path and accessibility (2026-12-27)
+
+### Added
+- A "skip to content" link, one-stop tabs moved with the arrows, tables that scroll with the
+  keyboard, and goals read out during a live match.
+- The profile opens on the achievements, with a filter (all, earned, to earn). Statistics,
+  level rewards and activity share a "Progress" tab, and a new account is told where to start.
+- The general ranking is in the phone menu.
+
+### Changed
+- Text colours of both themes reach the WCAG AA contrast (4.5:1), and the focus ring is solid.
+- Signing in goes back to the page it was started from, and an open session skips the form.
+- `/account` repeated Settings and now leads there.
+
+### Fixed
+- A friend who opened a duel's invitation signed out lost the room's code on signing in.
+- With the network down, the sign-in and password buttons kept spinning for ever.
+- A profile that failed to load was a blank page, and a loading one said "sign in".
+- Finishing a league from second to sixth paid 50 XP, less than mid-table: the web expected
+  other names than the engine's. It now pays 200 (Champions places) or 150 (Europa League).
+- In the light theme the empty bench slots were white on white.
+- The closed phone menu took eight invisible stops of the Tab key.
+- Rounds and finishes were in Spanish on the English site.
+- Scrolling a card's story on a phone closed it, and its button covered the player's name.
+- `/squadlab` could stay on "warming up" for good if it was built before the engine was ready.
+
 ## Unreleased — Notices, achievements and a general ranking (2026-12-27)
 
 ### Added
