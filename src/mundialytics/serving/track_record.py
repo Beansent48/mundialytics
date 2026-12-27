@@ -597,7 +597,10 @@ def evaluate_log(df_clubs: pd.DataFrame,
             real = "1" if r.home_goals > r.away_goals else ("X" if r.home_goals == r.away_goals else "2")
             hit = float(r.seleccion == real)
         elif mk == "Goles":
-            over = (r.home_goals + r.away_goals) > float(r.linea)
+            actual = {"Total": r.home_goals + r.away_goals,
+                      "Local": r.home_goals,
+                      "Visitante": r.away_goals}.get(r.ambito, r.home_goals + r.away_goals)
+            over = actual > float(r.linea)
             hit = float(over == (r.seleccion == "OVER"))
         elif mk in EVENT_COLS:
             hc, ac = EVENT_COLS[mk]
