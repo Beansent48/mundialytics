@@ -83,31 +83,58 @@ def test_a_rows_era_is_the_model_that_priced_it_not_its_month():
     ev = pd.DataFrame({"partido": ["p1", "p2"], "mercado_id": "shots", "ambito": "Total",
                        "linea": ["22.5", "22.5"], "acierto": [1.0, 1.0]})
     assert list(rmd.attach_era(ev, log)["era"]) == [rmd.ERA_NONE, "fp_new"]
-    assert rmd.era_order(rmd.attach_era(ev, log)) == [rmd.ERA_NONE, "fp_new"]
+
+
+CURRENT = rmd.DEPLOYMENTS[-1][0]          # the model in force, whichever it is
+
+
+def _served(fp, n, happened, start=CURRENT, prefix="m", p=0.6):
+    """n settled shots predictions from one fingerprint, a match a day."""
+    names = [f"{prefix}{i}" for i in range(n)]
+    days = pd.date_range("2027-01-01", periods=n).strftime("%Y-%m-%d")
+    return (_ev(p, happened, n=n).assign(partido=names),
+            _log(names, "shots", "Total", 24.5, fp, start).assign(fecha=days))
+
+
+def _verdict(*served):
+    ev, log = (pd.concat(x, ignore_index=True) for x in zip(*served))
+    pooled = rmd.calibration_drift(ev).to_dict("records")
+    return rmd.era_verdicts(pooled, ev, log, pd.DataFrame())[0]
 
 
 def test_a_pooled_alert_is_never_blamed_on_a_superseded_model():
-    """With too few results on the newest era the verdict is undecided, not a
-    reading taken from the era before it."""
-    n_old, n_new = 400, 10
-    ev = pd.concat([
-        _ev(0.6, 0.85, n=n_old).assign(partido=[f"old{i}" for i in range(n_old)]),
-        _ev(0.6, 0.60, n=n_new).assign(partido=[f"new{i}" for i in range(n_new)])])
-    log = pd.concat([
-        _log([f"old{i}" for i in range(n_old)], "shots", "Total", 24.5, None, "2026-09-18"),
-        _log([f"new{i}" for i in range(n_new)], "shots", "Total", 24.5, "fp_new", "2026-10-05")])
-    pooled = rmd.calibration_drift(ev).to_dict("records")
-    pooled[0]["kind"] = "calibration"
-    v = rmd.era_verdicts(pooled, ev, log, pd.DataFrame())[0]
-    assert v["era"] == "fp_new" and v["n"] == n_new
-    assert v["status"] == "undecided"          # not "live" off the 400 old rows
+    """With too few results on the model in force the verdict is undecided, not
+    a reading taken from the one before it."""
+    v = _verdict(_served(None, 400, 0.85, "2026-09-18", "old"), _served("fp_new", 10, 0.6))
+    assert v["n"] == 10 and v["status"] == "undecided"     # not "live" off the 400 old rows
 
 
 def test_an_alert_still_there_on_the_newest_model_stays_live():
-    n = 400
-    ev = _ev(0.6, 0.85, n=n).assign(partido=[f"m{i}" for i in range(n)])
-    log = _log([f"m{i}" for i in range(n)], "shots", "Total", 24.5, "fp_new", "2026-10-05")
-    pooled = rmd.calibration_drift(ev).to_dict("records")
-    pooled[0]["kind"] = "calibration"
-    v = rmd.era_verdicts(pooled, ev, log, pd.DataFrame())[0]
-    assert v["era"] == "fp_new" and v["status"] == "live" and v["z"] >= rmd.Z_ALERT
+    v = _verdict(_served("fp_new", 400, 0.85))
+    assert v["status"] == "live" and v["z"] >= rmd.Z_ALERT
+
+
+def test_a_refit_does_not_restart_the_count():
+    """Ten weekly refits of one model are one sample. Judged by fingerprint, 40
+    matches at a time, this alert was undecided for ever."""
+    v = _verdict(*[_served(f"fp{k}", 40, 0.85, prefix=f"w{k}-") for k in range(10)])
+    assert v["n"] == 400 and v["status"] == "live"
+
+
+def test_a_refit_needs_both_strength_and_size():
+    line = {"kind": "calibration", "expected": 0.30, "actual": 0.36}
+    count = {"kind": "count", "expected": 26.0, "actual": 28.0}
+    assert rmd.action({**line, "z": 4.2}) == rmd.action({**count, "z": -4.2}) == "refit"
+    assert rmd.action({**line, "z": 3.5}) == "watch"                     # one season in two has one by luck
+    assert rmd.action({**line, "actual": 0.31, "z": 4.2}) == "watch"     # sure, and too small to matter
+    assert rmd.action({**count, "actual": 26.5, "z": 4.2}) == "watch"
+
+
+def test_the_daily_run_says_the_drift_out_loud():
+    a = {"market": "shots 24.5", "scope": "Total", "expected": 0.6, "actual": 0.7, "n": 100, "z": 4.0}
+    r = {"as_of": "2027-01-10", "windows": {"deployment": {"alerts": [
+        {**a, "action": "refit"}, {**a, "action": "watch"}]}}}
+    out = rmd.announce(r)
+    assert out[0].startswith("::warning") and out[1].startswith("::notice")
+    assert rmd.announce({"as_of": "", "windows": {"deployment": {"alerts": []}}}) == []
+    assert "no se ha juzgado" in rmd.announce({"as_of": "", "windows": {}})[0]   # missing is not quiet

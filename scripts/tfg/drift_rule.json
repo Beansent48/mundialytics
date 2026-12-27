@@ -1,0 +1,37 @@
+{
+ "sims": 1000,
+ "line_rows": 64,
+ "count_rows": 36,
+ "weeks": 17,
+ "predictions": 79464,
+ "matches": 994,
+ "from": "2026-09-03",
+ "to": "2026-12-27",
+ "false_alarm_seasons": {
+  "lines": {
+   "alert": 0.47,
+   "refit": 0.022
+  },
+  "counts": {
+   "alert": 0.183,
+   "refit": 0.011
+  },
+  "both": {
+   "alert": 0.562,
+   "refit": 0.033
+  }
+ },
+ "shots_bias_per_match": 2.2,
+ "shots_miss_sd": 6.4,
+ "count_matches": 346,
+ "detected_by_matches": {
+  "50": 0.0,
+  "100": 0.333,
+  "150": 0.641,
+  "200": 0.854,
+  "250": 0.951,
+  "300": 0.989,
+  "350": 0.996,
+  "400": 0.998
+ }
+}

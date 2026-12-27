@@ -1,0 +1,255 @@
+{
+ "until": "2026-12-27",
+ "matches": 784,
+ "1x2": {
+  "matches": 784,
+  "ece": 0.0147,
+  "bins": [
+   {
+    "bin": "0.0-0.1",
+    "n": 133,
+    "predicho": 0.06,
+    "observado": 0.1053,
+    "ic": [
+     0.0637,
+     0.1689
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.1-0.2",
+    "n": 345,
+    "predicho": 0.1583,
+    "observado": 0.1536,
+    "ic": [
+     0.1194,
+     0.1955
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 888,
+    "predicho": 0.2496,
+    "observado": 0.2399,
+    "ic": [
+     0.2129,
+     0.269
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 291,
+    "predicho": 0.3478,
+    "observado": 0.3436,
+    "ic": [
+     0.2914,
+     0.3999
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 258,
+    "predicho": 0.448,
+    "observado": 0.4612,
+    "ic": [
+     0.4014,
+     0.5222
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 193,
+    "predicho": 0.5447,
+    "observado": 0.5648,
+    "ic": [
+     0.4942,
+     0.6328
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 119,
+    "predicho": 0.6478,
+    "observado": 0.6807,
+    "ic": [
+     0.5924,
+     0.7577
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 69,
+    "predicho": 0.7479,
+    "observado": 0.7391,
+    "ic": [
+     0.6249,
+     0.8281
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 36,
+    "predicho": 0.8467,
+    "observado": 0.7778,
+    "ic": [
+     0.6191,
+     0.8828
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 20,
+    "predicho": 0.9324,
+    "observado": 0.8,
+    "ic": [
+     0.584,
+     0.9193
+    ],
+    "dibujado": true
+   }
+  ]
+ },
+ "over25": {
+  "matches": 994,
+  "ece": 0.0365,
+  "bins": [
+   {
+    "bin": "0.3-0.4",
+    "n": 34,
+    "predicho": 0.3801,
+    "observado": 0.4118,
+    "ic": [
+     0.2637,
+     0.5778
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 207,
+    "predicho": 0.4602,
+    "observado": 0.5169,
+    "ic": [
+     0.4491,
+     0.5841
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 487,
+    "predicho": 0.5493,
+    "observado": 0.5914,
+    "ic": [
+     0.5472,
+     0.6342
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 189,
+    "predicho": 0.6417,
+    "observado": 0.6349,
+    "ic": [
+     0.5642,
+     0.7002
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 57,
+    "predicho": 0.7443,
+    "observado": 0.7368,
+    "ic": [
+     0.6102,
+     0.8335
+    ],
+    "dibujado": true
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 18,
+    "predicho": 0.8423,
+    "observado": 0.7778,
+    "ic": [
+     0.5478,
+     0.91
+    ],
+    "dibujado": false
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 2,
+    "predicho": 0.9514,
+    "observado": 1.0,
+    "ic": [
+     0.3424,
+     1.0
+    ],
+    "dibujado": false
+   }
+  ]
+ },
+ "rps": [
+  {
+   "grupo": "Hasta v0.62",
+   "n": 177,
+   "rps": 0.2006,
+   "ic": [
+    0.1832,
+    0.2188
+   ],
+   "tasas_base": 0.2296
+  },
+  {
+   "grupo": "v0.63: nivel de goles y afilado",
+   "n": 214,
+   "rps": 0.206,
+   "ic": [
+    0.1884,
+    0.2243
+   ],
+   "tasas_base": 0.2332
+  },
+  {
+   "grupo": "v0.75: peso del xG 0,70",
+   "n": 105,
+   "rps": 0.2032,
+   "ic": [
+    0.1807,
+    0.2264
+   ],
+   "tasas_base": 0.2339
+  },
+  {
+   "grupo": "Todas las ligas",
+   "n": 496,
+   "rps": 0.2035,
+   "ic": [
+    0.1925,
+    0.215
+   ],
+   "tasas_base": 0.2323
+  },
+  {
+   "grupo": "Europa (otro motor)",
+   "n": 288,
+   "rps": 0.1959,
+   "ic": [
+    0.1766,
+    0.2162
+   ],
+   "tasas_base": 0.2362
+  }
+ ]
+}

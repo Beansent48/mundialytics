@@ -145,7 +145,7 @@ portátil a servicio multiusuario reproducible y publicado. No como «hacer la w
 
 El 6.0 es el apartado que **justifica el capítulo entero**, y conviene abrirlo con
 él. Sin el catálogo, industrializar parece una decisión de gusto; con él, es la
-respuesta a 26 defectos corregidos y fechados, de los cuales **ninguno avisó a
+respuesta a 28 defectos corregidos y fechados, de los cuales **ninguno avisó a
 quien podía arreglarlo**: el sistema seguía respondiendo con algo creíble. Ese es el argumento, y la tabla está montada en
 `00-punto-de-partida.md`. Cada defecto nuevo que aparezca mientras trabajas suma
 una fila, así que no lo dejes para el final: ve añadiéndolo.
@@ -157,7 +157,7 @@ una fila, así que no lo dejes para el final: ve añadiéndolo.
 | 7.1 | Qué se registra de cada predicción: huella de modelo, lambdas, cutoff, provenance | *(listo)* |
 | 7.2 | Garantía de cobertura: por qué un hueco silencioso es peor que un fallo ruidoso | *(listo)* |
 | 7.3 | Informe de deriva: recuentos por partido y calibración de la línea | *(listo)* |
-| 7.4 | Criterio de reajuste y alertas | *(generar)* |
+| 7.4 | Criterio de reajuste y alertas | ficha del 27 de diciembre, `figuras/tfg-3` *(listo)* |
 | 7.5 | Incidentes reales y lo que se aprendió de ellos | *(listo)* |
 
 El 7.5 tiene material contado y fechado: la contaminación de plantillas al
@@ -167,7 +167,8 @@ guardarraíles se defiende muy bien.
 
 ## 8. Evaluación en vivo de la temporada 2026/27
 
-El capítulo con más valor y el que hay que generar entero. *(generar)*
+El capítulo con más valor. Figuras y cifras de 8.2 a 8.4 en la ficha «Anexos B y G» del
+27 de diciembre *(listo; se regeneran con `scripts/tfg/figures.py`)*.
 
 | Apartado | Contenido |
 |---|---|
@@ -230,12 +231,12 @@ Las cinco de la entrega inicial y la lista del final de este documento.
 | Anexo | Contenido | Estado |
 |---|---|---|
 | A | Registro de trabajo del TFG, generado desde `docs/tfg/registro/` | *(se llena solo si sigues la convención)* |
-| B | Inventario de fuentes: cobertura, licencia, estado | *(generar)* |
+| B | Inventario de fuentes: cobertura, licencia, estado | [B-fuentes](anexos/B-fuentes.md) *(listo; cuatro puntos por resolver)* |
 | C | Esquema de la fundación y de las tablas de cuentas | *(listo)* |
 | D | Reproducibilidad: entorno, comandos, suite de tests | *(listo)* |
 | E | Capturas del producto | `docs/img/` *(listo)* |
 | F | Delimitación verificable del punto de partida | *(listo)* |
-| G | Registro histórico de experimentos del proyecto previo, con cifras | *(generar desde el CHANGELOG)* |
+| G | Registro histórico de experimentos del proyecto previo, con cifras | [G-experimentos](anexos/G-experimentos.md) *(listo)* |
 | H | **Catálogo de defectos**: uno por fila, con síntoma, causa, corrección, commit y **por qué no saltó ninguna alarma** | tabla en `00-punto-de-partida.md` *(se llena solo)* |
 
 El anexo G merece la pena aunque sea de antecedentes: una tabla con los
@@ -243,7 +244,7 @@ experimentos previos y sus veredictos sostiene el argumento del techo informativ
 de la discusión (capítulo 10) sin reclamarlos como trabajo propio del TFG.
 
 El anexo H es el que sostiene la tesis. La columna que importa no es la
-corrección, es la última: **por qué no saltó ninguna alarma**. Son 26 defectos y
+corrección, es la última: **por qué no saltó ninguna alarma**. Son 28 defectos y
 ninguno avisó a quien podía arreglarlo, porque el sistema seguía respondiendo con
 algo creíble. Eso es lo que justifica todo el capítulo 6, y es un
 argumento que casi ningún TFG puede hacer con datos propios.
