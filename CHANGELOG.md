@@ -22,6 +22,24 @@
 - European shots run far too low: over 24.5 is published at 51.5% and happens
   76.9% of the time (n = 242, z = +7.9). Nobody could see it before.
 
+## Unreleased — Why player shots run short (2026-12-27)
+
+Diagnosis (`scripts/player_shots/diagnose.py`) and experiment; no model change.
+
+- Matches have 28.2 shots this season against about 25 before, and players are
+  priced mostly on career rates.
+- The attack factor multiplies every price by about 0.95 on average, in past
+  seasons too: its reference xG averages every season since 2014 (1.40 per
+  team) while teams now create about 1.55.
+- Removing both takes "over 1.5 shots" from 1.17 observed/published to 1.00.
+  Expected minutes and the ESPN source are ruled out.
+- Both corrections together pass a criterion fixed beforehand on six seasons
+  (`scripts/player_shots/experiment.py`): log loss -0.0052 this season, -0.0002
+  in normal ones, assists slightly worse. Not deployed: to be confirmed on
+  matches from 28 December to 28 February, once, with
+  `scripts/player_shots/confirm.py`, which refuses to run early, twice, or if
+  the player model has changed.
+
 ## Unreleased — Drift report judges the model in force, and says so (2026-12-27)
 
 ### Fixed
