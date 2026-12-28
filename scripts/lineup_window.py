@@ -1,13 +1,15 @@
 """Is a lineup pass due now? Standard library only, so it runs before any install.
 
-The cloud lineup workflow (.github/workflows/lineup_pass.yml) fires every 15
-minutes through the match window; installing the dependencies and restoring
-the 530 MB data cache costs a couple of minutes, and most firings have nothing
-to do. This asks ESPN's scoreboard which Big Five matches kick off within the
-lookahead and have no row in the lineup pass log yet, and prints
-`due=true|false` for $GITHUB_OUTPUT.
+Installing the dependencies and restoring the 530 MB data cache costs the cloud
+lineup workflow (.github/workflows/lineup_pass.yml) a couple of minutes, and a
+start with no match ahead has nothing to do. This asks ESPN's scoreboard which
+Big Five matches kick off within the lookahead and have no row in the lineup
+pass log yet, and prints `due=true|false` for $GITHUB_OUTPUT. The lookahead is
+the length of a shift (scripts/lineup_shift.py): a match later than that is for
+the next start.
 
-    python -I scripts/lineup_window.py [--lookahead 75]
+    python -I scripts/lineup_window.py [--lookahead 330]
+    python -I scripts/lineup_window.py --missed 24    # played without a pass: a warning
 
 It never fails the run: on any error it says due=true and lets the pass itself
 decide (scripts/log_lineup_pass.py checks the same window properly).
@@ -24,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "data/processed/logs/lineup_pass_log.csv"
+SHIFT_MIN = 330   # one shift; a GitHub job dies at 360
 LEAGUES = ("eng.1", "esp.1", "ger.1", "ita.1", "fra.1")   # as in log_lineup_pass.LEAGUES
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={day}"
 
@@ -35,11 +38,12 @@ def logged() -> set[str]:
         return {row.get("event_id", "") for row in csv.DictReader(f)}
 
 
-def due(now: datetime, lookahead_min: int) -> list[str]:
-    end = now + timedelta(minutes=lookahead_min)
-    days = sorted({now.strftime("%Y%m%d"), end.strftime("%Y%m%d")})
+def matches(start: datetime, end: datetime) -> list[tuple[datetime, str, str]]:
+    """(kick-off, state, label) of the Big Five matches in [start, end] with no pass."""
+    days = sorted({(start + timedelta(days=i)).strftime("%Y%m%d") for i in range((end - start).days + 1)}
+                  | {end.strftime("%Y%m%d")})
     done = logged()
-    out = []
+    out = {}
     for code in LEAGUES:
         for day in days:
             req = urllib.request.Request(URL.format(code=code, day=day),
@@ -49,16 +53,37 @@ def due(now: datetime, lookahead_min: int) -> list[str]:
             for ev in data.get("events", []):
                 state = ev.get("status", {}).get("type", {}).get("state")
                 ko = datetime.strptime(ev["date"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-                if state == "pre" and now <= ko <= end and str(ev.get("id")) not in done:
-                    out.append(f"{code} {ev.get('shortName', ev.get('id'))} {ko:%H:%M}")
-    return out
+                if start <= ko <= end and str(ev.get("id")) not in done:
+                    out[ev["id"]] = (ko, state, f"{code} {ev.get('shortName', ev.get('id'))} {ko:%H:%M}")
+    return sorted(out.values())
+
+
+def pending(now: datetime, lookahead_min: int) -> list[tuple[datetime, str]]:
+    """(kick-off, label) of the matches still to start that need a pass."""
+    return [(ko, label) for ko, state, label in matches(now, now + timedelta(minutes=lookahead_min)) if state == "pre"]
+
+
+def due(now: datetime, lookahead_min: int) -> list[str]:
+    return [label for _, label in pending(now, lookahead_min)]
+
+
+def missed(now: datetime, hours: int) -> list[str]:
+    return [label for _, state, label in matches(now - timedelta(hours=hours), now) if state == "post"]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lookahead", type=int, default=75)   # log_lineup_pass.LOOKAHEAD_MIN
+    ap.add_argument("--lookahead", type=int, default=SHIFT_MIN)
+    ap.add_argument("--missed", type=int, metavar="HOURS", help="warn about matches played without a pass")
     args = ap.parse_args()
     now = datetime.now(timezone.utc)
+    if args.missed:
+        gone = missed(now, args.missed)
+        if gone:    # the workflow is green either way, so say it where it is seen
+            print(f"::warning title=Alineaciones::{len(gone)} partidos sin repaso en {args.missed} h: {'; '.join(gone)}")
+        else:
+            print(f"repaso de alineaciones al dia en las ultimas {args.missed} h")
+        return 0
     try:
         todo = due(now, args.lookahead)
     except Exception as exc:  # never skip a pass because the gate itself broke
