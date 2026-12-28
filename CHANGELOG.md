@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — A European level for shots and corners, tested (2026-12-28)
+
+### Research (nothing deployed)
+- The European event mapping is fitted on league matches only. One factor per
+  market from earlier European seasons was tested under a criterion committed first.
+- Shots on target pass: log loss -0.0073 [-0.0125, -0.0020], 3 of 3 seasons. Candidate.
+- Shots (interval includes zero) and corners (worse in 2 of 3) are rejected.
+
 ## Unreleased — European event predictions are scored (2026-12-28)
 
 ### Fixed

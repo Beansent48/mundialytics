@@ -64,5 +64,6 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-27 | [Por qué se quedan cortos los tiros de jugador](2026-12-27-diagnostico-tiros-jugador.md) | causa encontrada, sin cambios |
 | 2026-12-27 | [Dos correcciones para los tiros de jugador](2026-12-27-experimento-tiros-jugador.md) | cumple; pendiente de confirmar, sin desplegar |
 | 2026-12-28 | [Los eventos europeos no se evaluaban](2026-12-28-evaluacion-europa.md) | corregido |
+| 2026-12-28 | [Nivel propio para los tiros y córners europeos](2026-12-28-nivel-eventos-europa.md) | candidato en tiros a puerta; tiros y córners, rechazados |
 
 Mantén la tabla al día: es el borrador del anexo A.
