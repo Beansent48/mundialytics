@@ -75,6 +75,7 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 26-12 | O5-C: lesionados conocidos por la mañana | Sin fuente permitida | No ejecutado | [dosier](../03-dosier-o5.md) |
 | 27-12 | Regla de reajuste, primera versión | 21,9 % de falsas alarmas; se exigía el 5 % | Rechazada | [ficha](../registro/2026-12-27-criterio-reajuste.md) |
 | 27-12 | Regla de reajuste, segunda versión | 3,3 % de falsas alarmas; 95 % de detección | Adoptada | [ficha](../registro/2026-12-27-criterio-reajuste.md) |
+| 27-12 | Tiros de jugador: nivel de la temporada y referencias del último año | Log loss −0,0052 en 2026/27 y −0,0002 en cinco temporadas normales | Pendiente de confirmar | [ficha](../registro/2026-12-27-experimento-tiros-jugador.md) |
 
 Fuera de la tabla: un recalibrado del 1 de diciembre sobre 2026/27, negativo, cuyo
 guion no está en el repositorio. Si lo quieres citar, súbelo antes.

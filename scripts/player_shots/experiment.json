@@ -1,0 +1,1002 @@
+{
+ "normales": {
+  "factor_viejo": 0.97,
+  "factor_nuevo": 1.018,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.4241,
+    "dif": -5e-05,
+    "ic": [
+     -9e-05,
+     -0.0
+    ],
+    "razon_antes": 1.029,
+    "razon": 1.025
+   },
+   "tiros_2.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.2566,
+    "dif": 0.0,
+    "ic": [
+     -4e-05,
+     4e-05
+    ],
+    "razon_antes": 1.001,
+    "razon": 0.996
+   },
+   "goleador": {
+    "n": 129663,
+    "logloss_desplegado": 0.25343,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.026,
+    "razon": 1.026
+   },
+   "asistencia": {
+    "n": 129663,
+    "logloss_desplegado": 0.22163,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 0.973,
+    "razon": 0.973
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.4241,
+    "dif": -0.00022,
+    "ic": [
+     -0.00035,
+     -9e-05
+    ],
+    "razon_antes": 1.029,
+    "razon": 0.993
+   },
+   "tiros_2.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.2566,
+    "dif": 0.00011,
+    "ic": [
+     -0.0,
+     0.00022
+    ],
+    "razon_antes": 1.001,
+    "razon": 0.951
+   },
+   "goleador": {
+    "n": 129663,
+    "logloss_desplegado": 0.25343,
+    "dif": -4e-05,
+    "ic": [
+     -9e-05,
+     2e-05
+    ],
+    "razon_antes": 1.026,
+    "razon": 0.995
+   },
+   "asistencia": {
+    "n": 129663,
+    "logloss_desplegado": 0.22163,
+    "dif": 0.0001,
+    "ic": [
+     5e-05,
+     0.00015
+    ],
+    "razon_antes": 0.973,
+    "razon": 0.942
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.4241,
+    "dif": -0.00024,
+    "ic": [
+     -0.00039,
+     -9e-05
+    ],
+    "razon_antes": 1.029,
+    "razon": 0.989
+   },
+   "tiros_2.5": {
+    "n": 129663,
+    "logloss_desplegado": 0.2566,
+    "dif": 0.00014,
+    "ic": [
+     0.0,
+     0.00027
+    ],
+    "razon_antes": 1.001,
+    "razon": 0.946
+   },
+   "goleador": {
+    "n": 129663,
+    "logloss_desplegado": 0.25343,
+    "dif": -4e-05,
+    "ic": [
+     -9e-05,
+     2e-05
+    ],
+    "razon_antes": 1.026,
+    "razon": 0.995
+   },
+   "asistencia": {
+    "n": 129663,
+    "logloss_desplegado": 0.22163,
+    "dif": 0.0001,
+    "ic": [
+     5e-05,
+     0.00015
+    ],
+    "razon_antes": 0.973,
+    "razon": 0.942
+   }
+  }
+ },
+ "2021": {
+  "factor_viejo": 1.002,
+  "factor_nuevo": 1.041,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.43045,
+    "dif": -7e-05,
+    "ic": [
+     -0.00013,
+     -1e-05
+    ],
+    "razon_antes": 1.024,
+    "razon": 1.021
+   },
+   "tiros_2.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.26355,
+    "dif": -3e-05,
+    "ic": [
+     -8e-05,
+     2e-05
+    ],
+    "razon_antes": 0.982,
+    "razon": 0.978
+   },
+   "goleador": {
+    "n": 28101,
+    "logloss_desplegado": 0.25903,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.038,
+    "razon": 1.038
+   },
+   "asistencia": {
+    "n": 28101,
+    "logloss_desplegado": 0.22144,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 0.971,
+    "razon": 0.971
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.43045,
+    "dif": -6e-05,
+    "ic": [
+     -0.00028,
+     0.00016
+    ],
+    "razon_antes": 1.024,
+    "razon": 0.995
+   },
+   "tiros_2.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.26355,
+    "dif": 0.00025,
+    "ic": [
+     6e-05,
+     0.00044
+    ],
+    "razon_antes": 0.982,
+    "razon": 0.943
+   },
+   "goleador": {
+    "n": 28101,
+    "logloss_desplegado": 0.25903,
+    "dif": -6e-05,
+    "ic": [
+     -0.00015,
+     3e-05
+    ],
+    "razon_antes": 1.038,
+    "razon": 1.014
+   },
+   "asistencia": {
+    "n": 28101,
+    "logloss_desplegado": 0.22144,
+    "dif": 8e-05,
+    "ic": [
+     -1e-05,
+     0.00016
+    ],
+    "razon_antes": 0.971,
+    "razon": 0.946
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.43045,
+    "dif": -0.0001,
+    "ic": [
+     -0.00036,
+     0.00015
+    ],
+    "razon_antes": 1.024,
+    "razon": 0.993
+   },
+   "tiros_2.5": {
+    "n": 28101,
+    "logloss_desplegado": 0.26355,
+    "dif": 0.00025,
+    "ic": [
+     3e-05,
+     0.00046
+    ],
+    "razon_antes": 0.982,
+    "razon": 0.94
+   },
+   "goleador": {
+    "n": 28101,
+    "logloss_desplegado": 0.25903,
+    "dif": -6e-05,
+    "ic": [
+     -0.00016,
+     4e-05
+    ],
+    "razon_antes": 1.038,
+    "razon": 1.014
+   },
+   "asistencia": {
+    "n": 28101,
+    "logloss_desplegado": 0.22144,
+    "dif": 8e-05,
+    "ic": [
+     -0.0,
+     0.00016
+    ],
+    "razon_antes": 0.971,
+    "razon": 0.946
+   }
+  }
+ },
+ "2022": {
+  "factor_viejo": 0.998,
+  "factor_nuevo": 1.022,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.41701,
+    "dif": -4e-05,
+    "ic": [
+     -0.00011,
+     2e-05
+    ],
+    "razon_antes": 0.985,
+    "razon": 0.981
+   },
+   "tiros_2.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.25558,
+    "dif": 1e-05,
+    "ic": [
+     -5e-05,
+     6e-05
+    ],
+    "razon_antes": 0.958,
+    "razon": 0.952
+   },
+   "goleador": {
+    "n": 25114,
+    "logloss_desplegado": 0.24903,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.001,
+    "razon": 1.001
+   },
+   "asistencia": {
+    "n": 25114,
+    "logloss_desplegado": 0.21724,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 0.925,
+    "razon": 0.925
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.41701,
+    "dif": 0.00015,
+    "ic": [
+     1e-05,
+     0.00029
+    ],
+    "razon_antes": 0.985,
+    "razon": 0.968
+   },
+   "tiros_2.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.25558,
+    "dif": 0.00019,
+    "ic": [
+     6e-05,
+     0.00031
+    ],
+    "razon_antes": 0.958,
+    "razon": 0.934
+   },
+   "goleador": {
+    "n": 25114,
+    "logloss_desplegado": 0.24903,
+    "dif": 0.0,
+    "ic": [
+     -6e-05,
+     6e-05
+    ],
+    "razon_antes": 1.001,
+    "razon": 0.986
+   },
+   "asistencia": {
+    "n": 25114,
+    "logloss_desplegado": 0.21724,
+    "dif": 0.0001,
+    "ic": [
+     5e-05,
+     0.00016
+    ],
+    "razon_antes": 0.925,
+    "razon": 0.91
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.41701,
+    "dif": 0.00014,
+    "ic": [
+     -5e-05,
+     0.00033
+    ],
+    "razon_antes": 0.985,
+    "razon": 0.963
+   },
+   "tiros_2.5": {
+    "n": 25114,
+    "logloss_desplegado": 0.25558,
+    "dif": 0.00022,
+    "ic": [
+     5e-05,
+     0.00039
+    ],
+    "razon_antes": 0.958,
+    "razon": 0.927
+   },
+   "goleador": {
+    "n": 25114,
+    "logloss_desplegado": 0.24903,
+    "dif": 0.0,
+    "ic": [
+     -6e-05,
+     6e-05
+    ],
+    "razon_antes": 1.001,
+    "razon": 0.986
+   },
+   "asistencia": {
+    "n": 25114,
+    "logloss_desplegado": 0.21724,
+    "dif": 0.0001,
+    "ic": [
+     5e-05,
+     0.00016
+    ],
+    "razon_antes": 0.925,
+    "razon": 0.91
+   }
+  }
+ },
+ "2023": {
+  "factor_viejo": 0.967,
+  "factor_nuevo": 1.01,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.43359,
+    "dif": -0.00033,
+    "ic": [
+     -0.0005,
+     -0.00014
+    ],
+    "razon_antes": 1.056,
+    "razon": 1.033
+   },
+   "tiros_2.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.26298,
+    "dif": -4e-05,
+    "ic": [
+     -0.00019,
+     0.00011
+    ],
+    "razon_antes": 1.025,
+    "razon": 0.994
+   },
+   "goleador": {
+    "n": 27002,
+    "logloss_desplegado": 0.25524,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.026,
+    "razon": 1.026
+   },
+   "asistencia": {
+    "n": 27002,
+    "logloss_desplegado": 0.22469,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.0,
+    "razon": 1.0
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.43359,
+    "dif": -0.0005,
+    "ic": [
+     -0.00076,
+     -0.00024
+    ],
+    "razon_antes": 1.056,
+    "razon": 1.023
+   },
+   "tiros_2.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.26298,
+    "dif": -6e-05,
+    "ic": [
+     -0.00027,
+     0.00016
+    ],
+    "razon_antes": 1.025,
+    "razon": 0.979
+   },
+   "goleador": {
+    "n": 27002,
+    "logloss_desplegado": 0.25524,
+    "dif": -4e-05,
+    "ic": [
+     -0.00014,
+     7e-05
+    ],
+    "razon_antes": 1.026,
+    "razon": 0.998
+   },
+   "asistencia": {
+    "n": 27002,
+    "logloss_desplegado": 0.22469,
+    "dif": 3e-05,
+    "ic": [
+     -6e-05,
+     0.00013
+    ],
+    "razon_antes": 1.0,
+    "razon": 0.972
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.43359,
+    "dif": -0.00056,
+    "ic": [
+     -0.001,
+     -0.00013
+    ],
+    "razon_antes": 1.056,
+    "razon": 1.001
+   },
+   "tiros_2.5": {
+    "n": 27002,
+    "logloss_desplegado": 0.26298,
+    "dif": 0.00011,
+    "ic": [
+     -0.00025,
+     0.00046
+    ],
+    "razon_antes": 1.025,
+    "razon": 0.949
+   },
+   "goleador": {
+    "n": 27002,
+    "logloss_desplegado": 0.25524,
+    "dif": -4e-05,
+    "ic": [
+     -0.00014,
+     6e-05
+    ],
+    "razon_antes": 1.026,
+    "razon": 0.998
+   },
+   "asistencia": {
+    "n": 27002,
+    "logloss_desplegado": 0.22469,
+    "dif": 3e-05,
+    "ic": [
+     -6e-05,
+     0.00013
+    ],
+    "razon_antes": 1.0,
+    "razon": 0.972
+   }
+  }
+ },
+ "2024": {
+  "factor_viejo": 0.946,
+  "factor_nuevo": 1.011,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.4142,
+    "dif": 0.00014,
+    "ic": [
+     6e-05,
+     0.00021
+    ],
+    "razon_antes": 1.023,
+    "razon": 1.03
+   },
+   "tiros_2.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.2452,
+    "dif": 4e-05,
+    "ic": [
+     -3e-05,
+     0.0001
+    ],
+    "razon_antes": 1.0,
+    "razon": 1.009
+   },
+   "goleador": {
+    "n": 22252,
+    "logloss_desplegado": 0.25012,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.023,
+    "razon": 1.023
+   },
+   "asistencia": {
+    "n": 22252,
+    "logloss_desplegado": 0.22289,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 0.99,
+    "razon": 0.99
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.4142,
+    "dif": -1e-05,
+    "ic": [
+     -0.0004,
+     0.0004
+    ],
+    "razon_antes": 1.023,
+    "razon": 0.973
+   },
+   "tiros_2.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.2452,
+    "dif": 0.00031,
+    "ic": [
+     -5e-05,
+     0.00066
+    ],
+    "razon_antes": 1.0,
+    "razon": 0.929
+   },
+   "goleador": {
+    "n": 22252,
+    "logloss_desplegado": 0.25012,
+    "dif": -1e-05,
+    "ic": [
+     -0.00018,
+     0.00017
+    ],
+    "razon_antes": 1.023,
+    "razon": 0.981
+   },
+   "asistencia": {
+    "n": 22252,
+    "logloss_desplegado": 0.22289,
+    "dif": 0.00012,
+    "ic": [
+     -3e-05,
+     0.00027
+    ],
+    "razon_antes": 0.99,
+    "razon": 0.947
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.4142,
+    "dif": 0.0,
+    "ic": [
+     -0.00035,
+     0.00037
+    ],
+    "razon_antes": 1.023,
+    "razon": 0.98
+   },
+   "tiros_2.5": {
+    "n": 22252,
+    "logloss_desplegado": 0.2452,
+    "dif": 0.00025,
+    "ic": [
+     -6e-05,
+     0.00055
+    ],
+    "razon_antes": 1.0,
+    "razon": 0.939
+   },
+   "goleador": {
+    "n": 22252,
+    "logloss_desplegado": 0.25012,
+    "dif": -1e-05,
+    "ic": [
+     -0.00018,
+     0.00017
+    ],
+    "razon_antes": 1.023,
+    "razon": 0.981
+   },
+   "asistencia": {
+    "n": 22252,
+    "logloss_desplegado": 0.22289,
+    "dif": 0.00012,
+    "ic": [
+     -3e-05,
+     0.00028
+    ],
+    "razon_antes": 0.99,
+    "razon": 0.947
+   }
+  }
+ },
+ "2025": {
+  "factor_viejo": 0.933,
+  "factor_nuevo": 1.001,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.42278,
+    "dif": 9e-05,
+    "ic": [
+     3e-05,
+     0.00014
+    ],
+    "razon_antes": 1.057,
+    "razon": 1.062
+   },
+   "tiros_2.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.25336,
+    "dif": 4e-05,
+    "ic": [
+     -1e-05,
+     9e-05
+    ],
+    "razon_antes": 1.045,
+    "razon": 1.053
+   },
+   "goleador": {
+    "n": 27194,
+    "logloss_desplegado": 0.25261,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.038,
+    "razon": 1.038
+   },
+   "asistencia": {
+    "n": 27194,
+    "logloss_desplegado": 0.22183,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 0.98,
+    "razon": 0.98
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.42278,
+    "dif": -0.00061,
+    "ic": [
+     -0.00098,
+     -0.00022
+    ],
+    "razon_antes": 1.057,
+    "razon": 1.002
+   },
+   "tiros_2.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.25336,
+    "dif": -9e-05,
+    "ic": [
+     -0.00043,
+     0.00026
+    ],
+    "razon_antes": 1.045,
+    "razon": 0.967
+   },
+   "goleador": {
+    "n": 27194,
+    "logloss_desplegado": 0.25261,
+    "dif": -7e-05,
+    "ic": [
+     -0.00024,
+     0.0001
+    ],
+    "razon_antes": 1.038,
+    "razon": 0.993
+   },
+   "asistencia": {
+    "n": 27194,
+    "logloss_desplegado": 0.22183,
+    "dif": 0.00015,
+    "ic": [
+     -0.0,
+     0.0003
+    ],
+    "razon_antes": 0.98,
+    "razon": 0.935
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.42278,
+    "dif": -0.00061,
+    "ic": [
+     -0.00099,
+     -0.00024
+    ],
+    "razon_antes": 1.057,
+    "razon": 1.007
+   },
+   "tiros_2.5": {
+    "n": 27194,
+    "logloss_desplegado": 0.25336,
+    "dif": -0.00012,
+    "ic": [
+     -0.00045,
+     0.0002
+    ],
+    "razon_antes": 1.045,
+    "razon": 0.974
+   },
+   "goleador": {
+    "n": 27194,
+    "logloss_desplegado": 0.25261,
+    "dif": -7e-05,
+    "ic": [
+     -0.00024,
+     9e-05
+    ],
+    "razon_antes": 1.038,
+    "razon": 0.993
+   },
+   "asistencia": {
+    "n": 27194,
+    "logloss_desplegado": 0.22183,
+    "dif": 0.00015,
+    "ic": [
+     -0.0,
+     0.0003
+    ],
+    "razon_antes": 0.98,
+    "razon": 0.935
+   }
+  }
+ },
+ "2026": {
+  "factor_viejo": 0.921,
+  "factor_nuevo": 1.025,
+  "nivel": {
+   "tiros_1.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.44762,
+    "dif": -0.00311,
+    "ic": [
+     -0.00402,
+     -0.0021
+    ],
+    "razon_antes": 1.176,
+    "razon": 1.103
+   },
+   "tiros_2.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.29999,
+    "dif": -0.00289,
+    "ic": [
+     -0.00374,
+     -0.00199
+    ],
+    "razon_antes": 1.293,
+    "razon": 1.18
+   },
+   "goleador": {
+    "n": 6413,
+    "logloss_desplegado": 0.25899,
+    "dif": 0.00013,
+    "ic": [
+     -3e-05,
+     0.00029
+    ],
+    "razon_antes": 1.051,
+    "razon": 1.068
+   },
+   "asistencia": {
+    "n": 6413,
+    "logloss_desplegado": 0.22619,
+    "dif": 0.0,
+    "ic": [
+     0.0,
+     0.0
+    ],
+    "razon_antes": 1.031,
+    "razon": 1.031
+   }
+  },
+  "factor": {
+   "tiros_1.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.44762,
+    "dif": -0.004,
+    "ic": [
+     -0.00522,
+     -0.00276
+    ],
+    "razon_antes": 1.176,
+    "razon": 1.084
+   },
+   "tiros_2.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.29999,
+    "dif": -0.00364,
+    "ic": [
+     -0.00477,
+     -0.00249
+    ],
+    "razon_antes": 1.293,
+    "razon": 1.15
+   },
+   "goleador": {
+    "n": 6413,
+    "logloss_desplegado": 0.25899,
+    "dif": -0.00014,
+    "ic": [
+     -0.00067,
+     0.00038
+    ],
+    "razon_antes": 1.051,
+    "razon": 0.983
+   },
+   "asistencia": {
+    "n": 6413,
+    "logloss_desplegado": 0.22619,
+    "dif": 4e-05,
+    "ic": [
+     -0.00047,
+     0.00052
+    ],
+    "razon_antes": 1.031,
+    "razon": 0.96
+   }
+  },
+  "ambas": {
+   "tiros_1.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.44762,
+    "dif": -0.00519,
+    "ic": [
+     -0.00734,
+     -0.00305
+    ],
+    "razon_antes": 1.176,
+    "razon": 1.019
+   },
+   "tiros_2.5": {
+    "n": 6413,
+    "logloss_desplegado": 0.29999,
+    "dif": -0.00501,
+    "ic": [
+     -0.0071,
+     -0.00303
+    ],
+    "razon_antes": 1.293,
+    "razon": 1.052
+   },
+   "goleador": {
+    "n": 6413,
+    "logloss_desplegado": 0.25899,
+    "dif": -0.00013,
+    "ic": [
+     -0.00055,
+     0.00027
+    ],
+    "razon_antes": 1.051,
+    "razon": 0.999
+   },
+   "asistencia": {
+    "n": 6413,
+    "logloss_desplegado": 0.22619,
+    "dif": 4e-05,
+    "ic": [
+     -0.00044,
+     0.00048
+    ],
+    "razon_antes": 1.031,
+    "razon": 0.96
+   }
+  }
+ },
+ "criterio": {
+  "1_mejora_2026": true,
+  "2_calibrado_2026": true,
+  "3_no_empeora_normales": true,
+  "4_goles_asistencias_2026": true
+ }
+}
