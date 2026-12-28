@@ -1,0 +1,261 @@
+{
+ "control": {
+  "n": 9245,
+  "published": 0.2105,
+  "observed": 0.2188,
+  "minutes_real_over_expected": 1.018,
+  "attack_multiplier": 0.947,
+  "level_change": 0.986,
+  "mean_shots_ratio": 1.03,
+  "deployed": {
+   "ratio": 1.04,
+   "ci": [
+    1.001,
+    1.079
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 0.972,
+   "ci": [
+    0.935,
+    1.01
+   ]
+  },
+  "level": {
+   "ratio": 1.046,
+   "ci": [
+    1.009,
+    1.086
+   ]
+  },
+  "level_f1": {
+   "ratio": 0.978,
+   "ci": [
+    0.939,
+    1.016
+   ]
+  }
+ },
+ "2026/27": {
+  "n": 6275,
+  "published": 0.2158,
+  "observed": 0.2529,
+  "minutes_real_over_expected": 1.025,
+  "attack_multiplier": 0.943,
+  "level_change": 1.102,
+  "mean_shots_ratio": 1.159,
+  "deployed": {
+   "ratio": 1.172,
+   "ci": [
+    1.125,
+    1.219
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 1.089,
+   "ci": [
+    1.043,
+    1.134
+   ]
+  },
+  "level": {
+   "ratio": 1.079,
+   "ci": [
+    1.032,
+    1.124
+   ]
+  },
+  "level_f1": {
+   "ratio": 1.004,
+   "ci": [
+    0.962,
+    1.045
+   ]
+  }
+ },
+ "2024-10-28": {
+  "n": 2806,
+  "published": 0.2205,
+  "observed": 0.2234,
+  "minutes_real_over_expected": 1.021,
+  "attack_multiplier": 0.954,
+  "level_change": 1.001,
+  "mean_shots_ratio": 1.005,
+  "deployed": {
+   "ratio": 1.013,
+   "ci": [
+    0.945,
+    1.081
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 0.957,
+   "ci": [
+    0.894,
+    1.024
+   ]
+  },
+  "level": {
+   "ratio": 1.013,
+   "ci": [
+    0.946,
+    1.084
+   ]
+  },
+  "level_f1": {
+   "ratio": 0.957,
+   "ci": [
+    0.893,
+    1.022
+   ]
+  }
+ },
+ "2025-09-25": {
+  "n": 2733,
+  "published": 0.2011,
+  "observed": 0.2108,
+  "minutes_real_over_expected": 1.017,
+  "attack_multiplier": 0.945,
+  "level_change": 0.975,
+  "mean_shots_ratio": 1.058,
+  "deployed": {
+   "ratio": 1.048,
+   "ci": [
+    0.973,
+    1.119
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 0.974,
+   "ci": [
+    0.903,
+    1.043
+   ]
+  },
+  "level": {
+   "ratio": 1.064,
+   "ci": [
+    0.989,
+    1.141
+   ]
+  },
+  "level_f1": {
+   "ratio": 0.988,
+   "ci": [
+    0.919,
+    1.06
+   ]
+  }
+ },
+ "2025-10-28": {
+  "n": 3706,
+  "published": 0.2098,
+  "observed": 0.2213,
+  "minutes_real_over_expected": 1.017,
+  "attack_multiplier": 0.943,
+  "level_change": 0.984,
+  "mean_shots_ratio": 1.029,
+  "deployed": {
+   "ratio": 1.055,
+   "ci": [
+    0.995,
+    1.113
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 0.983,
+   "ci": [
+    0.924,
+    1.041
+   ]
+  },
+  "level": {
+   "ratio": 1.061,
+   "ci": [
+    0.999,
+    1.119
+   ]
+  },
+  "level_f1": {
+   "ratio": 0.989,
+   "ci": [
+    0.93,
+    1.047
+   ]
+  }
+ },
+ "2026-10-01": {
+  "n": 2304,
+  "published": 0.2113,
+  "observed": 0.2526,
+  "minutes_real_over_expected": 1.038,
+  "attack_multiplier": 0.937,
+  "level_change": 1.105,
+  "mean_shots_ratio": 1.156,
+  "deployed": {
+   "ratio": 1.195,
+   "ci": [
+    1.118,
+    1.277
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 1.102,
+   "ci": [
+    1.031,
+    1.177
+   ]
+  },
+  "level": {
+   "ratio": 1.09,
+   "ci": [
+    1.012,
+    1.171
+   ]
+  },
+  "level_f1": {
+   "ratio": 1.007,
+   "ci": [
+    0.942,
+    1.075
+   ]
+  }
+ },
+ "2026-10-28": {
+  "n": 3971,
+  "published": 0.2184,
+  "observed": 0.2531,
+  "minutes_real_over_expected": 1.017,
+  "attack_multiplier": 0.947,
+  "level_change": 1.1,
+  "mean_shots_ratio": 1.161,
+  "deployed": {
+   "ratio": 1.159,
+   "ci": [
+    1.1,
+    1.221
+   ]
+  },
+  "deployed_f1": {
+   "ratio": 1.081,
+   "ci": [
+    1.025,
+    1.136
+   ]
+  },
+  "level": {
+   "ratio": 1.072,
+   "ci": [
+    1.019,
+    1.128
+   ]
+  },
+  "level_f1": {
+   "ratio": 1.002,
+   "ci": [
+    0.952,
+    1.053
+   ]
+  }
+ }
+}
