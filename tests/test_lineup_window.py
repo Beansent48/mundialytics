@@ -49,3 +49,13 @@ def test_a_broken_gate_runs_the_pass_anyway(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["lineup_window.py"])
     W.main()
     assert capsys.readouterr().out.strip() == "due=true"
+
+
+def test_a_match_played_without_a_pass_is_reported(monkeypatch, tmp_path):
+    log = tmp_path / "lineup_pass_log.csv"
+    log.write_text("logged_at_utc,event_id\n2026-12-05T11:00:00,done\n", encoding="utf-8")
+    monkeypatch.setattr(W, "LOG", log)
+    monkeypatch.setattr(W.urllib.request, "urlopen", _board({"ita.1": [
+        _ev("done", "2026-12-05T11:30Z", "post"), _ev("lost", "2026-12-04T19:45Z", "post"),
+        _ev("next", "2026-12-05T15:00Z")]}))
+    assert [t.split()[1] for t in W.missed(NOW, 24)] == ["lost"]

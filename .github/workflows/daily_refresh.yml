@@ -30,6 +30,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # to start the lineup shift
 
 jobs:
   refresh:
@@ -311,6 +312,17 @@ jobs:
         if: always()
         continue-on-error: true
         run: python scripts/report_market_drift.py --announce
+
+      # GitHub starts the lineup schedule hours late, this run is on time.
+      # After the save, so the shift restores today's data.
+      - name: Guardia de alineaciones
+        if: always() && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I scripts/lineup_window.py --missed 24 || true
+          gh workflow run lineup_pass.yml --ref master
 
       # ── Summary ───────────────────────────────────────────────────────
       - name: Resumen
