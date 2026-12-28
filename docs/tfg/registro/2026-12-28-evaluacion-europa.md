@@ -10,7 +10,7 @@
 
 Se publican tiros, tiros a puerta, córners, faltas y tarjetas de los partidos
 europeos, pero ninguno se evaluaba: los ficheros de la UEFA solo traen goles. Los
-recuentos de ESPN ya estaban en disco. Además, 23 partidos de septiembre se registraron
+recuentos de ESPN ya estaban en disco. Además, 25 partidos de septiembre se registraron
 dos veces, con dos grafías del mismo club, y contaban doble en el registro.
 
 ## Qué se ha cambiado
@@ -38,7 +38,7 @@ dos veces, con dos grafías del mismo club, y contaban doble en el registro.
 | Más de 9,5 córners | 52,8 % | 44,2 % | −2,7 |
 
 Faltas y tarjetas están dentro de lo esperable (|z| < 2). La evaluación del 1X2 en vivo no
-cambia: los 23 repetidos son anteriores a la trazabilidad y no entraban.
+cambia: los 25 repetidos son anteriores a la trazabilidad y no entraban.
 
 ## Qué quedó fuera
 
