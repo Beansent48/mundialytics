@@ -595,7 +595,7 @@ def attach_results(log: pd.DataFrame, df_clubs: pd.DataFrame) -> pd.DataFrame:
 def _one_row_per_european_tie(m: pd.DataFrame) -> pd.DataFrame:
     """The first prediction of each European tie, and a `europeo` flag.
 
-    In September 2026 the fixture source changed and 23 ties were logged twice
+    In September 2026 the fixture source changed and 25 ties were logged twice
     under two spellings ("milan", "ac milan"), so they counted double. The
     logger keeps the first prediction of a match; so does this.
     """

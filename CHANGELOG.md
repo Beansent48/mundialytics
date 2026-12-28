@@ -14,7 +14,7 @@
 - **No European shots, corners, fouls or cards prediction was ever scored**:
   2,904 of them over 242 ties this season, with ESPN's counts on disk. They
   settle now. Ties with extra time are left out.
-- 23 ties of September were logged under two spellings and counted twice. Only
+- 25 ties of September were logged under two spellings and counted twice. Only
   the first prediction counts.
 - The drift report judges Europe apart, since another model prices it.
 
