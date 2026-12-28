@@ -171,6 +171,8 @@ def calibration_drift(ev: pd.DataFrame) -> pd.DataFrame:
     ev["y"] = np.where(yes, ev["acierto"], 1 - ev["acierto"])
     ev["p"] = ev["prob"].clip(1e-4, 1 - 1e-4)
     ev["scope"] = np.where(ev["es_jugador"], "players", ev["ambito"].astype(str))
+    if "europeo" in ev.columns:     # another model: pooled, it would blame the league engine
+        ev["scope"] = np.where(ev["europeo"].astype(bool), "Europa " + ev["scope"].astype(str), ev["scope"])
     rows = []
     for (mk, scope, line), g in ev.groupby(["mercado_id", "scope", "linea"], dropna=False):
         var = float((g["p"] * (1 - g["p"])).sum())

@@ -138,3 +138,12 @@ def test_the_daily_run_says_the_drift_out_loud():
     assert out[0].startswith("::warning") and out[1].startswith("::notice")
     assert rmd.announce({"as_of": "", "windows": {"deployment": {"alerts": []}}}) == []
     assert "no se ha juzgado" in rmd.announce({"as_of": "", "windows": {}})[0]   # missing is not quiet
+
+
+def test_europe_is_judged_apart():
+    """European events come from another model; pooled they would accuse the league one."""
+    row = {"mercado_id": "shots", "linea": "24.5", "ambito": "Total", "es_jugador": False,
+           "lado": "OVER", "prob": 0.5}
+    ev = pd.DataFrame([{**row, "acierto": a, "europeo": e} for a, e in [(1.0, True), (0.0, False)] * 40])
+    got = rmd.calibration_drift(ev).set_index("scope")["actual"].to_dict()
+    assert got == {"Total": 0.0, "Europa Total": 1.0}
