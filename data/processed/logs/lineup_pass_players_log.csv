@@ -24743,3 +24743,243 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham vs brighton,brighton,away,Bart Verbruggen,True,90,jug_tiros,2.5,0.0
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham vs brighton,brighton,away,Bart Verbruggen,True,90,jug_asistencia,,0.0026
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham vs brighton,brighton,away,Bart Verbruggen,True,90,jug_amarilla,,0.0835
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_goleador,,0.1861
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_2goles,,0.0185
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_tiros,1.5,0.6724
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_tiros,2.5,0.4399
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_asistencia,,0.0825
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Charly Alcaraz,True,83,jug_amarilla,,0.396
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_goleador,,0.1778
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_2goles,,0.0168
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_tiros,1.5,0.3743
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_tiros,2.5,0.1719
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_asistencia,,0.1035
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Brennan Johnson,True,79,jug_amarilla,,0.165
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_goleador,,0.127
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_2goles,,0.0084
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_tiros,1.5,0.4251
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_tiros,2.5,0.2087
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_asistencia,,0.1749
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyrique George,True,80,jug_amarilla,,0.1759
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_goleador,,0.1182
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_2goles,,0.0073
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_tiros,1.5,0.1383
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_tiros,2.5,0.0419
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_asistencia,,0.0257
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Thierno Barry,False,18,jug_amarilla,,0.0403
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_goleador,,0.1171
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_2goles,,0.0071
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_tiros,1.5,0.3833
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_tiros,2.5,0.1781
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_asistencia,,0.1074
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Kiernan Dewsbury-Hall,True,87,jug_amarilla,,0.1297
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_goleador,,0.0961
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_2goles,,0.0048
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_tiros,1.5,0.2872
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_tiros,2.5,0.1161
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_asistencia,,0.0622
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Harrison Armstrong,True,84,jug_amarilla,,0.1823
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_goleador,,0.0664
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_2goles,,0.0023
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_tiros,1.5,0.0944
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_tiros,2.5,0.0253
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_asistencia,,0.03
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jake O'Brien,True,88,jug_amarilla,,0.1588
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_goleador,,0.0443
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_2goles,,0.001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_tiros,1.5,0.0883
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_tiros,2.5,0.0232
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_asistencia,,0.0363
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Tarkowski,True,85,jug_amarilla,,0.1797
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_goleador,,0.0441
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_2goles,,0.001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_tiros,1.5,0.0942
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_tiros,2.5,0.0253
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_asistencia,,0.0182
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jarrad Branthwaite,True,89,jug_amarilla,,0.1319
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_goleador,,0.0421
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_2goles,,0.0009
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_tiros,1.5,0.0782
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_tiros,2.5,0.0199
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_asistencia,,0.0229
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tyler Dibling,False,18,jug_amarilla,,0.0894
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_goleador,,0.0393
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_2goles,,0.0008
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_tiros,1.5,0.2276
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_tiros,2.5,0.0832
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_asistencia,,0.0903
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,James Garner,True,88,jug_amarilla,,0.2253
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_goleador,,0.0348
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_2goles,,0.0006
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_tiros,1.5,0.0622
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_tiros,2.5,0.0149
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_asistencia,,0.0211
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Braiden Graham,False,11,jug_amarilla,,0.0998
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_goleador,,0.0291
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_2goles,,0.0004
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_tiros,1.5,0.0471
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_tiros,2.5,0.0106
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_asistencia,,0.0176
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Tom King,False,8,jug_amarilla,,0.086
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_goleador,,0.026
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_2goles,,0.0003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_tiros,1.5,0.0631
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_tiros,2.5,0.0152
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_asistencia,,0.0412
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Vitaliy Mykolenko,True,89,jug_amarilla,,0.1905
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_goleador,,0.0186
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_2goles,,0.0002
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_tiros,1.5,0.0259
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_tiros,2.5,0.0052
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_asistencia,,0.0317
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Merlin Röhl,False,14,jug_amarilla,,0.0355
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_goleador,,0.0177
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_2goles,,0.0002
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_tiros,1.5,0.0306
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_tiros,2.5,0.0063
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_asistencia,,0.0225
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Hayden Hackney,False,14,jug_amarilla,,0.0387
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_goleador,,0.0176
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_2goles,,0.0002
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_tiros,1.5,0.0181
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_tiros,2.5,0.0034
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_asistencia,,0.0266
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Ainsley Maitland-Niles,False,19,jug_amarilla,,0.0445
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_goleador,,0.0134
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_2goles,,0.0001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_tiros,1.5,0.0182
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_tiros,2.5,0.0034
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_asistencia,,0.0069
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Michael Keane,False,13,jug_amarilla,,0.0304
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_goleador,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_2goles,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_tiros,1.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_tiros,2.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_asistencia,,0.0003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Mark Travers,False,40,jug_amarilla,,0.0082
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_goleador,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_2goles,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_tiros,1.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_tiros,2.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_asistencia,,0.0039
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,everton,home,Jordan Pickford,True,90,jug_amarilla,,0.0657
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_goleador,,0.4793
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_2goles,,0.1395
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_tiros,1.5,0.7511
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_tiros,2.5,0.5357
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_asistencia,,0.1304
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Erling Haaland,True,88,jug_amarilla,,0.0695
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_goleador,,0.2251
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_2goles,,0.0275
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_tiros,1.5,0.5734
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_tiros,2.5,0.3361
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_asistencia,,0.129
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rayan Cherki,True,77,jug_amarilla,,0.1963
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_goleador,,0.2181
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_2goles,,0.0257
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_tiros,1.5,0.5372
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_tiros,2.5,0.302
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_asistencia,,0.1011
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Antoine Semenyo,True,78,jug_amarilla,,0.1642
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_goleador,,0.1249
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_2goles,,0.0082
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_tiros,1.5,0.4177
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_tiros,2.5,0.2031
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_asistencia,,0.1841
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Jérémy Doku,True,85,jug_amarilla,,0.0614
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_goleador,,0.1217
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_2goles,,0.0077
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_tiros,1.5,0.277
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_tiros,2.5,0.1101
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_asistencia,,0.0685
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Nico O'Reilly,True,83,jug_amarilla,,0.1275
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_goleador,,0.0908
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_2goles,,0.0043
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_tiros,1.5,0.1538
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_tiros,2.5,0.0483
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_asistencia,,0.0659
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Phil Foden,False,19,jug_amarilla,,0.0274
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_goleador,,0.0774
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_2goles,,0.0031
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_tiros,1.5,0.124
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_tiros,2.5,0.0362
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_asistencia,,0.0392
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Iliman Ndiaye,False,25,jug_amarilla,,0.0317
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_goleador,,0.0667
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_2goles,,0.0023
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_tiros,1.5,0.2613
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_tiros,2.5,0.1013
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_asistencia,,0.1072
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Elliot Anderson,True,88,jug_amarilla,,0.1978
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_goleador,,0.0466
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_2goles,,0.0011
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_tiros,1.5,0.0651
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_tiros,2.5,0.0158
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_asistencia,,0.0387
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Enzo Fernández,False,15,jug_amarilla,,0.0732
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_goleador,,0.038
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_2goles,,0.0007
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_tiros,1.5,0.1563
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_tiros,2.5,0.0494
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_asistencia,,0.0568
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Ayyoub Bouaddi,True,83,jug_amarilla,,0.1849
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_goleador,,0.0356
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_2goles,,0.0006
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_tiros,1.5,0.0893
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_tiros,2.5,0.0236
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_asistencia,,0.0235
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rúben Dias,True,89,jug_amarilla,,0.109
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_goleador,,0.0325
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_2goles,,0.0005
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_tiros,1.5,0.045
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_tiros,2.5,0.01
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_asistencia,,0.0342
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Marc Guéhi,True,82,jug_amarilla,,0.1332
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_goleador,,0.0266
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_2goles,,0.0004
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_tiros,1.5,0.0631
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_tiros,2.5,0.0152
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_asistencia,,0.0921
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Matheus Nunes,True,89,jug_amarilla,,0.1061
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_goleador,,0.0252
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_2goles,,0.0003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_tiros,1.5,0.0377
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_tiros,2.5,0.0081
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_asistencia,,0.0142
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Allan Elias,False,6,jug_amarilla,,0.0702
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_goleador,,0.0248
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_2goles,,0.0003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_tiros,1.5,0.0382
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_tiros,2.5,0.0082
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_asistencia,,0.0162
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Josko Gvardiol,False,18,jug_amarilla,,0.0474
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_goleador,,0.0199
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_2goles,,0.0002
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_tiros,1.5,0.027
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_tiros,2.5,0.0054
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_asistencia,,0.0295
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Rico Lewis,False,25,jug_amarilla,,0.0675
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_goleador,,0.0115
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_2goles,,0.0001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_tiros,1.5,0.0163
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_tiros,2.5,0.003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_asistencia,,0.0085
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Vitor Reis,False,19,jug_amarilla,,0.0847
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_goleador,,0.0089
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_2goles,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_tiros,1.5,0.0131
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_tiros,2.5,0.0024
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_asistencia,,0.0117
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Abdukodir Khusanov,False,19,jug_amarilla,,0.0473
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_goleador,,0.0001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_2goles,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_tiros,1.5,0.0003
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_tiros,2.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_asistencia,,0.0012
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gerónimo Rulli,True,90,jug_amarilla,,0.0798
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_goleador,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_2goles,,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_tiros,1.5,0.0001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_tiros,2.5,0.0
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_asistencia,,0.0001
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton vs man city,man city,away,Gianluigi Donnarumma,False,40,jug_amarilla,,0.0522

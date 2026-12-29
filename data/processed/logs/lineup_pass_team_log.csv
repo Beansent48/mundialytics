@@ -3976,3 +3976,44 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham,brighton,,booking_pts,Total,30.5,0.6574
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham,brighton,,booking_pts,Total,40.5,0.4888
 2026-12-29T18:35:06,401879186,2026-12-29T19:30:00,Premier League,tottenham,brighton,,booking_pts,Total,50.5,0.3359
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Total,7.5,0.7852
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Total,8.5,0.6836
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Total,9.5,0.5616
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Total,10.5,0.439
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Total,11.5,0.3253
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Local,3.5,0.5787
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Local,4.5,0.4133
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Local,5.5,0.279
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Visitante,3.5,0.7935
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Visitante,4.5,0.6609
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,corners,Visitante,5.5,0.52
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Total,2.5,0.6968
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Total,3.5,0.4967
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Total,4.5,0.3075
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Total,5.5,0.1688
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Total,6.5,0.0812
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Local,1.5,0.6223
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Local,2.5,0.3271
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Visitante,1.5,0.4941
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,yellows,Visitante,2.5,0.2185
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,fouls,Total,19.5,0.6442
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,fouls,Total,21.5,0.4807
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,fouls,Total,23.5,0.328
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,fouls,Total,25.5,0.202
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Total,20.5,0.8798
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Total,22.5,0.7907
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Total,24.5,0.6671
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Total,26.5,0.5224
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Local,9.5,0.6756
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Local,11.5,0.4869
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Local,13.5,0.3157
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Visitante,9.5,0.9128
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Visitante,11.5,0.8108
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,shots,Visitante,13.5,0.6708
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,sot,Total,6.5,0.7587
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,sot,Total,7.5,0.635
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,sot,Total,8.5,0.5034
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,sot,Total,9.5,0.3758
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,30.5,0.5453
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,40.5,0.3744
+2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,50.5,0.2371
