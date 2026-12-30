@@ -4222,3 +4222,85 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,30.5,0.6755
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,40.5,0.5088
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,50.5,0.3544
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Total,7.5,0.7809
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Total,8.5,0.6782
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Total,9.5,0.556
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Total,10.5,0.4334
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Total,11.5,0.3202
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Local,3.5,0.6822
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Local,4.5,0.5246
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Local,5.5,0.3801
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Visitante,3.5,0.7099
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Visitante,4.5,0.5568
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,corners,Visitante,5.5,0.4114
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Total,2.5,0.8612
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Total,3.5,0.7207
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Total,4.5,0.5388
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Total,5.5,0.3575
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Total,6.5,0.2152
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Local,1.5,0.6488
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Local,2.5,0.3533
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Visitante,1.5,0.792
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,yellows,Visitante,2.5,0.5253
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,fouls,Total,19.5,0.8233
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,fouls,Total,21.5,0.6984
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,fouls,Total,23.5,0.5458
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,fouls,Total,25.5,0.3915
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Total,20.5,0.9504
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Total,22.5,0.9022
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Total,24.5,0.8185
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Total,26.5,0.7007
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Local,9.5,0.925
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Local,11.5,0.8323
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Local,13.5,0.7008
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Visitante,9.5,0.8685
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Visitante,11.5,0.738
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,shots,Visitante,13.5,0.5769
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,sot,Total,6.5,0.7916
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,sot,Total,7.5,0.675
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,sot,Total,8.5,0.5461
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,sot,Total,9.5,0.4172
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,booking_pts,Total,30.5,0.726
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,booking_pts,Total,40.5,0.567
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa,liverpool,,booking_pts,Total,50.5,0.4106
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Total,7.5,0.7222
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Total,8.5,0.6067
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Total,9.5,0.4843
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Total,10.5,0.3645
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Total,11.5,0.2587
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Local,3.5,0.4817
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Local,4.5,0.3204
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Local,5.5,0.2027
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Visitante,3.5,0.7798
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Visitante,4.5,0.643
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,corners,Visitante,5.5,0.5005
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Total,2.5,0.8575
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Total,3.5,0.7149
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Total,4.5,0.5318
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Total,5.5,0.351
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Total,6.5,0.21
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Local,1.5,0.747
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Local,2.5,0.4649
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Visitante,1.5,0.699
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,yellows,Visitante,2.5,0.4072
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,fouls,Total,19.5,0.7343
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,fouls,Total,21.5,0.5836
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,fouls,Total,23.5,0.4243
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,fouls,Total,25.5,0.2803
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Total,20.5,0.8454
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Total,22.5,0.7416
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Total,24.5,0.6079
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Total,26.5,0.4606
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Local,9.5,0.6353
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Local,11.5,0.4436
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Local,13.5,0.2783
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Visitante,9.5,0.8912
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Visitante,11.5,0.7743
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,shots,Visitante,13.5,0.6224
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,sot,Total,6.5,0.7672
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,sot,Total,7.5,0.6451
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,sot,Total,8.5,0.5141
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,sot,Total,9.5,0.386
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,booking_pts,Total,30.5,0.722
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,booking_pts,Total,40.5,0.5623
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich,chelsea,,booking_pts,Total,50.5,0.4059

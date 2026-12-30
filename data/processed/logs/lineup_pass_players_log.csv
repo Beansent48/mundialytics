@@ -26171,3 +26171,477 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle vs nott m forest,nott m forest,away,John Victor,False,40,jug_tiros,2.5,0.0
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle vs nott m forest,nott m forest,away,John Victor,False,40,jug_asistencia,,0.0006
 2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle vs nott m forest,nott m forest,away,John Victor,False,40,jug_amarilla,,0.0551
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_goleador,,0.3682
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_2goles,,0.0781
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_tiros,1.5,0.6246
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_tiros,2.5,0.3876
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_asistencia,,0.1256
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Nicolas Jackson,True,82,jug_amarilla,,0.194
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_goleador,,0.2594
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_2goles,,0.037
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_tiros,1.5,0.6225
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_tiros,2.5,0.3854
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_asistencia,,0.147
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ibrahim Mbaye,True,81,jug_amarilla,,0.0476
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_goleador,,0.1527
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_2goles,,0.0123
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_tiros,1.5,0.5704
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_tiros,2.5,0.3331
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_asistencia,,0.1285
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Johan Manzambi,True,75,jug_amarilla,,0.1408
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_goleador,,0.1155
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_2goles,,0.0069
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_tiros,1.5,0.1543
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_tiros,2.5,0.0486
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_asistencia,,0.0483
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Alysson,False,22,jug_amarilla,,0.1192
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_goleador,,0.0801
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_2goles,,0.0033
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_tiros,1.5,0.1021
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_tiros,2.5,0.0281
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_asistencia,,0.0252
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Brian Madjo,False,14,jug_amarilla,,0.0592
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_goleador,,0.0769
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_2goles,,0.003
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_tiros,1.5,0.274
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_tiros,2.5,0.1084
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_asistencia,,0.1036
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,John McGinn,True,83,jug_amarilla,,0.1932
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_goleador,,0.0567
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_2goles,,0.0016
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_tiros,1.5,0.0997
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_tiros,2.5,0.0272
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_asistencia,,0.0267
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Pau Torres,True,89,jug_amarilla,,0.1169
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_goleador,,0.0565
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_2goles,,0.0016
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_tiros,1.5,0.2623
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_tiros,2.5,0.1018
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_asistencia,,0.1017
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ian Maatsen,True,89,jug_amarilla,,0.1799
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_goleador,,0.0537
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_2goles,,0.0015
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_tiros,1.5,0.1451
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_tiros,2.5,0.0447
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_asistencia,,0.0573
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Emiliano Buendía,False,23,jug_amarilla,,0.0764
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_goleador,,0.0459
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_2goles,,0.0011
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_tiros,1.5,0.1149
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_tiros,2.5,0.0327
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_asistencia,,0.0421
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Ross Barkley,False,14,jug_amarilla,,0.0354
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_goleador,,0.0393
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_2goles,,0.0008
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_tiros,1.5,0.1072
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_tiros,2.5,0.0299
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_asistencia,,0.037
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Taylor Harwood-Bellis,True,87,jug_amarilla,,0.1846
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_goleador,,0.0374
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_2goles,,0.0007
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_tiros,1.5,0.0686
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_tiros,2.5,0.0169
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_asistencia,,0.0228
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Modou Cissé,False,11,jug_amarilla,,0.0989
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_goleador,,0.0343
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_2goles,,0.0006
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_tiros,1.5,0.082
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_tiros,2.5,0.0211
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_asistencia,,0.0286
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Tyrone Mings,True,87,jug_amarilla,,0.1519
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_goleador,,0.0278
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_tiros,1.5,0.0472
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_tiros,2.5,0.0106
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_asistencia,,0.0293
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,George Hemmings,False,14,jug_amarilla,,0.0342
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_goleador,,0.0263
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_tiros,1.5,0.0632
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_tiros,2.5,0.0152
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_asistencia,,0.0342
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matty Cash,True,82,jug_amarilla,,0.3121
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_goleador,,0.0207
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_2goles,,0.0002
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_tiros,1.5,0.0797
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_tiros,2.5,0.0204
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_asistencia,,0.0393
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Boubacar Kamara,True,84,jug_amarilla,,0.1746
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_goleador,,0.0047
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_tiros,1.5,0.0118
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_tiros,2.5,0.0021
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_asistencia,,0.0302
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Matteo Ruggeri,False,16,jug_amarilla,,0.05
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_goleador,,0.0043
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_tiros,1.5,0.0054
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_tiros,2.5,0.0009
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_asistencia,,0.0221
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Aaron Wan-Bissaka,False,19,jug_amarilla,,0.0457
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_goleador,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_asistencia,,0.0005
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Zion Suzuki,True,90,jug_amarilla,,0.0382
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_goleador,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_asistencia,,0.0014
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,aston villa,home,Marco Bizot,False,40,jug_amarilla,,0.0477
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_goleador,,0.3292
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_2goles,,0.0613
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_tiros,1.5,0.6096
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_tiros,2.5,0.3721
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_asistencia,,0.082
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexander Isak,True,84,jug_amarilla,,0.1026
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_goleador,,0.2355
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_2goles,,0.0302
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_tiros,1.5,0.4705
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_tiros,2.5,0.2444
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_asistencia,,0.1933
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Bradley Barcola,True,81,jug_amarilla,,0.1094
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_goleador,,0.1794
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_2goles,,0.0171
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_tiros,1.5,0.4428
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_tiros,2.5,0.2223
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_asistencia,,0.1851
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Florian Wirtz,True,87,jug_amarilla,,0.0844
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_goleador,,0.1336
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_2goles,,0.0094
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_tiros,1.5,0.5062
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_tiros,2.5,0.2745
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_asistencia,,0.1694
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Dominik Szoboszlai,True,85,jug_amarilla,,0.1218
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_goleador,,0.1151
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_2goles,,0.0069
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_tiros,1.5,0.4359
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_tiros,2.5,0.217
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_asistencia,,0.0798
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alexis Mac Allister,True,85,jug_amarilla,,0.1783
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_goleador,,0.1022
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_2goles,,0.0054
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_tiros,1.5,0.178
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_tiros,2.5,0.0591
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_asistencia,,0.1257
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jeremie Frimpong,True,79,jug_amarilla,,0.1594
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_goleador,,0.0688
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_2goles,,0.0024
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_tiros,1.5,0.2415
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_tiros,2.5,0.0905
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_asistencia,,0.0606
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Trey Nyoni,True,81,jug_amarilla,,0.1949
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_goleador,,0.0618
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_2goles,,0.0019
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_tiros,1.5,0.1291
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_tiros,2.5,0.0382
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_asistencia,,0.0324
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Ronald Araujo,True,84,jug_amarilla,,0.1931
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_goleador,,0.0534
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_2goles,,0.0015
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_tiros,1.5,0.1299
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_tiros,2.5,0.0385
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_asistencia,,0.04
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Federico Chiesa,False,14,jug_amarilla,,0.0462
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_goleador,,0.0475
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_2goles,,0.0011
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_tiros,1.5,0.0649
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_tiros,2.5,0.0157
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_asistencia,,0.0207
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Lewis Koumas,False,9,jug_amarilla,,0.0319
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_goleador,,0.0454
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_2goles,,0.001
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_tiros,1.5,0.0887
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_tiros,2.5,0.0234
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_asistencia,,0.0488
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Rio Ngumoha,False,14,jug_amarilla,,0.0223
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_goleador,,0.0328
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_2goles,,0.0005
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_tiros,1.5,0.0574
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_tiros,2.5,0.0135
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_asistencia,,0.02
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Will Wright,False,11,jug_amarilla,,0.0989
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_goleador,,0.0328
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_2goles,,0.0005
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_tiros,1.5,0.0574
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_tiros,2.5,0.0135
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_asistencia,,0.02
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Luke Chambers,False,11,jug_amarilla,,0.0989
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_goleador,,0.0277
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_tiros,1.5,0.0654
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_tiros,2.5,0.0159
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_asistencia,,0.0337
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Kostas Tsimikas,True,81,jug_amarilla,,0.1376
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_goleador,,0.0256
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_2goles,,0.0003
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_tiros,1.5,0.0923
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_tiros,2.5,0.0246
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_asistencia,,0.0318
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Jérémy Jacquet,True,89,jug_amarilla,,0.1322
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_goleador,,0.0238
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_2goles,,0.0003
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_tiros,1.5,0.0351
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_tiros,2.5,0.0074
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_asistencia,,0.0145
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,James McConnell,False,7,jug_amarilla,,0.0759
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_goleador,,0.0145
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_2goles,,0.0001
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_tiros,1.5,0.0099
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_tiros,2.5,0.0017
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_asistencia,,0.007
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giovanni Leoni,False,26,jug_amarilla,,0.0899
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_goleador,,0.008
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_tiros,1.5,0.0104
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_tiros,2.5,0.0018
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_asistencia,,0.0072
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Joe Gomez,False,9,jug_amarilla,,0.0556
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_goleador,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_asistencia,,0.0012
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Alisson Becker,True,90,jug_amarilla,,0.0818
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_goleador,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_2goles,,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_asistencia,,0.0007
+2026-12-30T19:20:09,401879194,2026-12-30T20:15:00,Premier League,aston villa vs liverpool,liverpool,away,Giorgi Mamardashvili,False,40,jug_amarilla,,0.0399
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_goleador,,0.2901
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_2goles,,0.0469
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_tiros,1.5,0.6349
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_tiros,2.5,0.3985
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_asistencia,,0.1042
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Chuba Akpom,True,81,jug_amarilla,,0.0697
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_goleador,,0.2031
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_2goles,,0.0222
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_tiros,1.5,0.7489
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_tiros,2.5,0.5329
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_asistencia,,0.1744
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Julio Enciso,True,83,jug_amarilla,,0.1507
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_goleador,,0.1295
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_2goles,,0.0088
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_tiros,1.5,0.2042
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_tiros,2.5,0.0714
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_asistencia,,0.0192
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Zian Flemming,False,22,jug_amarilla,,0.0925
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_goleador,,0.1127
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_2goles,,0.0066
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_tiros,1.5,0.3038
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_tiros,2.5,0.126
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_asistencia,,0.1139
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Daizen Maeda,True,71,jug_amarilla,,0.07
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_goleador,,0.0961
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_2goles,,0.0048
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_tiros,1.5,0.3405
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_tiros,2.5,0.1491
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_asistencia,,0.1656
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jack Clarke,True,79,jug_amarilla,,0.152
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_goleador,,0.0856
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_2goles,,0.0038
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_tiros,1.5,0.1301
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_tiros,2.5,0.0386
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_asistencia,,0.033
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Emersonn,False,17,jug_amarilla,,0.0663
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_goleador,,0.0586
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_2goles,,0.0017
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_tiros,1.5,0.1553
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_tiros,2.5,0.049
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_asistencia,,0.116
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Leif Davis,True,89,jug_amarilla,,0.1465
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_goleador,,0.0514
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_2goles,,0.0013
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_tiros,1.5,0.0873
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_tiros,2.5,0.0229
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_asistencia,,0.0244
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jaden Philogene,False,16,jug_amarilla,,0.0624
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_goleador,,0.0477
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_2goles,,0.0012
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_tiros,1.5,0.0895
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_tiros,2.5,0.0236
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_asistencia,,0.0591
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Abdoul Ouattara,True,86,jug_amarilla,,0.1774
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_goleador,,0.0381
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_2goles,,0.0007
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_tiros,1.5,0.1016
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_tiros,2.5,0.0279
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_asistencia,,0.0602
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Sasa Lukic,True,81,jug_amarilla,,0.2618
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_goleador,,0.0344
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_2goles,,0.0006
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_tiros,1.5,0.0621
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_tiros,2.5,0.0149
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_asistencia,,0.0166
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Issa Diop,True,86,jug_amarilla,,0.157
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_goleador,,0.032
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_2goles,,0.0005
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_tiros,1.5,0.0361
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_tiros,2.5,0.0077
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_asistencia,,0.0263
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Florentino,False,18,jug_amarilla,,0.0412
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_goleador,,0.0298
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_tiros,1.5,0.0757
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_tiros,2.5,0.0191
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_asistencia,,0.0328
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Dara O'Shea,True,89,jug_amarilla,,0.1179
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_goleador,,0.0288
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_tiros,1.5,0.0499
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_tiros,2.5,0.0113
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_asistencia,,0.0308
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Fatawu Issahaku,False,10,jug_amarilla,,0.0492
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_goleador,,0.0257
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_2goles,,0.0003
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_tiros,1.5,0.0923
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_tiros,2.5,0.0246
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_asistencia,,0.0495
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Azor Matusiwa,True,85,jug_amarilla,,0.145
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_goleador,,0.0176
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_2goles,,0.0002
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_tiros,1.5,0.0304
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_tiros,2.5,0.0063
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_asistencia,,0.0225
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Marcelino Núñez,False,13,jug_amarilla,,0.0526
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_goleador,,0.0092
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_tiros,1.5,0.0095
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_tiros,2.5,0.0017
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_asistencia,,0.0039
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Jacob Greaves,False,13,jug_amarilla,,0.0584
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_goleador,,0.0075
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_tiros,1.5,0.0217
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_tiros,2.5,0.0042
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_asistencia,,0.0136
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Cedric Kipre,False,20,jug_amarilla,,0.0733
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_goleador,,0.0001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_tiros,1.5,0.0001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_asistencia,,0.001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Kjell Scherpen,False,40,jug_amarilla,,0.0195
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_goleador,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_tiros,1.5,0.0001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_asistencia,,0.0017
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,ipswich,home,Christian Walton,True,90,jug_amarilla,,0.1021
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_goleador,,0.321
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_2goles,,0.0581
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_tiros,1.5,0.7468
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_tiros,2.5,0.5302
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_asistencia,,0.2272
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Cole Palmer,True,86,jug_amarilla,,0.1707
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_goleador,,0.214
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_2goles,,0.0247
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_tiros,1.5,0.5904
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_tiros,2.5,0.3527
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_asistencia,,0.1784
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Morgan Rogers,True,88,jug_amarilla,,0.1903
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_goleador,,0.1595
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_2goles,,0.0135
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_tiros,1.5,0.2103
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_tiros,2.5,0.0744
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_asistencia,,0.0591
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,João Pedro,False,20,jug_amarilla,,0.0486
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_goleador,,0.1488
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_2goles,,0.0117
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_tiros,1.5,0.5327
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_tiros,2.5,0.298
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_asistencia,,0.2087
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pedro Neto,True,85,jug_amarilla,,0.1705
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_goleador,,0.0735
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_2goles,,0.0028
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_tiros,1.5,0.1304
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_tiros,2.5,0.0387
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_asistencia,,0.0403
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Levi Colwill,True,85,jug_amarilla,,0.1646
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_goleador,,0.061
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_2goles,,0.0019
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_tiros,1.5,0.0861
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_tiros,2.5,0.0225
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_asistencia,,0.028
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Geovany Quenda,False,10,jug_amarilla,,0.0335
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_goleador,,0.0512
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_2goles,,0.0013
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_tiros,1.5,0.1351
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_tiros,2.5,0.0406
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_asistencia,,0.0549
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jamie Gittens,False,14,jug_amarilla,,0.0228
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_goleador,,0.045
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_2goles,,0.001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_tiros,1.5,0.1491
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_tiros,2.5,0.0464
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_asistencia,,0.1264
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Malo Gusto,True,77,jug_amarilla,,0.1366
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_goleador,,0.0431
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_2goles,,0.0009
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_tiros,1.5,0.0834
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_tiros,2.5,0.0216
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_asistencia,,0.0263
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Reggie Watson,False,11,jug_amarilla,,0.0989
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_goleador,,0.0391
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_2goles,,0.0008
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_tiros,1.5,0.1178
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_tiros,2.5,0.0338
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_asistencia,,0.029
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Maxence Lacroix,True,89,jug_amarilla,,0.1106
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_goleador,,0.0359
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_2goles,,0.0007
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_tiros,1.5,0.1211
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_tiros,2.5,0.0351
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_asistencia,,0.0666
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Moisés Caicedo,True,86,jug_amarilla,,0.2405
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_goleador,,0.0331
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_2goles,,0.0006
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_tiros,1.5,0.1206
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_tiros,2.5,0.0349
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_asistencia,,0.0476
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Romeo Lavia,True,84,jug_amarilla,,0.2383
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_goleador,,0.0313
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_2goles,,0.0005
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_tiros,1.5,0.0596
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_tiros,2.5,0.0141
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_asistencia,,0.0565
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Jordan Henderson,False,28,jug_amarilla,,0.0596
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_goleador,,0.0279
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_2goles,,0.0004
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_tiros,1.5,0.0946
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_tiros,2.5,0.0254
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_asistencia,,0.0792
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Pep Chavarría,True,86,jug_amarilla,,0.1235
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_goleador,,0.019
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_2goles,,0.0002
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_tiros,1.5,0.0341
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_tiros,2.5,0.0072
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_asistencia,,0.0288
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Valentín Barco,False,9,jug_amarilla,,0.0507
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_goleador,,0.0182
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_2goles,,0.0002
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_tiros,1.5,0.0253
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_tiros,2.5,0.005
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_asistencia,,0.0115
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Josh Acheampong,False,21,jug_amarilla,,0.0584
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_goleador,,0.0113
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_2goles,,0.0001
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_tiros,1.5,0.0161
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_tiros,2.5,0.003
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_asistencia,,0.0054
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Wesley Fofana,False,18,jug_amarilla,,0.0995
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_goleador,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_asistencia,,0.0003
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Mike Penders,False,40,jug_amarilla,,0.0537
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_goleador,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_2goles,,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_tiros,1.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_tiros,2.5,0.0
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_asistencia,,0.0039
+2026-12-30T19:20:09,401879189,2026-12-30T20:15:00,Premier League,ipswich vs chelsea,chelsea,away,Emiliano Martínez,True,90,jug_amarilla,,0.0929
