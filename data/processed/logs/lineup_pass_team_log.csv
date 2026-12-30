@@ -4017,3 +4017,208 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,30.5,0.5453
 2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,40.5,0.3744
 2026-12-29T19:20:05,401879192,2026-12-29T20:15:00,Premier League,everton,man city,,booking_pts,Total,50.5,0.2371
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Total,7.5,0.6875
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Total,8.5,0.5664
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Total,9.5,0.4457
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Total,10.5,0.3289
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Total,11.5,0.2283
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Local,3.5,0.5979
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Local,4.5,0.4329
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Local,5.5,0.296
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Visitante,3.5,0.6535
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Visitante,4.5,0.4923
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,corners,Visitante,5.5,0.3496
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Total,2.5,0.5813
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Total,3.5,0.3711
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Total,4.5,0.2047
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Total,5.5,0.1009
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Total,6.5,0.0426
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Local,1.5,0.4538
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Local,2.5,0.1897
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Visitante,1.5,0.472
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,yellows,Visitante,2.5,0.2024
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,fouls,Total,19.5,0.5559
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,fouls,Total,21.5,0.3995
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,fouls,Total,23.5,0.2664
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,fouls,Total,25.5,0.1613
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Total,20.5,0.9284
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Total,22.5,0.8655
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Total,24.5,0.7654
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Total,26.5,0.6343
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Local,9.5,0.8415
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Local,11.5,0.6973
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Local,13.5,0.5285
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Visitante,9.5,0.9011
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Visitante,11.5,0.7908
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,shots,Visitante,13.5,0.6439
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,sot,Total,6.5,0.7307
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,sot,Total,7.5,0.6021
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,sot,Total,8.5,0.4695
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,sot,Total,9.5,0.3439
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,booking_pts,Total,30.5,0.4464
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,booking_pts,Total,40.5,0.2853
+2026-12-30T18:35:10,401878730,2026-12-30T19:30:00,Premier League,coventry,brentford,,booking_pts,Total,50.5,0.1682
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Total,7.5,0.7835
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Total,8.5,0.6814
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Total,9.5,0.5593
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Total,10.5,0.4367
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Total,11.5,0.3232
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Local,3.5,0.5827
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Local,4.5,0.4174
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Local,5.5,0.2825
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Visitante,3.5,0.7889
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Visitante,4.5,0.6549
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,corners,Visitante,5.5,0.5134
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Total,2.5,0.7666
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Total,3.5,0.5841
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Total,4.5,0.3896
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Total,5.5,0.2299
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Total,6.5,0.1205
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Local,1.5,0.5688
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Local,2.5,0.2784
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Visitante,1.5,0.6787
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,yellows,Visitante,2.5,0.3847
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,fouls,Total,19.5,0.7613
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,fouls,Total,21.5,0.6131
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,fouls,Total,23.5,0.45
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,fouls,Total,25.5,0.2992
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Total,20.5,0.8629
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Total,22.5,0.7663
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Total,24.5,0.6372
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Total,26.5,0.4907
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Local,9.5,0.6184
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Local,11.5,0.4261
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Local,13.5,0.2637
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Visitante,9.5,0.9151
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Visitante,11.5,0.8146
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,shots,Visitante,13.5,0.6761
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,sot,Total,6.5,0.7841
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,sot,Total,7.5,0.6657
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,sot,Total,8.5,0.5361
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,sot,Total,9.5,0.4074
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,booking_pts,Total,30.5,0.616
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,booking_pts,Total,40.5,0.4447
+2026-12-30T18:35:10,401879193,2026-12-30T19:30:00,Premier League,crystal palace,bournemouth,,booking_pts,Total,50.5,0.2964
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Total,7.5,0.7147
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Total,8.5,0.598
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Total,9.5,0.4758
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Total,10.5,0.3566
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Total,11.5,0.2519
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Local,3.5,0.5444
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Local,4.5,0.3793
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Local,5.5,0.2502
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Visitante,3.5,0.7315
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Visitante,4.5,0.5825
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,corners,Visitante,5.5,0.4372
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Total,2.5,0.7198
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Total,3.5,0.5245
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Total,4.5,0.3327
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Total,5.5,0.1869
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Total,6.5,0.0924
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Local,1.5,0.6655
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Local,2.5,0.3706
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Visitante,1.5,0.4859
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,yellows,Visitante,2.5,0.2124
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,fouls,Total,19.5,0.6042
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,fouls,Total,21.5,0.4477
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,fouls,Total,23.5,0.307
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,fouls,Total,25.5,0.1918
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Total,20.5,0.7968
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Total,22.5,0.676
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Total,24.5,0.5341
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Total,26.5,0.3882
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Local,9.5,0.6787
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Local,11.5,0.4904
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Local,13.5,0.3187
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Visitante,9.5,0.8071
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Visitante,11.5,0.6486
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,shots,Visitante,13.5,0.474
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,sot,Total,6.5,0.7048
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,sot,Total,7.5,0.5726
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,sot,Total,8.5,0.4398
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,sot,Total,9.5,0.3167
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,booking_pts,Total,30.5,0.5683
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,booking_pts,Total,40.5,0.3967
+2026-12-30T18:35:10,401879191,2026-12-30T19:30:00,Premier League,fulham,arsenal,,booking_pts,Total,50.5,0.2554
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Total,7.5,0.7524
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Total,8.5,0.6431
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Total,9.5,0.5202
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Total,10.5,0.3985
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Total,11.5,0.2887
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Local,3.5,0.8263
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Local,4.5,0.7053
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Local,5.5,0.5699
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Visitante,3.5,0.4495
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Visitante,4.5,0.2918
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,corners,Visitante,5.5,0.1806
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Total,2.5,0.8034
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Total,3.5,0.6344
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Total,4.5,0.4413
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Total,5.5,0.2716
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Total,6.5,0.1496
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Local,1.5,0.6456
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Local,2.5,0.3501
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Visitante,1.5,0.6817
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,yellows,Visitante,2.5,0.388
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,fouls,Total,19.5,0.8484
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,fouls,Total,21.5,0.7306
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,fouls,Total,23.5,0.5794
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,fouls,Total,25.5,0.4212
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Total,20.5,0.9415
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Total,22.5,0.8871
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Total,24.5,0.7962
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Total,26.5,0.6722
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Local,9.5,0.9799
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Local,11.5,0.9437
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Local,13.5,0.878
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Visitante,9.5,0.5792
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Visitante,11.5,0.3872
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,shots,Visitante,13.5,0.2324
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,sot,Total,6.5,0.7885
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,sot,Total,7.5,0.6712
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,sot,Total,8.5,0.542
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,sot,Total,9.5,0.4131
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,booking_pts,Total,30.5,0.6559
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,booking_pts,Total,40.5,0.4871
+2026-12-30T18:35:10,401879188,2026-12-30T19:30:00,Premier League,man united,sunderland,,booking_pts,Total,50.5,0.3344
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Total,7.5,0.7529
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Total,8.5,0.6436
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Total,9.5,0.5208
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Total,10.5,0.3991
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Total,11.5,0.2892
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Local,3.5,0.8045
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Local,4.5,0.6756
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Local,5.5,0.5362
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Visitante,3.5,0.4949
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Visitante,4.5,0.3325
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,corners,Visitante,5.5,0.2122
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Total,2.5,0.8199
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Total,3.5,0.6581
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Total,4.5,0.4669
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Total,5.5,0.2932
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Total,6.5,0.1654
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Local,1.5,0.647
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Local,2.5,0.3515
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Visitante,1.5,0.7134
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,yellows,Visitante,2.5,0.4238
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,fouls,Total,19.5,0.8233
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,fouls,Total,21.5,0.6985
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,fouls,Total,23.5,0.5458
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,fouls,Total,25.5,0.3916
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Total,20.5,0.8815
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Total,22.5,0.7933
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Total,24.5,0.6702
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Total,26.5,0.5258
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Local,9.5,0.8576
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Local,11.5,0.7213
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Local,13.5,0.5566
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Visitante,9.5,0.7884
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Visitante,11.5,0.6233
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,shots,Visitante,13.5,0.4471
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,sot,Total,6.5,0.6996
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,sot,Total,7.5,0.5668
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,sot,Total,8.5,0.4341
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,sot,Total,9.5,0.3115
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,30.5,0.6755
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,40.5,0.5088
+2026-12-30T18:35:10,401879187,2026-12-30T19:30:00,Premier League,newcastle,nott m forest,,booking_pts,Total,50.5,0.3544
