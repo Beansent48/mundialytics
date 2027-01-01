@@ -95,7 +95,8 @@ previstos contra 3,03 reales con K = 70.
 
 - Las rondas 7 y 8 usan una réplica, no el modelo desplegado completo.
 - El xG en córners está desplegado desde v0.73.0 con 4/5 temporadas. Aquí, contra la réplica de la
-  ronda 8, da 3/5 y una media de +0,0001. No se ha investigado la diferencia.
+  ronda 8, da 3/5 y una media de +0,0001. La diferencia se investigó después
+  ([ficha](2027-01-01-xg-corners.md)).
 
 ## Trampas encontradas
 

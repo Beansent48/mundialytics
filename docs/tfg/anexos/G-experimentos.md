@@ -81,6 +81,8 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 28-12 | El mismo nivel en córners | +0,0020, 1/3 | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 | 01-01 | Árbitro de la Premier en tarjetas | +0,0028, 0/5 | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro de la Premier en faltas | −0,0032, 3/5, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
+| 01-01 | Árbitro relativo a su temporada, faltas | −0,0041, 8/10; 2026/27 no cumple | Candidato, sin desplegar | [ficha](../registro/2027-01-01-arbitro-premier.md) |
+| 01-01 | Árbitro relativo a su temporada, tarjetas | −0,0004, 7/10, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 
 Fuera de la tabla: un recalibrado del 1 de diciembre sobre 2026/27, negativo, cuyo
 guion no está en el repositorio. Si lo quieres citar, súbelo antes.

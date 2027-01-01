@@ -11,6 +11,19 @@
 - football-data lists the Premier League referee before the match (10 of 10), but
   in the served class knowing him makes cards worse: log loss +0.0028
   [+0.0011, +0.0045], 0 of 5 seasons. Fouls are inconclusive. Not wired.
+- The referee is informative; switching to the EPL-only model is what costs
+  (+0.0020 on cards even with an average referee). Scaling the general model by
+  his deviation from his own seasons helps fouls (-0.0041 [-0.0071, -0.0010],
+  8 of 10 seasons) but misses the 2026/27 condition, so it stays a candidate.
+  Cards: no gain.
+
+## Unreleased — xG in the corners model, reviewed (2027-01-01)
+
+### Research (nothing deployed)
+- xG for corners (v0.73.0) was deployed on 4 of 5 seasons; round 8 measured 3 of 5.
+  Most of the gap is 27 matches of 2025/26 that round 8 scored in one arm only.
+- In the deployed model xG has no measurable effect on corners: log loss -0.00002
+  [-0.00011, +0.00007] over 14,382 matches, and 2 of 4 seasons that did not choose it.
 
 ## Unreleased — Pending experiments closed (2027-01-01)
 

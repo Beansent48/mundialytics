@@ -2,9 +2,9 @@
 
 - **Fecha:** 2027-01-01
 - **Tipo:** defecto y experimento
-- **Commits:** `b893341` (criterio)
+- **Commits:** `b893341` y `79490cd` (criterios)
 - **Capítulo de la memoria:** 7 y 9
-- **Veredicto:** sin conectar: en la Premier, el árbitro empeora las tarjetas y no mejora las faltas
+- **Veredicto:** el árbitro sí informa; perjudicaba el cambio de modelo. Sin conectar: la forma corregida no cumple el criterio completo
 
 ## Qué pasaba
 
@@ -51,9 +51,8 @@ Con árbitro menos sin él; negativo es mejor. Son 1.700 partidos de cinco tempo
 
 - **No se conecta la fuente.** En tarjetas, el cambio de modelo empeora las cinco temporadas
   pasadas. Que el árbitro no llegara no costó nada en la Premier.
-- **No significa que el árbitro no importe.** Lo que falla es la forma de usarlo: con árbitro, la
-  Premier pasa a un modelo ajustado solo con sus partidos. Corregir el modelo general con la
-  tendencia del árbitro sería otra hipótesis.
+- **No significa que el árbitro no importe.** Lo que falla es la forma de usarlo: se ve en la
+  segunda parte.
 - **Lección:** la mejora se midió en un modelo suelto y nunca en el que se sirve. Es lo mismo que
   ocurrió con las faltas dentro de las tarjetas ([anexo G](../anexos/G-experimentos.md)).
 
@@ -93,3 +92,49 @@ total multiplicado por (1 + desviación), con la desviación reducida según los
 
 La primera parte ya miró 2021/22 a 2025/26; de 2016/17 a 2020/21 no se había mirado nada.
 Aparte, y solo como diagnóstico, se mide cuánto cuesta el cambio de modelo por sí solo.
+
+### Resultado
+
+**1. El árbitro sí informa.** En 7.945 partidos desde 2005/06, sin modelo de por medio, lo duro que
+fue un árbitro en el pasado anticipa lo que pita después. Una pendiente de 1 indica que la
+desviación se puede tomar tal cual; 0, que es ruido:
+
+| | Todo | Desde 2016/17 | Correlación con cada partido (todo) |
+|---|---|---|---:|
+| Faltas | 1,08 [0,95, 1,21] | 1,01 [0,76, 1,26] | 0,18 |
+| Tarjetas | 0,88 [0,74, 1,02] | 0,69 [0,41, 0,97] | 0,13 |
+
+El efecto es real pero pequeño: desde 2016/17, lo habitual es que un árbitro se aparte de la media
+un 3 % en faltas y un 6 % en tarjetas, mientras los partidos varían un 24 % y un 56 %.
+
+**2. Lo que perjudicaba era cambiar de modelo.** En los 2.286 partidos donde se puede separar:
+
+| Frente al modelo sin árbitro | Tarjetas | Faltas |
+|---|---|---|
+| Solo cambiar al modelo de la Premier, con un árbitro medio | **+0,0020 [+0,0007, +0,0032]** | +0,0003 [−0,0027, +0,0033] |
+| Lo desplegado: cambiar de modelo y conocer al árbitro | +0,0015 [+0,0001, +0,0028] | −0,0028 [−0,0072, +0,0017] |
+
+En tarjetas, el cambio de modelo cuesta más de lo que parece aportar el árbitro. La media de
+carrera atrasada, que era la hipótesis, puede contribuir, pero esta prueba no la separa.
+
+**3. La forma corregida ayuda en faltas y no en tarjetas.** 3.568 partidos de diez temporadas:
+
+| | Las diez [IC 95 %] | Mejoran | 2026/27 (112) | Condiciones 1 / 2 / 3 |
+|---|---|---:|---:|---|
+| Faltas | **−0,0041 [−0,0071, −0,0010]** | 8 de 10 | +0,0054 ± 0,0182 | sí / sí / **no** |
+| Tarjetas | −0,0004 [−0,0026, +0,0019] | 7 de 10 | −0,0099 ± 0,0130 | **no** / sí / sí |
+
+En faltas también mejora en 2016/17 a 2020/21, que no se habían mirado: −0,0037 ± 0,0033.
+
+### Conclusión
+
+- **No se despliega nada.** Faltas incumple la tercera condición, y el criterio no se cambia después
+  de ver el resultado. Con 112 partidos esa condición era casi azar: su margen es más de tres veces
+  la mejora buscada. Fue un error de diseño del criterio, no una prueba en contra.
+- **Faltas queda como candidato.** La mejora es un 0,7 % de la pérdida. Con ese tamaño harían falta
+  unos 2.000 partidos nuevos para confirmarla, más de cinco temporadas de Premier: no cabe en el TFG.
+- **Tarjetas se descarta** en esta forma.
+- Si algún día se conecta al árbitro, **no debe ser por la vía que hay ahora en el código**.
+
+Para reproducirlo: `relative.py run AÑO` (de 2016 a 2026), `relative.py summary` y `strictness.py`,
+en `scripts/referee/`. El último es exploratorio y se escribió después de ver los resultados.

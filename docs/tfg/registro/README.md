@@ -67,6 +67,7 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-28 | [Nivel propio para los tiros y córners europeos](2026-12-28-nivel-eventos-europa.md) | candidato en tiros a puerta; tiros y córners, rechazados |
 | 2027-01-01 | [Experimentos pendientes: eventos y recalibración](2027-01-01-experimentos-pendientes.md) | mezcla de amarillas europeas confirmada sin fuga; el resto, rechazado |
 | 2027-01-01 | [La nube perdió su copia de los datos](2027-01-01-cache-datos-nube.md) | corregido; falta verlo en GitHub |
-| 2027-01-01 | [El árbitro nunca llegaba a los pronósticos](2027-01-01-arbitro-premier.md) | sin conectar: en la Premier no mejora |
+| 2027-01-01 | [El árbitro nunca llegaba a los pronósticos](2027-01-01-arbitro-premier.md) | el árbitro informa, pero el modelo lo usaba mal; sin conectar, faltas candidato |
+| 2027-01-01 | [El xG en los córners, revisado](2027-01-01-xg-corners.md) | sin efecto medible; sigue desplegado |
 
 Mantén la tabla al día: es el borrador del anexo A.
