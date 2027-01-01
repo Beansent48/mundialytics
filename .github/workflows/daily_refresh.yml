@@ -90,6 +90,7 @@ jobs:
       - name: Bootstrap historical data (first run only)
         if: steps.cache.outputs.cache-matched-key == ''
         run: |
+          echo "::warning title=Datos::No data cache: rebuilding from scratch, about two hours. If this is not the first run, GitHub evicted it (10 GB limit)."
           echo "No cache found — downloading 26 seasons of historical data..."
           python scripts/download_football_data_stats.py \
             --mode csv \

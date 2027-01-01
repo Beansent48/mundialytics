@@ -14,6 +14,20 @@
   faster goals level (K) bring nothing. The deployed values stay.
 - The scripts of these and two earlier studies are now in the repository.
 
+## Unreleased — The cloud keeps its data cache (2027-01-01)
+
+### Fixed
+- On 2026-12-28 GitHub evicted the daily run's data cache and the run rebuilt
+  everything: 2 h 4 min instead of about 12 minutes. CI's Docker layers were
+  taking 9 of the repository's 10 GB. CI no longer stores them.
+
+### Added
+- The daily run warns when it starts without its data.
+
+### Verified
+- The lineup shift reached all 11 Big Five matches from 28 December to 1 January,
+  55 minutes before kick-off.
+
 ## Unreleased — A European level for shots and corners, tested (2026-12-28)
 
 ### Research (nothing deployed)

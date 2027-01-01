@@ -60,11 +60,12 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-27 | [Auditoría de la web: camino del usuario y accesibilidad](2026-12-27-auditoria-web.md) | verificado en local |
 | 2026-12-27 | [Criterio de reajuste y alertas de la deriva](2026-12-27-criterio-reajuste.md) | primera versión rechazada, segunda adoptada |
 | 2026-12-27 | [Anexos B y G, y figuras de la evaluación en vivo](2026-12-27-anexos-figuras.md) | material listo |
-| 2026-12-27 | [El repaso de alineaciones no llegaba a los partidos](2026-12-27-guardia-alineaciones.md) | corregido; falta verlo en la nube |
+| 2026-12-27 | [El repaso de alineaciones no llegaba a los partidos](2026-12-27-guardia-alineaciones.md) | corregido; 11 de 11 en los primeros días |
 | 2026-12-27 | [Por qué se quedan cortos los tiros de jugador](2026-12-27-diagnostico-tiros-jugador.md) | causa encontrada, sin cambios |
 | 2026-12-27 | [Dos correcciones para los tiros de jugador](2026-12-27-experimento-tiros-jugador.md) | cumple; pendiente de confirmar, sin desplegar |
 | 2026-12-28 | [Los eventos europeos no se evaluaban](2026-12-28-evaluacion-europa.md) | corregido |
 | 2026-12-28 | [Nivel propio para los tiros y córners europeos](2026-12-28-nivel-eventos-europa.md) | candidato en tiros a puerta; tiros y córners, rechazados |
 | 2027-01-01 | [Experimentos pendientes: eventos y recalibración](2027-01-01-experimentos-pendientes.md) | mezcla de amarillas europeas confirmada sin fuga; el resto, rechazado |
+| 2027-01-01 | [La nube perdió su copia de los datos](2027-01-01-cache-datos-nube.md) | corregido; falta verlo en GitHub |
 
 Mantén la tabla al día: es el borrador del anexo A.
