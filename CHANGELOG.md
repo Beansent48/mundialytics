@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Pending experiments closed (2027-01-01)
+
+### Research (nothing deployed)
+- **The evidence for the European yellows blend (v0.75.0) had a leak**: its
+  walk-forward fitted the domestic model once, on matches it was then scored on.
+  Refitted per season, the deployed blend holds: log loss -0.0045
+  [-0.0082, -0.0008] against the plain European mean, 3 of 3 seasons.
+- Event features, rounds 7 and 8: home/away rates, fixture congestion, xG for
+  shots and shots on target, and squad value are rejected. Squad value for fouls
+  improves 5 of 5 past seasons but not 2026/27, the one it had not seen.
+- 2026/27 recalibration: retuning gamma, rho and temper, monthly retuning, and a
+  faster goals level (K) bring nothing. The deployed values stay.
+- The scripts of these and two earlier studies are now in the repository.
+
 ## Unreleased — The cloud keeps its data cache (2027-01-01)
 
 ### Fixed
