@@ -73,3 +73,23 @@ Con árbitro menos sin él; negativo es mejor. Son 1.700 partidos de cinco tempo
 
 `python scripts/referee/experiment.py run AÑO`, de 2021 a 2026, y después `summary`. Unos dos
 minutos y medio con las seis temporadas en paralelo.
+
+## Segunda parte: por qué perjudica y cómo usarlo bien
+
+El autor no aceptó que un dato real perjudicara. Tenía razón en sospechar: el modelo recibe la
+**media de toda la carrera** del árbitro. Cuando el nivel de la liga sube, esa media se queda
+atrás. En 2023/24 hubo 4,20 amarillas por partido y las medias de los árbitros decían 3,43.
+
+**Hipótesis:** lo informativo no es su media, sino cuánto se desvía de la temporada en la que
+pitó. Forma propuesta, sin parámetros ajustados: el modelo general, sin cambiar de modelo, y su
+total multiplicado por (1 + desviación), con la desviación reducida según los partidos que lleva
+(n / (n + 20), como en el resto del proyecto).
+
+**Criterio, fijado antes de ejecutar, para tarjetas y para faltas:**
+
+1. De 2016/17 a 2025/26 mejora al modelo sin árbitro, con el intervalo del 95 % bajo cero.
+2. Mejora en al menos 7 de las 10 temporadas.
+3. En 2026/27 no empeora más de 0,002.
+
+La primera parte ya miró 2021/22 a 2025/26; de 2016/17 a 2020/21 no se había mirado nada.
+Aparte, y solo como diagnóstico, se mide cuánto cuesta el cambio de modelo por sí solo.
