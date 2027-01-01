@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — xG in the corners model, reviewed (2027-01-01)
+
+### Research (nothing deployed)
+- xG for corners (v0.73.0) was deployed on 4 of 5 seasons; round 8 measured 3 of 5.
+  Most of the gap is 27 matches of 2025/26 that round 8 scored in one arm only.
+- In the deployed model xG has no measurable effect on corners: log loss -0.00002
+  [-0.00011, +0.00007] over 14,382 matches, and 2 of 4 seasons that did not choose it.
+
 ## Unreleased — Pending experiments closed (2027-01-01)
 
 ### Research (nothing deployed)
