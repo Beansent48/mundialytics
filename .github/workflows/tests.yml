@@ -133,6 +133,8 @@ jobs:
 
       - uses: docker/setup-buildx-action@v3
 
+      # No layer cache on purpose. It reached 9 of the repository's 10 GB, and on
+      # 2026-12-28 GitHub evicted the daily run's data cache to make room for it.
       - name: Build the API image
         uses: docker/build-push-action@v6
         with:
@@ -140,8 +142,6 @@ jobs:
           file: api/Dockerfile
           target: api
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Build the web image's dependency and source stages
         uses: docker/build-push-action@v6
@@ -150,8 +150,6 @@ jobs:
           file: web/Dockerfile
           target: source
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Check the compose file
         run: docker compose config --quiet
