@@ -4,7 +4,7 @@
 - **Tipo:** defecto
 - **Commits:** `4ee7989`
 - **Capítulo de la memoria:** 7 (operación)
-- **Veredicto:** corregido y simulado; falta verlo funcionar en la nube
+- **Veredicto:** corregido y visto en la nube (11 de 11 partidos del 29 de diciembre al 1 de enero)
 
 ## Qué pasaba
 
@@ -33,6 +33,12 @@ Simulación con las horas a las que GitHub arrancó de verdad cada tarea:
 
 La simulación supone que las alineaciones salen a tiempo y que ningún repaso falla.
 Cuesta unas 6 horas de guardia al día, casi todas en espera.
+
+## En la nube (28 de diciembre a 1 de enero)
+
+Todos los partidos de las cinco grandes ligas tuvieron su repaso: **11 de 11**, publicados 55
+minutos antes del inicio. Son pocos y todos de tarde (19:30 a 20:15 UTC), porque solo jugó
+la Premier. Falta verlo en un fin de semana con partidos desde el mediodía.
 
 ## Qué quedó fuera
 
