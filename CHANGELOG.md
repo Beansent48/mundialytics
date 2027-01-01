@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — The lineup pass, graded live (2027-01-01)
+
+### Changed
+- `evaluate_lineup_pass.py` prints 95% margins (it printed standard errors) and
+  splits the result by the share of regulars missing. Over 113 matches the pass
+  improves RPS by 0.0080 ± 0.0069, all of it where regulars were missing.
+
 ## Unreleased — The referee never reached a prediction (2027-01-01)
 
 ### Found

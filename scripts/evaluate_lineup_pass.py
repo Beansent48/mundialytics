@@ -38,6 +38,24 @@ def rps(p: np.ndarray, outcome: int) -> float:
     return float(((np.cumsum(p) - np.cumsum(y))[:2] ** 2).sum() / 2)
 
 
+ABSENCE_GROUPS = (("nobody missing", -1.0, 0.0), ("up to 0.15", 0.0, 0.15), ("over 0.15", 0.15, 9.0))
+
+
+def margin(x: pd.Series) -> float:
+    """Half-width of the 95% interval of the mean."""
+    return float(1.96 * x.std(ddof=1) / np.sqrt(len(x))) if len(x) > 1 else float("nan")
+
+
+def by_absence(d: pd.DataFrame) -> list[tuple[str, int, float, float]]:
+    """(group, matches, mean delta, 95% margin) by the share of regulars missing, both sides added.
+
+    The first logged row is days old, so the overall delta also holds fresher data. That
+    part is there with or without absences; what grows with them is the lineups' own.
+    """
+    return [(name, len(g), float(g.mean()), margin(g)) for name, lo, hi in ABSENCE_GROUPS
+            if len(g := d.loc[(d["missing"] > lo) & (d["missing"] <= hi), "delta"])]
+
+
 def main() -> int:
     path, what = (MORNING, "morning") if "--morning" in sys.argv else (LINEUP, "lineup")
     if not path.exists():
@@ -56,6 +74,7 @@ def main() -> int:
         l_ = np.array([r.p_home, r.p_draw, r.p_away])
         rows.append({"match": f"{r.home} {r.home_goals}-{r.away_goals} {r.away}",
                      "absent": f"{r.absent_home:.2f}/{r.absent_away:.2f}" if pd.notna(r.absent_home) else "n/a",
+                     "missing": r.absent_home + r.absent_away,     # NaN when either is unknown
                      "rps_morning": rps(m, o), "rps_lineup": rps(l_, o)})
     if not rows:
         print(f"{len(lp)} {what} passes logged, none played yet with a full first-logged row")
@@ -63,9 +82,10 @@ def main() -> int:
     d = pd.DataFrame(rows)
     d["delta"] = d.rps_lineup - d.rps_morning
     print(d.round(4).to_string(index=False))
-    se = d.delta.std(ddof=1) / np.sqrt(len(d)) if len(d) > 1 else float("nan")
     print(f"\n{len(d)} matches: RPS first logged {d.rps_morning.mean():.4f} -> {what} pass {d.rps_lineup.mean():.4f} "
-          f"(delta {d.delta.mean():+.4f} ± {se:.4f}); {what} pass better in {(d.delta < 0).mean():.0%}")
+          f"(delta {d.delta.mean():+.4f} ± {margin(d.delta):.4f}, 95%); {what} pass better in {(d.delta < 0).mean():.0%}")
+    for name, n, mean, half in by_absence(d):
+        print(f"    regulars missing, {name:15s} n={n:<4d} delta {mean:+.4f} ± {half:.4f}")
     if what == "lineup":     # the player markets are only re-priced on the confirmed squads
         grade_players()
         grade_team()
