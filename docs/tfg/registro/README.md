@@ -65,5 +65,6 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-27 | [Dos correcciones para los tiros de jugador](2026-12-27-experimento-tiros-jugador.md) | cumple; pendiente de confirmar, sin desplegar |
 | 2026-12-28 | [Los eventos europeos no se evaluaban](2026-12-28-evaluacion-europa.md) | corregido |
 | 2026-12-28 | [Nivel propio para los tiros y córners europeos](2026-12-28-nivel-eventos-europa.md) | candidato en tiros a puerta; tiros y córners, rechazados |
+| 2027-01-01 | [Experimentos pendientes: eventos y recalibración](2027-01-01-experimentos-pendientes.md) | mezcla de amarillas europeas confirmada sin fuga; el resto, rechazado |
 
 Mantén la tabla al día: es el borrador del anexo A.
