@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — The referee never reached a prediction (2027-01-01)
+
+### Found
+- ESPN names referees only after the match, so the referee effect of v0.56, v0.60
+  and v0.75 has not acted on any lineup pass (0 of 106) and is absent from the
+  morning log (0 of 69 on 2027-01-01).
+
+### Research (nothing deployed)
+- football-data lists the Premier League referee before the match (10 of 10), but
+  in the served class knowing him makes cards worse: log loss +0.0028
+  [+0.0011, +0.0045], 0 of 5 seasons. Fouls are inconclusive. Not wired.
+
 ## Unreleased — Pending experiments closed (2027-01-01)
 
 ### Research (nothing deployed)

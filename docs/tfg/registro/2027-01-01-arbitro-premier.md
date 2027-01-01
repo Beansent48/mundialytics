@@ -2,15 +2,16 @@
 
 - **Fecha:** 2027-01-01
 - **Tipo:** defecto y experimento
+- **Commits:** `b893341` (criterio)
 - **Capítulo de la memoria:** 7 y 9
-- **Veredicto:** pendiente (criterio fijado antes de ejecutar)
+- **Veredicto:** sin conectar: en la Premier, el árbitro empeora las tarjetas y no mejora las faltas
 
 ## Qué pasaba
 
 El modelo de tarjetas y faltas tiene en cuenta al árbitro. Se esperaba que ESPN lo nombrara
 antes del partido, pero no lo hace: el repaso de alineaciones, una hora antes del inicio, no lo
-ha tenido en **ninguno de sus 106 partidos** desde octubre, y el registro de la mañana, en 0 de
-69. El ajuste está validado y desplegado, pero no se ha aplicado nunca en esos registros.
+ha tenido en **ninguno de sus 106 partidos** desde octubre, y el registro diario, en 0 de
+69. El ajuste está en el código, pero no se ha aplicado en esos pronósticos.
 
 ## Una fuente que sí lo da
 
@@ -35,3 +36,40 @@ anteriores, con árbitro y sin él. Pérdida logarítmica media en las líneas p
 El árbitro solo se conectará a los mercados que cumplan las tres.
 
 **Límite conocido:** la idea original se validó en parte con estas mismas temporadas.
+
+## Resultado
+
+Con árbitro menos sin él; negativo es mejor. Son 1.700 partidos de cinco temporadas y 111 de
+2026/27 (hasta el 3 de diciembre):
+
+| | 21/22 | 22/23 | 23/24 | 24/25 | 25/26 | Las cinco [IC 95 %] | 26/27 | Cumple |
+|---|---:|---:|---:|---:|---:|---|---:|---|
+| Tarjetas | +0,0009 | +0,0033 | +0,0050 | +0,0042 | +0,0009 | **+0,0028 [+0,0011, +0,0045]** | −0,0049 | no |
+| Faltas | −0,0065 | −0,0108 | −0,0044 | +0,0046 | +0,0014 | −0,0032 [−0,0085, +0,0020] | +0,0249 | no |
+
+## Qué se concluye
+
+- **No se conecta la fuente.** En tarjetas, el cambio de modelo empeora las cinco temporadas
+  pasadas. Que el árbitro no llegara no costó nada en la Premier.
+- **No significa que el árbitro no importe.** Lo que falla es la forma de usarlo: con árbitro, la
+  Premier pasa a un modelo ajustado solo con sus partidos. Corregir el modelo general con la
+  tendencia del árbitro sería otra hipótesis.
+- **Lección:** la mejora se midió en un modelo suelto y nunca en el que se sirve. Es lo mismo que
+  ocurrió con las faltas dentro de las tarjetas ([anexo G](../anexos/G-experimentos.md)).
+
+## Qué hay que corregir al redactar
+
+- El árbitro figura como desplegado desde septiembre (v0.56, v0.60 y v0.75). Está en el código,
+  pero **no ha actuado en ninguno de los pronósticos revisados**: los 106 repasos y tres registros
+  diarios. No lo cuentes como mejora en vivo.
+- Las cifras de tarjetas y faltas medidas con el árbitro conocido no describen lo publicado.
+
+## Qué quedó fuera
+
+- LaLiga, Serie A, Bundesliga y Ligue 1: la validación del árbitro fue otra y no se ha repetido
+  aquí. No hay una fuente previa al partido entre las del proyecto.
+
+## Cómo reproducirlo
+
+`python scripts/referee/experiment.py run AÑO`, de 2021 a 2026, y después `summary`. Unos dos
+minutos y medio con las seis temporadas en paralelo.
