@@ -13,6 +13,19 @@
   matches, maximum error 6e-9 against 8e-5.
 - The cloud summary labels a failed optional step WARN; it said SKIP.
 
+## Unreleased — SquadLab primes are hand-picked and cards keep their id (2027-01-02)
+
+### Changed
+- `data/curated/prime_seasons.csv` lists the 71 measured prime seasons; the data still
+  rates them. They used to need a club above 1720 Elo today, so Lyon's results in
+  December 2026 removed Lacazette 16/17 and six others.
+- A card's id comes from its kind, player, club and season, not its row number.
+
+### Fixed
+- Height, nationality and foot were joined by card number and belonged to the right
+  player on 109 of 5,093 cards. They now follow the ESPN athlete id.
+- The API reads cards and their rates again when a refresh rewrites them.
+
 ## Unreleased — The market goals level no longer measures itself (2027-01-02)
 
 ### Fixed
