@@ -3,7 +3,7 @@
 - **Fecha:** 2027-01-01
 - **Tipo:** defecto
 - **Capítulo de la memoria:** 7 (operación)
-- **Veredicto:** corregido; falta verlo en GitHub
+- **Veredicto:** corregido
 
 ## Qué pasaba
 
@@ -34,8 +34,9 @@ tamaño y de las fechas; GitHub no dice qué borra ni por qué.
   el 27 (`d46376cdd395`).
 - **Ese día fallaron cinco pasos opcionales más que de costumbre**, entre ellos el xG de texto y
   los ratings. El 1 de enero ya solo fallaban los dos habituales.
+- **Quitar la caché de Docker no alarga las pruebas:** sin ella tardaron 60 y 66 segundos en los
+  cambios #71 y #74; con ella iban de 57 a 208.
 
 ## Qué quedó fuera
 
-- Cuánto tardan las pruebas de Docker sin la caché: con ella iban de 57 a 208 segundos.
 - Las capas ya guardadas no se borran a mano. GitHub las retira al cabo de 7 días sin uso.

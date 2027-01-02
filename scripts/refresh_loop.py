@@ -81,6 +81,8 @@ for entry in (str(ROOT), str(ROOT / "src")):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
+from scripts.prediction_log_parts import LOG, PARTS, WHOLE_LIMIT, join_bytes, longest, months_until  # noqa: E402
+
 LOG_DIR = ROOT / "data/processed/logs/runs"
 LAST_RUN = ROOT / "data/processed/logs/last_run.json"
 LAST_STEPS = ROOT / "data/processed/logs/last_steps.json"
@@ -310,6 +312,24 @@ def _fetch(url: str, timeout: float = 120) -> bytes:
     return body
 
 
+def _log_from_months(fetch, base: str) -> bytes:
+    """The log rebuilt from its monthly files. Near GitHub's size limit the cloud
+    stops publishing the whole file, and the last copy of it goes stale."""
+    now, parts = datetime.now(), {}
+    for month in months_until(now.year, now.month):
+        rel = f"{PARTS}/{month}.csv"
+        try:
+            body = fetch(base + rel)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:      # nothing was logged that month
+                continue
+            raise
+        if not _looks_whole(rel, body):
+            raise ValueError(f"{month}.csv empty or cut short")
+        parts[month] = body
+    return join_bytes(parts)
+
+
 def sync_track_record(fetch=_fetch) -> tuple[int, int]:
     """Replace the local track record with the cloud's. Returns (updated, failed).
 
@@ -329,6 +349,8 @@ def sync_track_record(fetch=_fetch) -> tuple[int, int]:
             body = fetch(base + rel)
             if not _looks_whole(rel, body):
                 raise ValueError("empty or unparseable download")
+            if rel == LOG and len(body) > 0.8 * WHOLE_LIMIT:
+                body = longest(body, _log_from_months(fetch, base))
             if dest.exists() and dest.read_bytes() == body:
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)

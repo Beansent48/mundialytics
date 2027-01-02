@@ -7,6 +7,8 @@ lives next to its code, in module docstrings.
 
 | File | What it is |
 |---|---|
+| [tfg/](tfg/) | Material for the thesis, in Spanish: starting point, structure, work records, annexes and the chapter 9 dossier |
+| [VPS_DEPLOYMENT_RUNBOOK.md](VPS_DEPLOYMENT_RUNBOOK.md) | Step-by-step deployment on a VPS |
 | [EUROPEAN_ELO_COVERAGE.md](EUROPEAN_ELO_COVERAGE.md) | Why 16% of UEFA fixtures can't be priced yet, and why fuzzy name matching is not the fix |
 | [FOOTBALL_SEMANTICS_AUDIT_2026_10_17.md](FOOTBALL_SEMANTICS_AUDIT_2026_10_17.md) | Where the code is right and the football is wrong — findings, each with how to test it |
 | [PLATFORM_ROADMAP.md](PLATFORM_ROADMAP.md) | The product-platform plan: cold start, user accounts, deployment — decisions taken, tasks, order |

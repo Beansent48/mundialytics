@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased — The prediction log is published by months too (2027-01-02)
+
+### Added
+- `scripts/prediction_log_parts.py`: the daily run also commits the log as one file
+  per month under `data/processed/logs/predictions/`, and rebuilds the whole from
+  them when it starts. At 39.9 MB and 13 MB a month, the single file would reach
+  GitHub's 100 MB limit around the end of May 2027.
+
+### Changed
+- Over 90 MB the whole file is no longer committed, with a warning. Programs still
+  read it whole from disk; the PC's refresh rebuilds it from the months.
+
+## Unreleased — Thesis docs brought up to date (2027-01-02)
+
+### Added
+- Annexes C (data schemas) and D (reproducibility), listed as ready but missing.
+- `evaluate_lineup_pass.py` prints the slope of the gain on the share of regulars
+  missing, with its bootstrap interval.
+
+### Fixed
+- README: the deployed engine weights every past match the same; it claimed
+  exponential time decay. The lineup pass runs in GitHub Actions, not on the PC.
+- Annex G, the defect catalogue (28 to 32) and the thesis outline now include the
+  December and January work.
+
 ## Unreleased — A test and a fix left behind in old branches (2027-01-02)
 
 ### Added

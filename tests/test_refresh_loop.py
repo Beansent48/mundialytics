@@ -166,3 +166,18 @@ def test_an_empty_url_turns_the_sync_off(tmp_path, monkeypatch):
     _point_root_at(tmp_path, monkeypatch)
     monkeypatch.setenv("REFRESH_TRACK_RECORD_URL", "")
     assert rl.sync_track_record(lambda url: 1 / 0) == (0, 0)
+
+
+def test_near_the_size_limit_the_log_is_rebuilt_from_its_months(tmp_path, monkeypatch):
+    _point_root_at(tmp_path, monkeypatch)
+    monkeypatch.setattr(rl, "WHOLE_LIMIT", 10)
+    head, sep, oct_ = b"logged_at,b\n", b"2026-09-02,1\n", b"2026-10-02,2\n"
+    def fetch(url):
+        if "/predictions/" in url:
+            month = url[-11:-4]
+            if month not in ("2026-09", "2026-10"):
+                raise rl.urllib.error.HTTPError(url, 404, "not found", {}, None)
+            return head + (sep if month == "2026-09" else oct_)
+        return head + sep if url.endswith("predictions_log.csv") else _good(url)
+    assert rl.sync_track_record(fetch)[1] == 0
+    assert (tmp_path / "data/processed/logs/predictions_log.csv").read_bytes() == head + sep + oct_
