@@ -3,7 +3,7 @@
 - **Fecha:** 2027-01-02
 - **Tipo:** corrección
 - **Capítulo de la memoria:** 6, 8 y 10
-- **Veredicto:** corregido y probado en local; falta desplegarlo
+- **Veredicto:** corregido y desplegado en local el mismo día
 
 ## Qué pasó
 
@@ -48,7 +48,9 @@ lee bien y con 32.769 falla. El refresco del 2 de enero lo dejó en 32.789.
   reintenta a los cinco minutos.
 
 Comprobado con el fichero real: se lee la columna y el modelo de jugadores se ajusta con las 32.789
-filas. El cambio de un modelo a otro está probado con tests, no todavía con la API en marcha.
+filas. El cambio de un modelo a otro está probado con tests y, tras
+desplegarlo, con la API en marcha: ajustó los modelos nuevos durante 85 segundos y las 90 peticiones
+válidas de ese rato respondieron bien, la más lenta en 0,4 segundos.
 
 La lectura por bloques tiene su propia prueba. Las cuatro primeras no la cubrían: seguían pasando al quitar
 ese arreglo.

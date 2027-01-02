@@ -45,6 +45,7 @@ def test_the_multiplier_is_shrunk_hard_when_a_league_has_little_history():
 
 
 def test_nothing_to_measure_leaves_the_lambdas_alone(monkeypatch):
+    monkeypatch.setattr(ml, "CURATED", ROOT / "does/not/exist.csv")
     monkeypatch.setattr(ml, "SERVED", ROOT / "does/not/exist.csv")
     monkeypatch.setattr(ml, "PRED_LOG", ROOT / "does/not/exist.csv")
     assert ml.served_lambdas().empty
@@ -59,6 +60,7 @@ def test_only_matches_before_asof_can_contribute(monkeypatch, tmp_path):
     pd.DataFrame({"fecha": ["2026-08-15", "2026-08-22"],
                   "home": ["a", "c"], "away": ["b", "d"],
                   "lh": [1.5, 1.5], "la": [1.1, 1.1]}).to_csv(served, index=False)
+    monkeypatch.setattr(ml, "CURATED", tmp_path / "none.csv")
     monkeypatch.setattr(ml, "SERVED", served)
     monkeypatch.setattr(ml, "PRED_LOG", tmp_path / "none.csv")
     monkeypatch.setattr(ml, "book_over25", lambda seasons=None: pd.DataFrame({
@@ -91,3 +93,69 @@ def test_a_fitted_engine_carries_no_level_until_one_is_set():
     eng = PredictionEngine(**DEPLOYED_CLUB_ENGINE_KWARGS)
     assert eng.market_levels_ == {}
     assert eng._market_level("LaLiga") == 1.0
+
+
+def _season(monkeypatch, tmp_path, n, log_cols):
+    """n matches, one a day, that the book prices 8% above our raw lambda."""
+    days = pd.date_range("2026-10-20", periods=n).strftime("%Y-%m-%d")
+    home, away = [f"h{i}" for i in range(n)], [f"a{i}" for i in range(n)]
+    p_book = deployed_markets_from_lambdas(1.5 * 1.08, 1.1 * 1.08)[0]["p_over_25"]
+    log = pd.DataFrame({"fecha": days, "home": home, "away": away, "mercado": "1X2",
+                        "logged_at": days, "train_cutoff": days, **log_cols(n)})
+    log.to_csv(tmp_path / "log.csv", index=False)
+    monkeypatch.setattr(ml, "CURATED", tmp_path / "none.csv")
+    monkeypatch.setattr(ml, "SERVED", tmp_path / "none.csv")
+    monkeypatch.setattr(ml, "PRED_LOG", tmp_path / "log.csv")
+    monkeypatch.setattr(ml, "book_over25", lambda seasons=None: pd.DataFrame({
+        "fecha": days, "home_team_raw": home, "away_team_raw": away,
+        "competition": "LaLiga", "p_book": p_book}))
+    return pd.DataFrame({"date": days, "season": "2026-2027", "competition": "LaLiga",
+                         "home_team": home, "away_team": away,
+                         "home_team_raw": home, "away_team_raw": away})
+
+
+def _raw_level(n, k=70.0):
+    return (n * 1.08 + k) / (n + k)
+
+
+def test_the_level_does_not_measure_itself(monkeypatch, tmp_path):
+    """Logged lambdas carry the level of their day. Measured on those, a league
+    that needs +8% looks nearly right once corrected, and the level fades."""
+    n = 41
+    applied = np.linspace(1.0, 1.04, n)
+    matches = _season(monkeypatch, tmp_path, n, lambda n: {
+        "lambda_home": 1.5 * applied, "lambda_away": 1.1 * applied, "mkt_level": applied})
+    got = ml.market_levels(matches, pd.Timestamp("2027-01-01"))["LaLiga"]
+    assert got == pytest.approx(_raw_level(n), abs=5e-4)
+
+
+def test_a_logged_lambda_that_does_not_say_its_level_is_skipped(monkeypatch, tmp_path):
+    """It carries one, and measuring on it is the defect this replaced."""
+    _season(monkeypatch, tmp_path, 5, lambda n: {
+        "lambda_home": 1.5, "lambda_away": 1.1, "mkt_level": [1.0, np.nan, 1.02, np.nan, 1.05]})
+    got = ml.served_lambdas()
+    assert got["lh"].tolist() == pytest.approx([1.5, 1.5 / 1.02, 1.5 / 1.05])
+
+
+def test_what_was_served_outranks_the_reconstruction(monkeypatch, tmp_path):
+    """The cloud once rebuilt the backfill without this season's xG, and for five
+    weeks it overruled the lambdas that had really gone out."""
+    _season(monkeypatch, tmp_path, 3, lambda n: {
+        "lambda_home": 1.5, "lambda_away": 1.1, "mkt_level": 1.0})
+    day = ["2026-10-20", "2026-08-15"]
+    row = {"fecha": day, "home": ["h0", "x"], "away": ["a0", "y"], "la": 0.9}
+    pd.DataFrame({**row, "lh": 1.2}).to_csv(tmp_path / "back.csv", index=False)
+    monkeypatch.setattr(ml, "SERVED", tmp_path / "back.csv")
+    got = ml.served_lambdas().set_index("home")["lh"]
+    assert got["h0"] == 1.5 and got["x"] == 1.2      # backfill only fills gaps
+    pd.DataFrame({**row, "lh": 1.4}).to_csv(tmp_path / "cur.csv", index=False)
+    monkeypatch.setattr(ml, "CURATED", tmp_path / "cur.csv")
+    assert ml.served_lambdas().set_index("home")["lh"]["h0"] == 1.4
+
+
+def test_the_frozen_season_file_is_complete_and_uncorrected():
+    c = pd.read_csv(ROOT / "data/curated/season_lambdas_2026_2027.csv")
+    assert not c.duplicated(["fecha", "home", "away"]).any()
+    assert c[["lh", "la", "level"]].notna().all().all()
+    assert c["level"].between(*ml.CLIP).all()
+    assert (c.loc[c.source == "backfill", "level"] == 1.0).all()

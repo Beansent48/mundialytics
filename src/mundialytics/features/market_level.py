@@ -32,6 +32,9 @@ ROOT = Path(__file__).resolve().parents[3]
 FD = ROOT / "data/raw/football_data"
 SERVED = ROOT / "data/processed/served_lambdas_current.csv"
 PRED_LOG = ROOT / "data/processed/logs/predictions_log.csv"
+# 2026/27 up to 2027-01-02, with the level of the day already taken out. Tracked,
+# so the cloud and the local site cannot disagree about it.
+CURATED = ROOT / "data/curated/season_lambdas_2026_2027.csv"
 # football-data's league codes -> the foundation's competition names
 LEAGUES = {"E0": "Premier League", "SP1": "LaLiga", "D1": "Bundesliga",
            "I1": "Serie A", "F1": "Ligue 1"}
@@ -87,41 +90,49 @@ def book_over25(seasons: tuple[str, ...] | None = None) -> pd.DataFrame:
 
 
 def served_lambdas() -> pd.DataFrame:
-    """fecha + canonical teams -> the lambdas we actually served, current season.
+    """fecha + canonical teams -> our lambdas BEFORE any market level, this season.
 
-    Two sources, in order: a ONE-OFF backfill for the part of the season that
-    predates PR #25 (`scripts/build_served_lambdas_current.py`), and the
-    pre-kickoff log, which has carried lambda_home/lambda_away since then and
-    grows every day. Nothing needs regenerating: the backfill covers up to the
-    log's first row and the log covers everything after it, so the level keeps
-    strengthening on its own as the season goes.
+    Three sources, the first one that knows a match wins:
+      1. `data/curated/season_lambdas_2026_2027.csv`, frozen on 2027-01-02
+         (scripts/market_level/build_season_lambdas.py);
+      2. the pre-kickoff log, dividing each lambda by the `mkt_level` the row says
+         it was served with. A row without that column is skipped: its lambda
+         carries a level nobody wrote down;
+      3. the walk-forward backfill (`scripts/build_served_lambdas_current.py`),
+         for a season whose first matches are missing from the log.
+
+    The backfill goes last because it is a reconstruction. It used to go first,
+    and on 2026-11-24 the cloud rebuilt it while it had no current-season xG: for
+    five weeks those lambdas outranked the ones really served.
 
     Reconstructing these with today's fit instead would not be what was
     validated: the harness used the lambda the model serving that week produced.
     """
+    cols = ["fecha", "home", "away", "lh", "la"]
     frames = []
-    if SERVED.exists():
+
+    def read(path: Path) -> pd.DataFrame:
         try:
-            c = pd.read_csv(SERVED)
-            if {"fecha", "home", "away", "lh", "la"} <= set(c.columns):
-                frames.append(c[["fecha", "home", "away", "lh", "la"]])
+            return pd.read_csv(path, low_memory=False) if path.exists() else pd.DataFrame()
         except (OSError, pd.errors.ParserError, pd.errors.EmptyDataError):
-            pass
-    if PRED_LOG.exists():
-        try:
-            lg = pd.read_csv(PRED_LOG, low_memory=False)
-            lg = lg[(lg.get("mercado") == "1X2") & lg.get("lambda_home").notna()]
-            if len(lg):
-                frames.append(lg.rename(columns={"lambda_home": "lh",
-                                                 "lambda_away": "la"})
-                              [["fecha", "home", "away", "lh", "la"]])
-        except (OSError, KeyError, pd.errors.ParserError, pd.errors.EmptyDataError):
-            pass
+            return pd.DataFrame()
+
+    c = read(CURATED)
+    if set(cols) <= set(c.columns):
+        frames.append(c[cols])
+    lg = read(PRED_LOG)
+    if {"fecha", "home", "away", "mercado", "lambda_home", "lambda_away",
+            "mkt_level"} <= set(lg.columns):
+        m = pd.to_numeric(lg["mkt_level"], errors="coerce")
+        lg = lg[(lg["mercado"] == "1X2") & lg["lambda_home"].notna() & (m > 0)]
+        frames.append(lg.assign(lh=lg["lambda_home"] / m, la=lg["lambda_away"] / m)[cols])
+    c = read(SERVED)
+    if set(cols) <= set(c.columns):
+        frames.append(c[cols])
     if not frames:
-        return pd.DataFrame(columns=["fecha", "home", "away", "lh", "la"])
-    out = pd.concat(frames, ignore_index=True).dropna(subset=["lh", "la"])
-    # cache first, so a regenerated walk-forward wins over a logged row
-    return out.drop_duplicates(["fecha", "home", "away"], keep="first")
+        return pd.DataFrame(columns=cols)
+    return (pd.concat(frames, ignore_index=True).dropna(subset=["lh", "la"])
+            .drop_duplicates(["fecha", "home", "away"], keep="first"))
 
 
 def _implied_scale(lh: np.ndarray, la: np.ndarray, p_book: np.ndarray,
@@ -169,9 +180,15 @@ def market_level_detail(matches: pd.DataFrame, asof,
     moves. Returns {} when there is nothing to measure, which leaves the lambdas
     untouched.
 
+    The multiplier is measured on the lambda BEFORE any level, as when it was
+    validated. Measured on the lambda as served it fades: a league corrected by
+    5% looks only slightly short, so the next level comes out smaller
+    (scripts/market_level/score_feedback.py: un-correcting improves O/U 2.5 in 5
+    of 6 closed seasons).
+
     The count is returned so the daily refresh can print it: the correction can
     only ever weaken silently -- if the pre-kickoff log stopped carrying
-    lambda_home/lambda_away, n would fall and nothing else would complain.
+    lambda_home/lambda_away/mkt_level, n would fall and nothing else would complain.
     """
     if matches is None or matches.empty or "date" not in matches.columns:
         return {}

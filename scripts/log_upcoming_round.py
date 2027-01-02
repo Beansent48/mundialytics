@@ -684,6 +684,9 @@ def _log(args) -> None:
                     home=r.home, away=r.away,
                     kickoff_utc=_iso(r.kickoff), **prov,
                     lambda_home=round(p.lambda_home, 6), lambda_away=round(p.lambda_away, 6),
+                    # the level is inside the lambdas; the next level has to
+                    # take it out again or it would measure itself
+                    mkt_level=round(eng._market_level(r.competition), 6),
                     p_home=round(p.p_home_win, 4), p_draw=round(p.p_draw, 4),
                     p_away=round(p.p_away_win, 4),
                     stand_in="; ".join(f"{t}={'+'.join(v)}" for t, v in stand_in.items()),

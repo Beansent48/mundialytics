@@ -91,22 +91,20 @@ whenever `_club_engine`'s key — the foundation's mtime — moves, which the da
 refresh does. Costs ~19 s per engine load, and it fails soft: any exception
 leaves the λ untouched and prints why.
 
-The level needs **our own served λ for matches already played this season**,
-because that is what the harness measured against; reconstructing them with
-today's fit would not be the same quantity. Two sources:
+The level needs **our own λ for matches already played this season, before any
+level**, because that is what the harness measured against. Three sources, the
+first that knows a match wins:
 
-1. the pre-kickoff log, which has carried `lambda_home`/`lambda_away` since PR
-   #25 and **grows every day** by itself (step 7b);
-2. `data/processed/served_lambdas_current.csv`, a **one-off backfill** of the
-   part of the season played before that (`build_served_lambdas_current.py`,
-   step 7a, ~25 min).
+1. `data/curated/season_lambdas_2026_2027.csv`, frozen on 2027-01-02
+   (`build_season_lambdas.py`);
+2. the pre-kickoff log, dividing by the `mkt_level` each row was served with;
+3. `data/processed/served_lambdas_current.csv`, the walk-forward backfill of a
+   season's start (`build_served_lambdas_current.py`, step 7a, ~25 min).
 
-**Nothing needs regenerating.** The backfill covers up to the log's first row
-and the log covers everything after it, so once the two meet the level
-strengthens on its own, and a new season bootstraps itself because round one is
-logged before it is played. Step 7a checks and exits in a second when the gap is
-closed, so it is safe to run daily and it self-heals a lost or stale cache
-(`--force` rebuilds anyway).
+Until 2027-01-02 the logged λ was used as served, level included, so the level
+partly measured itself and faded (`score_feedback.py`: un-correcting improves O/U
+in 5/6 folds, −0.000141 ± 0.000093). The backfill also outranked the log, and the
+cloud's had been rebuilt without current-season xG.
 
 The gap mattered on the day: the log alone held 47 settled matches, about 9 per
 league, which at K=70 is **11%** of the correction's strength; with the backfill

@@ -1,0 +1,832 @@
+fecha,home,away,competition,lh,la,level,source
+2026-08-15,alaves,getafe,LaLiga,1.129132,0.925064,1.0,backfill
+2026-08-15,sevilla,vallecano,LaLiga,1.394571,1.072076,1.0,backfill
+2026-08-16,espanol,levante,LaLiga,1.297805,1.302134,1.0,backfill
+2026-08-16,santander,villarreal,LaLiga,1.212738,1.238682,1.0,backfill
+2026-08-17,la coruna,elche,LaLiga,1.096265,1.328299,1.0,backfill
+2026-08-19,ath madrid,malaga,LaLiga,2.603856,0.610482,1.0,backfill
+2026-08-20,vallecano,alaves,LaLiga,1.385751,1.121071,1.0,backfill
+2026-08-21,betis,sociedad,LaLiga,1.468352,1.189431,1.0,backfill
+2026-08-21,marseille,strasbourg,Ligue 1,1.769201,1.203476,1.0,backfill
+2026-08-21,arsenal,coventry,Premier League,1.990672,0.772019,1.0,backfill
+2026-08-22,ath bilbao,sevilla,LaLiga,1.295225,0.995374,1.0,backfill
+2026-08-22,espanol,real madrid,LaLiga,0.925841,1.731717,1.0,backfill
+2026-08-22,valencia,celta,LaLiga,1.432888,1.083313,1.0,backfill
+2026-08-22,le mans,brest,Ligue 1,1.379396,0.974892,1.0,backfill
+2026-08-22,lens,auxerre,Ligue 1,1.750019,0.911511,1.0,backfill
+2026-08-22,nice,lorient,Ligue 1,1.403445,1.120726,1.0,backfill
+2026-08-22,toulouse,lyon,Ligue 1,1.247944,1.331603,1.0,backfill
+2026-08-22,troyes,paris fc,Ligue 1,1.014375,1.739608,1.0,backfill
+2026-08-22,brentford,tottenham,Premier League,1.423617,1.362939,1.0,backfill
+2026-08-22,everton,crystal palace,Premier League,1.397234,1.174072,1.0,backfill
+2026-08-22,hull,man united,Premier League,0.809338,2.032339,1.0,backfill
+2026-08-22,ipswich,sunderland,Premier League,1.131853,1.233272,1.0,backfill
+2026-08-22,nott m forest,leeds,Premier League,1.524762,1.31028,1.0,backfill
+2026-08-22,genoa,napoli,Serie A,0.984781,1.294491,1.0,backfill
+2026-08-22,inter,monza,Serie A,2.297532,0.670712,1.0,backfill
+2026-08-22,parma,cagliari,Serie A,1.249682,1.160339,1.0,backfill
+2026-08-22,udinese,como,Serie A,1.083129,1.34576,1.0,backfill
+2026-08-23,ath madrid,villarreal,LaLiga,1.573633,1.139588,1.0,backfill
+2026-08-23,elche,barcelona,LaLiga,0.879311,1.947381,1.0,backfill
+2026-08-23,getafe,santander,LaLiga,1.073692,0.982227,1.0,backfill
+2026-08-23,angers,lille,Ligue 1,0.883194,1.328876,1.0,backfill
+2026-08-23,le havre,monaco,Ligue 1,1.057371,1.547197,1.0,backfill
+2026-08-23,rennes,paris sg,Ligue 1,1.163011,1.825253,1.0,backfill
+2026-08-23,brighton,aston villa,Premier League,1.39471,1.164626,1.0,backfill
+2026-08-23,man city,bournemouth,Premier League,2.058641,1.151956,1.0,backfill
+2026-08-23,newcastle,liverpool,Premier League,1.344925,1.496123,1.0,backfill
+2026-08-23,atalanta,sassuolo,Serie A,1.707255,1.091274,1.0,backfill
+2026-08-23,frosinone,juventus,Serie A,0.753653,2.185197,1.0,backfill
+2026-08-23,torino,milan,Serie A,1.13691,1.409741,1.0,backfill
+2026-08-23,venezia,lecce,Serie A,1.179774,1.127785,1.0,backfill
+2026-08-24,malaga,la coruna,LaLiga,1.104896,1.231807,1.0,backfill
+2026-08-24,osasuna,levante,LaLiga,1.374684,1.12459,1.0,backfill
+2026-08-24,fulham,chelsea,Premier League,1.157187,1.473207,1.0,backfill
+2026-08-24,bologna,lazio,Serie A,1.143579,1.077937,1.0,backfill
+2026-08-24,roma,fiorentina,Serie A,1.619608,0.913894,1.0,backfill
+2026-08-25,valencia,betis,LaLiga,1.334106,1.128263,1.0,backfill
+2026-08-26,real madrid,sociedad,LaLiga,2.022042,0.974463,1.0,backfill
+2026-08-27,barcelona,ath bilbao,LaLiga,2.109923,0.888659,1.0,backfill
+2026-08-27,celta,osasuna,LaLiga,1.316658,1.046224,1.0,backfill
+2026-08-28,bayern munich,stuttgart,Bundesliga,2.853382,1.473133,1.0,backfill
+2026-08-28,alaves,villarreal,LaLiga,1.160323,1.367229,1.0,backfill
+2026-08-28,santander,elche,LaLiga,1.439507,0.886108,1.0,backfill
+2026-08-28,lille,paris sg,Ligue 1,1.079068,1.422992,1.0,backfill
+2026-08-28,crystal palace,man city,Premier League,1.201919,1.734842,1.0,backfill
+2026-08-28,milan,venezia,Serie A,1.951369,0.818964,1.0,backfill
+2026-08-29,dortmund,hamburg,Bundesliga,2.302753,0.954064,1.0,backfill
+2026-08-29,elversberg,leverkusen,Bundesliga,1.363473,2.18491,1.0,backfill
+2026-08-29,fc koln,hoffenheim,Bundesliga,1.485205,1.639221,1.0,backfill
+2026-08-29,mainz,paderborn,Bundesliga,2.865939,0.819094,1.0,backfill
+2026-08-29,rb leipzig,m gladbach,Bundesliga,2.159074,1.096895,1.0,backfill
+2026-08-29,union berlin,ein frankfurt,Bundesliga,1.361079,1.365611,1.0,backfill
+2026-08-29,levante,betis,LaLiga,1.277862,1.239199,1.0,backfill
+2026-08-29,sevilla,ath madrid,LaLiga,1.157559,1.308049,1.0,backfill
+2026-08-29,sociedad,espanol,LaLiga,1.545648,1.048233,1.0,backfill
+2026-08-29,auxerre,angers,Ligue 1,1.38304,1.019095,1.0,backfill
+2026-08-29,brest,toulouse,Ligue 1,1.238129,1.288069,1.0,backfill
+2026-08-29,lorient,troyes,Ligue 1,1.796517,0.819875,1.0,backfill
+2026-08-29,lyon,le havre,Ligue 1,1.875026,0.926519,1.0,backfill
+2026-08-29,strasbourg,lens,Ligue 1,1.370394,1.569188,1.0,backfill
+2026-08-29,bournemouth,everton,Premier League,1.510103,1.205257,1.0,backfill
+2026-08-29,coventry,hull,Premier League,1.284909,0.948007,1.0,backfill
+2026-08-29,liverpool,nott m forest,Premier League,1.80806,1.099436,1.0,backfill
+2026-08-29,tottenham,newcastle,Premier League,1.579838,1.234511,1.0,backfill
+2026-08-29,fiorentina,frosinone,Serie A,1.840834,0.800907,1.0,backfill
+2026-08-29,juventus,parma,Serie A,1.860692,0.730474,1.0,backfill
+2026-08-29,monza,udinese,Serie A,0.961743,1.365395,1.0,backfill
+2026-08-29,sassuolo,torino,Serie A,1.553114,1.142285,1.0,backfill
+2026-08-30,augsburg,schalke 04,Bundesliga,1.986535,1.079297,1.0,backfill
+2026-08-30,freiburg,werder bremen,Bundesliga,1.592758,1.196136,1.0,backfill
+2026-08-30,celta,ath bilbao,LaLiga,1.249629,1.149932,1.0,backfill
+2026-08-30,la coruna,valencia,LaLiga,0.908764,1.591977,1.0,backfill
+2026-08-30,real madrid,malaga,LaLiga,3.139518,0.532745,1.0,backfill
+2026-08-30,monaco,marseille,Ligue 1,1.471152,1.367816,1.0,backfill
+2026-08-30,paris fc,nice,Ligue 1,1.44728,1.143714,1.0,backfill
+2026-08-30,rennes,le mans,Ligue 1,1.579223,1.015585,1.0,backfill
+2026-08-30,chelsea,brighton,Premier League,1.588788,1.171157,1.0,backfill
+2026-08-30,leeds,brentford,Premier League,1.518473,1.442198,1.0,backfill
+2026-08-30,man united,ipswich,Premier League,2.015187,0.837096,1.0,backfill
+2026-08-30,sunderland,fulham,Premier League,1.286655,1.12687,1.0,backfill
+2026-08-30,cagliari,inter,Serie A,1.02498,1.650427,1.0,backfill
+2026-08-30,lazio,genoa,Serie A,1.329686,0.937164,1.0,backfill
+2026-08-30,napoli,como,Serie A,1.320576,1.115319,1.0,backfill
+2026-08-31,barcelona,vallecano,LaLiga,2.679872,0.888068,1.0,backfill
+2026-08-31,osasuna,getafe,LaLiga,1.23358,0.866929,1.0,backfill
+2026-08-31,aston villa,arsenal,Premier League,1.144508,1.639613,1.0,backfill
+2026-08-31,atalanta,bologna,Serie A,1.442426,1.037483,1.0,backfill
+2026-08-31,lecce,roma,Serie A,0.956341,1.825502,1.0,backfill
+2026-09-03,sociedad,celta,LaLiga,1.530164,1.108484,1.0,backfill
+2026-09-03,toulouse,lille,Ligue 1,1.100604,1.191875,1.0,backfill
+2026-09-04,stuttgart,fc koln,Bundesliga,2.037393,1.351116,1.0,backfill
+2026-09-04,betis,real madrid,LaLiga,1.09601,1.747482,1.0,backfill
+2026-09-04,lyon,auxerre,Ligue 1,1.70651,1.01781,1.0,backfill
+2026-09-04,paris sg,monaco,Ligue 1,1.881714,1.036837,1.0,backfill
+2026-09-04,ipswich,liverpool,Premier League,1.11914,1.900787,1.0,backfill
+2026-09-04,genoa,como,Serie A,1.025101,1.305912,1.0,backfill
+2026-09-05,hoffenheim,dortmund,Bundesliga,1.484208,1.739809,1.0,backfill
+2026-09-05,leverkusen,union berlin,Bundesliga,2.262449,1.149256,1.0,backfill
+2026-09-05,m gladbach,elversberg,Bundesliga,1.494285,1.735495,1.0,backfill
+2026-09-05,paderborn,freiburg,Bundesliga,0.881404,1.934543,1.0,backfill
+2026-09-05,schalke 04,bayern munich,Bundesliga,1.027971,3.177787,1.0,backfill
+2026-09-05,werder bremen,rb leipzig,Bundesliga,1.287588,2.100171,1.0,backfill
+2026-09-05,ath bilbao,ath madrid,LaLiga,1.263926,1.321657,1.0,backfill
+2026-09-05,vallecano,santander,LaLiga,1.334876,1.273523,1.0,backfill
+2026-09-05,villarreal,la coruna,LaLiga,2.315543,0.766735,1.0,backfill
+2026-09-05,le havre,brest,Ligue 1,1.225842,1.299614,1.0,backfill
+2026-09-05,lens,lorient,Ligue 1,1.96925,1.0456,1.0,backfill
+2026-09-05,nice,le mans,Ligue 1,1.408604,1.088163,1.0,backfill
+2026-09-05,brentford,sunderland,Premier League,1.596302,1.127911,1.0,backfill
+2026-09-05,brighton,leeds,Premier League,1.604947,1.165056,1.0,backfill
+2026-09-05,fulham,crystal palace,Premier League,1.366884,1.232725,1.0,backfill
+2026-09-05,hull,aston villa,Premier League,0.938416,1.631703,1.0,backfill
+2026-09-05,man city,coventry,Premier League,2.050852,0.787616,1.0,backfill
+2026-09-05,newcastle,bournemouth,Premier League,1.556531,1.3673,1.0,backfill
+2026-09-05,nott m forest,tottenham,Premier League,1.393245,1.29768,1.0,backfill
+2026-09-05,fiorentina,torino,Serie A,1.404007,1.038476,1.0,backfill
+2026-09-05,inter,napoli,Serie A,1.574149,1.046004,1.0,backfill
+2026-09-05,roma,atalanta,Serie A,1.738348,1.071263,1.0,backfill
+2026-09-06,ein frankfurt,augsburg,Bundesliga,1.671949,1.39552,1.0,backfill
+2026-09-06,hamburg,mainz,Bundesliga,1.344601,1.713438,1.0,backfill
+2026-09-06,alaves,osasuna,LaLiga,1.173151,1.067866,1.0,backfill
+2026-09-06,espanol,sevilla,LaLiga,1.115429,1.161704,1.0,backfill
+2026-09-06,malaga,levante,LaLiga,0.895168,1.828181,1.0,backfill
+2026-09-06,valencia,barcelona,LaLiga,1.049126,1.872943,1.0,backfill
+2026-09-06,angers,rennes,Ligue 1,1.246317,1.503188,1.0,backfill
+2026-09-06,marseille,paris fc,Ligue 1,1.793552,1.19241,1.0,backfill
+2026-09-06,troyes,strasbourg,Ligue 1,0.994741,1.708744,1.0,backfill
+2026-09-06,arsenal,chelsea,Premier League,1.662494,1.155143,1.0,backfill
+2026-09-06,everton,man united,Premier League,1.202348,1.639961,1.0,backfill
+2026-09-06,bologna,sassuolo,Serie A,1.361391,1.112469,1.0,backfill
+2026-09-06,frosinone,venezia,Serie A,1.174598,1.2576,1.0,backfill
+2026-09-06,juventus,milan,Serie A,1.563545,1.015688,1.0,backfill
+2026-09-06,parma,monza,Serie A,1.394591,0.892893,1.0,backfill
+2026-09-07,elche,sociedad,LaLiga,1.139937,1.331967,1.0,backfill
+2026-09-07,getafe,celta,LaLiga,1.09112,1.025518,1.0,backfill
+2026-09-07,cagliari,lecce,Serie A,1.543273,1.097781,1.0,backfill
+2026-09-07,udinese,lazio,Serie A,1.181413,1.165489,1.0,backfill
+2026-09-11,union berlin,schalke 04,Bundesliga,1.760671,1.058765,1.0,backfill
+2026-09-11,sevilla,valencia,LaLiga,1.255506,1.059791,1.0,backfill
+2026-09-11,rennes,marseille,Ligue 1,1.512313,1.608729,1.0,backfill
+2026-09-11,venezia,fiorentina,Serie A,1.026842,1.411707,1.0,backfill
+2026-09-12,augsburg,leverkusen,Bundesliga,1.56287,2.048936,1.0,backfill
+2026-09-12,dortmund,paderborn,Bundesliga,3.059398,0.654104,1.0,backfill
+2026-09-12,fc koln,werder bremen,Bundesliga,1.714695,1.340728,1.0,backfill
+2026-09-12,freiburg,m gladbach,Bundesliga,1.638213,1.156883,1.0,backfill
+2026-09-12,hoffenheim,stuttgart,Bundesliga,1.887429,1.706232,1.0,backfill
+2026-09-12,mainz,ein frankfurt,Bundesliga,1.761365,1.348433,1.0,backfill
+2026-09-12,ath bilbao,elche,LaLiga,1.524865,0.933717,1.0,backfill
+2026-09-12,osasuna,espanol,LaLiga,1.366991,0.968927,1.0,backfill
+2026-09-12,real madrid,vallecano,LaLiga,2.51402,0.891983,1.0,backfill
+2026-09-12,santander,alaves,LaLiga,1.268782,1.002105,1.0,backfill
+2026-09-12,auxerre,nice,Ligue 1,1.226211,1.186361,1.0,backfill
+2026-09-12,le havre,angers,Ligue 1,1.249708,1.137933,1.0,backfill
+2026-09-12,lorient,toulouse,Ligue 1,1.304888,1.268315,1.0,backfill
+2026-09-12,paris fc,lyon,Ligue 1,1.524076,1.460115,1.0,backfill
+2026-09-12,strasbourg,monaco,Ligue 1,1.452412,1.411025,1.0,backfill
+2026-09-12,aston villa,nott m forest,Premier League,1.437804,1.196947,1.0,backfill
+2026-09-12,bournemouth,brentford,Premier League,1.601367,1.441625,1.0,backfill
+2026-09-12,chelsea,hull,Premier League,2.346224,0.722157,1.0,backfill
+2026-09-12,crystal palace,ipswich,Premier League,1.693473,1.088061,1.0,backfill
+2026-09-12,liverpool,fulham,Premier League,1.877606,1.085421,1.0,backfill
+2026-09-12,sunderland,arsenal,Premier League,0.972916,1.595543,1.0,backfill
+2026-09-12,tottenham,everton,Premier League,1.450039,1.083502,1.0,backfill
+2026-09-12,atalanta,cagliari,Serie A,1.586022,1.040891,1.0,backfill
+2026-09-12,genoa,frosinone,Serie A,1.71005,0.833274,1.0,backfill
+2026-09-12,lazio,milan,Serie A,1.228298,1.213745,1.0,backfill
+2026-09-13,elversberg,bayern munich,Bundesliga,1.905706,2.624935,1.0,backfill
+2026-09-13,rb leipzig,hamburg,Bundesliga,2.494977,0.993888,1.0,backfill
+2026-09-13,celta,malaga,LaLiga,1.88555,0.694618,1.0,backfill
+2026-09-13,getafe,la coruna,LaLiga,1.459046,0.775637,1.0,backfill
+2026-09-13,levante,barcelona,LaLiga,1.077159,2.316473,1.0,backfill
+2026-09-13,sociedad,ath madrid,LaLiga,1.251011,1.373157,1.0,backfill
+2026-09-13,brest,paris sg,Ligue 1,1.071447,1.978372,1.0,backfill
+2026-09-13,le mans,lens,Ligue 1,1.354744,1.993143,1.0,backfill
+2026-09-13,lille,troyes,Ligue 1,1.963058,0.741606,1.0,backfill
+2026-09-13,coventry,brighton,Premier League,1.079219,1.381704,1.0,backfill
+2026-09-13,man united,man city,Premier League,1.561464,1.480673,1.0,backfill
+2026-09-13,lecce,monza,Serie A,1.375474,1.055344,1.0,backfill
+2026-09-13,napoli,bologna,Serie A,1.457176,0.979826,1.0,backfill
+2026-09-13,sassuolo,juventus,Serie A,1.078797,1.611141,1.0,backfill
+2026-09-14,villarreal,betis,LaLiga,1.701006,1.087072,1.0,backfill
+2026-09-14,leeds,newcastle,Premier League,1.543655,1.316205,1.0,backfill
+2026-09-14,como,parma,Serie A,1.632637,0.851412,1.0,backfill
+2026-09-14,inter,udinese,Serie A,1.990993,0.924427,1.0,backfill
+2026-09-14,torino,roma,Serie A,1.020302,1.756892,1.0,backfill
+2026-09-15,alaves,valencia,LaLiga,1.216186,1.138264,1.0,backfill
+2026-09-15,elche,real madrid,LaLiga,0.904165,2.071658,1.0,backfill
+2026-09-15,vallecano,espanol,LaLiga,1.38813,1.138267,1.0,backfill
+2026-09-16,ath madrid,osasuna,LaLiga,1.624436,0.945891,1.0,backfill
+2026-09-16,barcelona,santander,LaLiga,2.595253,0.919242,1.0,backfill
+2026-09-16,la coruna,sevilla,LaLiga,0.869854,1.451496,1.0,backfill
+2026-09-17,betis,getafe,LaLiga,1.422813,0.932353,1.0,backfill
+2026-09-17,malaga,villarreal,LaLiga,0.782492,2.107417,1.0,backfill
+2026-09-18,bayern munich,union berlin,Bundesliga,2.969932,0.989463,1.0,backfill
+2026-09-18,espanol,elche,LaLiga,1.386629,1.011234,1.0,backfill
+2026-09-18,monaco,lens,Ligue 1,1.538744,1.420558,1.0,backfill
+2026-09-18,brentford,chelsea,Premier League,1.378543,1.492637,1.0,backfill
+2026-09-18,monza,sassuolo,Serie A,1.123303,1.457984,1.0,backfill
+2026-09-19,ein frankfurt,freiburg,Bundesliga,1.520432,1.305146,1.0,backfill
+2026-09-19,hamburg,fc koln,Bundesliga,1.457376,1.547264,1.0,backfill
+2026-09-19,m gladbach,mainz,Bundesliga,1.419163,1.780365,1.0,backfill
+2026-09-19,stuttgart,dortmund,Bundesliga,1.640634,1.831846,1.0,backfill
+2026-09-19,werder bremen,augsburg,Bundesliga,1.55357,1.500766,1.0,backfill
+2026-09-19,ath bilbao,alaves,LaLiga,1.445627,0.981484,1.0,backfill
+2026-09-19,celta,santander,LaLiga,1.551787,1.156872,1.0,backfill
+2026-09-19,osasuna,vallecano,LaLiga,1.438524,1.151618,1.0,backfill
+2026-09-19,sevilla,barcelona,LaLiga,1.029143,2.097417,1.0,backfill
+2026-09-19,angers,troyes,Ligue 1,1.579846,0.945348,1.0,backfill
+2026-09-19,le mans,lorient,Ligue 1,1.758607,1.2811,1.0,backfill
+2026-09-19,lyon,rennes,Ligue 1,1.716548,1.229966,1.0,backfill
+2026-09-19,paris fc,strasbourg,Ligue 1,1.616986,1.294828,1.0,backfill
+2026-09-19,toulouse,le havre,Ligue 1,1.628215,0.964788,1.0,backfill
+2026-09-19,brighton,arsenal,Premier League,1.266168,1.59036,1.0,backfill
+2026-09-19,everton,ipswich,Premier League,1.585616,1.000548,1.0,backfill
+2026-09-19,newcastle,hull,Premier League,1.892539,0.843103,1.0,backfill
+2026-09-19,nott m forest,coventry,Premier League,1.7397,0.908498,1.0,backfill
+2026-09-19,tottenham,aston villa,Premier League,1.433505,1.118402,1.0,backfill
+2026-09-19,bologna,torino,Serie A,1.381675,0.942329,1.0,backfill
+2026-09-19,roma,inter,Serie A,1.615939,1.438526,1.0,backfill
+2026-09-19,udinese,cagliari,Serie A,1.408878,1.12696,1.0,backfill
+2026-09-19,venezia,lazio,Serie A,0.971336,1.584351,1.0,backfill
+2026-09-20,leverkusen,rb leipzig,Bundesliga,1.957342,1.750591,1.0,backfill
+2026-09-20,paderborn,hoffenheim,Bundesliga,0.910827,2.305108,1.0,backfill
+2026-09-20,schalke 04,elversberg,Bundesliga,1.939901,1.890144,1.0,backfill
+2026-09-20,ath madrid,real madrid,LaLiga,1.355884,1.673244,1.0,backfill
+2026-09-20,getafe,malaga,LaLiga,1.660234,0.656631,1.0,backfill
+2026-09-20,la coruna,betis,LaLiga,0.960171,1.693156,1.0,backfill
+2026-09-20,valencia,sociedad,LaLiga,1.322665,1.116536,1.0,backfill
+2026-09-20,villarreal,levante,LaLiga,1.919507,1.143799,1.0,backfill
+2026-09-20,auxerre,brest,Ligue 1,1.394019,1.264273,1.0,backfill
+2026-09-20,marseille,paris sg,Ligue 1,1.325972,1.657363,1.0,backfill
+2026-09-20,nice,lille,Ligue 1,1.088948,1.192452,1.0,backfill
+2026-09-20,bournemouth,liverpool,Premier League,1.352231,1.544027,1.0,backfill
+2026-09-20,fulham,man united,Premier League,1.170628,1.610064,1.0,backfill
+2026-09-20,leeds,crystal palace,Premier League,1.601791,1.246371,1.0,backfill
+2026-09-20,man city,sunderland,Premier League,1.967444,0.922817,1.0,backfill
+2026-09-20,fiorentina,napoli,Serie A,1.203027,1.257407,1.0,backfill
+2026-09-20,frosinone,como,Serie A,0.866324,1.938521,1.0,backfill
+2026-09-20,juventus,atalanta,Serie A,1.619757,0.924358,1.0,backfill
+2026-09-20,milan,lecce,Serie A,1.907973,0.907599,1.0,backfill
+2026-09-20,parma,genoa,Serie A,1.1702,1.076509,1.0,backfill
+2026-10-09,dortmund,werder bremen,Bundesliga,2.162935,1.016559,1.0,backfill
+2026-10-09,malaga,espanol,LaLiga,1.150777,1.184505,1.0,backfill
+2026-10-09,lens,lyon,Ligue 1,1.661016,1.395005,1.0,backfill
+2026-10-10,augsburg,bayern munich,Bundesliga,1.302488,2.711517,1.0,backfill
+2026-10-10,hoffenheim,hamburg,Bundesliga,1.978101,1.153746,1.0,backfill
+2026-10-10,mainz,leverkusen,Bundesliga,1.679922,1.955874,1.0,backfill
+2026-10-10,paderborn,stuttgart,Bundesliga,1.182563,1.930349,1.0,backfill
+2026-10-10,rb leipzig,ein frankfurt,Bundesliga,2.221,1.276519,1.0,backfill
+2026-10-10,union berlin,elversberg,Bundesliga,1.62732,1.668197,1.0,backfill
+2026-10-10,alaves,ath madrid,LaLiga,0.981722,1.515174,1.0,backfill
+2026-10-10,barcelona,getafe,LaLiga,2.658542,0.726318,1.0,backfill
+2026-10-10,real madrid,villarreal,LaLiga,2.10976,1.227023,1.0,backfill
+2026-10-10,vallecano,ath bilbao,LaLiga,1.293702,1.194107,1.0,"log, no level yet"
+2026-10-10,brest,angers,Ligue 1,1.514409,1.084221,1.0,backfill
+2026-10-10,lille,le havre,Ligue 1,1.656685,0.871691,1.0,backfill
+2026-10-10,lorient,paris fc,Ligue 1,1.226322,1.38381,1.0,backfill
+2026-10-10,monaco,toulouse,Ligue 1,1.641407,1.117342,1.0,backfill
+2026-10-10,paris sg,le mans,Ligue 1,2.769401,0.927273,1.0,backfill
+2026-10-10,arsenal,leeds,Premier League,1.932569,1.002667,1.0,backfill
+2026-10-10,aston villa,brentford,Premier League,1.405664,1.373447,1.0,backfill
+2026-10-10,chelsea,bournemouth,Premier League,1.739463,1.162131,1.0,backfill
+2026-10-10,ipswich,fulham,Premier League,1.340121,1.329718,1.0,backfill
+2026-10-10,man united,tottenham,Premier League,1.681175,1.063671,1.0,backfill
+2026-10-10,sunderland,brighton,Premier League,1.351024,1.406246,1.0,backfill
+2026-10-10,genoa,fiorentina,Serie A,1.072677,1.208756,1.0,backfill
+2026-10-10,inter,parma,Serie A,2.193799,0.822799,1.0,backfill
+2026-10-10,napoli,frosinone,Serie A,1.904101,0.934016,1.0,backfill
+2026-10-11,fc koln,m gladbach,Bundesliga,1.804204,1.372378,1.0,backfill
+2026-10-11,freiburg,schalke 04,Bundesliga,1.757703,1.114963,1.0,backfill
+2026-10-11,betis,osasuna,LaLiga,1.528759,1.062497,1.0,backfill
+2026-10-11,elche,celta,LaLiga,1.127339,1.215629,1.0,backfill
+2026-10-11,santander,valencia,LaLiga,1.342959,1.406603,1.0,backfill
+2026-10-11,sociedad,la coruna,LaLiga,1.422837,1.079811,1.0,backfill
+2026-10-11,nice,strasbourg,Ligue 1,1.341491,1.228642,1.0,backfill
+2026-10-11,rennes,auxerre,Ligue 1,1.658292,1.157567,1.0,backfill
+2026-10-11,troyes,marseille,Ligue 1,1.185634,1.824735,1.0,backfill
+2026-10-11,crystal palace,nott m forest,Premier League,1.332591,1.27301,1.0,backfill
+2026-10-11,hull,everton,Premier League,1.101798,1.317839,1.0,backfill
+2026-10-11,liverpool,man city,Premier League,1.490471,1.493602,1.0,backfill
+2026-10-11,cagliari,juventus,Serie A,0.916687,1.572979,1.0,backfill
+2026-10-11,como,roma,Serie A,1.404722,1.439054,1.0,backfill
+2026-10-11,lazio,monza,Serie A,1.565516,0.924687,1.0,backfill
+2026-10-11,lecce,bologna,Serie A,1.038947,1.308298,1.0,backfill
+2026-10-11,sassuolo,milan,Serie A,1.271059,1.43751,1.0,backfill
+2026-10-12,levante,sevilla,LaLiga,1.303026,1.248356,1.0,backfill
+2026-10-12,coventry,newcastle,Premier League,1.130179,1.335742,1.0,backfill
+2026-10-12,atalanta,venezia,Serie A,1.754029,0.954054,1.0,backfill
+2026-10-12,torino,udinese,Serie A,1.32391,1.17722,1.0,backfill
+2026-10-16,ein frankfurt,fc koln,Bundesliga,1.73731,1.368333,1.0,"log, no level yet"
+2026-10-16,la coruna,levante,LaLiga,1.481796,1.124799,1.0,"log, no level yet"
+2026-10-16,le mans,toulouse,Ligue 1,1.517283,1.297794,1.0,"log, no level yet"
+2026-10-16,frosinone,sassuolo,Serie A,1.35052,1.404594,1.0,"log, no level yet"
+2026-10-17,bayern munich,rb leipzig,Bundesliga,2.637611,1.381318,1.0,"log, no level yet"
+2026-10-17,elversberg,augsburg,Bundesliga,2.15074,1.420254,1.0,"log, no level yet"
+2026-10-17,hamburg,stuttgart,Bundesliga,1.499317,1.651117,1.0,"log, no level yet"
+2026-10-17,schalke 04,mainz,Bundesliga,1.461699,1.683643,1.0,"log, no level yet"
+2026-10-17,union berlin,dortmund,Bundesliga,1.201097,1.7301,1.0,"log, no level yet"
+2026-10-17,werder bremen,paderborn,Bundesliga,1.784959,0.983603,1.0,"log, no level yet"
+2026-10-17,betis,barcelona,LaLiga,1.209781,2.282745,1.0,"log, no level yet"
+2026-10-17,espanol,ath madrid,LaLiga,1.098779,1.378704,1.0,"log, no level yet"
+2026-10-17,valencia,ath bilbao,LaLiga,1.303642,1.080158,1.0,"log, no level yet"
+2026-10-17,villarreal,elche,LaLiga,1.950912,0.884384,1.0,"log, no level yet"
+2026-10-17,lille,brest,Ligue 1,1.521651,0.978786,1.0,"log, no level yet"
+2026-10-17,strasbourg,paris sg,Ligue 1,1.181933,1.819164,1.0,"log, no level yet"
+2026-10-17,troyes,lens,Ligue 1,1.120104,1.794727,1.0,"log, no level yet"
+2026-10-17,brentford,liverpool,Premier League,1.457064,1.410215,1.0,"log, no level yet"
+2026-10-17,everton,chelsea,Premier League,1.319847,1.261248,1.0,"log, no level yet"
+2026-10-17,fulham,hull,Premier League,1.559856,0.959918,1.0,"log, no level yet"
+2026-10-17,man city,ipswich,Premier League,2.284451,0.917164,1.0,"log, no level yet"
+2026-10-17,newcastle,aston villa,Premier League,1.412512,1.1695,1.0,"log, no level yet"
+2026-10-17,bologna,inter,Serie A,1.081471,1.537096,1.0,"log, no level yet"
+2026-10-17,roma,genoa,Serie A,1.89678,0.822455,1.0,"log, no level yet"
+2026-10-17,venezia,napoli,Serie A,1.022547,1.53568,1.0,"log, no level yet"
+2026-10-18,leverkusen,freiburg,Bundesliga,2.117271,1.161906,1.0,"log, no level yet"
+2026-10-18,m gladbach,hoffenheim,Bundesliga,1.548099,1.641867,1.0,"log, no level yet"
+2026-10-18,celta,alaves,LaLiga,1.271317,0.981444,1.0,"log, no level yet"
+2026-10-18,malaga,sociedad,LaLiga,1.247814,1.191939,1.0,"log, no level yet"
+2026-10-18,osasuna,santander,LaLiga,1.604789,1.040993,1.0,"log, no level yet"
+2026-10-18,real madrid,sevilla,LaLiga,1.975273,0.851454,1.0,"log, no level yet"
+2026-10-18,angers,marseille,Ligue 1,1.337413,1.459999,1.0,"log, no level yet"
+2026-10-18,le havre,auxerre,Ligue 1,1.279629,1.144116,1.0,"log, no level yet"
+2026-10-18,lorient,monaco,Ligue 1,1.267493,1.271333,1.0,"log, no level yet"
+2026-10-18,lyon,nice,Ligue 1,1.678327,0.96665,1.0,"log, no level yet"
+2026-10-18,paris fc,rennes,Ligue 1,1.773196,1.151336,1.0,"log, no level yet"
+2026-10-18,bournemouth,sunderland,Premier League,1.536102,1.126661,1.0,"log, no level yet"
+2026-10-18,brighton,crystal palace,Premier League,1.742924,1.055902,1.0,"log, no level yet"
+2026-10-18,leeds,man united,Premier League,1.314814,1.521894,1.0,"log, no level yet"
+2026-10-18,nott m forest,arsenal,Premier League,1.135311,1.485455,1.0,"log, no level yet"
+2026-10-18,fiorentina,como,Serie A,1.292842,1.209764,1.0,"log, no level yet"
+2026-10-18,juventus,lazio,Serie A,1.571896,0.855073,1.0,"log, no level yet"
+2026-10-18,milan,atalanta,Serie A,1.53386,1.003985,1.0,"log, no level yet"
+2026-10-18,udinese,lecce,Serie A,1.614914,0.985937,1.0,"log, no level yet"
+2026-10-19,getafe,vallecano,LaLiga,1.208184,0.997333,1.0,"log, no level yet"
+2026-10-19,tottenham,coventry,Premier League,1.63701,0.83062,1.0,"log, no level yet"
+2026-10-19,monza,cagliari,Serie A,1.298226,1.097508,1.0,"log, no level yet"
+2026-10-19,parma,torino,Serie A,1.19789,1.095403,1.0,"log, no level yet"
+2026-10-23,stuttgart,m gladbach,Bundesliga,2.089566,1.351646,1.0,"log, no level yet"
+2026-10-23,alaves,malaga,LaLiga,1.353768,0.906247,1.0,"log, no level yet"
+2026-10-23,brest,nice,Ligue 1,1.422992,1.09112,1.0,"log, no level yet"
+2026-10-23,ipswich,nott m forest,Premier League,1.278548,1.315906,1.0,"log, no level yet"
+2026-10-23,torino,monza,Serie A,1.347507,1.033077,1.0,"log, no level yet"
+2026-10-24,augsburg,union berlin,Bundesliga,1.798862,1.26465,1.0,"log, no level yet"
+2026-10-24,dortmund,ein frankfurt,Bundesliga,2.094732,1.097713,1.0,"log, no level yet"
+2026-10-24,fc koln,schalke 04,Bundesliga,1.685905,1.269296,1.0,"log, no level yet"
+2026-10-24,mainz,werder bremen,Bundesliga,2.072376,1.208857,1.0,"log, no level yet"
+2026-10-24,paderborn,hamburg,Bundesliga,1.266825,1.259732,1.0,"log, no level yet"
+2026-10-24,rb leipzig,elversberg,Bundesliga,2.323124,1.391663,1.0,"log, no level yet"
+2026-10-24,ath madrid,la coruna,LaLiga,1.660642,0.900595,1.0,"log, no level yet"
+2026-10-24,santander,espanol,LaLiga,1.371418,1.240497,1.0,"log, no level yet"
+2026-10-24,valencia,villarreal,LaLiga,1.287025,1.407468,1.0,"log, no level yet"
+2026-10-24,vallecano,elche,LaLiga,1.48447,1.017729,1.0,"log, no level yet"
+2026-10-24,lens,paris fc,Ligue 1,1.681869,1.238247,1.0,"log, no level yet"
+2026-10-24,toulouse,troyes,Ligue 1,1.845563,0.918098,1.0,"log, no level yet"
+2026-10-24,arsenal,everton,Premier League,1.796481,0.895546,1.0,"log, no level yet"
+2026-10-24,aston villa,man city,Premier League,1.212543,1.612741,1.0,"log, no level yet"
+2026-10-24,chelsea,tottenham,Premier League,1.560902,1.068703,1.0,"log, no level yet"
+2026-10-24,coventry,fulham,Premier League,1.124325,1.233834,1.0,"log, no level yet"
+2026-10-24,cagliari,bologna,Serie A,1.190567,1.084512,1.0,"log, no level yet"
+2026-10-24,como,sassuolo,Serie A,1.678958,1.084208,1.0,"log, no level yet"
+2026-10-24,lazio,parma,Serie A,1.56369,0.843593,1.0,"log, no level yet"
+2026-10-24,napoli,roma,Serie A,1.339288,1.353819,1.0,"log, no level yet"
+2026-10-25,freiburg,bayern munich,Bundesliga,1.275177,2.20446,1.0,"log, no level yet"
+2026-10-25,hoffenheim,leverkusen,Bundesliga,1.654454,1.801579,1.0,"log, no level yet"
+2026-10-25,ath bilbao,getafe,LaLiga,1.289003,0.821447,1.0,"log, no level yet"
+2026-10-25,barcelona,real madrid,LaLiga,2.319096,1.374024,1.0,"log, no level yet"
+2026-10-25,celta,betis,LaLiga,1.376607,1.138766,1.0,"log, no level yet"
+2026-10-25,sociedad,levante,LaLiga,1.584888,1.234737,1.0,"log, no level yet"
+2026-10-25,angers,lorient,Ligue 1,1.28042,1.145973,1.0,"log, no level yet"
+2026-10-25,auxerre,le mans,Ligue 1,1.413882,1.238165,1.0,"log, no level yet"
+2026-10-25,marseille,le havre,Ligue 1,1.898391,1.084011,1.0,"log, no level yet"
+2026-10-25,monaco,lille,Ligue 1,1.323028,1.082089,1.0,"log, no level yet"
+2026-10-25,paris sg,lyon,Ligue 1,1.946388,1.124587,1.0,"log, no level yet"
+2026-10-25,rennes,strasbourg,Ligue 1,1.681168,1.249251,1.0,"log, no level yet"
+2026-10-25,crystal palace,newcastle,Premier League,1.417499,1.210747,1.0,"log, no level yet"
+2026-10-25,hull,brentford,Premier League,1.163465,1.494237,1.0,"log, no level yet"
+2026-10-25,liverpool,brighton,Premier League,1.700574,1.168752,1.0,"log, no level yet"
+2026-10-25,man united,bournemouth,Premier League,1.93993,1.0216,1.0,"log, no level yet"
+2026-10-25,sunderland,leeds,Premier League,1.378974,1.28261,1.0,"log, no level yet"
+2026-10-25,atalanta,frosinone,Serie A,1.670993,1.041688,1.0,"log, no level yet"
+2026-10-25,genoa,venezia,Serie A,1.441704,0.927455,1.0,"log, no level yet"
+2026-10-25,inter,fiorentina,Serie A,1.939138,0.984091,1.0,"log, no level yet"
+2026-10-25,lecce,juventus,Serie A,0.855587,1.672868,1.0,"log, no level yet"
+2026-10-25,udinese,milan,Serie A,1.204987,1.295643,1.0,"log, no level yet"
+2026-10-26,sevilla,osasuna,LaLiga,1.289308,0.945324,1.0,"log, no level yet"
+2026-10-27,roma,cagliari,Serie A,2.063271,0.893773,1.0,"log, no level yet"
+2026-10-27,sassuolo,lazio,Serie A,1.34312,1.268851,1.0,"log, no level yet"
+2026-10-27,torino,como,Serie A,1.165178,1.351625,1.0,"log, no level yet"
+2026-10-28,genoa,juventus,Serie A,0.862627,1.374342,1.0,"log, no level yet"
+2026-10-28,milan,bologna,Serie A,1.44718,0.910311,1.0,"log, no level yet"
+2026-10-28,monza,napoli,Serie A,1.056864,1.345317,1.0,"log, no level yet"
+2026-10-28,parma,udinese,Serie A,1.189872,1.151425,1.0,"log, no level yet"
+2026-10-28,venezia,inter,Serie A,1.023619,2.010774,1.0,"log, no level yet"
+2026-10-29,fiorentina,atalanta,Serie A,1.40402,1.056835,1.0,"log, no level yet"
+2026-10-29,frosinone,lecce,Serie A,1.541578,1.120433,1.0,"log, no level yet"
+2026-10-30,elversberg,mainz,Bundesliga,1.950537,1.711311,1.0,"log, no level yet"
+2026-10-30,villarreal,espanol,LaLiga,1.836249,0.951652,1.0508,"log, replayed level"
+2026-10-30,le havre,paris sg,Ligue 1,1.059843,1.850884,1.0,"log, no level yet"
+2026-10-30,lille,lens,Ligue 1,1.411961,1.254188,1.0,"log, no level yet"
+2026-10-31,augsburg,freiburg,Bundesliga,1.55706,1.425032,1.0,"log, no level yet"
+2026-10-31,bayern munich,dortmund,Bundesliga,2.427094,1.252545,1.0,"log, no level yet"
+2026-10-31,leverkusen,stuttgart,Bundesliga,2.464178,1.361211,1.0,"log, no level yet"
+2026-10-31,m gladbach,paderborn,Bundesliga,1.762157,1.040937,1.0,"log, no level yet"
+2026-10-31,schalke 04,rb leipzig,Bundesliga,1.336459,1.80502,1.0,"log, no level yet"
+2026-10-31,werder bremen,hoffenheim,Bundesliga,1.558959,1.553458,1.0,"log, no level yet"
+2026-10-31,barcelona,alaves,LaLiga,2.849125,0.815356,1.0508,"log, replayed level"
+2026-10-31,betis,malaga,LaLiga,1.644235,1.021483,1.0508,"log, replayed level"
+2026-10-31,levante,ath madrid,LaLiga,1.139421,1.736119,1.0508,"log, replayed level"
+2026-10-31,vallecano,celta,LaLiga,1.323714,1.198908,1.0508,"log, replayed level"
+2026-10-31,lorient,brest,Ligue 1,1.408419,1.165506,1.0,"log, no level yet"
+2026-10-31,lyon,angers,Ligue 1,1.837221,0.919919,1.0,"log, no level yet"
+2026-10-31,nice,rennes,Ligue 1,1.463372,1.228334,1.0,"log, no level yet"
+2026-10-31,troyes,le mans,Ligue 1,1.243464,1.491602,1.0,"log, no level yet"
+2026-10-31,aston villa,fulham,Premier League,1.434491,1.124082,1.0,"log, no level yet"
+2026-10-31,bournemouth,leeds,Premier League,1.51429,1.285769,1.0,"log, no level yet"
+2026-10-31,brentford,nott m forest,Premier League,1.635125,1.174301,1.0,"log, no level yet"
+2026-10-31,chelsea,man united,Premier League,1.379857,1.385788,1.0,"log, no level yet"
+2026-10-31,coventry,sunderland,Premier League,1.11681,1.207005,1.0,"log, no level yet"
+2026-10-31,hull,ipswich,Premier League,1.303992,1.168339,1.0,"log, no level yet"
+2026-10-31,man city,brighton,Premier League,1.959639,1.164013,1.0,"log, no level yet"
+2026-10-31,tottenham,crystal palace,Premier League,1.556227,1.02792,1.0,"log, no level yet"
+2026-10-31,bologna,monza,Serie A,1.322686,0.903005,1.0,"log, no level yet"
+2026-10-31,milan,inter,Serie A,1.326634,1.508702,1.0,"log, no level yet"
+2026-10-31,udinese,roma,Serie A,1.147527,1.615995,1.0,"log, no level yet"
+2026-11-01,ein frankfurt,hamburg,Bundesliga,1.766846,1.238908,1.0243,"log, replayed level"
+2026-11-01,union berlin,fc koln,Bundesliga,1.460929,1.475758,1.0243,"log, replayed level"
+2026-11-01,ath bilbao,sociedad,LaLiga,1.449536,1.146807,1.0508,"log, replayed level"
+2026-11-01,elche,valencia,LaLiga,1.099058,1.254005,1.0508,"log, replayed level"
+2026-11-01,getafe,sevilla,LaLiga,1.023175,1.079241,1.0508,"log, replayed level"
+2026-11-01,santander,real madrid,LaLiga,1.042479,2.443692,1.0508,"log, replayed level"
+2026-11-01,marseille,toulouse,Ligue 1,1.759359,1.299861,1.0463,"log, replayed level"
+2026-11-01,paris fc,monaco,Ligue 1,1.470704,1.278786,1.0463,"log, replayed level"
+2026-11-01,strasbourg,auxerre,Ligue 1,1.502989,1.164157,1.0463,"log, replayed level"
+2026-11-01,liverpool,arsenal,Premier League,1.346177,1.32219,1.0412,"log, replayed level"
+2026-11-01,como,venezia,Serie A,2.108695,0.888303,1.0404,"log, replayed level"
+2026-11-01,frosinone,torino,Serie A,1.333898,1.413063,1.0404,"log, replayed level"
+2026-11-01,juventus,napoli,Serie A,1.456087,1.056347,1.0404,"log, replayed level"
+2026-11-01,lazio,cagliari,Serie A,1.59109,1.021288,1.0404,"log, replayed level"
+2026-11-01,lecce,genoa,Serie A,1.186108,1.198427,1.0404,"log, replayed level"
+2026-11-02,la coruna,osasuna,LaLiga,1.319474,1.120158,1.0508,"log, replayed level"
+2026-11-02,newcastle,everton,Premier League,1.411083,1.177226,1.0412,"log, replayed level"
+2026-11-02,atalanta,parma,Serie A,1.563784,0.972104,1.0404,"log, replayed level"
+2026-11-02,sassuolo,fiorentina,Serie A,1.327883,1.370442,1.0404,"log, replayed level"
+2026-11-06,hamburg,m gladbach,Bundesliga,1.518851,1.342179,1.0289,"log, replayed level"
+2026-11-06,sevilla,alaves,LaLiga,1.355452,0.983424,1.0582,"log, replayed level"
+2026-11-06,toulouse,strasbourg,Ligue 1,1.416196,1.186471,1.0501,"log, replayed level"
+2026-11-06,everton,coventry,Premier League,1.495499,0.965016,1.0463,"log, replayed level"
+2026-11-06,venezia,udinese,Serie A,1.311174,1.387744,1.0519,"log, replayed level"
+2026-11-07,dortmund,elversberg,Bundesliga,2.807403,1.165036,1.0289,"log, replayed level"
+2026-11-07,mainz,bayern munich,Bundesliga,1.429357,2.712929,1.0289,"log, replayed level"
+2026-11-07,paderborn,ein frankfurt,Bundesliga,1.183608,1.645086,1.0289,"log, replayed level"
+2026-11-07,rb leipzig,augsburg,Bundesliga,2.674398,1.420154,1.0289,"log, replayed level"
+2026-11-07,stuttgart,werder bremen,Bundesliga,2.077613,1.433364,1.0289,"log, replayed level"
+2026-11-07,espanol,la coruna,LaLiga,1.262273,1.131081,1.0582,"log, replayed level"
+2026-11-07,malaga,santander,LaLiga,1.520147,1.295986,1.0582,"log, replayed level"
+2026-11-07,osasuna,ath bilbao,LaLiga,1.19458,1.267302,1.0582,"log, replayed level"
+2026-11-07,valencia,real madrid,LaLiga,1.084717,1.75394,1.0582,"log, replayed level"
+2026-11-07,auxerre,paris fc,Ligue 1,1.279766,1.332494,1.0501,"log, replayed level"
+2026-11-07,paris sg,troyes,Ligue 1,2.79905,0.701448,1.0501,"log, replayed level"
+2026-11-07,arsenal,hull,Premier League,2.099814,0.771393,1.0463,"log, replayed level"
+2026-11-07,fulham,newcastle,Premier League,1.400597,1.202957,1.0463,"log, replayed level"
+2026-11-07,leeds,tottenham,Premier League,1.285936,1.287931,1.0463,"log, replayed level"
+2026-11-07,nott m forest,man city,Premier League,1.288813,1.624506,1.0463,"log, replayed level"
+2026-11-07,cagliari,frosinone,Serie A,1.795195,1.369812,1.0519,"log, replayed level"
+2026-11-07,parma,bologna,Serie A,1.117366,1.143694,1.0519,"log, replayed level"
+2026-11-07,roma,sassuolo,Serie A,2.084543,1.063263,1.0519,"log, replayed level"
+2026-11-07,torino,lecce,Serie A,1.601181,1.08685,1.0519,"log, replayed level"
+2026-11-08,fc koln,leverkusen,Bundesliga,1.444838,1.792517,1.0289,"log, replayed level"
+2026-11-08,freiburg,union berlin,Bundesliga,1.68856,1.150212,1.0289,"log, replayed level"
+2026-11-08,elche,betis,LaLiga,1.188283,1.408473,1.0582,"log, replayed level"
+2026-11-08,sociedad,vallecano,LaLiga,1.699794,1.147734,1.0582,"log, replayed level"
+2026-11-08,angers,nice,Ligue 1,1.15257,1.239416,1.0501,"log, replayed level"
+2026-11-08,brest,lyon,Ligue 1,1.242302,1.488672,1.0501,"log, replayed level"
+2026-11-08,le havre,lorient,Ligue 1,1.270265,1.194689,1.0501,"log, replayed level"
+2026-11-08,le mans,monaco,Ligue 1,1.142983,1.621193,1.0501,"log, replayed level"
+2026-11-08,rennes,lille,Ligue 1,1.423456,1.263216,1.0501,"log, replayed level"
+2026-11-08,brighton,brentford,Premier League,1.599573,1.264258,1.0463,"log, replayed level"
+2026-11-08,crystal palace,liverpool,Premier League,1.183582,1.529274,1.0463,"log, replayed level"
+2026-11-08,ipswich,bournemouth,Premier League,1.30145,1.487376,1.0463,"log, replayed level"
+2026-11-08,man united,aston villa,Premier League,1.724339,1.023,1.0463,"log, replayed level"
+2026-11-08,sunderland,chelsea,Premier League,1.170226,1.421757,1.0463,"log, replayed level"
+2026-11-08,genoa,milan,Serie A,0.992491,1.401644,1.0519,"log, replayed level"
+2026-11-08,inter,como,Serie A,1.886643,1.208028,1.0519,"log, replayed level"
+2026-11-08,monza,atalanta,Serie A,1.221605,1.474776,1.0519,"log, replayed level"
+2026-11-08,napoli,lazio,Serie A,1.604205,1.133442,1.0519,"log, replayed level"
+2026-11-20,bayern munich,fc koln,Bundesliga,3.139568,1.007978,1.0278,"log, replayed level"
+2026-11-20,ath bilbao,espanol,LaLiga,1.497069,0.947607,1.0578,"log, replayed level"
+2026-11-20,troyes,le havre,Ligue 1,1.295191,1.267007,1.0499,"log, replayed level"
+2026-11-21,ein frankfurt,hoffenheim,Bundesliga,1.645568,1.614691,1.0278,"log, replayed level"
+2026-11-21,elversberg,freiburg,Bundesliga,1.75216,1.76189,1.0278,"log, replayed level"
+2026-11-21,leverkusen,paderborn,Bundesliga,2.463745,0.979625,1.0278,"log, replayed level"
+2026-11-21,m gladbach,dortmund,Bundesliga,1.250232,1.829001,1.0278,"log, replayed level"
+2026-11-21,schalke 04,stuttgart,Bundesliga,1.427993,1.682691,1.0278,"log, replayed level"
+2026-11-21,union berlin,rb leipzig,Bundesliga,1.228564,2.087509,1.0278,"log, replayed level"
+2026-11-21,alaves,la coruna,LaLiga,1.175915,1.155327,1.0578,"log, replayed level"
+2026-11-21,real madrid,celta,LaLiga,2.160764,0.855409,1.0578,"log, replayed level"
+2026-11-21,sevilla,betis,LaLiga,1.352191,1.227486,1.0578,"log, replayed level"
+2026-11-21,vallecano,valencia,LaLiga,1.3668,1.272689,1.0578,"log, replayed level"
+2026-11-21,lens,toulouse,Ligue 1,1.480018,1.092929,1.0499,"log, replayed level"
+2026-11-21,lille,lyon,Ligue 1,1.253756,1.166663,1.0499,"log, replayed level"
+2026-11-21,monaco,auxerre,Ligue 1,1.632681,0.967089,1.0499,"log, replayed level"
+2026-11-21,nice,paris sg,Ligue 1,1.082347,1.960861,1.0499,"log, replayed level"
+2026-11-21,strasbourg,brest,Ligue 1,1.595005,1.176281,1.0499,"log, replayed level"
+2026-11-21,aston villa,sunderland,Premier League,1.499794,1.227306,1.0503,"log, replayed level"
+2026-11-21,bournemouth,nott m forest,Premier League,1.4103,1.234628,1.0503,"log, replayed level"
+2026-11-21,chelsea,leeds,Premier League,1.635612,1.101469,1.0503,"log, replayed level"
+2026-11-21,coventry,crystal palace,Premier League,1.316418,1.325622,1.0503,"log, replayed level"
+2026-11-21,man city,fulham,Premier League,1.94128,1.020624,1.0503,"log, replayed level"
+2026-11-21,newcastle,arsenal,Premier League,1.109999,1.526869,1.0503,"log, replayed level"
+2026-11-21,tottenham,ipswich,Premier League,1.771845,1.02414,1.0503,"log, replayed level"
+2026-11-21,como,cagliari,Serie A,1.837165,0.99822,1.0585,"log, replayed level"
+2026-11-21,lazio,lecce,Serie A,1.829975,0.976702,1.0585,"log, replayed level"
+2026-11-21,napoli,torino,Serie A,1.722948,0.976051,1.0585,"log, replayed level"
+2026-11-21,parma,roma,Serie A,1.085416,1.82709,1.0585,"log, replayed level"
+2026-11-22,augsburg,mainz,Bundesliga,1.873544,1.757229,1.0278,"log, replayed level"
+2026-11-22,werder bremen,hamburg,Bundesliga,1.727175,1.241987,1.0278,"log, replayed level"
+2026-11-22,barcelona,villarreal,LaLiga,2.25101,1.176857,1.0578,"log, replayed level"
+2026-11-22,getafe,ath madrid,LaLiga,0.865903,1.445468,1.0578,"log, replayed level"
+2026-11-22,osasuna,malaga,LaLiga,1.476347,1.074329,1.0578,"log, replayed level"
+2026-11-22,santander,sociedad,LaLiga,1.452697,1.592953,1.0578,"log, replayed level"
+2026-11-22,lorient,rennes,Ligue 1,1.353918,1.467027,1.0499,"log, replayed level"
+2026-11-22,marseille,le mans,Ligue 1,1.929233,1.088803,1.0499,"log, replayed level"
+2026-11-22,paris fc,angers,Ligue 1,1.826294,0.947644,1.0499,"log, replayed level"
+2026-11-22,hull,brighton,Premier League,1.092422,1.466394,1.0503,"log, replayed level"
+2026-11-22,liverpool,man united,Premier League,1.588612,1.300485,1.0503,"log, replayed level"
+2026-11-22,atalanta,inter,Serie A,1.271766,1.698655,1.0585,"log, replayed level"
+2026-11-22,bologna,udinese,Serie A,1.507217,1.087304,1.0585,"log, replayed level"
+2026-11-22,juventus,venezia,Serie A,1.9901,0.770279,1.0585,"log, replayed level"
+2026-11-22,milan,frosinone,Serie A,2.098116,1.100912,1.0585,"log, replayed level"
+2026-11-22,sassuolo,genoa,Serie A,1.380288,1.180224,1.0585,"log, replayed level"
+2026-11-23,levante,elche,LaLiga,1.441683,1.140828,1.0578,"log, replayed level"
+2026-11-23,brentford,everton,Premier League,1.513818,1.211943,1.0503,"log, replayed level"
+2026-11-23,monza,fiorentina,Serie A,1.251964,1.498049,1.0585,"log, replayed level"
+2026-11-27,werder bremen,m gladbach,Bundesliga,1.741319,1.350645,1.0278,"log, replayed level"
+2026-11-27,levante,santander,LaLiga,1.667405,1.382379,1.0578,"log, replayed level"
+2026-11-27,brest,paris fc,Ligue 1,1.307381,1.415698,1.0499,"log, replayed level"
+2026-11-27,nott m forest,chelsea,Premier League,1.295977,1.323008,1.0503,"log, replayed level"
+2026-11-27,venezia,bologna,Serie A,1.102324,1.410111,1.0585,"log, replayed level"
+2026-11-28,fc koln,elversberg,Bundesliga,1.924527,1.606873,1.0278,"log, replayed level"
+2026-11-28,hamburg,bayern munich,Bundesliga,1.046766,2.862038,1.0278,"log, replayed level"
+2026-11-28,mainz,union berlin,Bundesliga,1.818378,1.210747,1.0278,"log, replayed level"
+2026-11-28,paderborn,schalke 04,Bundesliga,1.266329,1.327824,1.0278,"log, replayed level"
+2026-11-28,stuttgart,ein frankfurt,Bundesliga,1.961971,1.507599,1.0278,"log, replayed level"
+2026-11-28,betis,vallecano,LaLiga,1.77052,1.160438,1.0578,"log, replayed level"
+2026-11-28,elche,ath madrid,LaLiga,0.977853,1.5909,1.0578,"log, replayed level"
+2026-11-28,malaga,ath bilbao,LaLiga,1.105475,1.447242,1.0578,"log, replayed level"
+2026-11-28,real madrid,alaves,LaLiga,2.315449,0.803796,1.0578,"log, replayed level"
+2026-11-28,angers,lens,Ligue 1,1.11317,1.513407,1.0499,"log, replayed level"
+2026-11-28,le havre,strasbourg,Ligue 1,1.306338,1.450735,1.0499,"log, replayed level"
+2026-11-28,le mans,lille,Ligue 1,1.07136,1.415235,1.0499,"log, replayed level"
+2026-11-28,nice,troyes,Ligue 1,1.599316,0.955803,1.0499,"log, replayed level"
+2026-11-28,paris sg,lorient,Ligue 1,2.311077,0.851698,1.0499,"log, replayed level"
+2026-11-28,ipswich,aston villa,Premier League,1.364926,1.479019,1.0503,"log, replayed level"
+2026-11-28,leeds,coventry,Premier League,1.635142,0.970514,1.0503,"log, replayed level"
+2026-11-28,man united,brentford,Premier League,1.800837,1.199966,1.0503,"log, replayed level"
+2026-11-28,frosinone,parma,Serie A,1.747051,1.353144,1.0585,"log, replayed level"
+2026-11-28,inter,genoa,Serie A,2.025738,0.828809,1.0585,"log, replayed level"
+2026-11-28,torino,lazio,Serie A,1.169401,1.309078,1.0585,"log, replayed level"
+2026-11-29,dortmund,leverkusen,Bundesliga,1.864061,1.527274,1.0278,"log, replayed level"
+2026-11-29,freiburg,rb leipzig,Bundesliga,1.507785,1.811329,1.0278,"log, replayed level"
+2026-11-29,hoffenheim,augsburg,Bundesliga,2.208995,1.480046,1.0278,"log, replayed level"
+2026-11-29,celta,villarreal,LaLiga,1.152519,1.414105,1.0578,"log, replayed level"
+2026-11-29,la coruna,barcelona,LaLiga,1.05865,2.079792,1.0578,"log, replayed level"
+2026-11-29,sociedad,sevilla,LaLiga,1.379539,1.128688,1.0578,"log, replayed level"
+2026-11-29,valencia,osasuna,LaLiga,1.468625,1.084014,1.0578,"log, replayed level"
+2026-11-29,auxerre,marseille,Ligue 1,1.270952,1.455455,1.0499,"log, replayed level"
+2026-11-29,lyon,monaco,Ligue 1,1.492414,1.15234,1.0499,"log, replayed level"
+2026-11-29,toulouse,rennes,Ligue 1,1.458411,1.422521,1.0499,"log, replayed level"
+2026-11-29,arsenal,man city,Premier League,1.526632,1.302682,1.0503,"log, replayed level"
+2026-11-29,brighton,newcastle,Premier League,1.636663,1.136964,1.0503,"log, replayed level"
+2026-11-29,crystal palace,hull,Premier League,1.504749,1.121158,1.0503,"log, replayed level"
+2026-11-29,everton,liverpool,Premier League,1.215782,1.461896,1.0503,"log, replayed level"
+2026-11-29,fulham,bournemouth,Premier League,1.350157,1.250188,1.0503,"log, replayed level"
+2026-11-29,sunderland,tottenham,Premier League,1.256864,1.301191,1.0503,"log, replayed level"
+2026-11-29,como,juventus,Serie A,1.246027,1.233899,1.0585,"log, replayed level"
+2026-11-29,roma,monza,Serie A,2.133287,0.968475,1.0585,"log, replayed level"
+2026-11-29,sassuolo,napoli,Serie A,1.249395,1.688817,1.0585,"log, replayed level"
+2026-11-29,udinese,fiorentina,Serie A,1.298913,1.445275,1.0585,"log, replayed level"
+2026-11-30,espanol,getafe,LaLiga,1.204146,0.895617,1.0578,"log, replayed level"
+2026-11-30,cagliari,milan,Serie A,1.107234,1.568324,1.0585,"log, replayed level"
+2026-11-30,lecce,atalanta,Serie A,1.19413,1.60686,1.0585,"log, replayed level"
+2026-12-01,coventry,ipswich,Premier League,1.400986,1.227931,1.0423,"log, cloud level"
+2026-12-02,barcelona,ath madrid,LaLiga,1.976992,1.083295,1.1,"log, cloud level"
+2026-12-02,sociedad,real madrid,LaLiga,1.239262,1.564818,1.1,"log, cloud level"
+2026-12-02,aston villa,everton,Premier League,1.519036,1.066738,1.0623,"log, cloud level"
+2026-12-02,bournemouth,brighton,Premier League,1.465335,1.247535,1.0623,"log, cloud level"
+2026-12-02,brentford,arsenal,Premier League,1.263575,1.675157,1.0623,"log, cloud level"
+2026-12-02,chelsea,crystal palace,Premier League,1.806982,1.037175,1.0623,"log, cloud level"
+2026-12-02,hull,nott m forest,Premier League,1.203734,1.334457,1.0623,"log, cloud level"
+2026-12-02,liverpool,sunderland,Premier League,1.765412,0.943487,1.0623,"log, cloud level"
+2026-12-02,man city,leeds,Premier League,2.066791,1.092945,1.0623,"log, cloud level"
+2026-12-02,newcastle,man united,Premier League,1.264337,1.549743,1.0623,"log, cloud level"
+2026-12-03,tottenham,fulham,Premier League,1.579848,1.000627,1.0623,"log, cloud level"
+2026-12-04,bayern munich,paderborn,Bundesliga,3.403427,0.877016,1.0497,"log, cloud level"
+2026-12-04,alaves,espanol,LaLiga,1.406091,0.94095,1.1,"log, cloud level"
+2026-12-04,toulouse,paris sg,Ligue 1,1.090198,1.549008,1.0816,"log, cloud level"
+2026-12-04,bologna,roma,Serie A,1.034357,1.36538,1.0925,"log, cloud level"
+2026-12-05,augsburg,fc koln,Bundesliga,1.751757,1.366713,1.0497,"log, cloud level"
+2026-12-05,ein frankfurt,werder bremen,Bundesliga,1.595438,1.218071,1.0497,"log, cloud level"
+2026-12-05,freiburg,hoffenheim,Bundesliga,1.476885,1.493217,1.0497,"log, cloud level"
+2026-12-05,leverkusen,m gladbach,Bundesliga,2.219,1.144477,1.0497,"log, cloud level"
+2026-12-05,rb leipzig,mainz,Bundesliga,2.178445,1.576853,1.0497,"log, cloud level"
+2026-12-05,union berlin,hamburg,Bundesliga,1.62144,1.151476,1.0497,"log, cloud level"
+2026-12-05,barcelona,celta,LaLiga,2.213479,0.885423,1.1,"log, cloud level"
+2026-12-05,santander,la coruna,LaLiga,1.316584,1.077024,1.1,"log, cloud level"
+2026-12-05,vallecano,levante,LaLiga,1.529989,1.247526,1.1,"log, cloud level"
+2026-12-05,villarreal,sociedad,LaLiga,1.741605,1.104827,1.1,"log, cloud level"
+2026-12-05,lens,le havre,Ligue 1,2.044674,0.852775,1.0816,"log, cloud level"
+2026-12-05,lille,auxerre,Ligue 1,1.388376,0.801993,1.0816,"log, cloud level"
+2026-12-05,monaco,angers,Ligue 1,1.779186,0.886764,1.0816,"log, cloud level"
+2026-12-05,paris fc,le mans,Ligue 1,1.547398,0.992567,1.0816,"log, cloud level"
+2026-12-05,strasbourg,lorient,Ligue 1,1.523382,1.169121,1.0816,"log, cloud level"
+2026-12-05,aston villa,crystal palace,Premier League,1.644538,1.081809,1.0623,"log, cloud level"
+2026-12-05,bournemouth,hull,Premier League,1.843935,0.942301,1.0623,"log, cloud level"
+2026-12-05,brentford,man city,Premier League,1.387353,1.713093,1.0623,"log, cloud level"
+2026-12-05,chelsea,liverpool,Premier League,1.522394,1.24892,1.0623,"log, cloud level"
+2026-12-05,leeds,ipswich,Premier League,1.783797,0.996349,1.0623,"log, cloud level"
+2026-12-05,man united,coventry,Premier League,1.887234,0.840364,1.0623,"log, cloud level"
+2026-12-05,nott m forest,brighton,Premier League,1.320702,1.280841,1.0623,"log, cloud level"
+2026-12-05,frosinone,inter,Serie A,1.085013,1.753266,1.0925,"log, cloud level"
+2026-12-05,monza,como,Serie A,0.926458,1.512702,1.0925,"log, cloud level"
+2026-12-05,napoli,lecce,Serie A,1.793887,0.799716,1.0925,"log, cloud level"
+2026-12-06,elversberg,stuttgart,Bundesliga,1.653207,1.48224,1.0497,"log, cloud level"
+2026-12-06,schalke 04,dortmund,Bundesliga,1.223137,1.737984,1.0497,"log, cloud level"
+2026-12-06,ath bilbao,real madrid,LaLiga,1.171029,1.388738,1.1,"log, cloud level"
+2026-12-06,ath madrid,betis,LaLiga,1.641215,1.146359,1.1,"log, cloud level"
+2026-12-06,getafe,valencia,LaLiga,1.083921,1.073541,1.1,"log, cloud level"
+2026-12-06,osasuna,elche,LaLiga,1.435245,0.913774,1.1,"log, cloud level"
+2026-12-06,marseille,nice,Ligue 1,1.891767,1.063873,1.0816,"log, cloud level"
+2026-12-06,rennes,brest,Ligue 1,1.703003,1.104588,1.0816,"log, cloud level"
+2026-12-06,troyes,lyon,Ligue 1,1.006569,1.693135,1.0816,"log, cloud level"
+2026-12-06,everton,fulham,Premier League,1.410249,1.071885,1.0623,"log, cloud level"
+2026-12-06,newcastle,sunderland,Premier League,1.504351,1.067957,1.0623,"log, cloud level"
+2026-12-06,tottenham,arsenal,Premier League,1.21629,1.460053,1.0623,"log, cloud level"
+2026-12-06,genoa,torino,Serie A,1.273027,1.063105,1.0925,"log, cloud level"
+2026-12-06,juventus,udinese,Serie A,1.841682,0.820842,1.0925,"log, cloud level"
+2026-12-06,lazio,atalanta,Serie A,1.359028,1.156441,1.0925,"log, cloud level"
+2026-12-06,milan,parma,Serie A,1.657771,0.86199,1.0925,"log, cloud level"
+2026-12-07,sevilla,malaga,LaLiga,1.349607,0.879799,1.1,"log, cloud level"
+2026-12-07,fiorentina,cagliari,Serie A,1.348316,1.074845,1.0925,"log, cloud level"
+2026-12-07,venezia,sassuolo,Serie A,1.21889,1.254494,1.0925,"log, cloud level"
+2026-12-09,vallecano,ath bilbao,LaLiga,1.210982,1.296335,1.1,"log, cloud level"
+2026-12-11,hamburg,schalke 04,Bundesliga,1.472851,1.285586,1.0466,"log, cloud level"
+2026-12-11,elche,sevilla,LaLiga,1.131632,1.078429,1.1,"log, cloud level"
+2026-12-11,auxerre,toulouse,Ligue 1,1.245752,1.064529,1.0785,"log, cloud level"
+2026-12-11,udinese,frosinone,Serie A,1.490011,1.061094,1.0913,"log, cloud level"
+2026-12-12,dortmund,augsburg,Bundesliga,2.295757,1.200778,1.0466,"log, cloud level"
+2026-12-12,fc koln,rb leipzig,Bundesliga,1.612297,1.854732,1.0466,"log, cloud level"
+2026-12-12,m gladbach,ein frankfurt,Bundesliga,1.491635,1.213659,1.0466,"log, cloud level"
+2026-12-12,paderborn,elversberg,Bundesliga,1.246024,1.445182,1.0466,"log, cloud level"
+2026-12-12,stuttgart,union berlin,Bundesliga,2.072594,1.279517,1.0466,"log, cloud level"
+2026-12-12,betis,santander,LaLiga,1.392764,1.007816,1.1,"log, cloud level"
+2026-12-12,levante,alaves,LaLiga,1.508699,1.106094,1.1,"log, cloud level"
+2026-12-12,malaga,barcelona,LaLiga,1.0062,1.741927,1.1,"log, cloud level"
+2026-12-12,villarreal,vallecano,LaLiga,1.675979,1.162081,1.1,"log, cloud level"
+2026-12-12,angers,strasbourg,Ligue 1,1.225192,1.368643,1.0785,"log, cloud level"
+2026-12-12,brest,troyes,Ligue 1,1.713585,0.924702,1.0785,"log, cloud level"
+2026-12-12,le havre,le mans,Ligue 1,1.163384,1.122821,1.0785,"log, cloud level"
+2026-12-12,nice,lens,Ligue 1,1.225807,1.600685,1.0785,"log, cloud level"
+2026-12-12,paris sg,paris fc,Ligue 1,1.994519,1.078415,1.0785,"log, cloud level"
+2026-12-12,fulham,brentford,Premier League,1.463455,1.322915,1.0584,"log, cloud level"
+2026-12-12,ipswich,newcastle,Premier League,1.271029,1.394608,1.0584,"log, cloud level"
+2026-12-12,liverpool,leeds,Premier League,1.751,1.208421,1.0584,"log, cloud level"
+2026-12-12,man city,chelsea,Premier League,1.885022,1.185125,1.0584,"log, cloud level"
+2026-12-12,cagliari,venezia,Serie A,1.49361,0.958122,1.0913,"log, cloud level"
+2026-12-12,como,bologna,Serie A,1.564848,0.849118,1.0913,"log, cloud level"
+2026-12-12,lecce,sassuolo,Serie A,1.278668,1.297068,1.0913,"log, cloud level"
+2026-12-13,hoffenheim,bayern munich,Bundesliga,1.474839,2.454119,1.0466,"log, cloud level"
+2026-12-13,mainz,freiburg,Bundesliga,1.806792,1.404419,1.0466,"log, cloud level"
+2026-12-13,werder bremen,leverkusen,Bundesliga,1.28838,2.04375,1.0466,"log, cloud level"
+2026-12-13,ath madrid,valencia,LaLiga,1.738121,0.931475,1.1,"log, cloud level"
+2026-12-13,la coruna,ath bilbao,LaLiga,1.117574,1.195798,1.1,"log, cloud level"
+2026-12-13,real madrid,osasuna,LaLiga,2.246621,0.831864,1.1,"log, cloud level"
+2026-12-13,sociedad,getafe,LaLiga,1.333911,0.904415,1.1,"log, cloud level"
+2026-12-13,lorient,lille,Ligue 1,1.107775,1.248747,1.0785,"log, cloud level"
+2026-12-13,lyon,marseille,Ligue 1,1.741123,1.362385,1.0785,"log, cloud level"
+2026-12-13,rennes,monaco,Ligue 1,1.45464,1.440921,1.0785,"log, cloud level"
+2026-12-13,arsenal,bournemouth,Premier League,1.841883,0.998348,1.0584,"log, cloud level"
+2026-12-13,brighton,everton,Premier League,1.582855,1.150539,1.0584,"log, cloud level"
+2026-12-13,coventry,aston villa,Premier League,1.086313,1.314813,1.0584,"log, cloud level"
+2026-12-13,crystal palace,man united,Premier League,1.203739,1.606336,1.0584,"log, cloud level"
+2026-12-13,sunderland,nott m forest,Premier League,1.340104,1.253875,1.0584,"log, cloud level"
+2026-12-13,inter,torino,Serie A,2.184212,0.935898,1.0913,"log, cloud level"
+2026-12-13,lazio,roma,Serie A,1.213437,1.49377,1.0913,"log, cloud level"
+2026-12-13,napoli,milan,Serie A,1.340426,1.122172,1.0913,"log, cloud level"
+2026-12-13,parma,fiorentina,Serie A,1.025854,1.25669,1.0913,"log, cloud level"
+2026-12-14,espanol,celta,LaLiga,1.178703,1.113299,1.1,"log, cloud level"
+2026-12-14,hull,tottenham,Premier League,1.096609,1.406003,1.0584,"log, cloud level"
+2026-12-14,atalanta,genoa,Serie A,1.660183,1.097015,1.0913,"log, cloud level"
+2026-12-14,juventus,monza,Serie A,1.902684,0.942327,1.0913,"log, cloud level"
+2026-12-18,bayern munich,werder bremen,Bundesliga,3.118477,1.14376,1.0449,"log, cloud level"
+2026-12-18,frosinone,lazio,Serie A,1.496888,1.642803,1.0911,"log, cloud level"
+2026-12-18,lecce,inter,Serie A,1.083902,2.208346,1.0911,"log, cloud level"
+2026-12-19,augsburg,paderborn,Bundesliga,2.316921,1.413397,1.0449,"log, cloud level"
+2026-12-19,elversberg,hamburg,Bundesliga,1.943148,1.604817,1.0449,"log, cloud level"
+2026-12-19,leverkusen,ein frankfurt,Bundesliga,2.597935,1.466731,1.0449,"log, cloud level"
+2026-12-19,mainz,fc koln,Bundesliga,1.738192,1.472179,1.0449,"log, cloud level"
+2026-12-19,rb leipzig,dortmund,Bundesliga,2.148751,1.530894,1.0449,"log, cloud level"
+2026-12-19,barcelona,sociedad,LaLiga,2.75415,0.999359,1.0977,"log, cloud level"
+2026-12-19,osasuna,villarreal,LaLiga,1.147035,1.521397,1.0977,"log, cloud level"
+2026-12-19,sevilla,santander,LaLiga,1.905043,1.183598,1.0977,"log, cloud level"
+2026-12-19,valencia,espanol,LaLiga,1.37068,1.015065,1.0977,"log, cloud level"
+2026-12-19,bournemouth,coventry,Premier League,1.796753,1.043517,1.0548,"log, cloud level"
+2026-12-19,brentford,newcastle,Premier League,1.641847,1.392538,1.0548,"log, cloud level"
+2026-12-19,leeds,fulham,Premier League,1.473567,1.086898,1.0548,"log, cloud level"
+2026-12-19,liverpool,tottenham,Premier League,1.661782,1.188855,1.0548,"log, cloud level"
+2026-12-19,man city,hull,Premier League,2.036244,0.957692,1.0548,"log, cloud level"
+2026-12-19,milan,como,Serie A,1.40258,1.112785,1.0911,"log, cloud level"
+2026-12-19,roma,juventus,Serie A,1.578867,1.309898,1.0911,"log, cloud level"
+2026-12-19,sassuolo,parma,Serie A,1.582573,1.307662,1.0911,"log, cloud level"
+2026-12-20,freiburg,stuttgart,Bundesliga,1.866594,1.616641,1.0449,"log, cloud level"
+2026-12-20,schalke 04,m gladbach,Bundesliga,1.644746,1.524439,1.0449,"log, cloud level"
+2026-12-20,union berlin,hoffenheim,Bundesliga,1.455642,1.949481,1.0449,"log, cloud level"
+2026-12-20,alaves,elche,LaLiga,1.527672,1.03076,1.0977,"log, cloud level"
+2026-12-20,celta,ath madrid,LaLiga,1.121746,1.563514,1.0977,"log, cloud level"
+2026-12-20,getafe,levante,LaLiga,1.253483,1.18629,1.0977,"log, cloud level"
+2026-12-20,la coruna,real madrid,LaLiga,1.054222,1.95436,1.0977,"log, cloud level"
+2026-12-20,vallecano,malaga,LaLiga,1.64203,1.037799,1.0977,"log, cloud level"
+2026-12-20,arsenal,man united,Premier League,1.83918,1.293805,1.0548,"log, cloud level"
+2026-12-20,brighton,ipswich,Premier League,1.778515,1.040385,1.0548,"log, cloud level"
+2026-12-20,nott m forest,everton,Premier League,1.566086,1.281514,1.0548,"log, cloud level"
+2026-12-20,sunderland,crystal palace,Premier League,1.41516,1.132199,1.0548,"log, cloud level"
+2026-12-20,atalanta,napoli,Serie A,1.443913,1.569434,1.0911,"log, cloud level"
+2026-12-20,fiorentina,bologna,Serie A,1.547283,1.18451,1.0911,"log, cloud level"
+2026-12-20,genoa,udinese,Serie A,1.312335,1.119866,1.0911,"log, cloud level"
+2026-12-20,torino,cagliari,Serie A,1.405088,1.155063,1.0911,"log, cloud level"
+2026-12-20,venezia,monza,Serie A,1.425761,1.35015,1.0911,"log, cloud level"
+2026-12-21,ath bilbao,betis,LaLiga,1.6068,1.152308,1.0977,"log, cloud level"
+2026-12-21,chelsea,aston villa,Premier League,1.667843,1.264663,1.0548,"log, cloud level"
+2026-12-26,aston villa,leeds,Premier League,1.584451,1.224382,1.0522,"log, cloud level"
+2026-12-26,everton,sunderland,Premier League,1.465568,1.217816,1.0522,"log, cloud level"
+2026-12-26,fulham,brighton,Premier League,1.317809,1.398349,1.0522,"log, cloud level"
+2026-12-26,hull,liverpool,Premier League,1.137986,1.749755,1.0522,"log, cloud level"
+2026-12-26,ipswich,brentford,Premier League,1.394286,1.563882,1.0522,"log, cloud level"
+2026-12-26,newcastle,man city,Premier League,1.299972,1.67641,1.0522,"log, cloud level"
+2026-12-26,tottenham,bournemouth,Premier League,1.612251,1.204602,1.0522,"log, cloud level"
+2026-12-27,coventry,chelsea,Premier League,1.169815,1.67072,1.0522,"log, cloud level"
+2026-12-27,crystal palace,arsenal,Premier League,1.16611,1.795463,1.0522,"log, cloud level"
+2026-12-27,man united,nott m forest,Premier League,1.869642,1.374963,1.0522,"log, cloud level"
+2026-12-29,everton,man city,Premier League,1.253755,1.748287,1.0499,"log, cloud level"
+2026-12-29,hull,leeds,Premier League,1.169636,1.382194,1.0499,"log, cloud level"
+2026-12-29,tottenham,brighton,Premier League,1.49089,1.301733,1.0499,"log, cloud level"
+2026-12-30,aston villa,liverpool,Premier League,1.490332,1.633611,1.0499,"log, cloud level"
+2026-12-30,coventry,brentford,Premier League,1.409641,1.640798,1.0499,"log, cloud level"
+2026-12-30,crystal palace,bournemouth,Premier League,1.362725,1.47484,1.0499,"log, cloud level"
+2026-12-30,fulham,arsenal,Premier League,1.195569,1.682485,1.0499,"log, cloud level"
+2026-12-30,ipswich,chelsea,Premier League,1.180631,1.619855,1.0499,"log, cloud level"
+2026-12-30,man united,sunderland,Premier League,1.846523,1.198106,1.0499,"log, cloud level"
+2026-12-30,newcastle,nott m forest,Premier League,1.504062,1.314234,1.0499,"log, cloud level"
+2027-01-01,leeds,everton,Premier League,1.611275,1.193196,1.0499,"log, cloud level"
+2027-01-02,espanol,barcelona,LaLiga,1.017245,2.412799,1.0963,"log, cloud level"
+2027-01-02,levante,valencia,LaLiga,1.229508,1.306865,1.0963,"log, cloud level"
+2027-01-02,sociedad,osasuna,LaLiga,1.64478,1.209029,1.0963,"log, cloud level"
+2027-01-02,vallecano,ath madrid,LaLiga,1.206429,1.613531,1.0963,"log, cloud level"
+2027-01-02,brest,marseille,Ligue 1,1.460219,1.496701,1.0733,"log, cloud level"
+2027-01-02,lorient,auxerre,Ligue 1,1.569747,1.074841,1.0733,"log, cloud level"
+2027-01-02,monaco,nice,Ligue 1,1.58678,1.144391,1.0733,"log, cloud level"
+2027-01-02,toulouse,angers,Ligue 1,1.608236,1.014727,1.0733,"log, cloud level"
+2027-01-02,troyes,rennes,Ligue 1,1.291081,1.617632,1.0733,"log, cloud level"
+2027-01-02,arsenal,ipswich,Premier League,2.156289,0.963424,1.0499,"log, cloud level"
+2027-01-02,bournemouth,aston villa,Premier League,1.600531,1.428539,1.0499,"log, cloud level"
+2027-01-02,brentford,crystal palace,Premier League,1.758061,1.297583,1.0499,"log, cloud level"
+2027-01-02,brighton,man united,Premier League,1.74383,1.517067,1.0499,"log, cloud level"
+2027-01-02,liverpool,coventry,Premier League,2.234644,0.963983,1.0499,"log, cloud level"
+2027-01-02,nott m forest,fulham,Premier League,1.623353,1.159009,1.0499,"log, cloud level"
+2027-01-02,sunderland,hull,Premier League,1.429516,1.024178,1.0499,"log, cloud level"
+2027-01-02,cagliari,genoa,Serie A,1.325366,1.145784,1.0808,"log, cloud level"
+2027-01-02,fiorentina,lazio,Serie A,1.563007,1.291772,1.0808,"log, cloud level"
+2027-01-02,monza,milan,Serie A,1.156541,1.543592,1.0808,"log, cloud level"
+2027-01-02,roma,frosinone,Serie A,2.710899,1.357326,1.0808,"log, cloud level"
+2027-01-02,torino,venezia,Serie A,1.507467,1.128725,1.0808,"log, cloud level"
+2027-01-03,celta,la coruna,LaLiga,1.440744,1.090872,1.0963,"log, cloud level"
+2027-01-03,malaga,elche,LaLiga,1.311482,1.118948,1.0963,"log, cloud level"
+2027-01-03,real madrid,getafe,LaLiga,2.503883,0.748118,1.0963,"log, cloud level"
+2027-01-03,santander,ath bilbao,LaLiga,1.25836,1.838003,1.0963,"log, cloud level"
+2027-01-03,villarreal,sevilla,LaLiga,1.565613,1.205104,1.0963,"log, cloud level"
+2027-01-03,le mans,lyon,Ligue 1,1.193043,1.560807,1.0733,"log, cloud level"
+2027-01-03,lens,paris sg,Ligue 1,1.287526,1.802508,1.0733,"log, cloud level"
+2027-01-03,lille,strasbourg,Ligue 1,1.39288,1.14774,1.0733,"log, cloud level"
+2027-01-03,paris fc,le havre,Ligue 1,1.873368,1.021897,1.0733,"log, cloud level"
+2027-01-03,chelsea,newcastle,Premier League,1.650755,1.18959,1.0499,"log, cloud level"
+2027-01-03,man city,tottenham,Premier League,1.733822,1.153471,1.0499,"log, cloud level"
+2027-01-03,bologna,juventus,Serie A,1.120901,1.451366,1.0808,"log, cloud level"
+2027-01-03,como,lecce,Serie A,1.925661,0.975133,1.0808,"log, cloud level"
+2027-01-03,inter,sassuolo,Serie A,2.513779,1.127784,1.0808,"log, cloud level"
+2027-01-03,parma,napoli,Serie A,1.095342,1.841591,1.0808,"log, cloud level"
+2027-01-03,udinese,atalanta,Serie A,1.327277,1.524284,1.0808,"log, cloud level"
+2027-01-04,betis,alaves,LaLiga,1.492951,1.034368,1.093,"log, cloud level"
+2027-01-05,arsenal,brentford,Premier League,2.066057,1.187238,1.057,"log, cloud level"
+2027-01-05,brighton,bournemouth,Premier League,1.795298,1.265508,1.057,"log, cloud level"
+2027-01-05,everton,aston villa,Premier League,1.450192,1.473465,1.057,"log, cloud level"
+2027-01-05,nott m forest,hull,Premier League,1.701853,1.024812,1.057,"log, cloud level"
+2027-01-05,sunderland,liverpool,Premier League,1.234635,1.643169,1.057,"log, cloud level"
+2027-01-05,genoa,monza,Serie A,1.354225,1.201938,1.0904,"log, cloud level"
+2027-01-05,milan,fiorentina,Serie A,1.559016,1.120357,1.0904,"log, cloud level"
+2027-01-05,venezia,roma,Serie A,1.165553,2.030908,1.0904,"log, cloud level"
+2027-01-06,crystal palace,chelsea,Premier League,1.244905,1.522635,1.057,"log, cloud level"
+2027-01-06,fulham,tottenham,Premier League,1.188384,1.474725,1.057,"log, cloud level"
+2027-01-06,ipswich,coventry,Premier League,1.58151,1.186591,1.057,"log, cloud level"
+2027-01-06,leeds,man city,Premier League,1.284576,1.623189,1.057,"log, cloud level"
+2027-01-06,atalanta,como,Serie A,1.48956,1.463541,1.0904,"log, cloud level"
+2027-01-06,frosinone,bologna,Serie A,1.622592,1.673492,1.0904,"log, cloud level"
+2027-01-06,juventus,torino,Serie A,1.787053,0.854696,1.0904,"log, cloud level"
+2027-01-06,lazio,inter,Serie A,1.393401,1.825017,1.0904,"log, cloud level"
+2027-01-06,lecce,parma,Serie A,1.548632,1.256325,1.0904,"log, cloud level"
+2027-01-07,man united,newcastle,Premier League,1.87954,1.266922,1.057,"log, cloud level"
+2027-01-07,napoli,cagliari,Serie A,1.9627,0.958556,1.0904,"log, cloud level"
+2027-01-07,sassuolo,udinese,Serie A,1.564856,1.312995,1.0904,"log, cloud level"
+2027-01-08,dortmund,mainz,Bundesliga,1.969697,1.334429,1.0318,"log, cloud level"
+2027-01-08,elche,getafe,LaLiga,1.183852,1.02033,1.0934,"log, cloud level"
+2027-01-09,ein frankfurt,schalke 04,Bundesliga,2.237616,1.322941,1.0318,"log, cloud level"
+2027-01-09,fc koln,freiburg,Bundesliga,1.565427,1.527205,1.0318,"log, cloud level"
+2027-01-09,hoffenheim,elversberg,Bundesliga,2.386588,1.654856,1.0318,"log, cloud level"
+2027-01-09,m gladbach,bayern munich,Bundesliga,1.342022,2.544686,1.0318,"log, cloud level"
+2027-01-09,paderborn,rb leipzig,Bundesliga,1.483248,2.649652,1.0318,"log, cloud level"
+2027-01-09,stuttgart,augsburg,Bundesliga,2.122367,1.823532,1.0318,"log, cloud level"
+2027-01-09,ath madrid,santander,LaLiga,2.27791,1.062631,1.0934,"log, cloud level"
+2027-01-09,la coruna,vallecano,LaLiga,1.401621,1.286463,1.0934,"log, cloud level"
+2027-01-09,real madrid,levante,LaLiga,2.742782,0.868074,1.0934,"log, cloud level"
+2027-01-09,bologna,genoa,Serie A,1.460992,1.062767,1.0904,"log, cloud level"
+2027-01-09,monza,frosinone,Serie A,1.782205,1.578036,1.0904,"log, cloud level"
+2027-01-09,roma,milan,Serie A,1.667713,1.337054,1.0904,"log, cloud level"
