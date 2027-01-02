@@ -34,7 +34,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 from api import catalogue as cat  # noqa: E402
 from api.team_names import display_team  # noqa: E402
 from api.engine import (  # noqa: E402
-    _club_engine, _props_models, club_engine, data_version, props_models,
+    club_engine, data_version, props_models, serve, served_club, served_props,
 )
 from mundialytics.props.player_props import likely_xi  # noqa: E402
 
@@ -47,64 +47,91 @@ from mundialytics.props.player_props import likely_xi  # noqa: E402
 # at 20 s and renders the timeout as a 404.
 _LOAD = threading.Lock()
 _READY: float | None = None
+# After a failed reload, when to try again: a fit takes minutes of every core.
+_RETRY_AFTER_S = 300.0
+_RETRY_AT = 0.0
 # what /health reports without touching a model function; set when a load lands
 _READY_INFO: dict = {}
 
 
 def _ready(version: float | None = None) -> float:
-    """Make sure the models for the data on disk are loaded. 503 if busy.
+    """Make sure there are models to answer with. Returns their version.
 
-    Only one caller does the loading. Everyone who arrives while it is working
+    The first load blocks, and is normally the lifespan's. After that, new data
+    never takes the site down: the models in use keep answering while one thread
+    loads the new ones. Until 2027-01-02 a reload answered 503 to everybody, six
+    minutes of it that morning, because the refresh was still using the machine.
+
+    During the first load only one caller does the loading. Everyone who arrives while it is working
     gets a 503 with a Retry-After instead of a held connection: the old
     behaviour queued them all behind the same lru_cache lock, and a browser
     with four tabs open waited four times for nothing.
-
-    Returns the version it loaded, so callers can forward it without a second
-    stat() call (finding #4).
     """
-    global _READY, _READY_INFO
     if version is None:
         version = data_version()
     if _READY == version:
         return version
+    if _READY is not None:
+        if time.monotonic() >= _RETRY_AT and _LOAD.acquire(blocking=False):
+            threading.Thread(target=_reload, args=(version,), daemon=True,
+                             name="reload-models").start()
+        return _READY
     if not _LOAD.acquire(blocking=False):
         raise HTTPException(
             503, "The model is still loading. Try again in a few seconds.",
             headers={"Retry-After": "5"},
         )
-    reload = _READY is not None
     try:
-        _, _, df = club_engine()
-        props_models()
-        _READY_INFO = {"matches": int(len(df)), "dataThrough": str(df["date"].max())[:10]}
-        _READY = version
+        _load(version)
+    finally:
+        _LOAD.release()
+    return version
+
+
+def _load(version: float) -> None:
+    """Fit or fetch the models and switch to them. The caller holds `_LOAD`."""
+    global _READY, _READY_INFO
+    club = club_engine()
+    serve(club, props_models())
+    df = club[2]
+    _READY_INFO = {"matches": int(len(df)), "dataThrough": str(df["date"].max())[:10]}
+    _READY = version
+
+
+def _reload(version: float) -> None:
+    """Load new data in its own thread while the old models keep answering."""
+    global _RETRY_AT
+    t0 = time.perf_counter()
+    try:
+        _load(version)
+        print(f"models reloaded in {time.perf_counter() - t0:.1f}s", flush=True)
+    except Exception as exc:
+        _RETRY_AT = time.monotonic() + _RETRY_AFTER_S
+        print(f"reload failed, still serving the previous models: "
+              f"{type(exc).__name__}: {str(exc)[:160]}", flush=True)
+        return
     finally:
         _LOAD.release()
     # New data means new cache keys, so every payload the start-up warmed is
     # cold again. Warm them once more instead of leaving that to the next
     # visitors. The first load is warmed by the lifespan.
-    if reload:
-        threading.Thread(target=_warm_payloads, daemon=True, name="warm-payloads").start()
-    return version
+    _warm_payloads()
 
 
 def _models():
     """The club engine, teams and foundation — once the models are ready.
 
-    Reads data_version() once and forwards it: a second stat() between _ready
-    and club_engine could see a refresh that _ready did not, causing a cache
-    miss and a full in-line refit (finding #4).
+    They come from what was loaded, never from a cache keyed on the file: a
+    refresh landing in between would mean a full in-line refit (finding #4).
     """
-    v = data_version()
-    _ready(v)
-    return _club_engine(v)
+    _ready()
+    return served_club()
 
 
 def _props():
     """The team and player prop models — once the models are ready."""
-    v = data_version()
-    _ready(v)
-    return _props_models(v)
+    _ready()
+    return served_props()
 
 
 def _warm_payloads() -> None:
@@ -1184,7 +1211,8 @@ def analytics_errors() -> dict:
 def analytics_team_profile(team: str = Query(...)) -> dict:
     from api.analytics import team_profile
     engine, _, df = _models()
-    return team_profile(team, engine, df, data_version())
+    # the Elo cache must be keyed on the data it is built from
+    return team_profile(team, engine, df, _READY)
 
 
 @app.get("/analytics/calibration")

@@ -1,0 +1,47 @@
+# Partidos sin temporada, y la web caída mientras se reajusta
+
+- **Fecha:** 2027-01-02
+- **Tipo:** corrección
+- **Capítulo de la memoria:** 6, 8 y 10
+- **Veredicto:** corregido y probado en local; falta desplegarlo
+
+## Qué pasó
+
+El 2 de enero, tras el refresco de las 10:00, la API local respondió «modelo cargando» durante seis
+minutos y volvió sin el modelo de jugadores. Son tres defectos encadenados.
+
+1. **Temporada perdida.** El descargador de ESPN solo ponía la temporada al crear el fichero. Cada
+   partido añadido después quedaba sin ella: 22.001 de 32.789 filas de liga y 7.897 de 14.247 de
+   Europa. Está así desde el 4 de septiembre de 2026.
+2. **Un fallo guardado como si fuera un modelo.** Con tantas filas vacías, pandas 3.0.3 falla al leer
+   esa columna sola. Con los datos hasta el 30 de diciembre aún la leía. La API se quedó sin modelo
+   de jugadores y guardó ese vacío en disco, así que reiniciarla no lo habría arreglado.
+3. **La web esperaba al modelo nuevo.** Mientras se ajustaba, todas las páginas recibían un error.
+
+## A qué afectó
+
+- **A los pronósticos, no.** El estado de cada jugador se filtra por fecha, no por temporada.
+- **A las plantillas, sí.** Tomaban esas filas por temporadas viejas y las descartaban. SquadLab usa esos
+  recuentos en las cartas, así que algunas cambiarán en el primer refresco con el arreglo.
+- **A la nube, poco todavía.** Allí faltaban 440 filas, pero habría acabado igual.
+
+| Liga 2026/27 | Partidos antes | Partidos ahora | Goles antes | Goles ahora |
+|---|---|---|---|---|
+| Haaland | 5 | 18 | 5 | 16 |
+| Mbappé | 7 | 18 | 7 | 17 |
+| Todas las apariciones del fichero | 7.868 | 23.955 | | |
+
+## El arreglo
+
+- La temporada sale de la fecha de cada partido. Los ficheros viejos se completan solos.
+- Un modelo de jugadores que falla no se guarda en disco ni sustituye a uno que funciona.
+- Mientras se ajusta el modelo nuevo, responde el anterior. Si el ajuste falla, sigue el anterior y se
+  reintenta a los cinco minutos.
+
+Comprobado con el fichero real: se lee la columna y el modelo de jugadores se ajusta con las 32.789
+filas. El cambio de un modelo a otro está probado con tests, no todavía con la API en marcha.
+
+## Lo que enseña
+
+El aviso estaba escrito cada mañana en el registro: «ignoro 22.001 filas de temporadas anteriores». Era
+una protección añadida en octubre contra otro error, y tapó este.

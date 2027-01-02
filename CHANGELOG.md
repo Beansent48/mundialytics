@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — Player rows keep their season; new data no longer takes the site down (2027-01-02)
+
+### Fixed
+- `fetch_espn_match_events.py` labelled the season only on the first write, so every
+  match appended later had none (22,001 of 32,789 rows). The squads dropped them as old
+  seasons, and on 2027-01-02 the API could not read the column and lost the player model.
+  Rows are labelled by date and old files heal on the next run.
+- A player model that fails to fit is no longer written to the disk cache, a stored
+  failure is no longer served, and a failed model does not replace a working one.
+- While new data is being fitted the API answers with the previous models. It used to
+  answer 503 to every page: six minutes on the morning of 2027-01-02.
+
 ## Unreleased — The site says what the model really does (2027-01-02)
 
 ### Fixed

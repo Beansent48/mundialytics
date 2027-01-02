@@ -193,6 +193,33 @@ def data_version() -> float:
         return 0.0
 
 
+# (club engine, prop models) every page is answered with. Held apart from the
+# caches below because they keep ONE version: while new data is being fitted the
+# old models would otherwise be gone before the new ones exist.
+_SERVING: tuple | None = None
+
+
+def serve(club: tuple, props: tuple) -> None:
+    """Switch every page to these models.
+
+    A prop model that failed to fit does not replace one that works: yesterday's
+    player prices are better than none, and the failure is already in the log.
+    """
+    global _SERVING
+    if _SERVING is not None:
+        props = tuple(new if new is not None else old
+                      for new, old in zip(props, _SERVING[1]))
+    _SERVING = (club, props)
+
+
+def served_club():
+    return _SERVING[0] if _SERVING is not None else club_engine()
+
+
+def served_props():
+    return _SERVING[1] if _SERVING is not None else props_models()
+
+
 def club_engine():
     return _club_engine(data_version())
 
@@ -258,7 +285,9 @@ def _props_models(_version: float):
     cache_f = CACHE_DIR / f"props_models_{key}.joblib"
     if cache_f.exists():
         try:
-            return joblib.load(cache_f)
+            tp, pp = joblib.load(cache_f)
+            if pp is not None:          # files from before 2027-01-02 may hold a failure
+                return tp, pp
         except Exception:
             pass
     try:
@@ -284,7 +313,7 @@ def _props_models(_version: float):
         pens = mins = None
         if espn_cur.exists():
             from mundialytics.enrichment.text_xg import penalties_from_commentary
-            seasons = pd.read_csv(espn_cur, usecols=["season"])["season"].dropna()
+            seasons = pd.read_csv(espn_cur, usecols=["season"], low_memory=False)["season"].dropna()
             if len(seasons):
                 comm_f = ROOT / f"data/external/advanced/espn/commentary/{seasons.max()}.jsonl"
                 pens = penalties_from_commentary(comm_f)
@@ -306,7 +335,8 @@ def _props_models(_version: float):
     except Exception:
         print("player props model unavailable, serving team props only:", file=sys.stderr)
         traceback.print_exc()
-        pp = None
+        # Not written to disk: the failure would outlive its cause, restarts included.
+        return tp, None
     try:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         joblib.dump((tp, pp), cache_f, compress=3)
