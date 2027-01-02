@@ -108,9 +108,10 @@ def espn_referee(r) -> str | None:
 
     Leagues name referees a few days out and ESPN's summary carries them in
     gameInfo.officials, so only fixtures inside REFEREE_HORIZON_DAYS are asked.
-    Whether ESPN fills it BEFORE kick-off was not yet observable on 2026-09-29
-    (international break); without a name the team props price a league-typical
-    referee, exactly as before. See props/team_props.py (REF_DEV_*)."""
+    In practice it fills them only after the match (0 of 69 upcoming fixtures on
+    2027-01-01), so the team props price a league-typical referee. Before wiring
+    another source read docs/tfg/registro/2027-01-01-arbitro-premier.md: in the
+    EPL the referee made the served cards model worse."""
     eid = getattr(r, "event_id", None)
     kick = getattr(r, "kickoff", None)
     if not eid or pd.isna(eid) or kick is None or pd.isna(kick):

@@ -51,7 +51,7 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 23-07 | Lo que se juega cada equipo, en tarjetas y faltas | 5/5 | Desplegado | `26e125f` |
 | 29-09 | Nivel de la liga en la temporada, faltas | Log loss −0,0013, 5/5 | Desplegado | v0.56.0 |
 | 29-09 | El mismo nivel para tiros | 2/5 | Rechazado | v0.56.0 |
-| 29-09 | Árbitro en cuatro ligas más | 11 líneas, 3/3 | Desplegado | v0.56.0 |
+| 29-09 | Árbitro en cuatro ligas más | 11 líneas, 3/3 | En el código, pero sin efecto en vivo: el árbitro no se conoce antes del partido | v0.56.0 |
 | 29-09 | Estado del jugador con datos de esta temporada | Todos mejoran, 5/5 | Desplegado | v0.57.0 |
 | 29-09 | Repartir lo esperado del equipo entre el once | −0,0002 en goles; tiros 0/5 | Rechazado; la primera pasada tenía fuga de datos | v0.57.0 |
 | 17-10 | Estado antiguo en faltas y tarjetas | Faltas 3/6 (t −1,13); tarjetas 5/6 (t −0,73) | Rechazado | `310f041` |
@@ -79,6 +79,10 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 28-12 | Nivel europeo en tiros a puerta | −0,0073, 3/3 | Candidato, sin desplegar | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 | 28-12 | El mismo nivel en tiros | −0,0041, 3/3, el intervalo incluye el cero | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 | 28-12 | El mismo nivel en córners | +0,0020, 1/3 | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
+| 01-01 | Árbitro de la Premier en tarjetas | +0,0028, 0/5 | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
+| 01-01 | Árbitro de la Premier en faltas | −0,0032, 3/5, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
+| 01-01 | Árbitro relativo a su temporada, faltas | −0,0041, 8/10; 2026/27 no cumple | Candidato, sin desplegar | [ficha](../registro/2027-01-01-arbitro-premier.md) |
+| 01-01 | Árbitro relativo a su temporada, tarjetas | −0,0004, 7/10, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 
 Fuera de la tabla: un recalibrado del 1 de diciembre sobre 2026/27, negativo, cuyo
 guion no está en el repositorio. Si lo quieres citar, súbelo antes.

@@ -50,9 +50,9 @@ POLL_MIN = 5
 LOCK = ROOT / "data/processed/logs/lineup_watch.lock"
 PRED_LOG = ROOT / "data/processed/logs/predictions_log.csv"
 PLAYER_LOG = ROOT / "data/processed/logs/lineup_pass_players_log.csv"
-# Team markets re-priced with the referee (and the XI's lambdas): ESPN names the
-# referee in the summary it serves the lineups from, so this is where the
-# referee feature (props/team_props.py REF_DEV_*) is sure to have him.
+# Team markets re-priced on the XI's lambdas. The referee would be used if ESPN
+# named him, but it only does after the match: 0 of 106 passes to 2027-01-01
+# (docs/tfg/registro/2027-01-01-arbitro-premier.md).
 TEAM_LOG = ROOT / "data/processed/logs/lineup_pass_team_log.csv"
 # The morning player markets, re-priced on the confirmed matchday squad: each
 # player on the minutes of his role tonight (PlayerPropsModel.predict_lineup).

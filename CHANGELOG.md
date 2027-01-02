@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — The lineup pass, graded live (2027-01-01)
+
+### Changed
+- `evaluate_lineup_pass.py` prints 95% margins (it printed standard errors) and
+  splits the result by the share of regulars missing. Over 113 matches the pass
+  improves RPS by 0.0080 ± 0.0069, all of it where regulars were missing.
+
+## Unreleased — The referee never reached a prediction (2027-01-01)
+
+### Found
+- ESPN names referees only after the match, so the referee effect of v0.56, v0.60
+  and v0.75 has not acted on any lineup pass (0 of 106) and is absent from the
+  morning log (0 of 69 on 2027-01-01).
+
+### Research (nothing deployed)
+- football-data lists the Premier League referee before the match (10 of 10), but
+  in the served class knowing him makes cards worse: log loss +0.0028
+  [+0.0011, +0.0045], 0 of 5 seasons. Fouls are inconclusive. Not wired.
+- The referee is informative; switching to the EPL-only model is what costs
+  (+0.0020 on cards even with an average referee). Scaling the general model by
+  his deviation from his own seasons helps fouls (-0.0041 [-0.0071, -0.0010],
+  8 of 10 seasons) but misses the 2026/27 condition, so it stays a candidate.
+  Cards: no gain.
+
 ## Unreleased — xG in the corners model, reviewed (2027-01-01)
 
 ### Research (nothing deployed)
