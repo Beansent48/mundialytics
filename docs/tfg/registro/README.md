@@ -74,6 +74,7 @@ registro existe para que la memoria no herede ese problema.
 | 2027-01-02 | [Documentación al día y anexos C y D](2027-01-02-documentacion-al-dia.md) | material listo |
 | 2027-01-02 | [El registro de pronósticos, también por meses](2027-01-02-registro-por-meses.md) | probado en local; falta verlo en GitHub |
 | 2027-01-02 | [Calibración del primer 1X2 frente al cierre](2027-01-02-calibracion-1x2-en-vivo.md) | indicio condicionado sin confirmar, temperatura descartada |
+| 2027-01-02 | [Cuándo aparece la discrepancia 1X2](2027-01-02-origen-discrepancia-1x2.md) | la mayor parte ya figura en la referencia inicial |
 | 2027-01-02 | [Dos experimentos que cambiaban de referencia](2027-01-02-constantes-experimentos.md) | corregido, sin cambio en las cifras |
 
 Mantén la tabla al día: es el borrador del anexo A.
