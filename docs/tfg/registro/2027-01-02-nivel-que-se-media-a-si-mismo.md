@@ -4,7 +4,7 @@
 - **Tipo:** incidente · corrección · experimento
 - **Commits:** `809c4c8` (criterio, antes de ejecutar), `86c5614` (arreglo)
 - **Capítulo de la memoria:** 7 (explotación), con el experimento en el 8
-- **Veredicto:** cumple el criterio; falta desplegarlo
+- **Veredicto:** cumple el criterio; desplegado en local el mismo día, falta verlo en la nube
 
 ## Contexto
 
