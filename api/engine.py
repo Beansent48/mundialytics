@@ -83,7 +83,8 @@ def _cached_fit(tag: str, df: pd.DataFrame, build):
 
 FOUNDATION = ROOT / "data/processed/foundation_big5_multi_season.csv"
 # everything market_level_detail reads besides the foundation
-LEVEL_INPUTS = (ROOT / "data/processed/served_lambdas_current.csv",
+LEVEL_INPUTS = (ROOT / "data/curated/season_lambdas_2026_2027.csv",
+                ROOT / "data/processed/served_lambdas_current.csv",
                 ROOT / "data/processed/logs/predictions_log.csv")
 FOOTBALL_DATA = ROOT / "data/raw/football_data"
 
@@ -124,7 +125,7 @@ def _market_levels(df: pd.DataFrame, k: float) -> dict[str, tuple[int, float]]:
     because that timed `joblib.load` rather than `club_engine()`.
 
     The key is everything the function reads: its own source, k, the
-    foundation's size and last date, the two lambda logs and every football-data
+    foundation's size and last date, the three lambda files and every football-data
     file. A new result, a newly logged lambda or an edit to the estimator all
     recompute it; nothing else does. The daily refresh warms it on the way past
     (update_season step 7m calls the endpoints in-process), so the API start
