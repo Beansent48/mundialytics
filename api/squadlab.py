@@ -207,16 +207,21 @@ def _highlight_for(c) -> dict | None:
 
 @lru_cache(maxsize=1)
 def _enrichment_index() -> dict:
+    """ESPN athlete id -> height, birth date, nationality and foot.
+
+    The file also carries the card number each row was written for. Numbers moved
+    with every build: by January 2027 they gave the right man's details on 109 of
+    5,093 cards. The athlete id does not move.
+    """
     if not CARD_ENRICHMENT.exists():
         return {}
     df = pd.read_csv(CARD_ENRICHMENT)
     out: dict = {}
     for r in df.itertuples(index=False):
-        cid = str(r.card_id)
-        d: dict = {}
         eid = getattr(r, "espn_athlete_id", None)
-        if pd.notna(eid):
-            d["espnId"] = int(eid)
+        if pd.isna(eid):
+            continue
+        d: dict = {"espnId": int(eid)}
         h = getattr(r, "height_cm", None)
         if pd.notna(h):
             d["heightCm"] = int(h)
@@ -229,14 +234,39 @@ def _enrichment_index() -> dict:
         foot = getattr(r, "foot", None)
         if pd.notna(foot):
             d["foot"] = str(foot)
-        if d:
-            out[cid] = d
+        out[int(eid)] = d
     return out
 
 
+@lru_cache(maxsize=1)
+def _athlete_ids(_stamp: tuple) -> dict:
+    """(name, club) -> athlete id, and the name alone when only one man has it."""
+    from mundialytics.identity.current_squads import full_key, load_current_squads
+
+    sq = load_current_squads()
+    if sq.empty or "espn_athlete_id" not in sq.columns:
+        return {}
+    sq = sq.dropna(subset=["espn_athlete_id"])
+    out: dict = {}
+    by_name: dict = {}
+    for name, club, eid in zip(sq["player"].map(full_key), sq["team"], sq["espn_athlete_id"]):
+        out[(name, club)] = int(eid)
+        by_name.setdefault(name, set()).add(int(eid))
+    out.update({name: ids.pop() for name, ids in by_name.items() if len(ids) == 1})
+    return out
+
+
+def _athlete_id(c) -> int | None:
+    from mundialytics.identity.current_squads import DEFAULT_CURRENT_SQUADS_PATH, full_key
+    from mundialytics.statistical_core.squadlab.cards import file_stamp
+
+    ids = _athlete_ids(file_stamp(DEFAULT_CURRENT_SQUADS_PATH))
+    name = full_key(c.player)
+    return ids.get((name, c.club)) or ids.get(name)
+
+
 def _enrich_for(c) -> dict:
-    idx = _enrichment_index()
-    d = idx.get(str(c.card_id), {}).copy()
+    d = _enrichment_index().get(_athlete_id(c), {}).copy()
     dob = d.pop("dob", None)
     if dob:
         from datetime import date

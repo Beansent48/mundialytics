@@ -72,6 +72,8 @@ use the old career+club blend under either engine).
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
 import os
 import sys
 import unicodedata
@@ -237,20 +239,12 @@ UNDERSTAT_PM = ROOT / "data/external/advanced/understat/understat_player_match.c
 # with 28 games at 94.5 — the rating model's known forward bias, amplified.
 PRIME_SEASON_W = 0.58
 PRIME_MIN_MATCHES = 25
-# Per-position quantiles, not absolute ratings. The rating model rewards
-# attacking output, so an absolute cut of 87 leaves the prime pool with 47
-# forwards, 10 defenders and NO goalkeepers — a draft that then falls back to
-# ordinary cards for exactly the slots it fills first. Asking for the top slice
-# OF EACH POSITION reads the same thing off a scale each position actually
-# reaches.
-PRIME_SEASON_Q = 0.90     # his season must be a top-decile season for his role
-PRIME_CAREER_Q = 0.85     # and he must be a top-sixth player in that role
-# A prime nobody recognises is a wasted rare card. The strongest notability
-# signal the data carries is the club he had that season, so a prime either
-# comes from a side of real European weight or from a player whose whole career
-# rates highly. Without this the pool filled with 89-rated full-backs from
-# Gazelec Ajaccio — the rating model's role bias, dealt out as a prize.
-PRIME_MIN_CLUB_ELO = 1720.0
+# WHICH seasons are primes is an eye test, written down in this file; the data
+# only rates them. A rule used to pick them: top slice of the position, at a club
+# above 1720 Elo. It read the club's Elo TODAY, so Lyon losing in December 2026
+# took Lacazette 16/17 out of the deck, and it dealt Alex Granell's Girona as a
+# prize. A list does not move when the data does.
+PRIME_SEASONS = ROOT / "data/curated/prime_seasons.csv"
 # From 2014/15 the modern Understat+FBref pipeline covers the same seasons on
 # far more evidence, so a StatsBomb row for one of them is the same season
 # measured worse — and measured with a coverage bias, since StatsBomb released
@@ -258,21 +252,14 @@ PRIME_MIN_CLUB_ELO = 1720.0
 # up with 2015/16 squad players. Before 2014/15 StatsBomb is the ONLY source we
 # have, and it is where Henry 03/04 and Puyol 09/10 come from, so it stays.
 SB_ERA_CUTOFF = 2014
-PRIME_CLUB_EXEMPT_Q = 0.98    # a truly elite career needs no famous club
 PRIME_MAX = 96.0
 PRIME_FLOOR = 82.0
-# Primes are picked per POSITION, in the proportion an eleven needs them. A
-# single global cut starves defenders and keepers: the rating model rewards
-# attacking output, so the best 200 seasons overall are almost all forwards, and
-# a draft would keep falling back to ordinary cards for the back line.
-PRIMES_PER_POSITION = {"Goalkeeper": 18, "Defender": 72, "Midfielder": 56, "Forward": 56}
 # How much measured axis detail a profile must have before it pulls the card
 # away from what its rating implies. 60 matches ~ half weight.
 AXIS_SHRINK_MATCHES = 60.0
 # A profile has to have been seen this often before it helps define what the
 # axis distribution even looks like.
 AXIS_MIN_MATCHES = 20
-MAX_PRIMES_PER_PLAYER = 1
 
 ICON_MIN = 86.0
 
@@ -599,33 +586,6 @@ def person_tokens(name: object) -> frozenset:
     return frozenset(_fold(name).split())
 
 
-def dedupe_people(df: pd.DataFrame, name_col: str, keep: int = 1) -> pd.DataFrame:
-    """Keep at most `keep` rows per person, in the frame's existing order.
-
-    Greedy rather than a groupby because "same person" here is a containment
-    test, not an equality on some key — there is no single key that both
-    spellings of a name produce.
-    """
-    seen: list[frozenset] = []
-    counts: list[int] = []
-    keep_mask = []
-    for name in df[name_col]:
-        toks = person_tokens(name)
-        hit = None
-        for i, prev in enumerate(seen):
-            if toks and prev and (toks <= prev or prev <= toks):
-                hit = i
-                break
-        if hit is None:
-            seen.append(toks)
-            counts.append(1)
-            keep_mask.append(True)
-        else:
-            counts[hit] += 1
-            keep_mask.append(counts[hit] <= keep)
-    return df[pd.Series(keep_mask, index=df.index)]
-
-
 def _season_label(code: object) -> str:
     """'1516' or '2015/2016' -> '15/16'."""
     s = str(code).strip()
@@ -943,11 +903,6 @@ def load_sources() -> dict:
     print(f"  perfiles {len(model.profiles_):,} · roles {len(roles):,} · "
           f"temporadas {len(seasons):,} · plantillas {len(squads):,}")
     return {"model": model, "roles": roles, "seasons": seasons, "elo": elo, "squads": squads}
-
-
-def club_strength(elo: pd.DataFrame) -> dict[str, float]:
-    """Accent-folded club name -> Elo, for judging how notable a season was."""
-    return {_norm(c): float(e) for c, e in zip(elo["club"], elo["elo"])}
 
 
 def club_elo_map(squads: pd.DataFrame, elo: pd.DataFrame) -> dict[str, float]:
@@ -1876,20 +1831,21 @@ def _compat_role(role: object, squad_pos: str) -> str:
     return role if _pos_compatible(_role_pos(role), squad_pos) else ""
 
 
-def season_teams() -> dict:
-    """(player key, season code) -> the club he played most for that season."""
-    if not UNDERSTAT_PM.exists():
-        return {}
-    pm = pd.read_csv(UNDERSTAT_PM, usecols=["player", "season", "team", "minutes"])
-    pm["minutes"] = pd.to_numeric(pm["minutes"], errors="coerce").fillna(0)
-    g = (pm.groupby(["player", "season", "team"])["minutes"].sum()
-         .reset_index().sort_values("minutes", ascending=False)
-         .drop_duplicates(["player", "season"]))
-    out = {}
-    for r in g.itertuples(index=False):
-        out[(full_key(r.player), str(r.season))] = r.team
-        out.setdefault((short_key(r.player), str(r.season)), r.team)
-    return out
+def card_id(kind: str, player: str, club: str, season_label: object) -> str:
+    """The same card keeps its id from one build to the next.
+
+    It used to be the row number, so a rebuild renumbered nearly all of them and
+    every file written against the old numbers described somebody else.
+    """
+    season = season_label if isinstance(season_label, str) else ""
+    who = "|".join((kind, str(player), str(club), season))
+    return f"{kind[:3]}_{hashlib.sha1(who.encode()).hexdigest()[:12]}"
+
+
+def chosen_primes() -> pd.DataFrame:
+    """The hand-picked prime seasons, keyed the way the rating file is joined."""
+    df = pd.read_csv(PRIME_SEASONS, dtype=str)
+    return df.assign(fk=df["player"].map(full_key))
 
 
 def build_primes(src: dict, fits: dict, samples: dict, fb_def=None,
@@ -1906,32 +1862,20 @@ def build_primes(src: dict, fits: dict, samples: dict, fb_def=None,
     s["base"] = s["fk"].map(base)
     s["base"] = s["base"].fillna(s["version_ovr"] - 4)
     s["pos"] = [_role_pos(str(r)) or "Midfielder" for r in s["role"]]
-    q_season = s.groupby("pos")["version_ovr"].quantile(PRIME_SEASON_Q)
-    q_base = s.groupby("pos")["base"].quantile(PRIME_CAREER_Q)
-    q_exempt = s.groupby("pos")["base"].quantile(PRIME_CLUB_EXEMPT_Q)
-    s = s[(s["version_ovr"] >= s["pos"].map(q_season))
-          & (s["base"] >= s["pos"].map(q_base))]
+    want = chosen_primes()
+    club = {(r.fk, r.season): r.club for r in want.itertuples()}
+    s["pick"] = list(zip(s["fk"], s["season"].map(_season_label)))
+    missing = [" ".join(k) for k in club if k not in set(s["pick"])]
+    if missing:
+        print(f"  primes elegidas sin temporada en los datos: {', '.join(missing)}")
+    s = s[s["pick"].isin(club)]
     s["prime_ovr"] = (PRIME_SEASON_W * s["version_ovr"]
                       + (1 - PRIME_SEASON_W) * s["base"]).clip(PRIME_FLOOR, PRIME_MAX)
 
-    teams = season_teams()
-    s["club"] = [
-        (r.team if isinstance(r.team, str) and r.team
-         else teams.get((full_key(r.player), str(r.season)))
-         or teams.get((short_key(r.player), str(r.season))) or "")
-        for r in s.itertuples(index=False)
-    ]
-    elo_lut = club_strength(src["elo"])
-    s["club_elo"] = [elo_lut.get(_norm(c), np.nan) for c in s["club"]]
-    s = s[(s["club_elo"] >= PRIME_MIN_CLUB_ELO) | (s["base"] >= s["pos"].map(q_exempt))]
-
-    # one card per player: the season standing furthest above his own level,
-    # which is what "prime" means — not simply his highest-rated year
-    s["lift"] = s["version_ovr"] - s["base"]
-    s = s.sort_values(["prime_ovr", "lift"], ascending=False)
-    s = dedupe_people(s, "player", keep=MAX_PRIMES_PER_PLAYER)
-    s = pd.concat([grp.head(PRIMES_PER_POSITION.get(str(pos), 40))
-                   for pos, grp in s.groupby("pos", sort=False)], ignore_index=True)
+    s["club"] = s["pick"].map(club)
+    # one season measured twice keeps the reading with more matches behind it
+    s = s.sort_values("matches", ascending=False).drop_duplicates("pick")
+    s = s.sort_values("prime_ovr", ascending=False).reset_index(drop=True)
     prof_idx = NameIndex()
     for p in model.profiles_.values():
         prof_idx.add(p.player, p, rank=float(p.matches or 0))
@@ -2094,7 +2038,9 @@ def main() -> None:
     ico = build_icons(src, fits, samples)
 
     cards = pd.concat([cur, pri, ico], ignore_index=True)
-    cards.insert(0, "card_id", [f"{k[:3]}_{i:05d}" for i, k in enumerate(cards["kind"])])
+    cards.insert(0, "card_id", [card_id(r.kind, r.player, r.club, r.season_label)
+                                for r in cards.itertuples()])
+    assert cards["card_id"].is_unique, "dos cartas con la misma identidad"
     for c in ("raw_attack", "raw_defense", "raw_creation", "raw_gk", "n_att", "n_def"):
         if c not in cards.columns:
             cards[c] = np.nan
@@ -2140,7 +2086,9 @@ def main() -> None:
             "crea_source"]
     cards = cards[cols]
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    cards.to_csv(args.out, index=False)
+    tmp = f"{args.out}.tmp"       # the API may read the file while it is being written
+    cards.to_csv(tmp, index=False)
+    os.replace(tmp, args.out)
 
     print(f"\nESCRITO {args.out}")
     for kind, grp in cards.groupby("kind"):
