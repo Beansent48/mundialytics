@@ -12,7 +12,7 @@ empezar el TFG, con qué cifras, y cómo se comprueba.
 | Asunto | *Track record: drift report 2026-10-19* |
 | Versión publicada entonces | v0.63.0 |
 | Commits previos | 304 de 358 |
-| Commits del TFG | 54 a 2026-11-11, y creciendo |
+| Commits del TFG | 386 a 2027-01-02, de los que unos 100 son publicaciones del registro de predicciones |
 | Tag | `tfg-baseline` (apunta a este commit) |
 
 Es el último commit antes de que arranque el trabajo de plataforma: al día
@@ -153,7 +153,7 @@ computación de datos— pero no se reclama como trabajo de TFG.
 
 ## Qué entra: la aportación del TFG
 
-Hecho a 25 de diciembre de 2026:
+Hecho a 2 de enero de 2027:
 
 1. **Arranque en frío** (21-oct, v0.64.0). De 28-56 s a 5-14 s por endpoint, y un
    cambio de motor de 115 s en la primera visita a 0.06 s. Medido con cronómetro,
@@ -188,14 +188,24 @@ Hecho a 25 de diciembre de 2026:
    jugador recuperados, pronósticos europeos en la nube y tiempos de la API.
 10. **Cuentas y modo liga** (25-dic). Logros que no se pueden falsear, privacidad
     y modo liga de SquadLab: fichas del 25 de diciembre.
+11. **Experimento pre-registrado, O5** (26-dic, #61). Una hipótesis rechazada, otra
+    pendiente de confirmar y otra sin fuente permitida: [dosier](03-dosier-o5.md).
+12. **Juegos, cartas y clasificación** (26 y 27-dic, #62 y #63), y auditoría de la web
+    con su accesibilidad.
+13. **Criterio de reajuste y evaluación de la deriva por despliegue** (27-dic, #65).
+14. **Repaso de alineaciones y evaluación europea** (27 y 28-dic, #67 y #68). El repaso
+    pasó de llegar a 7 de 147 partidos a 11 de 11 en los primeros días.
+15. **Experimentos de eventos** (27-dic a 1-ene, #66, #69 y #72 a #74): tiros de jugador,
+    eventos europeos, árbitro, xG en córners y recalibración. **Nada desplegado.**
 
 Por hacer:
 
 1. **Publicación de la web** en un VPS, con lo que eso arrastra: dominio, TLS,
    copias de seguridad, secretos, despliegue repetible. No está entre los objetivos
    O1 a O6, así que no debe bloquear la memoria.
-2. **Los tres pilares** de la sección anterior. El tercero, el experimento
-   pre-registrado, está en marcha: ver las fichas del 26 de diciembre.
+2. **Las dos confirmaciones con partidos futuros:** los tiros de jugador, desde el 1 de
+   marzo de 2027, y la fuerza dinámica de O5, después del 30 de junio. Cada una se
+   ejecuta una sola vez.
 
 ## Volumen, con honestidad
 
@@ -249,13 +259,22 @@ con su medición:
 | La fuerza de los clubes restaba la defensa en vez de sumarla | el Atlético salía 15.º de LaLiga y se sustituía por defecto a un club que no era el más débil | la lista estaba completa y ordenada, solo que mal |
 | El informe de deriva comparaba los goles de un equipo con los de los dos | 74,0 % pronosticado y 92,4 % «ocurrido»; en realidad, 75,9 % | la alarma sonaba, pero por el motivo equivocado |
 | El veredicto de deriva se juzgaba por huella, que dura una semana | 8 de 10 avisos «sin datos aún» | parecía prudencia |
+| El repaso de alineaciones no llegaba a los partidos | 7 de 147 repasados en diciembre | al no encontrar partidos cerca, la tarea terminaba en verde |
+| Los tiros, córners, faltas y tarjetas europeos no se evaluaban | 2.904 pronósticos de 242 partidos sin nota | se publicaban con normalidad y nadie los comparaba |
+| La nube perdió su copia de los datos | una pasada de 2 h 4 min en vez de unos 12 minutos | lo reconstruyó todo y terminó en verde |
+| La prueba de las amarillas europeas se evaluaba con partidos ya vistos | −0,0046 publicado; −0,0045 sin la fuga | un comentario del guion la daba por buena |
 
-Son 28 defectos **corregidos**. Los cinco que siguen al de los partidos duplicados
+Son 32 defectos **corregidos**. Los cinco que siguen al de los partidos duplicados
 se catalogaron el 4 de noviembre en
 [`registro/2026-11-04-hallazgos-sin-arreglar.md`](registro/2026-11-04-hallazgos-sin-arreglar.md)
 y se corrigieron el 11 (`ed1fcd6`), junto con dos de puro desperdicio que no se
-cuentan aquí. Se encontraron leyendo el código y varios no se manifestaban con el
+cuentan aquí. Esos cinco se encontraron leyendo el código y varios no se manifestaban con el
 tráfico de entonces: cuéntalos como riesgos corregidos, no como incidentes.
+
+Fuera de la cuenta queda el **ajuste por árbitro**: la documentación lo daba por
+desplegado y nunca actuó, porque ESPN no da el nombre antes del partido. Se ha
+corregido lo que se decía de él, no su funcionamiento
+([ficha](registro/2027-01-01-arbitro-premier.md)).
 
 El patrón se repite y es el material de la memoria: **ninguno de estos fallos
 avisó a quien podía arreglarlo**. O no levantaban una excepción, o alguien la

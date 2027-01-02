@@ -45,11 +45,11 @@ anteriores al 25 de diciembre usan la numeración antigua de este documento:
 
 ## 2. Objetivos
 
-Los seis ya están presentados (O1 a O6). Estado a 25 de diciembre de 2026:
+Los seis ya están presentados (O1 a O6). Estado a 2 de enero de 2027:
 
 | Objetivo | Estado | Material |
 |---|---|---|
-| O1. Catálogo de defectos | en marcha | tabla de `00-punto-de-partida.md` y fichas |
+| O1. Catálogo de defectos | 32 corregidos y documentados | tabla de `00-punto-de-partida.md` y fichas |
 | O2. Contenerización | construida (v0.67.0) y en `master` | ficha del 3 de noviembre |
 | O3. Monitorización de la deriva | **ver el aviso** | `market_drift.json`, `scripts/report_market_drift.py` |
 | O4. Evaluación en vivo por eras | en marcha, se acumula sola | ficha del 11 de noviembre y su actualización |
@@ -138,14 +138,14 @@ una historia real de robustez frente a fuentes que se caen.
 | 6.2 | Capa de cuentas: modelo de datos, autenticación, aislamiento por usuario, borrado en cascada | `docs/USER_ACCOUNTS_DESIGN.md` *(listo)* |
 | 6.3 | Contenerización: composición reproducible de API, web y base de datos | ficha del 3 de noviembre; en `master` desde el 11 de noviembre (#35) *(listo)* |
 | 6.4 | Despliegue: VPS, dominio, TLS, secretos, copias de seguridad, despliegue repetible | *(por hacer, depende de 6.3)* |
-| 6.5 | Integración continua y la suite de tests como verja | *(generar cifras en checkout limpio)* |
+| 6.5 | Integración continua y la suite de tests como verja | [anexo D](anexos/D-reproducibilidad.md) *(listo)* |
 
 Encuádralo como ingeniería de datos y MLOps: de prototipo de un usuario en un
 portátil a servicio multiusuario reproducible y publicado. No como «hacer la web».
 
 El 6.0 es el apartado que **justifica el capítulo entero**, y conviene abrirlo con
 él. Sin el catálogo, industrializar parece una decisión de gusto; con él, es la
-respuesta a 28 defectos corregidos y fechados, de los cuales **ninguno avisó a
+respuesta a 32 defectos corregidos y fechados, de los cuales **ninguno avisó a
 quien podía arreglarlo**: el sistema seguía respondiendo con algo creíble. Ese es el argumento, y la tabla está montada en
 `00-punto-de-partida.md`. Cada defecto nuevo que aparezca mientras trabajas suma
 una fila, así que no lo dejes para el final: ve añadiéndolo.
@@ -162,7 +162,9 @@ una fila, así que no lo dejes para el final: ve añadiéndolo.
 
 El 7.5 tiene material contado y fechado: la contaminación de plantillas al
 rellenar un fichero de producción, la caché que se auto-invalidaba, los diez días
-en que los pronósticos de jugador no se registraron. Un capítulo de incidentes y
+en que los pronósticos de jugador no se registraron, el repaso de alineaciones que
+llegaba a 7 de 147 partidos y terminaba en verde, y la caché de la nube que GitHub borró
+(fichas del 27 de diciembre y del 1 de enero). Un capítulo de incidentes y
 guardarraíles se defiende muy bien.
 
 ## 8. Evaluación en vivo de la temporada 2026/27
@@ -178,6 +180,7 @@ El capítulo con más valor. Figuras y cifras de 8.2 a 8.4 en la ficha «Anexos 
 | 8.4 | En vivo contra backtest: ¿se sostiene el RPS del backtest (0.1998 en el corte, 0.1993 hoy) fuera del periodo de ajuste? |
 | 8.5 | Desglose por liga y por tipo de pronóstico |
 | 8.6 | Cobertura: cuántos partidos se predijeron de los que se jugaron, y por qué faltó alguno |
+| 8.7 | Repaso de alineaciones en vivo, según los titulares que faltan: [ficha](registro/2027-01-01-alineaciones-en-vivo.md) *(listo; exploratorio, 113 partidos)* |
 
 Fuente: `data/processed/logs/predictions_log.csv`, con
 `scripts/tfg/score_live_track_record.py`. El guion agrupa por huella y también por
@@ -198,15 +201,21 @@ confirmatoria)* Cifras, figuras y límites en el [dosier](03-dosier-o5.md).
 | 9.4 | Resultado |
 | 9.5 | Veredicto y qué dice sobre el techo informativo |
 
+Además del experimento principal hay otros posteriores, todos sin desplegar, que puedes
+contar en 9.5 o dejar en el anexo G. El más útil es el del
+[árbitro](registro/2027-01-01-arbitro-premier.md): una mejora medida en un modelo suelto
+empeoraba el que de verdad se sirve. El de
+[amarillas europeas](registro/2027-01-01-experimentos-pendientes.md) enseña a cazar una fuga.
+
 ## 10. Resultados y discusión
 
 | Apartado | Contenido | Estado |
 |---|---|---|
 | 10.1 | Rendimiento del sistema antes y después | *(listo)* |
 | 10.2 | Capacidades nuevas: multiusuario, reproducible, publicado | *(listo / por hacer)* |
-| 10.3 | Resultado de la evaluación en vivo | *(generar)* |
-| 10.4 | Resultado del experimento de mejora | *(generar)* |
-| 10.5 | Cumplimiento de los objetivos O1 a O6, uno por uno | *(generar)* |
+| 10.3 | Resultado de la evaluación en vivo | *(listo)*; regenera las cifras con `scripts/tfg/` antes de entregar |
+| 10.4 | Resultado del experimento de mejora | *(listo, salvo la fase confirmatoria)*, [dosier](03-dosier-o5.md) |
+| 10.5 | Cumplimiento de los objetivos O1 a O6, uno por uno | tabla del capítulo 2 *(listo)* |
 
 ### Discusión
 
@@ -232,8 +241,8 @@ Las cinco de la entrega inicial y la lista del final de este documento.
 |---|---|---|
 | A | Registro de trabajo del TFG, generado desde `docs/tfg/registro/` | *(se llena solo si sigues la convención)* |
 | B | Inventario de fuentes: cobertura, licencia, estado | [B-fuentes](anexos/B-fuentes.md) *(listo; cuatro puntos por resolver)* |
-| C | Esquema de la fundación y de las tablas de cuentas | *(listo)* |
-| D | Reproducibilidad: entorno, comandos, suite de tests | *(listo)* |
+| C | Esquema de la fundación, del registro y de las cuentas | [C-esquemas](anexos/C-esquemas.md) *(listo)* |
+| D | Reproducibilidad: entorno, comandos, suite de tests | [D-reproducibilidad](anexos/D-reproducibilidad.md) *(listo)* |
 | E | Capturas del producto | `docs/img/` *(listo)* |
 | F | Delimitación verificable del punto de partida | *(listo)* |
 | G | Registro histórico de experimentos del proyecto previo, con cifras | [G-experimentos](anexos/G-experimentos.md) *(listo)* |
@@ -244,7 +253,7 @@ experimentos previos y sus veredictos sostiene el argumento del techo informativ
 de la discusión (capítulo 10) sin reclamarlos como trabajo propio del TFG.
 
 El anexo H es el que sostiene la tesis. La columna que importa no es la
-corrección, es la última: **por qué no saltó ninguna alarma**. Son 28 defectos y
+corrección, es la última: **por qué no saltó ninguna alarma**. Son 32 defectos y
 ninguno avisó a quien podía arreglarlo, porque el sistema seguía respondiendo con
 algo creíble. Eso es lo que justifica todo el capítulo 6, y es un
 argumento que casi ningún TFG puede hacer con datos propios.

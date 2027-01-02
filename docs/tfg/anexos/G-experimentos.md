@@ -79,13 +79,18 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 28-12 | Nivel europeo en tiros a puerta | −0,0073, 3/3 | Candidato, sin desplegar | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 | 28-12 | El mismo nivel en tiros | −0,0041, 3/3, el intervalo incluye el cero | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
 | 28-12 | El mismo nivel en córners | +0,0020, 1/3 | Rechazado | [ficha](../registro/2026-12-28-nivel-eventos-europa.md) |
+| 01-01 | Amarillas europeas: mezcla desplegada, repetida sin fuga | −0,0045 [−0,0082, −0,0008] contra la media europea, 3/3 | Confirmada | [ficha](../registro/2027-01-01-experimentos-pendientes.md) |
+| 01-01 | Valor de plantilla en las faltas, sobre el nivel de liga | −0,00040, 5/5; 2026/27 no mejora | Rechazado | [ficha](../registro/2027-01-01-experimentos-pendientes.md) |
+| 01-01 | Ritmo en casa y fuera, y cansancio, en cinco eventos | Como mucho 3/5 | Rechazado | [ficha](../registro/2027-01-01-experimentos-pendientes.md) |
+| 01-01 | Recalibrar con 2026/27 (gamma, rho y temper; cada mes) | RPS +0,00011 y +0,00012, 331 partidos | Rechazado | [ficha](../registro/2027-01-01-experimentos-pendientes.md) |
+| 01-01 | xG en los córners, revisado en el modelo desplegado | −0,00002 [−0,00011, +0,00007], 6/9 | Sin efecto medible; sigue desplegado | [ficha](../registro/2027-01-01-xg-corners.md) |
 | 01-01 | Árbitro de la Premier en tarjetas | +0,0028, 0/5 | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro de la Premier en faltas | −0,0032, 3/5, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro relativo a su temporada, faltas | −0,0041, 8/10; 2026/27 no cumple | Candidato, sin desplegar | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro relativo a su temporada, tarjetas | −0,0004, 7/10, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 
-Fuera de la tabla: un recalibrado del 1 de diciembre sobre 2026/27, negativo, cuyo
-guion no está en el repositorio. Si lo quieres citar, súbelo antes.
+No es un experimento, sino una medición en vivo: el repaso de alineaciones baja el RPS
+0,0080 ± 0,0069 en 113 partidos ([ficha](../registro/2027-01-01-alineaciones-en-vivo.md)).
 
 ## 3. Qué sostiene la tabla
 
@@ -93,8 +98,8 @@ guion no está en el repositorio. Si lo quieres citar, súbelo antes.
   plantilla, ausencias. La excepción es el reparto de pesos entre capas (julio).
 - **Lo que solo cambiaba la forma del modelo, con los mismos datos, no mejoró:**
   árboles, dependencia entre goles, calibración vectorial, forma ajustada por rival.
-- **Dos ideas parecían buenas por un error de medida** y se cazaron al repetirlas:
-  el reparto entre el once (fuga de datos) y las faltas en tarjetas (guion distinto
-  de producción).
+- **Tres ideas parecían buenas por un error de medida** y se cazaron al repetirlas:
+  el reparto entre el once (fuga de datos), las faltas en tarjetas y el árbitro (las dos
+  medidas en un modelo distinto del que se sirve).
 - **Cautela:** son muchas pruebas sobre las mismas seis temporadas. Alguna mejora
   pequeña puede ser azar, y por eso O5 se pre-registró.

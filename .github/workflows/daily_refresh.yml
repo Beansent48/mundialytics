@@ -129,6 +129,13 @@ jobs:
             data/processed/logs/lineup_pass_log.csv \
             data/processed/logs/lineup_pass_players_log.csv \
             data/processed/logs/lineup_pass_team_log.csv
+          # The log is also published by months (scripts/prediction_log_parts.py),
+          # and only by months once the whole file nears GitHub's 100 MB. The
+          # cache may hold older months, so they come from git too.
+          if [ -n "$(git ls-tree HEAD data/processed/logs/predictions)" ]; then
+            git checkout HEAD -- data/processed/logs/predictions
+          fi
+          python scripts/prediction_log_parts.py join
 
       # ── Inputs only the PC had ────────────────────────────────────────
       # The first 250 matches of 2026/27 carry Sofascore's real xG, which the
@@ -234,8 +241,13 @@ jobs:
         run: |
           git config user.name  "mundialytics-bot"
           git config user.email "mundialytics-bot@users.noreply.github.com"
-          for f in \
-            data/processed/logs/predictions_log.csv \
+          # The paths of the log to commit: its months, and the whole file
+          # while it is small enough. If it cannot be split, publish it whole.
+          log=$(python scripts/prediction_log_parts.py split) || {
+            echo "::error title=Registro::the log could not be split by months; publishing it whole"
+            log=data/processed/logs/predictions_log.csv
+          }
+          for f in $log \
             data/processed/logs/predictions_latest.json \
             data/processed/logs/market_drift.json \
             data/processed/logs/morning_pass_log.csv; do

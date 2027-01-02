@@ -41,4 +41,4 @@ son las ausencias.
 ## Cómo reproducirlo
 
 `python scripts/evaluate_lineup_pass.py`, y con `--morning` para el de la mañana. Necesita los
-resultados al día (`espn_matches_current.csv`). La pendiente se calculó aparte.
+resultados al día (`espn_matches_current.csv`).
