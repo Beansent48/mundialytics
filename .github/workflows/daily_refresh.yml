@@ -326,6 +326,16 @@ jobs:
         continue-on-error: true
         run: python scripts/report_market_drift.py --announce
 
+      # Wrong data behind a green run: 0% current-season xG went unread for a
+      # week, and cloud and site applied different goals levels for five. After
+      # publishing and saving, so it holds nothing back; an error fails the job
+      # at the very end, which is what makes GitHub send an email.
+      - name: Salud de los datos
+        id: health
+        if: always() && (steps.update.outputs.code == '0' || steps.update.outputs.code == '2')
+        continue-on-error: true
+        run: python scripts/check_data_health.py --announce
+
       # GitHub starts the lineup schedule hours late, this run is on time.
       # After the save, so the shift restores today's data.
       - name: Guardia de alineaciones
@@ -351,7 +361,7 @@ jobs:
           if s.get('failed_optional'):
               print(f\"Failed (optional): {', '.join(s['failed_optional'])}\")
           for step in s.get('steps', []):
-              tag = 'OK' if step['ok'] else ('SKIP' if step.get('optional') else 'FAIL')
+              tag = 'OK' if step['ok'] else ('WARN' if step.get('optional') else 'FAIL')
               print(f\"  [{tag:4s}] {step['step']:50s} {step['seconds']:6.0f}s\")
           "
           fi
@@ -360,4 +370,10 @@ jobs:
         if: steps.update.outputs.code == '2'
         run: |
           echo "::error::required steps failed; see the summary above"
+          exit 1
+
+      - name: Fallar si los datos no están sanos
+        if: always() && steps.health.outcome == 'failure'
+        run: |
+          echo "::error::the data behind the forecasts has problems; see the annotations"
           exit 1

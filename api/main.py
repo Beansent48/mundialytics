@@ -71,20 +71,27 @@ def _ready(version: float | None = None) -> float:
         version = data_version()
     if _READY == version:
         return version
+    lock = _LOAD
     if _READY is not None:
-        if time.monotonic() >= _RETRY_AT and _LOAD.acquire(blocking=False):
-            threading.Thread(target=_reload, args=(version,), daemon=True,
-                             name="reload-models").start()
+        if time.monotonic() >= _RETRY_AT and lock.acquire(blocking=False):
+            # Checked again under the lock: a reload that ended between the check
+            # above and here has already loaded this, and a fit is not free.
+            if _READY == version:
+                lock.release()
+            else:
+                threading.Thread(target=_reload, args=(version, lock), daemon=True,
+                                 name="reload-models").start()
         return _READY
-    if not _LOAD.acquire(blocking=False):
+    if not lock.acquire(blocking=False):
         raise HTTPException(
             503, "The model is still loading. Try again in a few seconds.",
             headers={"Retry-After": "5"},
         )
     try:
-        _load(version)
+        if _READY != version:
+            _load(version)
     finally:
-        _LOAD.release()
+        lock.release()
     return version
 
 
@@ -98,8 +105,11 @@ def _load(version: float) -> None:
     _READY = version
 
 
-def _reload(version: float) -> None:
-    """Load new data in its own thread while the old models keep answering."""
+def _reload(version: float, lock: threading.Lock) -> None:
+    """Load new data in its own thread while the old models keep answering.
+
+    The caller took `lock`; this gives back that one.
+    """
     global _RETRY_AT
     t0 = time.perf_counter()
     try:
@@ -111,7 +121,7 @@ def _reload(version: float) -> None:
               f"{type(exc).__name__}: {str(exc)[:160]}", flush=True)
         return
     finally:
-        _LOAD.release()
+        lock.release()
     # New data means new cache keys, so every payload the start-up warmed is
     # cold again. Warm them once more instead of leaving that to the next
     # visitors. The first load is warmed by the lifespan.

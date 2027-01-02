@@ -30,7 +30,18 @@ def test_implied_scale_round_trips_through_the_deployed_chain():
     s = ml._implied_scale(lh, la, target)
     got = [deployed_markets_from_lambdas(float(a * si), float(b * si))[0]["p_over_25"]
            for a, b, si in zip(lh, la, s)]
-    assert np.allclose(got, target, atol=2e-3)
+    assert np.allclose(got, target, atol=1e-6)
+
+
+def test_implied_scale_survives_prices_far_from_ours():
+    """Early in a season one lambda can be far off; the search must not run away."""
+    lh, la = np.array([0.7, 3.2, 1.5, 1.5]), np.array([0.5, 2.5, 1.1, 1.1])
+    target = np.array([0.55, 0.45, 0.999, 0.001])
+    s = ml._implied_scale(lh, la, target)
+    assert ((s >= 0.3) & (s <= 3.0)).all()
+    for a, b, si, t in zip(lh[:2], la[:2], s, target):
+        assert deployed_markets_from_lambdas(a * si, b * si)[0]["p_over_25"] == pytest.approx(t, abs=1e-4)
+    assert s[2] > 2.9 and s[3] < 0.35                # no price reaches them: the edge
 
 
 def test_the_multiplier_is_shrunk_hard_when_a_league_has_little_history():

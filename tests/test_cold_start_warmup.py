@@ -200,6 +200,45 @@ def test_the_old_models_answer_while_the_new_ones_load(ready, monkeypatch):
     assert fits == [1], "more than one thread loaded the same data"
 
 
+def test_a_visitor_who_checked_just_before_the_switch_does_not_load_again(ready, monkeypatch):
+    """It saw the old version, and got the lock when the reload had just ended."""
+    m, loads = ready
+    m._ready()
+    monkeypatch.setattr(m, "data_version", lambda: 2.0)
+
+    class JustReleased:
+        released = False
+
+        def acquire(self, blocking=True):
+            m._READY = 2.0                # the other thread finished in between
+            return True
+
+        def release(self):
+            self.released = True
+
+    lock = JustReleased()
+    monkeypatch.setattr(m, "_LOAD", lock)
+    assert m._ready() == 2.0
+    assert _wait_for(lambda: lock.released), "the lock was never given back"
+    assert loads == ["engine", "props"], "the same data was loaded twice"
+
+
+def test_a_reload_gives_back_the_lock_it_took(ready, monkeypatch):
+    """A thread outliving its test released the next one's lock (CI, 2027-01-02)."""
+    m, _ = ready
+    m._ready()
+    monkeypatch.setattr(m, "data_version", lambda: 2.0)
+    go, taken, other = threading.Event(), m._LOAD, threading.Lock()
+    engine = m.club_engine
+    monkeypatch.setattr(m, "club_engine", lambda: go.wait(5) and engine())
+    m._ready()
+    other.acquire()
+    monkeypatch.setattr(m, "_LOAD", other)
+    go.set()
+    assert _wait_for(lambda: not taken.locked())
+    assert other.locked()
+
+
 def test_a_failed_reload_keeps_the_old_models_and_waits_to_retry(ready, monkeypatch):
     m, _ = ready
     old = m._models()

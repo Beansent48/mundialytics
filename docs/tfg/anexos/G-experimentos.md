@@ -88,7 +88,7 @@ Son antecedentes: sostienen la discusión, no se reclaman como aportación.
 | 01-01 | Árbitro de la Premier en faltas | −0,0032, 3/5, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro relativo a su temporada, faltas | −0,0041, 8/10; 2026/27 no cumple | Candidato, sin desplegar | [ficha](../registro/2027-01-01-arbitro-premier.md) |
 | 01-01 | Árbitro relativo a su temporada, tarjetas | −0,0004, 7/10, el intervalo incluye el cero | Rechazado | [ficha](../registro/2027-01-01-arbitro-premier.md) |
-| 02-01 | Medir el nivel de goles del mercado sin su propia corrección | Más/menos 2,5: −0,000141 ± 0,000093, 5/6; 1X2 igual | Cumple el criterio; pendiente de desplegar | [ficha](../registro/2027-01-02-nivel-que-se-media-a-si-mismo.md) |
+| 02-01 | Medir el nivel de goles del mercado sin su propia corrección | Más/menos 2,5: −0,000141 ± 0,000093, 5/6; 1X2 igual | Desplegado | [ficha](../registro/2027-01-02-nivel-que-se-media-a-si-mismo.md) |
 
 No es un experimento, sino una medición en vivo: el repaso de alineaciones baja el RPS
 0,0080 ± 0,0069 en 113 partidos ([ficha](../registro/2027-01-01-alineaciones-en-vivo.md)).

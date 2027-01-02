@@ -621,6 +621,14 @@ def main() -> None:
     write_steps(code)
     if failed:
         print(f"\n  PASOS FALLIDOS: {', '.join(failed)}", flush=True)
+
+    # Last, because it reads what the run left behind, the step list included.
+    # It informs: the exit code stays the steps' own.
+    print("\n=== data health ===", flush=True)
+    try:
+        subprocess.run([PY, "scripts/check_data_health.py"], cwd=ROOT, timeout=600)
+    except subprocess.TimeoutExpired:
+        print("    TIMEOUT: data health not checked", flush=True)
     raise SystemExit(code)
 
 
