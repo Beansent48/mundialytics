@@ -17,6 +17,7 @@ docker-compose.yml text eol=lf
 # sync_track_record) byte for byte, so a CRLF checkout would show every synced
 # file as modified and block the next `git pull`.
 data/processed/logs/predictions_log.csv text eol=lf
+data/processed/logs/predictions/*.csv text eol=lf
 data/processed/logs/predictions_latest.json text eol=lf
 data/processed/logs/market_drift.json text eol=lf
 data/processed/logs/morning_pass_log.csv text eol=lf

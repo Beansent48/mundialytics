@@ -31,7 +31,8 @@ copia anterior.
 
 `data/processed/logs/predictions_log.csv`: una fila por pronóstico, escrita antes del partido.
 146.438 filas de 1.078 cruces desde el 2 de septiembre de 2026, con 41 columnas. Lo
-escribe solo la ejecución diaria de GitHub Actions, que lo publica cada día.
+escribe solo la ejecución diaria de GitHub Actions, que lo publica cada día, entero y por meses
+([ficha](../registro/2027-01-02-registro-por-meses.md)).
 
 | Grupo | Columnas |
 |---|---|

@@ -22,13 +22,7 @@ Lo anterior, más los anexos [C](../anexos/C-esquemas.md) y [D](../anexos/D-repr
 Además, `scripts/evaluate_lineup_pass.py` calcula ahora la pendiente según las ausencias, que se
 había calculado aparte. Da la misma cifra: −0,072, de −0,130 a −0,020, en 111 partidos.
 
-## Hallazgo abierto: el registro se acerca al límite de GitHub
+## Hallazgo
 
-GitHub rechaza los ficheros de más de 100 MB. `predictions_log.csv` pesa 39,9 MB y en diciembre
-creció 13 MB. A ese ritmo llegaría a 100 MB hacia finales de mayo de 2027, con la temporada
-terminando. Desde entonces la nube no podría publicar los pronósticos, que son la prueba de la
-evaluación en vivo.
-
-No está corregido. Casi todo el peso son datos del partido repetidos en cada fila. La salida más
-sencilla es separar los meses cerrados en otro fichero, pero más de diez programas leen el
-actual y hay que cambiarlos a la vez.
+Al contar el registro de pronósticos para el anexo C se vio que llegaría al límite de tamaño de
+GitHub. Se corrige en [su propia ficha](2027-01-02-registro-por-meses.md).
