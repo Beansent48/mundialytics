@@ -77,3 +77,44 @@ def test_a_cached_failure_is_not_served_and_a_new_one_is_not_written(tmp_path, m
     monkeypatch.setattr(Path, "exists", lambda self: self.suffix == ".joblib")
     assert fit(1.0) == ("team", None), "a stored failure was served as a model"
     assert stored
+
+
+def test_the_api_reads_a_season_column_that_is_empty_in_a_later_chunk(tmp_path, monkeypatch):
+    """pandas 3.0.3 reads an 18-column file in chunks of 32,768 rows and raises
+    IndexError on `usecols=["season"]` when a later chunk has no season at all."""
+    pytest.importorskip("fastapi")
+    import mundialytics.identity.current_squads as cs
+    import mundialytics.props as props
+    from api import engine as eng
+
+    class Model:
+        def __init__(self, name):
+            self.name = name
+
+        def fit(self, *args, **kwargs):
+            return self.name
+
+    espn = tmp_path / "data/external/advanced/espn"
+    understat = tmp_path / "data/external/advanced/understat"
+    for d in (espn / "commentary", understat, tmp_path / "data/processed"):
+        d.mkdir(parents=True)
+    (espn / "commentary/2026-2027.jsonl").write_text("", encoding="utf-8")
+    pd.DataFrame({"game_id": [1]}).to_csv(understat / "understat_player_match.csv", index=False)
+    pd.DataFrame({"provider_match_id": [1], "date": ["2026-05-01"]}).to_csv(
+        tmp_path / "data/processed/understat_team_match_xg.csv", index=False)
+    n = 32_769
+    rows = pd.DataFrame({"event_id": range(n), "season": ["2026-2027"] * 10_000 + [None] * (n - 10_000),
+                         "player": "A Forward", "starter": True,
+                         **{f"c{i}": 0 for i in range(14)}})
+    rows.to_csv(espn / "espn_player_match_current.csv", index=False)
+
+    monkeypatch.setattr(eng, "ROOT", tmp_path)
+    monkeypatch.setattr(eng, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(eng, "club_engine", lambda: (
+        None, [], pd.DataFrame({"date": pd.to_datetime(["2027-01-01"])})))
+    monkeypatch.setattr(cs, "load_current_squads", lambda: None)
+    monkeypatch.setattr(cs, "squads_fingerprint", lambda squads: "fp")
+    monkeypatch.setattr(props, "TeamPropsModel", lambda: Model("team"))
+    monkeypatch.setattr(props, "PlayerPropsModel", lambda: Model("player"))
+
+    assert eng._props_models.__wrapped__(1.0) == ("team", "player")
