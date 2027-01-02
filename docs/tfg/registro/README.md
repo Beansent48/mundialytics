@@ -47,6 +47,7 @@ registro existe para que la memoria no herede ese problema.
 | 2026-11-03 | [Liquidación de predicciones y su auditoría](2026-11-03-liquidacion-predicciones.md) | desplegado |
 | 2026-11-04 | [Siete hallazgos anotados y no corregidos](2026-11-04-hallazgos-sin-arreglar.md) | corregidos el 2026-11-11 (`ed1fcd6`) |
 | 2026-11-11 | [Evaluación en vivo 2026/27 por era de modelo](2026-11-11-track-record-eras.md) | actualizada el 2026-12-25; un criterio de tres no se cumple |
+| 2026-11-11 | [Dos defectos silenciosos: el memo que cacheaba su fallo](2026-11-11-memo-que-cachea-su-fallo.md) | arreglos desplegados; test añadido el 2027-01-02 |
 | 2026-11-24 | [Ampliación de líneas de goles](2026-11-24-lineas-goles-ampliadas.md) | desplegado |
 | 2026-12-25 | [Cuentas: dependencias, logros y privacidad](2026-12-25-cuentas-logros-privacidad.md) | verificado en local |
 | 2026-12-25 | [Modo liga y Monte Carlo de SquadLab](2026-12-25-modo-liga-montecarlo.md) | verificado en local |
@@ -71,5 +72,6 @@ registro existe para que la memoria no herede ese problema.
 | 2027-01-01 | [El xG en los córners, revisado](2027-01-01-xg-corners.md) | sin efecto medible; sigue desplegado |
 | 2027-01-01 | [Las alineaciones, medidas en pronósticos reales](2027-01-01-alineaciones-en-vivo.md) | apoyan la mejora; crece con las ausencias |
 | 2027-01-02 | [Calibración del primer 1X2 frente al cierre](2027-01-02-calibracion-1x2-en-vivo.md) | indicio condicionado sin confirmar, temperatura descartada |
+| 2027-01-02 | [Dos experimentos que cambiaban de referencia](2027-01-02-constantes-experimentos.md) | corregido, sin cambio en las cifras |
 
 Mantén la tabla al día: es el borrador del anexo A.
