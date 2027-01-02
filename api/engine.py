@@ -142,8 +142,11 @@ def _market_levels(df: pd.DataFrame, k: float) -> dict[str, tuple[int, float]]:
     cache_f = CACHE_DIR / f"market_level_{key}.json"
     if cache_f.exists():
         try:
-            return {c: (int(n), float(m))
-                    for c, (n, m) in json.loads(cache_f.read_text(encoding="utf-8")).items()}
+            cached = {c: (int(n), float(m))
+                      for c, (n, m) in json.loads(cache_f.read_text(encoding="utf-8")).items()}
+            # An empty file predates the guard below: recompute, do not serve it.
+            if cached:
+                return cached
         except Exception:
             pass
     detail = market_level_detail(df, None, k=k)

@@ -14,6 +14,10 @@
 > fichero vacío bajo la clave real, el código **lo sirve**: devuelve `{}` y no
 > recalcula. El arreglo impide escribir vacíos nuevos, pero no cura uno ya
 > escrito. El caso se ha retirado y lo que sigue está corregido.
+>
+> **Cerrado el mismo día.** La lectura descarta ahora un fichero vacío, recalcula
+> y lo sustituye. Lo cubre un tercer caso que toma el nombre de una escritura
+> real: falla sin el arreglo y pasa con él.
 
 ## Contexto
 
@@ -65,7 +69,7 @@ modelo.
 | Test con el guardarraíl puesto | 2 de 2 pasan |
 | Test con el guardarraíl retirado | 1 falla, 1 pasa — el que debe |
 | Fichero escrito al fallar | `market_level_d36b8bd9_k70_2_2026-08-08_0_..._e3b0c442.json` |
-| Fichero vacío ya escrito bajo la clave real | se sirve: `{}`, sin recalcular |
+| Fichero vacío ya escrito bajo la clave real | antes se servía `{}`; desde el 2027-01-02 se recalcula y se sustituye |
 
 La clave reproducida termina en `e3b0c442` como se exigía, así que el test
 reproduce el defecto real y no una aproximación suya.
@@ -87,8 +91,6 @@ es sagrada» existe para impedir.
 
 ## Qué quedó fuera
 
-- **Un fichero vacío ya escrito se sigue sirviendo.** Haría falta que la lectura
-  lo descartara en `api/engine.py`. Sin cambiar.
 - **No se re-midió nada de A2.** Las cifras de contenedor son suyas y están
   citadas como tales. Re-medirlas exigía levantar la pila, que es su tarea.
 - **Los otros cuatro hallazgos de A2** siguen en el #35; esto no los adelanta.
