@@ -25,6 +25,18 @@
 - Annex G, the defect catalogue (28 to 32) and the thesis outline now include the
   December and January work.
 
+## Unreleased — A test and a fix left behind in old branches (2027-01-02)
+
+### Added
+- `tests/test_market_level_cache.py`: an empty market level must not be written to
+  the cache. It fails with the guard in `api/engine.py` removed. An empty file
+  already on disk is still served; that is not fixed here.
+
+### Fixed
+- `experiment_bivariate_goals.py` and `draw_deficit/score_trio_forms.py` read
+  gamma, rho and temper from the deployed config, so changing it moved their
+  baseline. They are pinned now; the output is unchanged.
+
 ## Unreleased — The lineup pass, graded live (2027-01-01)
 
 ### Changed

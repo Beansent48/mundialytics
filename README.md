@@ -700,7 +700,7 @@ api/                    FastAPI service the web app reads from, and its Dockerfi
 web/                    Next.js front end — see web/README.md
 docker/                 Caddyfile (the reverse proxy) and the nightly pg_dump
 scripts/                ~320 files, most of them one-off runs — see scripts/README.md
-tests/                  912 tests; 135 of them skip in a clean checkout,
+tests/                  more than 900 tests; 135 skip in a clean checkout,
                         which has no dataset
 docs/                   README figures, one current note, archived history
 ```
