@@ -6,6 +6,13 @@
 - `docs/tfg/04-bibliografia.md` and `referencias.bib`: 33 references by chapter, their
   existence and metadata checked in Crossref (30) or on the publisher's page (3).
 
+## Unreleased — An empty market-level cache file is recomputed (2027-01-02)
+
+### Fixed
+- `_market_levels` served an empty cache file as if it were a level, so every
+  match went out with no market shift. It now recomputes and replaces the file.
+  New empty files could not be written since v0.66.4; this covers older ones.
+
 ## Unreleased — The prediction log is published by months too (2027-01-02)
 
 ### Added
@@ -35,8 +42,7 @@
 
 ### Added
 - `tests/test_market_level_cache.py`: an empty market level must not be written to
-  the cache. It fails with the guard in `api/engine.py` removed. An empty file
-  already on disk is still served; that is not fixed here.
+  the cache. It fails with the guard in `api/engine.py` removed.
 
 ### Fixed
 - `experiment_bivariate_goals.py` and `draw_deficit/score_trio_forms.py` read

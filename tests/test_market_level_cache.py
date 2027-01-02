@@ -75,6 +75,25 @@ def test_a_real_level_is_still_written(engine, tmp_path, monkeypatch):
     }
 
 
+def test_an_empty_file_under_the_real_key_is_recomputed(engine, tmp_path,
+                                                        monkeypatch):
+    """A file the defect already wrote must not be served as a level.
+
+    The name is taken from a real write, so the lookup does find the file.
+    """
+    level = {"Bundesliga": (72, 1.03)}
+    monkeypatch.setitem(sys.modules, "mundialytics.features.market_level",
+                        _stub(level))
+    engine._market_levels(_frame(), 70.0)
+    (cached,) = (tmp_path / "cache").glob("market_level_*.json")
+    cached.write_text("{}", encoding="utf-8")
+
+    assert engine._market_levels(_frame(), 70.0) == level
+    assert json.loads(cached.read_text(encoding="utf-8")) == {
+        "Bundesliga": [72, 1.03]
+    }, "the empty file should have been replaced"
+
+
 def _stub(detail):
     """A stand-in for `mundialytics.features.market_level`.
 
