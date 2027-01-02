@@ -4796,3 +4796,44 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2027-01-02T14:20:30,401882753,2027-01-02T15:15:00,LaLiga,levante,valencia,,booking_pts,Total,30.5,0.7175
 2027-01-02T14:20:30,401882753,2027-01-02T15:15:00,LaLiga,levante,valencia,,booking_pts,Total,40.5,0.5648
 2027-01-02T14:20:30,401882753,2027-01-02T15:15:00,LaLiga,levante,valencia,,booking_pts,Total,50.5,0.4158
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Total,7.5,0.6598
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Total,8.5,0.5356
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Total,9.5,0.4174
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Total,10.5,0.3041
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Total,11.5,0.2079
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Local,3.5,0.5436
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Local,4.5,0.3786
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Local,5.5,0.2496
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Visitante,3.5,0.6656
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Visitante,4.5,0.5058
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,corners,Visitante,5.5,0.3622
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Total,2.5,0.724
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Total,3.5,0.5168
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Total,4.5,0.3138
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Total,5.5,0.1651
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Total,6.5,0.0742
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Local,1.5,0.5366
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Local,2.5,0.2515
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Visitante,1.5,0.6007
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,yellows,Visitante,2.5,0.3068
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,fouls,Total,19.5,0.841
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,fouls,Total,21.5,0.7198
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,fouls,Total,23.5,0.5668
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,fouls,Total,25.5,0.4084
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Total,20.5,0.9345
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Total,22.5,0.8756
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Total,24.5,0.7798
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Total,26.5,0.6518
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Local,9.5,0.9455
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Local,11.5,0.8708
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Local,13.5,0.7573
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Visitante,9.5,0.7626
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Visitante,11.5,0.59
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,shots,Visitante,13.5,0.413
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,sot,Total,6.5,0.8092
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,sot,Total,7.5,0.6971
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,sot,Total,8.5,0.5704
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,sot,Total,9.5,0.4414
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,booking_pts,Total,30.5,0.6023
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,booking_pts,Total,40.5,0.4411
+2027-01-02T15:10:06,401876367,2027-01-02T16:00:00,Ligue 1,brest,marseille,,booking_pts,Total,50.5,0.3014
