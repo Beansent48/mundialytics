@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — The market goals level no longer measures itself (2027-01-02)
+
+### Fixed
+- The league goals level was validated on uncorrected lambdas but, once live, was measured
+  on logged ones that already carried it, so it faded. Un-correcting improves O/U 2.5 log
+  loss by 0.000141 +/- 0.000093 on six closed seasons (5/6); 1X2 unchanged.
+- The cloud had rebuilt its season backfill on 2026-11-24 with no current-season xG, and it
+  outranked the forecasts really served. Cloud and local site applied different levels
+  (LaLiga x1.093 and x1.061; now x1.085 in both). The backfill now only fills gaps.
+
+### Added
+- `mkt_level` in the prediction log; `data/curated/season_lambdas_2026_2027.csv` with the
+  season so far uncorrected; `scripts/market_level/score_feedback.py`.
+
 ## Unreleased — Player rows keep their season; new data no longer takes the site down (2027-01-02)
 
 ### Fixed
