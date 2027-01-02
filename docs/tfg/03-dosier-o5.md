@@ -53,8 +53,8 @@ Goles esperados, con ataque y defensa por equipo y nivel y ventaja de campo por 
   temporadas de evaluación.
 - El resto de la cadena es idéntico: xG (60 % de los goles esperados), escala, valor de
   plantilla y conversión a probabilidades.
-- **Bibliografía que hay que localizar y citar:** modelos de Poisson dinámicos para fútbol
-  (Koopman y Lit), Dixon y Coles, y una referencia sobre el RPS.
+- **Bibliografía:** modelos de Poisson dinámicos (Rue y Salvesen; Crowder y otros; Koopman y Lit),
+  Dixon y Coles, y el RPS. Comprobada en [04-bibliografia](04-bibliografia.md).
 
 ## 4. Resultados
 

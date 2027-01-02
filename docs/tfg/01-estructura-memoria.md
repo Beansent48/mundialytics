@@ -89,7 +89,7 @@ mejora en el capítulo 2, el 9 tendrá que explicar por qué no está.
 
 El 3.6 es el que justifica el corte: si el estado del arte dice que un modelo sin
 monitorización ni trazabilidad no es un sistema, el TFG tiene su tesis servida.
-*(generar bibliografía)*
+[Bibliografía](04-bibliografia.md) *(lista, por leer)*
 
 ## 4. Metodología y protocolo de evaluación
 
@@ -233,7 +233,7 @@ eliges y qué extensión pide la normativa.
 
 ## 13. Referencias
 
-Las cinco de la entrega inicial y la lista del final de este documento.
+[04-bibliografia.md](04-bibliografia.md) y `referencias.bib`. Incluyen las cinco de la entrega inicial.
 
 ## 14. Anexos
 
@@ -279,18 +279,10 @@ argumento que casi ningún TFG puede hacer con datos propios.
 9. **Extensión orientativa**: 60–90 páginas sin anexos, con los capítulos 5 a 8
    ocupando más de la mitad.
 
-### Bibliografía de arranque, por verificar y completar
+### Bibliografía
 
-- Maher (1982), modelos de Poisson para resultados de fútbol.
-- Dixon y Coles (1997), corrección de dependencia entre goles y ponderación temporal.
-- Karlis y Ntzoufras (2003), Poisson bivariante en fútbol.
-- Epstein (1969), origen del *ranked probability score*.
-- Constantinou y Fenton (2012), por qué el RPS es la regla adecuada aquí.
-- Hvattum y Arntzen (2010), valoraciones Elo como predictor.
-
-Para el 3.6 necesitarás además referencias de MLOps y de validación temporal en
-series; pregunta a tu tutor qué línea prefiere. Comprueba títulos y años antes de
-citar.
+[04-bibliografia.md](04-bibliografia.md): 33 referencias comprobadas y ordenadas por capítulo, con
+su fichero [BibTeX](referencias.bib). Faltan por leer, y hay dos avisos para la defensa.
 
 ---
 
