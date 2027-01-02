@@ -4550,3 +4550,208 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2027-01-02T13:20:13,401875042,2027-01-02T14:00:00,Serie A,torino,venezia,,booking_pts,Total,30.5,0.5141
 2027-01-02T13:20:13,401875042,2027-01-02T14:00:00,Serie A,torino,venezia,,booking_pts,Total,40.5,0.3548
 2027-01-02T13:20:13,401875042,2027-01-02T14:00:00,Serie A,torino,venezia,,booking_pts,Total,50.5,0.2277
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Total,7.5,0.7495
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Total,8.5,0.6395
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Total,9.5,0.5167
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Total,10.5,0.3952
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Total,11.5,0.2857
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Local,3.5,0.8974
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Local,4.5,0.8097
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Local,5.5,0.6977
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Visitante,3.5,0.251
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Visitante,4.5,0.1372
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,corners,Visitante,5.5,0.0732
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Total,2.5,0.7326
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Total,3.5,0.5403
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Total,4.5,0.3472
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Total,5.5,0.1976
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Total,6.5,0.0993
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Local,1.5,0.4316
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Local,2.5,0.1748
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Visitante,1.5,0.7211
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,yellows,Visitante,2.5,0.4328
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,fouls,Total,19.5,0.6095
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,fouls,Total,21.5,0.4529
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,fouls,Total,23.5,0.3116
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,fouls,Total,25.5,0.1952
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Total,20.5,0.8926
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Total,22.5,0.81
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Total,24.5,0.6915
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Total,26.5,0.549
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Local,9.5,0.9806
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Local,11.5,0.9453
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Local,13.5,0.881
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Visitante,9.5,0.3239
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Visitante,11.5,0.1766
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,shots,Visitante,13.5,0.0871
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,sot,Total,6.5,0.82
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,sot,Total,7.5,0.7109
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,sot,Total,8.5,0.5859
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,sot,Total,9.5,0.4571
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,booking_pts,Total,30.5,0.5806
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,booking_pts,Total,40.5,0.4088
+2027-01-02T14:05:07,401879185,2027-01-02T15:00:00,Premier League,arsenal,ipswich,,booking_pts,Total,50.5,0.2656
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Total,7.5,0.7739
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Total,8.5,0.6695
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Total,9.5,0.547
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Total,10.5,0.4246
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Total,11.5,0.3122
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Local,3.5,0.8425
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Local,4.5,0.728
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Local,5.5,0.5963
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Visitante,3.5,0.458
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Visitante,4.5,0.2993
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,corners,Visitante,5.5,0.1863
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Total,2.5,0.718
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Total,3.5,0.5223
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Total,4.5,0.3305
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Total,5.5,0.1853
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Total,6.5,0.0915
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Local,1.5,0.4448
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Local,2.5,0.1836
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Visitante,1.5,0.6919
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,yellows,Visitante,2.5,0.399
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,fouls,Total,19.5,0.5644
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,fouls,Total,21.5,0.3985
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,fouls,Total,23.5,0.2584
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,fouls,Total,25.5,0.1504
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Total,20.5,0.9313
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Total,22.5,0.8704
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Total,24.5,0.7724
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Total,26.5,0.6427
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Local,9.5,0.9754
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Local,11.5,0.9333
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Local,13.5,0.8594
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Visitante,9.5,0.5703
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Visitante,11.5,0.3787
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,shots,Visitante,13.5,0.2257
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,sot,Total,6.5,0.7891
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,sot,Total,7.5,0.6719
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,sot,Total,8.5,0.5427
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,sot,Total,9.5,0.4139
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,booking_pts,Total,30.5,0.5667
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,booking_pts,Total,40.5,0.395
+2027-01-02T14:05:07,401879184,2027-01-02T15:00:00,Premier League,brentford,crystal palace,,booking_pts,Total,50.5,0.2541
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Total,7.5,0.8406
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Total,8.5,0.7552
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Total,9.5,0.6389
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Total,10.5,0.5181
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Total,11.5,0.4003
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Local,3.5,0.9309
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Local,4.5,0.8641
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Local,5.5,0.7713
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Visitante,3.5,0.3284
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Visitante,4.5,0.1931
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,corners,Visitante,5.5,0.1096
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Total,2.5,0.6355
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Total,3.5,0.4275
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Total,4.5,0.2489
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Total,5.5,0.1289
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Total,6.5,0.0578
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Local,1.5,0.4433
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Local,2.5,0.1826
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Visitante,1.5,0.5683
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,yellows,Visitante,2.5,0.2779
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,fouls,Total,19.5,0.5627
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,fouls,Total,21.5,0.4058
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,fouls,Total,23.5,0.2716
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,fouls,Total,25.5,0.1651
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Total,20.5,0.9861
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Total,22.5,0.9683
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Total,24.5,0.929
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Total,26.5,0.86
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Local,9.5,0.9979
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Local,11.5,0.9918
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Local,13.5,0.9768
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Visitante,9.5,0.5432
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Visitante,11.5,0.3531
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,shots,Visitante,13.5,0.2062
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,sot,Total,6.5,0.8603
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,sot,Total,7.5,0.7644
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,sot,Total,8.5,0.6477
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,sot,Total,9.5,0.5217
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,booking_pts,Total,30.5,0.4902
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,booking_pts,Total,40.5,0.3235
+2027-01-02T14:05:07,401879181,2027-01-02T15:00:00,Premier League,liverpool,coventry,,booking_pts,Total,50.5,0.1969
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Total,7.5,0.7509
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Total,8.5,0.6412
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Total,9.5,0.5184
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Total,10.5,0.3968
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Total,11.5,0.2871
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Local,3.5,0.7503
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Local,4.5,0.6057
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Local,5.5,0.461
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Visitante,3.5,0.5807
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Visitante,4.5,0.4154
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,corners,Visitante,5.5,0.2807
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Total,2.5,0.7445
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Total,3.5,0.5554
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Total,4.5,0.3615
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Total,5.5,0.2083
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Total,6.5,0.1062
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Local,1.5,0.5067
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Local,2.5,0.2281
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Visitante,1.5,0.6891
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,yellows,Visitante,2.5,0.396
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,fouls,Total,19.5,0.6741
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,fouls,Total,21.5,0.5133
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,fouls,Total,23.5,0.3575
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,fouls,Total,25.5,0.225
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Total,20.5,0.891
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Total,22.5,0.8076
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Total,24.5,0.6884
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Total,26.5,0.5456
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Local,9.5,0.9592
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Local,11.5,0.8981
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Local,13.5,0.8001
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Visitante,9.5,0.5173
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Visitante,11.5,0.3297
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,shots,Visitante,13.5,0.1887
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,sot,Total,6.5,0.7065
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,sot,Total,7.5,0.5746
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,sot,Total,8.5,0.4418
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,sot,Total,9.5,0.3186
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,booking_pts,Total,30.5,0.5926
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,booking_pts,Total,40.5,0.4208
+2027-01-02T14:05:07,401879179,2027-01-02T15:00:00,Premier League,nott m forest,fulham,,booking_pts,Total,50.5,0.2758
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Total,7.5,0.7402
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Total,8.5,0.6283
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Total,9.5,0.5054
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Total,10.5,0.3845
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Total,11.5,0.2762
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Local,3.5,0.7569
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Local,4.5,0.6139
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Local,5.5,0.4695
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Visitante,3.5,0.5518
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Visitante,4.5,0.3866
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,corners,Visitante,5.5,0.2563
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Total,2.5,0.8398
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Total,3.5,0.6876
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Total,4.5,0.4995
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Total,5.5,0.3218
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Total,6.5,0.1871
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Local,1.5,0.4995
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Local,2.5,0.2226
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Visitante,1.5,0.8339
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,yellows,Visitante,2.5,0.5882
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,fouls,Total,19.5,0.7591
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,fouls,Total,21.5,0.61
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,fouls,Total,23.5,0.447
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,fouls,Total,25.5,0.2965
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Total,20.5,0.8345
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Total,22.5,0.7267
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Total,24.5,0.5908
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Total,26.5,0.4433
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Local,9.5,0.907
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Local,11.5,0.8008
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Local,13.5,0.6574
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Visitante,9.5,0.5622
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Visitante,11.5,0.3709
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,shots,Visitante,13.5,0.2197
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,sot,Total,6.5,0.6987
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,sot,Total,7.5,0.5659
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,sot,Total,8.5,0.4332
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,sot,Total,9.5,0.3107
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,booking_pts,Total,30.5,0.6988
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,booking_pts,Total,40.5,0.5351
+2027-01-02T14:05:07,401879178,2027-01-02T15:00:00,Premier League,sunderland,hull,,booking_pts,Total,50.5,0.3794
