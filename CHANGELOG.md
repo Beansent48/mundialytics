@@ -13,6 +13,10 @@
   matches, maximum error 6e-9 against 8e-5.
 - The cloud summary labels a failed optional step WARN; it said SKIP.
 
+### Fixed
+- A visitor arriving just as a model reload ended could start the same reload again. The
+  version is checked once more under the lock, and a reload releases the lock it took.
+
 ## Unreleased — SquadLab primes are hand-picked and cards keep their id (2027-01-02)
 
 ### Changed

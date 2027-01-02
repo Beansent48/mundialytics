@@ -59,3 +59,8 @@ ese arreglo.
 
 El aviso estaba escrito cada mañana en el registro: «ignoro 22.001 filas de temporadas anteriores». Era
 una protección añadida en octubre contra otro error, y tapó este.
+
+**Una carrera en el propio arreglo.** La recarga en segundo plano podía lanzarse dos veces si una
+visita llegaba justo al terminar la primera. Los datos eran correctos, pero se repetía el ajuste. Lo
+destapó un test que falló por azar en la integración continua, en otro PR. Ahora hay dos tests que
+reproducen la carrera sin depender del azar.
