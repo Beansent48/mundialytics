@@ -71,37 +71,46 @@ def _elo_history(version: float, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def decomposition(team: str, df: pd.DataFrame) -> dict:
-    """Per-match lambda decomposition for one team."""
-    if not COMPONENTS.exists():
+    """The served lambda of one team, match by match, next to its two sources.
+
+    The deployed engine blends the xG-rate estimate (70%) with the goals
+    attack-defence one (30%) and then rescales and tilts the result. Each source
+    is a full estimate of the same lambda, so they are compared, never added up.
+    `ad` and `xr` are None where the component backtest did not run.
+    """
+    if not WALKFORWARD.exists():
         return {"team": team, "matches": []}
 
-    comp = pd.read_csv(COMPONENTS)
-    merged = comp.merge(
+    t = pd.read_csv(WALKFORWARD).merge(
         df[["match_id", "home_team", "away_team", "date"]].drop_duplicates("match_id"),
         on="match_id", how="inner",
     )
+    sources = ["ad_h", "ad_a", "xr_h", "xr_a"]
+    if COMPONENTS.exists():
+        t = t.merge(pd.read_csv(COMPONENTS, usecols=["match_id", *sources]),
+                    on="match_id", how="left")
+    else:
+        t[sources] = np.nan
 
-    is_home = merged["home_team"].str.lower() == team.lower()
-    is_away = merged["away_team"].str.lower() == team.lower()
-    t = merged[is_home | is_away].copy()
-    if t.empty:
-        return {"team": team, "matches": []}
+    is_home = t["home_team"].str.lower() == team.lower()
+    is_away = t["away_team"].str.lower() == team.lower()
+
+    def value(x: float) -> float | None:
+        return None if pd.isna(x) else round(float(x), 4)
 
     rows = []
-    for _, r in t.sort_values("date").iterrows():
+    for _, r in t[is_home | is_away].sort_values("date").iterrows():
         home = r["home_team"].lower() == team.lower()
-        suffix = "_h" if home else "_a"
-        opp_suffix = "_a" if home else "_h"
+        side = "h" if home else "a"
         rows.append({
             "date": str(r["date"])[:10],
             "opponent": r["away_team"] if home else r["home_team"],
             "venue": "home" if home else "away",
             "goals": int(r["hg"] if home else r["ag"]),
             "conceded": int(r["ag"] if home else r["hg"]),
-            "gl": round(float(r[f"gl{suffix}"]), 4),
-            "ad": round(float(r[f"ad{suffix}"]), 4),
-            "adx": round(float(r[f"adx{suffix}"]), 4),
-            "xr": round(float(r[f"xr{suffix}"]), 4),
+            "served": value(r[f"l{side}"]),
+            "ad": value(r[f"ad_{side}"]),
+            "xr": value(r[f"xr_{side}"]),
         })
 
     return {"team": team, "matches": rows}

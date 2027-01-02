@@ -175,7 +175,7 @@ export default async function Image({
         </div>
 
         <div style={{ display: "flex", fontSize: 24, color: DIM }}>
-          Probabilities from a model fitted on 45,938 matches
+          Probabilities from a model fitted on more than 46,000 matches
         </div>
       </div>
     ),

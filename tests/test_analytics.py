@@ -204,17 +204,26 @@ class TestDecomposition:
         m = result["matches"][0]
         assert set(m.keys()) == {
             "date", "opponent", "venue", "goals", "conceded",
-            "gl", "ad", "adx", "xr",
+            "served", "ad", "xr",
         }
 
     def test_lambdas_positive(self, foundation):
         from api.analytics import decomposition
         result = decomposition("barcelona", foundation)
         for m in result["matches"]:
-            assert m["gl"] > 0
-            assert m["ad"] > 0
-            assert m["adx"] > 0
-            assert m["xr"] > 0
+            assert m["served"] > 0
+            assert m["ad"] is None or m["ad"] > 0
+            assert m["xr"] is None or m["xr"] > 0
+
+    def test_sources_are_estimates_of_the_same_lambda(self, foundation):
+        """The page once stacked the sources as if they added up to the served
+        lambda, and drew 6.4 expected goals where the engine served 1.5."""
+        from api.analytics import decomposition
+        rows = [m for m in decomposition("barcelona", foundation)["matches"]
+                if m["ad"] is not None and m["xr"] is not None]
+        served = np.mean([m["served"] for m in rows])
+        blend = np.mean([0.7 * m["xr"] + 0.3 * m["ad"] for m in rows])
+        assert blend == pytest.approx(served, rel=0.15)
 
     def test_nonexistent_team(self, foundation):
         from api.analytics import decomposition

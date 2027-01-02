@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — The site says what the model really does (2027-01-02)
+
+### Fixed
+- Analysis page: the lambda chart stacked four full estimates as if they added up to
+  the served lambda, and drew 6.4 expected goals where the engine served 1.5. It now
+  compares the engine's forecast, its two real sources and the goals scored.
+- Copy that was not true, in both languages: odds "never an input" (the league goals
+  level comes from the market), corners, cards and players "read off one distribution",
+  scorers "never above about 35%" (the log reaches 63.6%), the Elo calibration sample,
+  the backtest described as forecasts issued before kick-off. Same fix in the README.
+
 ## Unreleased — Checked bibliography for the thesis (2027-01-02)
 
 ### Added

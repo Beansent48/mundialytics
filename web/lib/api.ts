@@ -1028,10 +1028,10 @@ export type DecompositionMatch = {
   venue: "home" | "away";
   goals: number;
   conceded: number;
-  gl: number;
-  ad: number;
-  adx: number;
-  xr: number;
+  served: number;
+  /** The engine's two estimates; null where they were never rebuilt (2025/26). */
+  ad: number | null;
+  xr: number | null;
 };
 
 export type DecompositionResponse = {

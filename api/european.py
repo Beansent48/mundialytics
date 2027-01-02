@@ -4,7 +4,8 @@ UEFA club competitions for the HTTP API.
 Champions, Europa and Conference are priced on ClubElo rather than on the
 domestic engine: their fixtures cross leagues, and a model fitted per league has
 no way to say whether a good Dutch side is better than a mid-table Italian one.
-The Elo→goals mapping is calibrated on 20,000 of this project's own matches.
+The Elo→goals mapping is calibrated on 16,923 league matches, and its level on
+1,000 European ones.
 
 The tournament simulation costs real time, so results are written to disk and
 keyed on how much of the competition has been played — the same contract the

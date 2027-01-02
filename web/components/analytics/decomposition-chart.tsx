@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import {
-  Area,
-  AreaChart,
   CartesianGrid,
   Legend,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -19,12 +19,25 @@ function titleCase(s: string) {
   return s.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** Matches per average. One match says little: goals come in zeros and threes. */
+export const WINDOW = 10;
+
 const SERIES = [
-  { key: "gl", color: "var(--chart-1)" },
-  { key: "ad", color: "var(--chart-2)" },
-  { key: "adx", color: "var(--chart-3)" },
-  { key: "xr", color: "var(--chart-4)" },
+  { key: "served", color: "var(--chart-1)", width: 2.5, dash: undefined },
+  { key: "xr", color: "var(--chart-3)", width: 1.5, dash: undefined },
+  { key: "ad", color: "var(--chart-2)", width: 1.5, dash: undefined },
+  { key: "goals", color: "var(--text-muted)", width: 1.5, dash: "4 3" },
 ] as const;
+
+type Key = (typeof SERIES)[number]["key"];
+
+/** Mean of the last WINDOW matches, or null if any of them lacks the value. */
+function trailing(matches: DecompositionMatch[], end: number, key: Key) {
+  const values = matches.slice(end - WINDOW + 1, end + 1).map((m) => m[key]);
+  if (values.some((v) => v === null)) return null;
+  const sum = values.reduce<number>((a, v) => a + (v ?? 0), 0);
+  return Math.round((sum / WINDOW) * 100) / 100;
+}
 
 export function DecompositionChart({
   matches,
@@ -35,15 +48,17 @@ export function DecompositionChart({
 
   const data = useMemo(
     () =>
-      matches.map((m) => ({
-        date: m.date,
-        label: `${m.date} vs ${titleCase(m.opponent)}`,
-        gl: m.gl,
-        ad: m.ad,
-        adx: m.adx,
-        xr: m.xr,
-        goals: m.goals,
-      })),
+      matches.slice(WINDOW - 1).map((m, i) => {
+        const end = i + WINDOW - 1;
+        return {
+          date: m.date,
+          label: `${m.date} vs ${titleCase(m.opponent)}`,
+          served: trailing(matches, end, "served"),
+          xr: trailing(matches, end, "xr"),
+          ad: trailing(matches, end, "ad"),
+          goals: trailing(matches, end, "goals"),
+        };
+      }),
     [matches],
   );
 
@@ -56,7 +71,7 @@ export function DecompositionChart({
   return (
     <div className="mt-6">
       <ResponsiveContainer width="100%" height={360}>
-        <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
           <CartesianGrid
             strokeDasharray="3 3"
             stroke="var(--border)"
@@ -75,12 +90,6 @@ export function DecompositionChart({
             tickLine={false}
             axisLine={false}
             width={40}
-            label={{
-              value: "λ",
-              position: "insideTopLeft",
-              offset: 6,
-              style: { fontSize: 12, fill: "var(--text-muted)" },
-            }}
           />
           <Tooltip
             contentStyle={{
@@ -96,24 +105,23 @@ export function DecompositionChart({
             }}
           />
           <Legend
-            iconType="square"
-            iconSize={10}
+            iconType="plainline"
+            iconSize={16}
             wrapperStyle={{ fontSize: 12, color: "var(--text-muted)" }}
-            formatter={(value: string) => t(`series.${value}`)}
           />
           {SERIES.map((s) => (
-            <Area
+            <Line
               key={s.key}
               type="monotone"
               dataKey={s.key}
-              stackId="1"
+              name={t(`series.${s.key}`)}
               stroke={s.color}
-              fill={s.color}
-              fillOpacity={0.6}
-              strokeWidth={1.5}
+              strokeWidth={s.width}
+              strokeDasharray={s.dash}
+              dot={false}
             />
           ))}
-        </AreaChart>
+        </LineChart>
       </ResponsiveContainer>
     </div>
   );
