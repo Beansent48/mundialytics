@@ -27419,3 +27419,273 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_tiros,2.5,0.0
 2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_asistencia,,0.0001
 2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_amarilla,,0.0298
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_goleador,,0.2272
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_2goles,,0.028
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_tiros,1.5,0.5812
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_tiros,2.5,0.3436
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_asistencia,,0.0892
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Sergio Camello,True,77,jug_amarilla,,0.1344
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_goleador,,0.1926
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_2goles,,0.0199
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_tiros,1.5,0.3963
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_tiros,2.5,0.1874
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_asistencia,,0.1083
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jorge de Frutos,True,80,jug_amarilla,,0.1005
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_goleador,,0.1434
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_2goles,,0.0108
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_tiros,1.5,0.3797
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_tiros,2.5,0.1756
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_asistencia,,0.1241
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Álvaro García,True,78,jug_amarilla,,0.1363
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_goleador,,0.1109
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_2goles,,0.0064
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_tiros,1.5,0.5187
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_tiros,2.5,0.2854
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_asistencia,,0.0951
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Isi Palazón,True,76,jug_amarilla,,0.166
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_goleador,,0.077
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_2goles,,0.003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_tiros,1.5,0.1874
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_tiros,2.5,0.0634
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_asistencia,,0.0309
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pathé Ciss,True,88,jug_amarilla,,0.323
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_goleador,,0.0763
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_2goles,,0.003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_tiros,1.5,0.1015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_tiros,2.5,0.0278
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_asistencia,,0.0206
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Randy Nteka,False,16,jug_amarilla,,0.0898
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_goleador,,0.0556
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_2goles,,0.0016
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_tiros,1.5,0.1102
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_tiros,2.5,0.031
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_asistencia,,0.0453
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Rayane Belaid,False,18,jug_amarilla,,0.0468
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_goleador,,0.055
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_2goles,,0.0015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_tiros,1.5,0.1887
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_tiros,2.5,0.064
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_asistencia,,0.0644
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Adrià Pedrosa,True,84,jug_amarilla,,0.1714
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_goleador,,0.0548
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_2goles,,0.0015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_tiros,1.5,0.2166
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_tiros,2.5,0.0776
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_asistencia,,0.1131
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Andrei Ratiu,True,89,jug_amarilla,,0.1505
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_goleador,,0.0544
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_2goles,,0.0015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_tiros,1.5,0.3021
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_tiros,2.5,0.125
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_asistencia,,0.0785
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Unai López,True,83,jug_amarilla,,0.2444
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_goleador,,0.0462
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_2goles,,0.0011
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_tiros,1.5,0.2007
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_tiros,2.5,0.0697
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_asistencia,,0.0284
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pedro Díaz,False,22,jug_amarilla,,0.0458
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_goleador,,0.0416
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_2goles,,0.0009
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_tiros,1.5,0.0891
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_tiros,2.5,0.0235
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_asistencia,,0.0096
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Marash Kumbulla,True,86,jug_amarilla,,0.2502
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_goleador,,0.0388
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_2goles,,0.0008
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_tiros,1.5,0.0699
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_tiros,2.5,0.0172
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_asistencia,,0.0132
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Alexandre Alemão,False,4,jug_amarilla,,0.1064
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_goleador,,0.0356
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_2goles,,0.0006
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_tiros,1.5,0.11
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_tiros,2.5,0.0309
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_asistencia,,0.0444
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Giorgi Tsitaishvili,False,23,jug_amarilla,,0.0596
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_goleador,,0.0245
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_2goles,,0.0003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_tiros,1.5,0.0523
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_tiros,2.5,0.012
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_asistencia,,0.0224
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Óscar Valentín,True,83,jug_amarilla,,0.1828
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_goleador,,0.0201
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_2goles,,0.0002
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_tiros,1.5,0.0687
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_tiros,2.5,0.0169
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_asistencia,,0.0085
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Florian Lejeune,False,19,jug_amarilla,,0.0629
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_goleador,,0.0107
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_2goles,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_tiros,1.5,0.0148
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_tiros,2.5,0.0027
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_asistencia,,0.0149
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Gnangoro Bouare Samake,False,6,jug_amarilla,,0.0661
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_goleador,,0.0107
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_2goles,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_tiros,1.5,0.0173
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_tiros,2.5,0.0033
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_asistencia,,0.012
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Pelayo Fernández,False,19,jug_amarilla,,0.0841
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_goleador,,0.0068
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_tiros,1.5,0.0092
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_tiros,2.5,0.0016
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_asistencia,,0.0068
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Mujaid Sadick,False,16,jug_amarilla,,0.0496
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_goleador,,0.0058
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_tiros,1.5,0.0081
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_tiros,2.5,0.0014
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_asistencia,,0.0095
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Jozhua Vertrouwd,False,19,jug_amarilla,,0.0383
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_goleador,,0.004
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_tiros,1.5,0.0067
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_tiros,2.5,0.0012
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_asistencia,,0.0185
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Iván Balliu,False,19,jug_amarilla,,0.0738
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_goleador,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_tiros,1.5,0.0003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_tiros,2.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_asistencia,,0.0029
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Emil Audero,True,90,jug_amarilla,,0.0334
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_goleador,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_tiros,1.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_tiros,2.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_asistencia,,0.0003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,vallecano,home,Daniel Cárdenas,False,40,jug_amarilla,,0.0452
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_goleador,,0.3352
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_2goles,,0.0638
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_tiros,1.5,0.5686
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_tiros,2.5,0.3314
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_asistencia,,0.1008
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jonathan David,True,85,jug_amarilla,,0.0897
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_goleador,,0.3031
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_2goles,,0.0514
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_tiros,1.5,0.6809
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_tiros,2.5,0.4496
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_asistencia,,0.1439
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Julián Álvarez,True,83,jug_amarilla,,0.0795
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_goleador,,0.146
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_2goles,,0.0112
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_tiros,1.5,0.2946
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_tiros,2.5,0.1205
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_asistencia,,0.1728
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Giuliano Simeone,True,85,jug_amarilla,,0.1208
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_goleador,,0.1441
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_2goles,,0.0109
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_tiros,1.5,0.289
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_tiros,2.5,0.1172
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_asistencia,,0.05
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Alejandro Grimaldo,True,88,jug_amarilla,,0.1008
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_goleador,,0.0739
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_2goles,,0.0028
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_tiros,1.5,0.1628
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_tiros,2.5,0.0523
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_asistencia,,0.0371
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Johnny Cardoso,True,80,jug_amarilla,,0.2111
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_goleador,,0.0586
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_2goles,,0.0018
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_tiros,1.5,0.1318
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_tiros,2.5,0.0393
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_asistencia,,0.0238
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Cristian Romero,True,81,jug_amarilla,,0.2595
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_goleador,,0.0584
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_2goles,,0.0017
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_tiros,1.5,0.1348
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_tiros,2.5,0.0405
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_asistencia,,0.0591
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marc Pubill,True,84,jug_amarilla,,0.1556
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_goleador,,0.0553
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_2goles,,0.0016
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_tiros,1.5,0.1408
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_tiros,2.5,0.0429
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_asistencia,,0.0681
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Lee Kang-In,False,25,jug_amarilla,,0.0735
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_goleador,,0.0549
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_2goles,,0.0015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_tiros,1.5,0.1377
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_tiros,2.5,0.0417
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_asistencia,,0.1019
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Marcos Llorente,True,85,jug_amarilla,,0.1442
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_goleador,,0.0381
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_2goles,,0.0007
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_tiros,1.5,0.0932
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_tiros,2.5,0.0249
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_asistencia,,0.1062
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Koke,True,82,jug_amarilla,,0.1562
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_goleador,,0.0355
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_2goles,,0.0006
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_tiros,1.5,0.1829
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_tiros,2.5,0.0613
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_asistencia,,0.0664
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Pablo Barrios,True,73,jug_amarilla,,0.127
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_goleador,,0.035
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_2goles,,0.0006
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_tiros,1.5,0.0626
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_tiros,2.5,0.015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_asistencia,,0.0213
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Salvi Esquivel,False,11,jug_amarilla,,0.099
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_goleador,,0.035
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_2goles,,0.0006
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_tiros,1.5,0.0626
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_tiros,2.5,0.015
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_asistencia,,0.0213
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Castillo,False,11,jug_amarilla,,0.099
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_goleador,,0.0316
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_2goles,,0.0005
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_tiros,1.5,0.0688
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_tiros,2.5,0.0169
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_asistencia,,0.024
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Arnau Ortiz,False,18,jug_amarilla,,0.0827
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_goleador,,0.0238
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_2goles,,0.0003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_tiros,1.5,0.0576
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_tiros,2.5,0.0135
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_asistencia,,0.0244
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Rodrigo Mendoza,False,19,jug_amarilla,,0.1203
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_goleador,,0.0177
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_2goles,,0.0002
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_tiros,1.5,0.0312
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_tiros,2.5,0.0064
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_asistencia,,0.019
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Dávid Hancko,False,19,jug_amarilla,,0.0375
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_goleador,,0.0172
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_2goles,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_tiros,1.5,0.0196
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_tiros,2.5,0.0037
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_asistencia,,0.0052
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Robin Le Normand,False,19,jug_amarilla,,0.0865
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_goleador,,0.0125
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_2goles,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_tiros,1.5,0.031
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_tiros,2.5,0.0064
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_asistencia,,0.0205
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Obed Vargas,False,18,jug_amarilla,,0.0786
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_goleador,,0.0107
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_2goles,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_tiros,1.5,0.0157
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_tiros,2.5,0.0029
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_asistencia,,0.0133
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jorge Domínguez,False,19,jug_amarilla,,0.0972
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_goleador,,0.0099
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_tiros,1.5,0.0141
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_tiros,2.5,0.0026
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_asistencia,,0.0105
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Daniel Martinez,False,14,jug_amarilla,,0.0454
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_goleador,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_tiros,1.5,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_tiros,2.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_asistencia,,0.0001
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Jan Oblak,True,90,jug_amarilla,,0.0183
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_goleador,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_2goles,,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_tiros,1.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_tiros,2.5,0.0
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_asistencia,,0.0003
+2027-01-02T12:05:04,401882750,2027-01-02T13:00:00,LaLiga,vallecano vs ath madrid,ath madrid,away,Juan Musso,False,40,jug_amarilla,,0.0424
