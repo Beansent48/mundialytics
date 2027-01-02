@@ -30209,3 +30209,513 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma vs frosinone,frosinone,away,Lorenzo Palmisani,True,90,jug_tiros,2.5,0.0
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma vs frosinone,frosinone,away,Lorenzo Palmisani,True,90,jug_asistencia,,0.0012
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma vs frosinone,frosinone,away,Lorenzo Palmisani,True,90,jug_amarilla,,0.0172
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_goleador,,0.2915
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_2goles,,0.0474
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_tiros,1.5,0.623
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_tiros,2.5,0.3859
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_asistencia,,0.0763
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Evanilson,True,82,jug_amarilla,,0.0567
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_goleador,,0.2083
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_2goles,,0.0234
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_tiros,1.5,0.5089
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_tiros,2.5,0.2768
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_asistencia,,0.1173
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Justin Kluivert,True,76,jug_amarilla,,0.184
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_goleador,,0.1872
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_2goles,,0.0187
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_tiros,1.5,0.5228
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_tiros,2.5,0.2891
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_asistencia,,0.1523
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Marcus Tavernier,True,84,jug_amarilla,,0.146
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_goleador,,0.1788
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_2goles,,0.017
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_tiros,1.5,0.6326
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_tiros,2.5,0.3961
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_asistencia,,0.1348
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Rayan,True,81,jug_amarilla,,0.056
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_goleador,,0.0754
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_2goles,,0.0029
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_tiros,1.5,0.1108
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_tiros,2.5,0.0312
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_asistencia,,0.0383
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Amine Adli,False,13,jug_amarilla,,0.0676
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_goleador,,0.0716
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_2goles,,0.0026
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_tiros,1.5,0.1126
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_tiros,2.5,0.0319
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_asistencia,,0.0492
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,David Brooks,False,16,jug_amarilla,,0.0854
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_goleador,,0.0711
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_2goles,,0.0026
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_tiros,1.5,0.1977
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_tiros,2.5,0.0683
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_asistencia,,0.0367
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,António Silva,True,89,jug_amarilla,,0.1782
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_goleador,,0.071
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_2goles,,0.0026
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_tiros,1.5,0.2964
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_tiros,2.5,0.1215
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_asistencia,,0.0785
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Alex Scott,True,82,jug_amarilla,,0.1785
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_goleador,,0.0698
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_2goles,,0.0025
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_tiros,1.5,0.0894
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_tiros,2.5,0.0236
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_asistencia,,0.0233
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Bafodé Diakité,True,86,jug_amarilla,,0.1452
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_goleador,,0.0668
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_2goles,,0.0023
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_tiros,1.5,0.0978
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_tiros,2.5,0.0265
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_asistencia,,0.0274
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Álvaro Rodríguez,False,10,jug_amarilla,,0.0506
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_goleador,,0.043
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_2goles,,0.0009
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_tiros,1.5,0.152
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_tiros,2.5,0.0476
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_asistencia,,0.0906
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adrien Truffert,True,89,jug_amarilla,,0.1365
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_goleador,,0.0201
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_2goles,,0.0002
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_tiros,1.5,0.0644
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_tiros,2.5,0.0156
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_asistencia,,0.0504
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Adam Smith,True,82,jug_amarilla,,0.2037
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_goleador,,0.016
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_2goles,,0.0001
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_tiros,1.5,0.0262
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_tiros,2.5,0.0053
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_asistencia,,0.0119
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Julio Soler,False,16,jug_amarilla,,0.0547
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_goleador,,0.0153
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_2goles,,0.0001
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_tiros,1.5,0.0916
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_tiros,2.5,0.0244
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_asistencia,,0.0762
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Lewis Cook,True,84,jug_amarilla,,0.1818
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_goleador,,0.0131
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_2goles,,0.0001
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_tiros,1.5,0.0222
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_tiros,2.5,0.0043
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_asistencia,,0.0222
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,James Hill,False,19,jug_amarilla,,0.0611
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_goleador,,0.0099
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_tiros,1.5,0.008
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_tiros,2.5,0.0014
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_asistencia,,0.0076
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Veljko Milosavljevic,False,10,jug_amarilla,,0.0339
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_goleador,,0.0098
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_tiros,1.5,0.0138
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_tiros,2.5,0.0025
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_asistencia,,0.0185
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Tyler Adams,False,18,jug_amarilla,,0.077
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_goleador,,0.0028
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_tiros,1.5,0.0072
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_tiros,2.5,0.0012
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_asistencia,,0.0143
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Max Aarons,False,12,jug_amarilla,,0.0565
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_goleador,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_tiros,1.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_asistencia,,0.0002
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Djordje Petrovic,True,90,jug_amarilla,,0.0566
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_goleador,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_tiros,1.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_asistencia,,0.0024
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,bournemouth,home,Michele Di Gregorio,False,40,jug_amarilla,,0.0059
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_goleador,,0.3631
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_2goles,,0.0758
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_tiros,1.5,0.6182
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_tiros,2.5,0.3809
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_asistencia,,0.1227
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Nicolas Jackson,True,82,jug_amarilla,,0.1931
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_goleador,,0.2386
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_2goles,,0.0311
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_tiros,1.5,0.4666
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_tiros,2.5,0.2412
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_asistencia,,0.1056
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Alysson,True,72,jug_amarilla,,0.2271
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_goleador,,0.1183
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_2goles,,0.0073
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_tiros,1.5,0.4539
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_tiros,2.5,0.231
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_asistencia,,0.1251
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Emiliano Buendía,True,76,jug_amarilla,,0.1511
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_goleador,,0.1061
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_2goles,,0.0058
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_tiros,1.5,0.1834
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_tiros,2.5,0.0615
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_asistencia,,0.056
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ibrahim Mbaye,False,20,jug_amarilla,,0.0203
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_goleador,,0.0816
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_2goles,,0.0034
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_tiros,1.5,0.271
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_tiros,2.5,0.1067
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_asistencia,,0.1025
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,John McGinn,True,85,jug_amarilla,,0.1949
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_goleador,,0.0794
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_2goles,,0.0032
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_tiros,1.5,0.095
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_tiros,2.5,0.0255
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_asistencia,,0.0238
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Brian Madjo,False,13,jug_amarilla,,0.0576
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_goleador,,0.0661
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_2goles,,0.0022
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_tiros,1.5,0.1044
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_tiros,2.5,0.0289
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_asistencia,,0.026
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Pau Torres,True,89,jug_amarilla,,0.1165
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_goleador,,0.057
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_2goles,,0.0017
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_tiros,1.5,0.1423
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_tiros,2.5,0.0436
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_asistencia,,0.0478
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Johan Manzambi,False,18,jug_amarilla,,0.0684
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_goleador,,0.0556
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_2goles,,0.0016
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_tiros,1.5,0.2535
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_tiros,2.5,0.0969
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_asistencia,,0.099
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ian Maatsen,True,89,jug_amarilla,,0.1775
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_goleador,,0.0547
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_2goles,,0.0015
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_tiros,1.5,0.129
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_tiros,2.5,0.0382
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_asistencia,,0.0316
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,João Gomes,True,76,jug_amarilla,,0.2478
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_goleador,,0.0509
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_2goles,,0.0013
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_tiros,1.5,0.1563
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_tiros,2.5,0.0494
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_asistencia,,0.0361
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Taylor Harwood-Bellis,True,87,jug_amarilla,,0.1964
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_goleador,,0.0391
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_2goles,,0.0008
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_tiros,1.5,0.0884
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_tiros,2.5,0.0233
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_asistencia,,0.0364
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Ross Barkley,False,12,jug_amarilla,,0.0319
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_goleador,,0.0365
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_2goles,,0.0007
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_tiros,1.5,0.0665
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_tiros,2.5,0.0162
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_asistencia,,0.0222
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,James Wright,False,11,jug_amarilla,,0.099
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_goleador,,0.0365
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_2goles,,0.0007
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_tiros,1.5,0.0665
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_tiros,2.5,0.0162
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_asistencia,,0.0222
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Modou Cissé,False,11,jug_amarilla,,0.099
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_goleador,,0.0271
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_2goles,,0.0004
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_tiros,1.5,0.0455
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_tiros,2.5,0.0101
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_asistencia,,0.0286
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,George Hemmings,False,14,jug_amarilla,,0.0342
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_goleador,,0.0201
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_2goles,,0.0002
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_tiros,1.5,0.0765
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_tiros,2.5,0.0193
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_asistencia,,0.0382
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Boubacar Kamara,True,84,jug_amarilla,,0.1738
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_goleador,,0.0135
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_2goles,,0.0001
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_tiros,1.5,0.0262
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_tiros,2.5,0.0052
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_asistencia,,0.022
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Victor Lindelöf,True,89,jug_amarilla,,0.082
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_goleador,,0.0043
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_tiros,1.5,0.0106
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_tiros,2.5,0.0019
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_asistencia,,0.027
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Matteo Ruggeri,False,14,jug_amarilla,,0.0465
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_goleador,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_tiros,1.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_asistencia,,0.0004
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Zion Suzuki,True,90,jug_amarilla,,0.0378
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_goleador,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_2goles,,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_tiros,1.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_asistencia,,0.0014
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth vs aston villa,aston villa,away,Marco Bizot,False,40,jug_amarilla,,0.0477
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_goleador,,0.4094
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_2goles,,0.0984
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_tiros,1.5,0.6781
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_tiros,2.5,0.4464
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_asistencia,,0.0549
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Orri Óskarsson,True,79,jug_amarilla,,0.1574
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_goleador,,0.3237
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_2goles,,0.0592
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_tiros,1.5,0.6449
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_tiros,2.5,0.4094
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_asistencia,,0.1546
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mikel Oyarzabal,True,87,jug_amarilla,,0.0718
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_goleador,,0.1855
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_2goles,,0.0184
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_tiros,1.5,0.611
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_tiros,2.5,0.3735
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_asistencia,,0.088
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Luka Sucic,True,84,jug_amarilla,,0.1503
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_goleador,,0.1336
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_2goles,,0.0093
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_tiros,1.5,0.4516
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_tiros,2.5,0.2292
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_asistencia,,0.1389
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Takefusa Kubo,True,76,jug_amarilla,,0.1095
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_goleador,,0.0998
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_2goles,,0.0052
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_tiros,1.5,0.2989
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_tiros,2.5,0.123
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_asistencia,,0.0591
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Yangel Herrera,True,80,jug_amarilla,,0.2737
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_goleador,,0.0802
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_2goles,,0.0033
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_tiros,1.5,0.2195
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_tiros,2.5,0.079
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_asistencia,,0.066
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gonçalo Guedes,False,23,jug_amarilla,,0.0443
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_goleador,,0.0704
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_2goles,,0.0025
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_tiros,1.5,0.1641
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_tiros,2.5,0.0528
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_asistencia,,0.0232
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Martín,True,87,jug_amarilla,,0.1931
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_goleador,,0.0625
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_2goles,,0.002
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_tiros,1.5,0.1029
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_tiros,2.5,0.0283
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_asistencia,,0.029
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Gorka Carrera,False,14,jug_amarilla,,0.1316
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_goleador,,0.0491
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_2goles,,0.0012
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_tiros,1.5,0.1274
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_tiros,2.5,0.0376
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_asistencia,,0.0381
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Arsen Zakharyan,False,15,jug_amarilla,,0.0517
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_goleador,,0.0413
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_2goles,,0.0009
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_tiros,1.5,0.0538
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_tiros,2.5,0.0124
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_asistencia,,0.0187
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Daniel Díaz,False,7,jug_amarilla,,0.0746
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_goleador,,0.0377
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_2goles,,0.0007
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_tiros,1.5,0.1214
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_tiros,2.5,0.0352
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_asistencia,,0.0649
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Gorrotxategi,True,84,jug_amarilla,,0.1868
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_goleador,,0.0349
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_2goles,,0.0006
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_tiros,1.5,0.1039
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_tiros,2.5,0.0287
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_asistencia,,0.1773
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Sergio Gómez,True,89,jug_amarilla,,0.1166
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_goleador,,0.033
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_2goles,,0.0006
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_tiros,1.5,0.0551
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_tiros,2.5,0.0128
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_asistencia,,0.0202
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Ibai Aguirre,False,8,jug_amarilla,,0.0797
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_goleador,,0.0321
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_2goles,,0.0005
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_tiros,1.5,0.1079
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_tiros,2.5,0.0302
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_asistencia,,0.0202
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Aramburu,True,81,jug_amarilla,,0.2564
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_goleador,,0.0259
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_2goles,,0.0003
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_tiros,1.5,0.0518
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_tiros,2.5,0.0119
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_asistencia,,0.0341
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Pablo Marín,False,19,jug_amarilla,,0.0641
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_goleador,,0.0236
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_2goles,,0.0003
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_tiros,1.5,0.0575
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_tiros,2.5,0.0135
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_asistencia,,0.0456
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Héctor Fort,False,20,jug_amarilla,,0.0608
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_goleador,,0.0211
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_2goles,,0.0002
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_tiros,1.5,0.0841
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_tiros,2.5,0.0218
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_asistencia,,0.0283
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Igor Zubeldia,True,88,jug_amarilla,,0.2487
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_goleador,,0.0161
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_tiros,1.5,0.0456
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_tiros,2.5,0.0102
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_asistencia,,0.0134
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Beñat Turrientes,False,11,jug_amarilla,,0.0774
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_goleador,,0.0107
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_tiros,1.5,0.0105
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_tiros,2.5,0.0019
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_asistencia,,0.0085
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Mamadou Sarr,False,21,jug_amarilla,,0.0772
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_goleador,,0.0093
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_tiros,1.5,0.0124
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_tiros,2.5,0.0022
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_asistencia,,0.0109
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Jon Pacheco,False,25,jug_amarilla,,0.1045
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_goleador,,0.0049
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_tiros,1.5,0.0129
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_tiros,2.5,0.0023
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_asistencia,,0.0116
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Aihen Muñoz,False,15,jug_amarilla,,0.0569
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_goleador,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_tiros,1.5,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_asistencia,,0.0008
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Unai Marrero,False,40,jug_amarilla,,0.0527
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_goleador,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_tiros,1.5,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_asistencia,,0.0016
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,sociedad,home,Álex Remiro,True,90,jug_amarilla,,0.0497
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_goleador,,0.3155
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_2goles,,0.056
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_tiros,1.5,0.5308
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_tiros,2.5,0.2963
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_asistencia,,0.0385
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Ante Budimir,True,83,jug_amarilla,,0.1648
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_goleador,,0.0942
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_2goles,,0.0046
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_tiros,1.5,0.3469
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_tiros,2.5,0.1533
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_asistencia,,0.1341
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl Moro,True,79,jug_amarilla,,0.0716
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_goleador,,0.0808
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_2goles,,0.0034
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_tiros,1.5,0.2169
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_tiros,2.5,0.0777
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_asistencia,,0.0787
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aimar Oroz,True,80,jug_amarilla,,0.1678
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_goleador,,0.0806
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_2goles,,0.0033
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_tiros,1.5,0.2528
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_tiros,2.5,0.0966
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_asistencia,,0.1042
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rubén García,True,79,jug_amarilla,,0.1148
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_goleador,,0.0746
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_2goles,,0.0029
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_tiros,1.5,0.0896
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_tiros,2.5,0.0237
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_asistencia,,0.0177
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Raúl García,False,12,jug_amarilla,,0.0577
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_goleador,,0.0533
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_2goles,,0.0014
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_tiros,1.5,0.0522
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_tiros,2.5,0.012
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_asistencia,,0.0665
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Romain Del Castillo,False,19,jug_amarilla,,0.0382
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_goleador,,0.0524
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_2goles,,0.0014
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_tiros,1.5,0.1168
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_tiros,2.5,0.0335
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_asistencia,,0.0885
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Moi Gómez,True,78,jug_amarilla,,0.1219
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_goleador,,0.0492
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_2goles,,0.0012
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_tiros,1.5,0.0801
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_tiros,2.5,0.0205
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_asistencia,,0.0278
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jonathan Dubasin,False,16,jug_amarilla,,0.0315
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_goleador,,0.0439
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_2goles,,0.001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_tiros,1.5,0.0909
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_tiros,2.5,0.0241
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_asistencia,,0.0242
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Mauro Echegoyen,False,14,jug_amarilla,,0.1129
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_goleador,,0.0418
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_2goles,,0.0009
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_tiros,1.5,0.1973
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_tiros,2.5,0.0681
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_asistencia,,0.017
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Lucas Torró,True,80,jug_amarilla,,0.2232
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_goleador,,0.0402
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_2goles,,0.0008
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_tiros,1.5,0.0753
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_tiros,2.5,0.0189
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_asistencia,,0.0363
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Alejandro Catena,True,89,jug_amarilla,,0.2331
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_goleador,,0.0296
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_2goles,,0.0004
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_tiros,1.5,0.0429
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_tiros,2.5,0.0094
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_asistencia,,0.0204
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Asier Osambela,False,18,jug_amarilla,,0.0924
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_goleador,,0.0294
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_2goles,,0.0004
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_tiros,1.5,0.0385
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_tiros,2.5,0.0083
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_asistencia,,0.0213
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Enrique Barja,False,7,jug_amarilla,,0.0792
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_goleador,,0.0252
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_2goles,,0.0003
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_tiros,1.5,0.0493
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_tiros,2.5,0.0112
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_asistencia,,0.0238
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Jorge Herrando,True,84,jug_amarilla,,0.1586
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_goleador,,0.017
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_tiros,1.5,0.0899
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_tiros,2.5,0.0238
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_asistencia,,0.0494
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Valentin Rosier,True,84,jug_amarilla,,0.1609
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_goleador,,0.0134
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_tiros,1.5,0.0911
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_tiros,2.5,0.0242
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_asistencia,,0.0653
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Diego Rico,True,89,jug_amarilla,,0.2035
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_goleador,,0.0134
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_tiros,1.5,0.03
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_tiros,2.5,0.0062
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_asistencia,,0.01
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iker Muñoz,False,17,jug_amarilla,,0.0923
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_goleador,,0.011
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_2goles,,0.0001
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_tiros,1.5,0.0167
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_tiros,2.5,0.0031
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_asistencia,,0.007
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Iñigo Arguibide,False,17,jug_amarilla,,0.0324
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_goleador,,0.009
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_tiros,1.5,0.0171
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_tiros,2.5,0.0032
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_asistencia,,0.0175
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Abel Bretones,False,27,jug_amarilla,,0.0902
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_goleador,,0.0073
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_tiros,1.5,0.01
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_tiros,2.5,0.0018
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_asistencia,,0.0119
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Rockson Yeboah,False,18,jug_amarilla,,0.0813
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_goleador,,0.0002
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_tiros,1.5,0.0002
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_asistencia,,0.0005
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Aitor Fernández,False,40,jug_amarilla,,0.0221
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_goleador,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_2goles,,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_tiros,1.5,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_tiros,2.5,0.0
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_asistencia,,0.0005
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad vs osasuna,osasuna,away,Sergio Herrera,True,90,jug_amarilla,,0.09

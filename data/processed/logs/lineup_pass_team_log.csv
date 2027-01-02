@@ -4878,3 +4878,85 @@ logged_at_utc,event_id,kickoff_utc,competition,home,away,referee,mercado,ambito,
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma,frosinone,,booking_pts,Total,30.5,0.6385
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma,frosinone,,booking_pts,Total,40.5,0.4765
 2027-01-02T16:20:10,401875076,2027-01-02T17:00:00,Serie A,roma,frosinone,,booking_pts,Total,50.5,0.3315
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Total,7.5,0.7863
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Total,8.5,0.685
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Total,9.5,0.5631
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Total,10.5,0.4405
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Total,11.5,0.3267
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Local,3.5,0.7621
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Local,4.5,0.6204
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Local,5.5,0.4764
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Visitante,3.5,0.6286
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Visitante,4.5,0.4653
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,corners,Visitante,5.5,0.3248
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Total,2.5,0.8546
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Total,3.5,0.7102
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Total,4.5,0.5258
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Total,5.5,0.3457
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Total,6.5,0.2057
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Local,1.5,0.7517
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Local,2.5,0.4705
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Visitante,1.5,0.6857
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,yellows,Visitante,2.5,0.3922
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,fouls,Total,19.5,0.8651
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,fouls,Total,21.5,0.7551
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,fouls,Total,23.5,0.6089
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,fouls,Total,25.5,0.4516
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Total,20.5,0.9154
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Total,22.5,0.8451
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Total,24.5,0.7374
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Total,26.5,0.6011
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Local,9.5,0.9488
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Local,11.5,0.8772
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Local,13.5,0.7673
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Visitante,9.5,0.673
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Visitante,11.5,0.4841
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,shots,Visitante,13.5,0.3132
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,sot,Total,6.5,0.7807
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,sot,Total,7.5,0.6616
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,sot,Total,8.5,0.5316
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,sot,Total,9.5,0.403
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,booking_pts,Total,30.5,0.7181
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,booking_pts,Total,40.5,0.5576
+2027-01-02T16:35:21,401878729,2027-01-02T17:30:00,Premier League,bournemouth,aston villa,,booking_pts,Total,50.5,0.4013
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Total,7.5,0.7734
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Total,8.5,0.6695
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Total,9.5,0.5477
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Total,10.5,0.4259
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Total,11.5,0.3139
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Local,3.5,0.8337
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Local,4.5,0.7155
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Local,5.5,0.5817
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Visitante,3.5,0.4804
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Visitante,4.5,0.3193
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,corners,Visitante,5.5,0.2017
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Total,2.5,0.8314
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Total,3.5,0.675
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Total,4.5,0.4854
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Total,5.5,0.3095
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Total,6.5,0.1777
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Local,1.5,0.6105
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Local,2.5,0.3158
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Visitante,1.5,0.7627
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,yellows,Visitante,2.5,0.4848
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,fouls,Total,19.5,0.8518
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,fouls,Total,21.5,0.7354
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,fouls,Total,23.5,0.5852
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,fouls,Total,25.5,0.427
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Total,20.5,0.9245
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Total,22.5,0.8594
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Total,24.5,0.757
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Total,26.5,0.6242
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Local,9.5,0.9487
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Local,11.5,0.8771
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Local,13.5,0.767
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Visitante,9.5,0.7099
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Visitante,11.5,0.526
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,shots,Visitante,13.5,0.3512
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,sot,Total,6.5,0.8051
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,sot,Total,7.5,0.6919
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,sot,Total,8.5,0.5646
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,sot,Total,9.5,0.4356
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,booking_pts,Total,30.5,0.7215
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,booking_pts,Total,40.5,0.5693
+2027-01-02T16:35:21,401882748,2027-01-02T17:30:00,LaLiga,sociedad,osasuna,,booking_pts,Total,50.5,0.4202
