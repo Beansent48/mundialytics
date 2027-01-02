@@ -27185,3 +27185,237 @@ logged_at_utc,event_id,kickoff_utc,competition,partido,team,side,player,started,
 2027-01-02T10:55:08,401875057,2027-01-02T11:30:00,Serie A,cagliari vs genoa,genoa,away,Justin Bijlow,True,90,jug_tiros,2.5,0.0
 2027-01-02T10:55:08,401875057,2027-01-02T11:30:00,Serie A,cagliari vs genoa,genoa,away,Justin Bijlow,True,90,jug_asistencia,,0.0005
 2027-01-02T10:55:08,401875057,2027-01-02T11:30:00,Serie A,cagliari vs genoa,genoa,away,Justin Bijlow,True,90,jug_amarilla,,0.0326
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_goleador,,0.2697
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_2goles,,0.0402
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_tiros,1.5,0.6816
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_tiros,2.5,0.4505
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_asistencia,,0.118
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Charalambos Kostoulas,True,87,jug_amarilla,,0.1593
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_goleador,,0.2185
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_2goles,,0.0258
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_tiros,1.5,0.4745
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_tiros,2.5,0.2477
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_asistencia,,0.0732
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jack Hinshelwood,True,80,jug_amarilla,,0.1123
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_goleador,,0.2109
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_2goles,,0.024
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_tiros,1.5,0.5573
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_tiros,2.5,0.3206
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_asistencia,,0.0921
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Diego Gómez,True,81,jug_amarilla,,0.1843
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_goleador,,0.1269
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_2goles,,0.0084
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_tiros,1.5,0.3901
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_tiros,2.5,0.1829
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_asistencia,,0.1873
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Gross,True,88,jug_amarilla,,0.1225
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_goleador,,0.1117
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_2goles,,0.0065
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_tiros,1.5,0.3146
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_tiros,2.5,0.1326
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_asistencia,,0.1791
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Maxim De Cuyper,True,82,jug_amarilla,,0.1525
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_goleador,,0.1055
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_2goles,,0.0058
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_tiros,1.5,0.2558
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_tiros,2.5,0.0982
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_asistencia,,0.0188
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Luka Vuskovic,True,89,jug_amarilla,,0.1538
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_goleador,,0.0805
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_2goles,,0.0033
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_tiros,1.5,0.1715
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_tiros,2.5,0.0561
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_asistencia,,0.0706
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Chema Andrés,True,82,jug_amarilla,,0.2702
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_goleador,,0.0625
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_2goles,,0.002
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_tiros,1.5,0.1283
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_tiros,2.5,0.0379
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_asistencia,,0.0386
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Georginio Rutter,False,13,jug_amarilla,,0.0313
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_goleador,,0.0583
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_2goles,,0.0017
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_tiros,1.5,0.0673
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_tiros,2.5,0.0164
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_asistencia,,0.0496
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yankuba Minteh,False,15,jug_amarilla,,0.055
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_goleador,,0.0553
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_2goles,,0.0016
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_tiros,1.5,0.15
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_tiros,2.5,0.0468
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_asistencia,,0.0281
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Pascal Struijk,True,86,jug_amarilla,,0.1632
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_goleador,,0.0464
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_2goles,,0.0011
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_tiros,1.5,0.111
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_tiros,2.5,0.0313
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_asistencia,,0.0263
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Yasin Ayari,False,16,jug_amarilla,,0.0358
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_goleador,,0.0422
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_2goles,,0.0009
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_tiros,1.5,0.1416
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_tiros,2.5,0.0433
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_asistencia,,0.0367
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ferdi Kadioglu,True,83,jug_amarilla,,0.1438
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_goleador,,0.0402
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_2goles,,0.0008
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_tiros,1.5,0.1041
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_tiros,2.5,0.0288
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_asistencia,,0.0446
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Olivier Boscagli,True,74,jug_amarilla,,0.186
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_goleador,,0.0305
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_2goles,,0.0005
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_tiros,1.5,0.0616
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_tiros,2.5,0.0147
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_asistencia,,0.0286
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Ibrahim Osman,False,11,jug_amarilla,,0.0322
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_goleador,,0.0282
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_2goles,,0.0004
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_tiros,1.5,0.0473
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_tiros,2.5,0.0106
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_asistencia,,0.0414
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Mats Wieffer,False,25,jug_amarilla,,0.1674
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_goleador,,0.0204
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_2goles,,0.0002
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_tiros,1.5,0.0286
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_tiros,2.5,0.0058
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_asistencia,,0.0193
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jaouen Hadjam,False,19,jug_amarilla,,0.0637
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_goleador,,0.0192
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_2goles,,0.0002
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_tiros,1.5,0.0352
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_tiros,2.5,0.0074
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_asistencia,,0.0152
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Costinha,False,22,jug_amarilla,,0.0882
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_goleador,,0.0101
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_2goles,,0.0001
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_tiros,1.5,0.0123
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_tiros,2.5,0.0022
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_asistencia,,0.0076
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Michael Svoboda,False,14,jug_amarilla,,0.0382
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_goleador,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_2goles,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_tiros,1.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_tiros,2.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_asistencia,,0.0051
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Jason Steele,False,40,jug_amarilla,,0.0186
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_goleador,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_2goles,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_tiros,1.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_tiros,2.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_asistencia,,0.0031
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,brighton,home,Bart Verbruggen,True,90,jug_amarilla,,0.0829
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_goleador,,0.2039
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_2goles,,0.0224
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_tiros,1.5,0.5118
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_tiros,2.5,0.2794
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_asistencia,,0.1079
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Marcus Rashford,True,82,jug_amarilla,,0.0948
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_goleador,,0.1965
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_2goles,,0.0207
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_tiros,1.5,0.5742
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_tiros,2.5,0.3368
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_asistencia,,0.1859
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bruno Fernandes,True,88,jug_amarilla,,0.1632
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_goleador,,0.1846
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_2goles,,0.0182
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_tiros,1.5,0.428
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_tiros,2.5,0.2109
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_asistencia,,0.1139
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Bryan Mbeumo,True,77,jug_amarilla,,0.1035
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_goleador,,0.102
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_2goles,,0.0054
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_tiros,1.5,0.2533
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_tiros,2.5,0.0969
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_asistencia,,0.0666
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Patrick Dorgu,True,77,jug_amarilla,,0.1997
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_goleador,,0.0604
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_2goles,,0.0019
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_tiros,1.5,0.0911
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_tiros,2.5,0.0242
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_asistencia,,0.025
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Joshua Zirkzee,False,13,jug_amarilla,,0.0604
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_goleador,,0.0579
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_2goles,,0.0017
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_tiros,1.5,0.2147
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_tiros,2.5,0.0766
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_asistencia,,0.0901
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Youri Tielemans,True,80,jug_amarilla,,0.1012
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_goleador,,0.0477
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_2goles,,0.0012
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_tiros,1.5,0.1929
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_tiros,2.5,0.066
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_asistencia,,0.0261
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Maguire,True,85,jug_amarilla,,0.1958
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_goleador,,0.0384
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_2goles,,0.0007
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_tiros,1.5,0.0911
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_tiros,2.5,0.0242
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_asistencia,,0.0174
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Shea Lacey,False,12,jug_amarilla,,0.093
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_goleador,,0.0377
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_2goles,,0.0007
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_tiros,1.5,0.0765
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_tiros,2.5,0.0193
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_asistencia,,0.0409
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Amad Diallo,False,16,jug_amarilla,,0.0531
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_goleador,,0.0338
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_2goles,,0.0006
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_tiros,1.5,0.1355
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_tiros,2.5,0.0408
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_asistencia,,0.0458
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Kobbie Mainoo,True,87,jug_amarilla,,0.1378
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_goleador,,0.033
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_2goles,,0.0006
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_tiros,1.5,0.1387
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_tiros,2.5,0.0421
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_asistencia,,0.0579
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Diogo Dalot,True,87,jug_amarilla,,0.16
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_goleador,,0.0303
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_2goles,,0.0005
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_tiros,1.5,0.0516
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_tiros,2.5,0.0118
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_asistencia,,0.0185
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Daniel Armer,False,11,jug_amarilla,,0.099
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_goleador,,0.0275
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_2goles,,0.0004
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_tiros,1.5,0.0829
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_tiros,2.5,0.0214
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_asistencia,,0.0206
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Lisandro Martínez,True,78,jug_amarilla,,0.1858
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_goleador,,0.0236
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_2goles,,0.0003
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_tiros,1.5,0.0354
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_tiros,2.5,0.0075
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_asistencia,,0.0146
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tyler Fletcher,False,8,jug_amarilla,,0.0813
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_goleador,,0.0234
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_2goles,,0.0003
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_tiros,1.5,0.0777
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_tiros,2.5,0.0197
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_asistencia,,0.0726
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Noussair Mazraoui,True,88,jug_amarilla,,0.1221
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_goleador,,0.0128
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_2goles,,0.0001
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_tiros,1.5,0.0308
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_tiros,2.5,0.0063
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_asistencia,,0.0173
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Harry Amass,False,19,jug_amarilla,,0.0559
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_goleador,,0.0001
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_2goles,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_tiros,1.5,0.0002
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_tiros,2.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_asistencia,,0.0006
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Tom Heaton,False,40,jug_amarilla,,0.0245
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_goleador,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_2goles,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_tiros,1.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_tiros,2.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_asistencia,,0.0002
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Senne Lammens,True,90,jug_amarilla,,0.0075
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_goleador,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_2goles,,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_tiros,1.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_tiros,2.5,0.0
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_asistencia,,0.0001
+2027-01-02T11:35:04,401878728,2027-01-02T12:30:00,Premier League,brighton vs man united,man united,away,Karl Darlow,False,40,jug_amarilla,,0.0298
