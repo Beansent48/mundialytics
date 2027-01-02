@@ -237,8 +237,19 @@ def tier_of(overall: float) -> str:
     return "bronce"
 
 
-@functools.lru_cache(maxsize=4)
+def file_stamp(*paths: Path) -> tuple:
+    """Changes when any of the files is rewritten: the key of a cache over them."""
+    return tuple(p.stat().st_mtime_ns if p.exists() else 0 for p in paths)
+
+
 def load_cards(path: str | None = None) -> pd.DataFrame:
+    """The catalogue, read again when a refresh rewrites it."""
+    p = Path(path) if path else DEFAULT_CARDS_PATH
+    return _load_cards(path, file_stamp(p, SPECIAL_CARDS_PATH))
+
+
+@functools.lru_cache(maxsize=4)
+def _load_cards(path: str | None, _stamp: tuple) -> pd.DataFrame:
     p = Path(path) if path else DEFAULT_CARDS_PATH
     if not p.exists():
         return pd.DataFrame()
@@ -264,13 +275,18 @@ def load_cards(path: str | None = None) -> pd.DataFrame:
     return df
 
 
-@functools.lru_cache(maxsize=4)
 def card_player_names(path: str | None = None) -> dict[str, str]:
     """card_id -> the man's name, for callers holding ids and not Cards.
 
     Building 3,000 Card objects to read one field off a handful of them is the
     kind of work that turns a 6ms deal into a slow one.
     """
+    p = Path(path) if path else DEFAULT_CARDS_PATH
+    return _card_player_names(path, file_stamp(p, SPECIAL_CARDS_PATH))
+
+
+@functools.lru_cache(maxsize=4)
+def _card_player_names(path: str | None, _stamp: tuple) -> dict[str, str]:
     df = load_cards(path)
     if df.empty:
         return {}

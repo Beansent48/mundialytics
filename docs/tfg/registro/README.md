@@ -77,5 +77,6 @@ registro existe para que la memoria no herede ese problema.
 | 2027-01-02 | [Lo que la web decía del modelo y no era cierto](2027-01-02-web-dice-la-verdad.md) | corregido |
 | 2027-01-02 | [Dos experimentos que cambiaban de referencia](2027-01-02-constantes-experimentos.md) | corregido, sin cambio en las cifras |
 | 2027-01-02 | [El nivel de goles que se medía a sí mismo](2027-01-02-nivel-que-se-media-a-si-mismo.md) | cumple el criterio (5/6); falta desplegarlo |
+| 2027-01-02 | [Las cartas prime se eligen a ojo, y cada carta conserva su identificador](2027-01-02-primes-a-ojo.md) | corregido; falta desplegarlo |
 
 Mantén la tabla al día: es el borrador del anexo A.

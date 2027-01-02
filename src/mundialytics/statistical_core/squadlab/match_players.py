@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from mundialytics.statistical_core.squadlab.cards import SPECIAL_CARDS_PATH
+from mundialytics.statistical_core.squadlab.cards import SPECIAL_CARDS_PATH, file_stamp
 from mundialytics.statistical_core.squadlab.match_engine import MatchPlayer
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -37,8 +37,14 @@ BENCH_SHAPE = {"Goalkeeper": 1, "Defender": 2, "Midfielder": 2, "Forward": 2}
 ELEVEN_SHAPE = {"Goalkeeper": 1, "Defender": 4, "Midfielder": 3, "Forward": 3}
 
 
-@lru_cache(maxsize=2)
 def _rates(path: str | None = None) -> dict[str, dict]:
+    """Read again when a refresh rewrites them, like the cards they belong to."""
+    p = Path(path) if path else CARD_RATES
+    return _load_rates(path, file_stamp(p, SPECIAL_CARDS_PATH))
+
+
+@lru_cache(maxsize=2)
+def _load_rates(path: str | None, _stamp: tuple) -> dict[str, dict]:
     p = Path(path) if path else CARD_RATES
     if not p.exists():
         return {}
