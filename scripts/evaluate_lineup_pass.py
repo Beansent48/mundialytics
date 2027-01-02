@@ -56,6 +56,19 @@ def by_absence(d: pd.DataFrame) -> list[tuple[str, int, float, float]]:
             if len(g := d.loc[(d["missing"] > lo) & (d["missing"] <= hi), "delta"])]
 
 
+def slope(d: pd.DataFrame, draws: int = 4000) -> tuple[float, float, float]:
+    """RPS change per unit of regulars missing, with a 95% bootstrap interval over matches."""
+    k = d.dropna(subset=["missing", "delta"])
+    x, y = k["missing"].to_numpy(float), k["delta"].to_numpy(float)
+    i = np.random.default_rng(0).integers(0, len(k), (draws, len(k)))
+    xb, yb = x[i], y[i]
+    dx = xb - xb.mean(1, keepdims=True)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        b = (dx * (yb - yb.mean(1, keepdims=True))).sum(1) / (dx ** 2).sum(1)
+    lo, hi = np.nanquantile(b, [0.025, 0.975])
+    return float(np.polyfit(x, y, 1)[0]), float(lo), float(hi)
+
+
 def main() -> int:
     path, what = (MORNING, "morning") if "--morning" in sys.argv else (LINEUP, "lineup")
     if not path.exists():
@@ -86,6 +99,8 @@ def main() -> int:
           f"(delta {d.delta.mean():+.4f} ± {margin(d.delta):.4f}, 95%); {what} pass better in {(d.delta < 0).mean():.0%}")
     for name, n, mean, half in by_absence(d):
         print(f"    regulars missing, {name:15s} n={n:<4d} delta {mean:+.4f} ± {half:.4f}")
+    if d.missing.nunique() > 1:
+        print("    slope on the share missing: {:+.3f} [{:+.3f}, {:+.3f}]".format(*slope(d)))
     if what == "lineup":     # the player markets are only re-priced on the confirmed squads
         grade_players()
         grade_team()

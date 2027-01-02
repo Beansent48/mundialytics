@@ -66,9 +66,10 @@ registro existe para que la memoria no herede ese problema.
 | 2026-12-28 | [Los eventos europeos no se evaluaban](2026-12-28-evaluacion-europa.md) | corregido |
 | 2026-12-28 | [Nivel propio para los tiros y córners europeos](2026-12-28-nivel-eventos-europa.md) | candidato en tiros a puerta; tiros y córners, rechazados |
 | 2027-01-01 | [Experimentos pendientes: eventos y recalibración](2027-01-01-experimentos-pendientes.md) | mezcla de amarillas europeas confirmada sin fuga; el resto, rechazado |
-| 2027-01-01 | [La nube perdió su copia de los datos](2027-01-01-cache-datos-nube.md) | corregido; falta verlo en GitHub |
+| 2027-01-01 | [La nube perdió su copia de los datos](2027-01-01-cache-datos-nube.md) | corregido |
 | 2027-01-01 | [El árbitro nunca llegaba a los pronósticos](2027-01-01-arbitro-premier.md) | el árbitro informa, pero el modelo lo usaba mal; sin conectar, faltas candidato |
 | 2027-01-01 | [El xG en los córners, revisado](2027-01-01-xg-corners.md) | sin efecto medible; sigue desplegado |
 | 2027-01-01 | [Las alineaciones, medidas en pronósticos reales](2027-01-01-alineaciones-en-vivo.md) | apoyan la mejora; crece con las ausencias |
+| 2027-01-02 | [Documentación al día y anexos C y D](2027-01-02-documentacion-al-dia.md) | material listo; el registro de predicciones se acerca al límite de GitHub |
 
 Mantén la tabla al día: es el borrador del anexo A.

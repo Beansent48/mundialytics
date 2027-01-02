@@ -145,8 +145,8 @@ Transfermarkt ───────────── squad market value ──�
 ```
 
 - **Goal model** — Dixon-Coles double Poisson: per-team attack/defence strengths
-  fitted jointly by maximum likelihood with exponential time-decay weights, plus
-  the Dixon-Coles low-score correction and an internal Elo prior. The low-score
+  fitted jointly by maximum likelihood, every past match weighted the same (time
+  decay is an option of the class, off in the deployed engine), plus the Dixon-Coles low-score correction and an internal Elo prior. The low-score
   correction (and a light sub-Poisson temper) are tuned walk-forward to the
   exact-score distribution rather than hand-set — a milder draw correction fits
   the real scorelines better on all 5 folds (scoreline log-loss 2.926 → 2.916,
@@ -174,8 +174,8 @@ Transfermarkt ───────────── squad market value ──�
   (`scripts/squad_value/README.md`).
 - **Lineup pass** — the first logged prediction is made before anyone knows
   who plays. About an hour before kick-off, once both squads are out on ESPN,
-  the match is priced again (a watcher the daily refresh starts; it is awake
-  only in the hour before each match). The input is the market value share of
+  the match is priced again (a shift in GitHub Actions that waits for each
+  kick-off, `scripts/lineup_shift.py`). The input is the market value share of
   each side's usual starters (the 11 with most starts in the last 10 league
   matches) who are **not even in the matchday squad**, applied as another
   total-preserving tilt. Backtest on top of the squad value: −0.00118 RPS,
@@ -183,7 +183,10 @@ Transfermarkt ───────────── squad market value ──�
   regulars not *starting* and was worth half as much (−0.00052): a regular on
   the bench is rotation, which the market already expects, and on its own it
   carries nothing (0 of 6). The match page switches to this price in the last
-  hour and names the missing regulars.
+  hour and names the missing regulars. Live, over 113 matches to 30 December
+  2026, RPS fell 0.0080 ± 0.0069 against the first logged prediction, and the
+  gain grows with the share of regulars missing. Part of it is fresher data, so
+  expect less than that from the lineups alone.
 - **Morning pass** — on matchday morning, a regular who was not in the squad
   for the previous league match and was not serving a ban there is most likely
   still injured. Pricing that in is worth −0.00026 (6 of 6), known days before
@@ -273,6 +276,14 @@ Recorded because negative results are the expensive part of the project:
   patch in **zero** of six folds. Fitted on the same data with the same single
   parameter, Dixon-Coles takes 2–5× the exact-score likelihood gain of any of
   them. `scripts/bivariate_goals/README.md`.
+- **The referee, for cards and fouls.** He does carry information, but ESPN names
+  him only after the match, so the adjustment in the code has never acted on a
+  live prediction. football-data lists him beforehand for the Premier League;
+  wired into the served model he makes cards worse (log loss +0.0028, 0 of 5
+  seasons). The fault is that knowing him switches to a model trained on that
+  league alone. Scaling the general model instead helps fouls (−0.0041, 8 of 10
+  seasons) but missed the condition set for 2026/27, so it is not deployed
+  (`scripts/referee/`).
 - **Per-team first-half share.** Measured correlation r = −0.118 — noise. The
   half-time markets use a global scaling instead.
 - **Shrinking per-competition parameters.** `AttackDefenseModel` fits μ and home
@@ -688,9 +699,9 @@ src/mundialytics/
 api/                    FastAPI service the web app reads from, and its Dockerfile
 web/                    Next.js front end — see web/README.md
 docker/                 Caddyfile (the reverse proxy) and the nightly pg_dump
-scripts/                ~280 CLI entry points — see scripts/README.md
-tests/                  795 tests (about 40 skip unless the local dataset
-                        is built)
+scripts/                ~320 files, most of them one-off runs — see scripts/README.md
+tests/                  912 tests; 135 of them skip in a clean checkout,
+                        which has no dataset
 docs/                   README figures, one current note, archived history
 ```
 

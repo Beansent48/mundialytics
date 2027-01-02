@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — Thesis docs brought up to date (2027-01-02)
+
+### Added
+- Annexes C (data schemas) and D (reproducibility), listed as ready but missing.
+- `evaluate_lineup_pass.py` prints the slope of the gain on the share of regulars
+  missing, with its bootstrap interval.
+
+### Fixed
+- README: the deployed engine weights every past match the same; it claimed
+  exponential time decay. The lineup pass runs in GitHub Actions, not on the PC.
+- Annex G, the defect catalogue (28 to 32) and the thesis outline now include the
+  December and January work.
+
+### Known
+- `predictions_log.csv` is 39.9 MB and grew 13 MB in December; GitHub rejects files
+  over 100 MB, which it would reach around the end of May 2027.
+
 ## Unreleased — The lineup pass, graded live (2027-01-01)
 
 ### Changed
