@@ -44,6 +44,11 @@
 
 - [Decompose the disagreement](docs/tfg/registro/2027-01-02-origen-discrepancia-1x2.md) on the same fixtures. Most of the gap is already present in the first reference. Its exact time is unknown.
 
+## Unreleased — Incremental information in the initial 1X2 forecast (2027-01-02)
+
+### Research
+- `scripts/calibration_1x2_live/incremental/` tests a fixed 20% model contribution on 324 matches. RPS changes by +0.000077 overall with opposite monthly signs. Missing regulars correlate with revisions but one group falls short of its minimum. No production changes.
+
 ## Unreleased — The lineup pass, graded live (2027-01-01)
 
 ### Changed
