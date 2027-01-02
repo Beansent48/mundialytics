@@ -121,10 +121,10 @@
     "eyebrow": "Probabilistic football modelling",
     "headline": "Every match,",
     "headlineAccent": "priced honestly.",
-    "sub": "A probability engine for the Big Five leagues and the European competitions. 1X2, goals, corners, cards and player markets — all read off one score distribution, so they can never contradict each other.",
+    "sub": "A probability engine for the Big Five leagues and the European competitions. Results, goals, corners, cards and players, always with the probability in view and the track record published.",
     "ctaPrimary": "Explore the matchday",
     "ctaSecondary": "How it works",
-    "heroNote": "Fitted on {matches} matches across {seasons} seasons. Odds are never an input — only the yardstick.",
+    "heroNote": "Fitted on {matches} matches across {seasons} seasons. A match’s own price never enters its forecast.",
     "stats": {
       "matches": "matches modelled",
       "seasons": "seasons of history",
@@ -146,8 +146,8 @@
     },
     "markets": {
       "eyebrow": "What it prices",
-      "title": "One distribution, thirty markets",
-      "lead": "Each market is read off the same simulated score distribution. That is why the over/under never disagrees with the correct score, and the team totals always add up.",
+      "title": "One engine, the whole match",
+      "lead": "The result and goal markets are read off the same score distribution, which is why the over/under never disagrees with the correct score. Corners, cards and players have models of their own.",
       "match": "Match result",
       "matchDesc": "1X2, double chance, draw no bet, exact score matrix",
       "goals": "Goals",
@@ -161,13 +161,13 @@
     "proof": {
       "eyebrow": "The proof",
       "title": "Predictions are written down before kick-off",
-      "lead": "Every prediction is timestamped and stored before the match is played, then settled against the real result. A track record that cannot be edited after the fact is the only kind worth showing.",
+      "lead": "Every prediction is timestamped and stored before the match is played, then settled against the real result. The log is public and every change stays in its history.",
       "point1Title": "Out-of-sample, always",
-      "point1": "Each season is predicted using only what was known before it started. No model ever sees the match it is grading.",
-      "point2Title": "Odds never enter the model",
-      "point2": "Bookmaker prices are used to measure the engine, never to train it. Otherwise the benchmark would be measuring itself.",
+      "point1": "In the comparison with Bet365, each match is predicted from earlier matches only. Its result never enters the fit of the teams.",
+      "point2Title": "A match’s price never enters the model",
+      "point2": "A match’s odds are only used to grade its forecast. One thing does come from the market: how many goals it expected on average in each league, taken from matches already played. The 1X2 does not change with it.",
       "point3Title": "Public data only",
-      "point3": "Results, shots and lineups from public sources. No paid feeds, no insider information, no scraping behind a login.",
+      "point3": "Results, shots, lineups and squad values from public sources. No paid feeds, no insider information, no scraping behind a login.",
       "cta": "Open the live track record"
     },
     "cta": {
@@ -245,7 +245,7 @@
     "empty": "No fixtures in this round.",
     "noUpcoming": "Nothing scheduled in the next few days.",
     "offlineTitle": "The model is warming up",
-    "offlineBody": "The engine fits itself from 45,938 matches when it first starts. Give it a minute and reload.",
+    "offlineBody": "The engine fits itself from more than 46,000 matches when it first starts. Give it a minute and reload.",
     "tab": {
       "day": "By day",
       "favorites": "Favourites",
@@ -276,7 +276,7 @@
     "no": "NO",
     "result": "Result",
     "scorersTitle": "Who scores",
-    "scorersNote": "Probability of scoring at least once, given the player features. Bars are scaled to the leader: the model never puts anyone above about 35%, so the ranking is the signal, not the absolute height.",
+    "scorersNote": "Probability of scoring at least once, if the player plays. Bars are scaled to this match’s leader: read the percentage, not the length.",
     "goalsTitle": "Goal markets",
     "scorelinesTitle": "Likeliest scorelines",
     "teamTitle": "Corners, cards and shots",
@@ -317,7 +317,7 @@
     "statsTitle": "Match statistics",
     "predicted": "we said",
     "rangeNote": "✓ means the real value landed inside the range we called most likely; the % is the probability we gave it.",
-    "metaUpcoming": "{home} vs {away}: {h}% home, {d}% draw, {a}% away. Probabilities from a model fitted on 45,938 matches.",
+    "metaUpcoming": "{home} vs {away}: {h}% home, {d}% draw, {a}% away. Probabilities from a model fitted on more than 46,000 matches.",
     "metaPlayed": "{home} {score} {away} — the result next to what our model predicted before kick-off.",
     "sourceLogged": "Logged on {date}, before kick-off: these are the numbers we published then.",
     "sourceLoggedPartial": "The log from {date}, before kick-off, kept only the chosen result and the over/under 2.5, so those are what gets graded. Everything else is recomputed.",
@@ -379,7 +379,7 @@
       "ece": "Average calibration error: {value}. Below 0.02 is considered excellent."
     },
     "offlineTitle": "The model is warming up",
-    "offlineBody": "The engine fits itself from 45,938 matches when it first starts. Give it a minute and reload."
+    "offlineBody": "The engine fits itself from more than 46,000 matches when it first starts. Give it a minute and reload."
   },
   "leagues": {
     "eyebrow": "League forecasts",
@@ -411,7 +411,7 @@
     "metaTitle": "{league} forecast",
     "metaDesc": "{league}: {team} is the title favourite at {p}%. Simulated from the current table.",
     "offlineTitle": "The model is warming up",
-    "offlineBody": "The engine fits itself from 45,938 matches when it first starts. Give it a minute and reload."
+    "offlineBody": "The engine fits itself from more than 46,000 matches when it first starts. Give it a minute and reload."
   },
   "competitions": {
     "eyebrow": "European nights",
@@ -440,11 +440,11 @@
     "phaseTitle": "League phase · round {round}",
     "over25": "O2.5 {p}%",
     "noElo": "no Elo",
-    "methodNote": "Strengths come from ClubElo, a single European scale, with an Elo-to-goals mapping calibrated on 20,000 of this project’s own matches. Cross-league fixtures are why: a model fitted league by league cannot say whether a good Dutch side beats a mid-table Italian one.",
+    "methodNote": "Strengths start from ClubElo, a single European scale, and are updated here with each result. The step from Elo to goals is calibrated on almost 17,000 league matches and 1,000 European ones. Cross-league fixtures are why: a model fitted league by league cannot say whether a good Dutch side beats a mid-table Italian one.",
     "metaTitle": "{competition} forecast",
     "metaDesc": "{competition}: {team} is the favourite at {p}%. Simulated from the current state of the competition.",
     "offlineTitle": "The European layer is unavailable",
-    "offlineBody": "It needs the current ClubElo ratings and the published calendar. Give it a moment and reload."
+    "offlineBody": "It needs the Elo ratings and the published calendar. Give it a moment and reload."
   },
   "awards": {
     "eyebrow": "Individual awards",
@@ -461,7 +461,7 @@
     "failed": "Could not compute this race.",
     "methodNote": "Bars scaled to the favourite. Each player’s goals in each remaining fixture come from the player model, conditioned on the goals his team is expected to score in that specific match — so a striker with eight games left is not compared with one who has two.",
     "offlineTitle": "The model is warming up",
-    "offlineBody": "The engine fits itself from 45,938 matches when it first starts. Give it a minute and reload."
+    "offlineBody": "The engine fits itself from more than 46,000 matches when it first starts. Give it a minute and reload."
   },
   "squadlab": {
     "eyebrow": "Build a team",
@@ -529,7 +529,7 @@
     "summaryFinish": "{stage} · {rank} in the league phase",
     "summaryScorer": "Top scorer: {player}, {goals} goals",
     "offlineTitle": "The model is warming up",
-    "offlineBody": "The engine fits itself from 45,938 matches when it first starts. Give it a minute and reload.",
+    "offlineBody": "The engine fits itself from more than 46,000 matches when it first starts. Give it a minute and reload.",
     "stepMode": "1 · Choose how you build",
     "stepCompetition": "2 · Choose the league you join",
     "start": "Start building",
@@ -1342,19 +1342,19 @@
     "offlineTitle": "Engine unavailable",
     "offlineBody": "The prediction server is not responding. Try again later.",
     "decomposition": {
-      "title": "Model decomposition",
-      "lead": "How each sub-model contributes to this team's lambda (expected goals) match by match. The four sources stack: their sum is the served lambda.",
+      "title": "Where the expected goals come from",
+      "lead": "The engine blends two estimates: one based on chances (70%) and one based on goals (30%). It then adjusts the result, for example with squad value. Here they are compared with what the engine forecast and with the goals scored, as {n}-match averages.",
       "empty": "No decomposition data available for this team.",
       "series": {
-        "gl": "GoalLambda",
-        "ad": "Attack-Defense",
-        "adx": "AD-xG",
-        "xr": "xG-rate"
+        "served": "Engine forecast",
+        "xr": "From chances (xG)",
+        "ad": "From goals",
+        "goals": "Goals scored"
       }
     },
     "errors": {
       "title": "Error analysis",
-      "lead": "Ranked Probability Score (RPS) from genuine walk-forward predictions: every forecast was issued before kick-off, without seeing the result.",
+      "lead": "The model’s Ranked Probability Score (RPS) over past seasons. The forecasts were rebuilt with the current model, using only data from before each match.",
       "bySeason": "RPS by season",
       "byLeague": "RPS by league",
       "byTier": "RPS by strength tier",

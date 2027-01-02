@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
 import { CalibrationEnhanced } from "@/components/analytics/calibration-enhanced";
-import { DecompositionChart } from "@/components/analytics/decomposition-chart";
+import { DecompositionChart, WINDOW } from "@/components/analytics/decomposition-chart";
 import { ErrorAnalysis } from "@/components/analytics/error-analysis";
 import { TeamProfile } from "@/components/analytics/team-profile";
 import { Reveal } from "@/components/ui/reveal";
@@ -107,7 +107,7 @@ export function AnalyticsShell({
           {t("decomposition.title")}
         </h2>
         <p className="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
-          {t("decomposition.lead")}
+          {t("decomposition.lead", { n: WINDOW })}
         </p>
         {decomposition ? (
           <DecompositionChart matches={decomposition.matches} />

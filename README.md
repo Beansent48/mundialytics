@@ -24,8 +24,10 @@ distribution, so they cannot disagree with each other.*
 ## The headline result
 
 Measured on **10,080 Big 5 matches, 2020/21–2025/26**, against Bet365's
-**closing** odds (100% closing coverage, proportionally de-vigged). Odds are
-never model inputs — they are only the yardstick.
+**closing** odds (100% closing coverage, proportionally de-vigged). The price of
+a match never enters its own forecast. One thing does come from the market: the
+goals level of each league-season, from matches already played, which leaves the
+1X2 unchanged.
 
 Where the engine sits, in ranked probability score (lower is better):
 

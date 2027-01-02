@@ -140,6 +140,8 @@ def ready(monkeypatch):
     monkeypatch.setattr(m, "club_engine",
                         lambda: loads.append("engine") or (1, 2, frame))
     monkeypatch.setattr(m, "props_models", lambda: loads.append("props") or (4, 5))
+    monkeypatch.setattr(m, "_RETRY_AT", 0.0)
+    monkeypatch.setattr(eng, "_SERVING", None)
     # A reload re-warms the payloads from a thread. Stubbed, so that no test
     # reaches the real endpoints from a thread that outlives its monkeypatches.
     monkeypatch.setattr(m, "_warm_payloads", lambda: None)
@@ -175,7 +177,52 @@ def test_a_refresh_reloads_rather_than_serving_the_old_fit(ready, monkeypatch):
     m._ready()
     monkeypatch.setattr(m, "data_version", lambda: 2.0)       # a refresh landed
     m._ready()
+    assert _wait_for(lambda: m._READY == 2.0), "the new data never reached the site"
     assert loads == ["engine", "props", "engine", "props"]
+
+
+def test_the_old_models_answer_while_the_new_ones_load(ready, monkeypatch):
+    """A reload used to answer 503 to everybody until it ended: six minutes on
+    2027-01-02, with the refresh still using the machine."""
+    m, _ = ready
+    old = m._models()
+    go = threading.Event()
+    new = ("new", [], old[2])
+    fits = []
+    monkeypatch.setattr(m, "club_engine", lambda: fits.append(1) or go.wait(5) and new)
+    monkeypatch.setattr(m, "data_version", lambda: 2.0)
+    assert m._models() is old
+    assert m._models() is old, "a second visitor waited, or got a 503"
+    assert m._props() == (4, 5)
+    go.set()
+    assert _wait_for(lambda: m._READY == 2.0)
+    assert m._models() is new
+    assert fits == [1], "more than one thread loaded the same data"
+
+
+def test_a_failed_reload_keeps_the_old_models_and_waits_to_retry(ready, monkeypatch):
+    m, _ = ready
+    old = m._models()
+    tries = []
+
+    def broken():
+        tries.append(1)
+        raise RuntimeError("half-written file")
+
+    monkeypatch.setattr(m, "club_engine", broken)
+    monkeypatch.setattr(m, "data_version", lambda: 2.0)
+    assert m._models() is old
+    assert _wait_for(lambda: m._RETRY_AT > 0 and not m._LOAD.locked())
+    assert m._models() is old
+    assert tries == [1], "every visitor started another fit of several minutes"
+
+
+def test_a_player_model_that_fails_does_not_replace_one_that_works(monkeypatch):
+    monkeypatch.setattr(eng, "_SERVING", None)
+    eng.serve(("club 1",), ("team 1", "players 1"))
+    eng.serve(("club 2",), ("team 2", None))
+    assert eng.served_club() == ("club 2",)
+    assert eng.served_props() == ("team 2", "players 1")
 
 
 def test_a_reload_warms_the_payloads_again_but_the_first_load_does_not(ready, monkeypatch):
@@ -280,41 +327,15 @@ def test_a_failed_warm_up_still_lets_the_server_start(monkeypatch):
     assert served == [True]
 
 
-# ── finding #4: _models reads data_version once ─────────────────────────────
-def test_models_reads_data_version_once(monkeypatch):
+# ── finding #4: a refresh landing mid-request ───────────────────────────────
+def test_a_refresh_landing_mid_request_does_not_refit_in_line(ready, monkeypatch):
     """A refresh landing between _ready and club_engine used to make _ready see
     the old mtime and club_engine the new one, causing a full in-line refit."""
-    import api.main as m
-
-    frame = pd.DataFrame({"date": pd.to_datetime(["2026-10-18", "2026-10-19"])})
-    monkeypatch.setattr(m, "_READY", None, raising=False)
-    monkeypatch.setattr(m, "_READY_INFO", {}, raising=False)
-    monkeypatch.setattr(m, "_LOAD", threading.Lock())
-
-    versions_seen = []
-
-    def fake_club_engine():
-        versions_seen.append("club_engine_via_wrapper")
-        return (object(), [], frame)
-
-    monkeypatch.setattr(m, "club_engine", fake_club_engine)
-    monkeypatch.setattr(m, "props_models", lambda: (None, None))
-
-    call_count = [0]
-    def moving_version():
-        call_count[0] += 1
-        return float(call_count[0])
-
-    monkeypatch.setattr(m, "data_version", moving_version)
-
-    from unittest.mock import MagicMock
-    fake_cached = MagicMock(return_value=(object(), [], frame))
-    monkeypatch.setattr(m, "_club_engine", fake_cached)
-
-    m._models()
-    assert fake_cached.call_count == 1
-    v = fake_cached.call_args[0][0]
-    assert isinstance(v, float), "_club_engine must receive a version"
+    m, loads = ready
+    m._ready()
+    monkeypatch.setattr(eng, "club_engine", lambda: pytest.fail("refitted in line"))
+    assert m._models()[:2] == (1, 2)
+    assert loads == ["engine", "props"]
 
 
 # ── finding #7: _CACHE_LOCKS pruning ────────────────────────────────────────

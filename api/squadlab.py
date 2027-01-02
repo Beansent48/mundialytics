@@ -1494,14 +1494,14 @@ def _league_field(competition_slug: str):
     knows every club since 2000 and does not say which league each is in. In
     the first week, before every club has played, last season's field stands in.
     """
-    from api.engine import club_engine
+    from api.engine import served_club
     from mundialytics.statistical_core.schemas import canonical_name
 
     comp = LEAGUE_COMP_SLUG.get(competition_slug)
     if comp is None:
         raise ValueError(f"Unknown competition: {competition_slug}")
 
-    engine, _, df = club_engine()
+    engine, _, df = served_club()
     known = engine.ad_model_.team_index_
     played = df[df["competition"] == comp]
     for season in sorted(played["season"].dropna().unique(), reverse=True):

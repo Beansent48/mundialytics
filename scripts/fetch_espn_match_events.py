@@ -283,6 +283,25 @@ def event_rows(s: dict, game: dict, canon) -> list[dict]:
     return rows
 
 
+def with_season(rows: pd.DataFrame) -> pd.DataFrame:
+    """Every row labelled with the season its date falls in (July to June).
+
+    The label used to be written only when the column did not exist, so each match
+    appended later had none: 22,001 of 32,789 rows by 2027-01-02. The squads took
+    them for an older season and dropped them, and a column that is empty for long
+    stretches makes pandas fail when it is read alone. Old files heal themselves:
+    the gaps are filled on the next run.
+    """
+    date = pd.to_datetime(rows["date"], errors="coerce")
+    start = date.dt.year - (date.dt.month < 7)
+    label = start.map(lambda y: None if pd.isna(y) else f"{int(y)}-{int(y) + 1}")
+    if "season" in rows.columns:
+        return rows.assign(season=rows["season"].where(rows["season"].notna(), label))
+    out = rows.copy()
+    out.insert(1, "season", label)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="lo", default=None, help="AAAAMMDD")
@@ -386,9 +405,7 @@ def main() -> None:
         print("Sin filas de jugador.")
         raise SystemExit(1)
     pdf = pdf.drop_duplicates(subset=["event_id", "team", "player"], keep="last")
-    if "season" not in pdf.columns:
-        pdf.insert(1, "season", season)
-    pdf.to_csv(OUT_P, index=False)
+    with_season(pdf).to_csv(OUT_P, index=False)
 
     edf = pd.DataFrame(events)
     if len(old_e) and "event_id" in old_e.columns:

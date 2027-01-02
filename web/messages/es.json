@@ -121,10 +121,10 @@
     "eyebrow": "Modelado probabilístico de fútbol",
     "headline": "Cada partido,",
     "headlineAccent": "con su precio honesto.",
-    "sub": "Un motor de probabilidades para las cinco grandes ligas y las competiciones europeas. 1X2, goles, córners, tarjetas y mercados de jugador: todos se leen de la misma distribución de resultados, así que nunca pueden contradecirse entre sí.",
+    "sub": "Un motor de probabilidades para las cinco grandes ligas y las competiciones europeas. Resultado, goles, córners, tarjetas y jugadores, siempre con la probabilidad a la vista y el acierto publicado.",
     "ctaPrimary": "Ver la jornada",
     "ctaSecondary": "Cómo funciona",
-    "heroNote": "Ajustado sobre {matches} partidos de {seasons} temporadas. Las cuotas nunca son una entrada: solo son el listón.",
+    "heroNote": "Ajustado sobre {matches} partidos de {seasons} temporadas. El precio de un partido nunca entra en su pronóstico.",
     "stats": {
       "matches": "partidos modelados",
       "seasons": "temporadas de historia",
@@ -146,8 +146,8 @@
     },
     "markets": {
       "eyebrow": "Qué valora",
-      "title": "Una distribución, treinta mercados",
-      "lead": "Cada mercado se lee de la misma distribución simulada de resultados. Por eso el over/under nunca contradice al resultado exacto, y los totales por equipo siempre cuadran.",
+      "title": "Un motor, todo el partido",
+      "lead": "Los mercados de resultado y goles se leen de la misma distribución de marcadores: por eso el over/under nunca contradice al resultado exacto. Los córners, las tarjetas y los jugadores tienen modelos propios.",
       "match": "Resultado",
       "matchDesc": "1X2, doble oportunidad, empate no válido, matriz de marcadores",
       "goals": "Goles",
@@ -161,13 +161,13 @@
     "proof": {
       "eyebrow": "La prueba",
       "title": "Las predicciones se escriben antes del pitido inicial",
-      "lead": "Cada predicción se guarda con fecha y hora antes de que el partido se juegue, y se liquida después contra el resultado real. Un track record que no se puede editar a posteriori es el único que merece enseñarse.",
+      "lead": "Cada predicción se guarda con fecha y hora antes de que el partido se juegue, y se liquida después contra el resultado real. El registro es público y cada cambio queda en su historial.",
       "point1Title": "Siempre fuera de muestra",
-      "point1": "Cada temporada se predice usando solo lo que se sabía antes de empezarla. Ningún modelo ve nunca el partido que le puntúa.",
-      "point2Title": "Las cuotas no entran al modelo",
-      "point2": "Los precios de las casas se usan para medir el motor, jamás para entrenarlo. Si no, el listón se estaría midiendo a sí mismo.",
+      "point1": "En la comparación con Bet365, cada partido se predice solo con partidos anteriores. Su resultado nunca entra en el ajuste de los equipos.",
+      "point2Title": "El precio del partido no entra al modelo",
+      "point2": "Las cuotas de un partido solo sirven para medir el pronóstico. Del mercado entra un único dato: cuántos goles esperaba de media en cada liga, sacado de partidos ya jugados. El 1X2 no cambia con él.",
       "point3Title": "Solo datos públicos",
-      "point3": "Resultados, tiros y alineaciones de fuentes públicas. Sin feeds de pago, sin información privilegiada, sin scraping detrás de un login.",
+      "point3": "Resultados, tiros, alineaciones y valor de las plantillas, de fuentes públicas. Sin feeds de pago, sin información privilegiada, sin scraping detrás de un login.",
       "cta": "Abrir el track record en vivo"
     },
     "cta": {
@@ -245,7 +245,7 @@
     "empty": "Sin partidos en esta jornada.",
     "noUpcoming": "No hay nada programado en los próximos días.",
     "offlineTitle": "El modelo se está calentando",
-    "offlineBody": "El motor se ajusta sobre 45.938 partidos al arrancar. Dale un minuto y recarga.",
+    "offlineBody": "El motor se ajusta sobre más de 46.000 partidos al arrancar. Dale un minuto y recarga.",
     "tab": {
       "day": "Por día",
       "favorites": "Favoritos",
@@ -276,7 +276,7 @@
     "no": "NO",
     "result": "Resultado",
     "scorersTitle": "Quién marca",
-    "scorersNote": "Probabilidad de marcar al menos un gol, si el jugador juega. Las barras están a escala del favorito: el modelo nunca pone a nadie por encima del 35%, así que la señal es el orden, no la altura absoluta.",
+    "scorersNote": "Probabilidad de marcar al menos un gol, si el jugador juega. Las barras están a escala del favorito de este partido: fíjate en el porcentaje, no en la longitud.",
     "goalsTitle": "Mercados de goles",
     "scorelinesTitle": "Marcadores más probables",
     "teamTitle": "Córners, tarjetas y tiros",
@@ -317,7 +317,7 @@
     "statsTitle": "Estadísticas del partido",
     "predicted": "dijimos",
     "rangeNote": "✓ indica que el valor real cayó dentro del rango más probable que dimos; el % es la probabilidad que le asignábamos.",
-    "metaUpcoming": "{home} vs {away}: {h}% local, {d}% empate, {a}% visitante. Probabilidades de un modelo ajustado sobre 45.938 partidos.",
+    "metaUpcoming": "{home} vs {away}: {h}% local, {d}% empate, {a}% visitante. Probabilidades de un modelo ajustado sobre más de 46.000 partidos.",
     "metaPlayed": "{home} {score} {away} — el resultado junto a lo que nuestro modelo predijo antes del partido.",
     "sourceLogged": "Registrada el {date}, antes del inicio: estos son los números que publicamos entonces.",
     "sourceLoggedPartial": "Del registro del {date}, antes del inicio, solo guardamos el resultado elegido y el over/under 2,5: eso es lo que se evalúa. Lo demás está recalculado.",
@@ -379,7 +379,7 @@
       "ece": "Error de calibración medio: {value}. Por debajo de 0.02 se considera excelente."
     },
     "offlineTitle": "El modelo se está calentando",
-    "offlineBody": "El motor se ajusta sobre 45.938 partidos al arrancar. Dale un minuto y recarga."
+    "offlineBody": "El motor se ajusta sobre más de 46.000 partidos al arrancar. Dale un minuto y recarga."
   },
   "leagues": {
     "eyebrow": "Pronóstico de liga",
@@ -411,7 +411,7 @@
     "metaTitle": "Pronóstico de {league}",
     "metaDesc": "{league}: {team} es el favorito al título con un {p}%. Simulado desde la clasificación actual.",
     "offlineTitle": "El modelo se está calentando",
-    "offlineBody": "El motor se ajusta sobre 45.938 partidos al arrancar. Dale un minuto y recarga."
+    "offlineBody": "El motor se ajusta sobre más de 46.000 partidos al arrancar. Dale un minuto y recarga."
   },
   "competitions": {
     "eyebrow": "Noches europeas",
@@ -440,11 +440,11 @@
     "phaseTitle": "Fase liga · jornada {round}",
     "over25": "O2.5 {p}%",
     "noElo": "sin Elo",
-    "methodNote": "Las fuerzas salen de ClubElo, una escala europea única, con un mapping Elo→goles calibrado sobre 20.000 partidos propios. El motivo son los cruces entre ligas: un modelo ajustado liga a liga no puede decir si un buen equipo neerlandés gana a un italiano de media tabla.",
+    "methodNote": "Las fuerzas parten de ClubElo, una escala europea única, y se actualizan aquí con cada resultado. El paso de Elo a goles está calibrado con casi 17.000 partidos de liga y 1.000 europeos. El motivo son los cruces entre ligas: un modelo ajustado liga a liga no puede decir si un buen equipo neerlandés gana a un italiano de media tabla.",
     "metaTitle": "Pronóstico de {competition}",
     "metaDesc": "{competition}: {team} es el favorito con un {p}%. Simulado desde el estado actual de la competición.",
     "offlineTitle": "La capa europea no está disponible",
-    "offlineBody": "Necesita el Elo de ClubElo del día y el calendario publicado. Dale un momento y recarga."
+    "offlineBody": "Necesita las valoraciones Elo y el calendario publicado. Dale un momento y recarga."
   },
   "awards": {
     "eyebrow": "Premios individuales",
@@ -461,7 +461,7 @@
     "failed": "No se ha podido calcular esta carrera.",
     "methodNote": "Barras a escala del favorito. Los goles de cada jugador en cada partido pendiente salen del modelo de props, condicionados a los goles que se espera que marque su equipo en ese partido concreto — así un delantero con ocho partidos por jugar no se compara con uno que tiene dos.",
     "offlineTitle": "El modelo se está calentando",
-    "offlineBody": "El motor se ajusta sobre 45.938 partidos al arrancar. Dale un minuto y recarga."
+    "offlineBody": "El motor se ajusta sobre más de 46.000 partidos al arrancar. Dale un minuto y recarga."
   },
   "squadlab": {
     "eyebrow": "Monta un equipo",
@@ -529,7 +529,7 @@
     "summaryFinish": "{stage} · {rank} en la fase liga",
     "summaryScorer": "Máximo goleador: {player}, {goals} goles",
     "offlineTitle": "El modelo se está calentando",
-    "offlineBody": "El motor se ajusta sobre 45.938 partidos al arrancar. Dale un minuto y recarga.",
+    "offlineBody": "El motor se ajusta sobre más de 46.000 partidos al arrancar. Dale un minuto y recarga.",
     "stepMode": "1 · Elige cómo construyes",
     "stepCompetition": "2 · Elige la liga en la que juegas",
     "start": "Empezar a montar",
@@ -1342,19 +1342,19 @@
     "offlineTitle": "Motor no disponible",
     "offlineBody": "El servidor de predicción no responde. Inténtalo de nuevo más tarde.",
     "decomposition": {
-      "title": "Descomposición del modelo",
-      "lead": "Cómo contribuye cada sub-modelo a la lambda (goles esperados) de este equipo partido a partido. Las cuatro fuentes se apilan: su suma es la lambda servida.",
+      "title": "De dónde salen los goles esperados",
+      "lead": "El motor mezcla dos estimaciones: la que mira las ocasiones (70 %) y la que mira los goles (30 %). Después la ajusta, por ejemplo con el valor de la plantilla. Aquí se comparan con lo que el motor pronosticó y con los goles reales, en medias de {n} partidos.",
       "empty": "No hay datos de descomposición para este equipo.",
       "series": {
-        "gl": "GoalLambda",
-        "ad": "Ataque-Defensa",
-        "adx": "AD-xG",
-        "xr": "xG-rate"
+        "served": "Pronóstico del motor",
+        "xr": "Por ocasiones (xG)",
+        "ad": "Por goles",
+        "goals": "Goles reales"
       }
     },
     "errors": {
       "title": "Análisis de errores",
-      "lead": "Ranked Probability Score (RPS) del modelo en predicciones walk-forward genuinas: cada pronóstico se emitió antes del pitido inicial, sin ver el resultado.",
+      "lead": "Ranked Probability Score (RPS) del modelo sobre temporadas pasadas. Los pronósticos se han reconstruido con el modelo actual, usando en cada partido solo datos anteriores a él.",
       "bySeason": "RPS por temporada",
       "byLeague": "RPS por liga",
       "byTier": "RPS por nivel de fuerza",

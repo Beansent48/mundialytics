@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased — Player rows keep their season; new data no longer takes the site down (2027-01-02)
+
+### Fixed
+- `fetch_espn_match_events.py` labelled the season only on the first write, so every
+  match appended later had none (22,001 of 32,789 rows). The squads dropped them as old
+  seasons, and on 2027-01-02 the API could not read the column and lost the player model.
+  Rows are labelled by date and old files heal on the next run.
+- A player model that fails to fit is no longer written to the disk cache, a stored
+  failure is no longer served, and a failed model does not replace a working one.
+- While new data is being fitted the API answers with the previous models. It used to
+  answer 503 to every page: six minutes on the morning of 2027-01-02.
+
+## Unreleased — The site says what the model really does (2027-01-02)
+
+### Fixed
+- Analysis page: the lambda chart stacked four full estimates as if they added up to
+  the served lambda, and drew 6.4 expected goals where the engine served 1.5. It now
+  compares the engine's forecast, its two real sources and the goals scored.
+- Copy that was not true, in both languages: odds "never an input" (the league goals
+  level comes from the market), corners, cards and players "read off one distribution",
+  scorers "never above about 35%" (the log reaches 63.6%), the Elo calibration sample,
+  the backtest described as forecasts issued before kick-off. Same fix in the README.
+
 ## Unreleased — Checked bibliography for the thesis (2027-01-02)
 
 ### Added
