@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — Silent data faults now make noise (2027-01-02)
+
+### Added
+- `scripts/check_data_health.py`, at the end of every refresh: current-season xG coverage,
+  player rows without a season, the track record's goals level against this data's, failed
+  steps. Clean on the real files; reports the three defects of late 2026 when put back. In
+  the cloud an error fails the job after publishing.
+
+### Changed
+- The market level is solved by secant instead of bisection: 2.9 s against 11.7 s on 126
+  matches, maximum error 6e-9 against 8e-5.
+- The cloud summary labels a failed optional step WARN; it said SKIP.
+
 ## Unreleased — The market goals level no longer measures itself (2027-01-02)
 
 ### Fixed

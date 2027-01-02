@@ -44,7 +44,7 @@ KNOWN_FAILURES = {
 
 def check_xg(found: pd.DataFrame) -> list[tuple[str, str]]:
     """The current season's played matches must have expected goals."""
-    season = found.loc[pd.to_datetime(found["date"], errors="coerce").idxmax(), "season"]
+    season = found["season"].iloc[int(pd.to_datetime(found["date"], errors="coerce").argmax())]
     cur = found[found["season"] == season]
     if len(cur) < MIN_PLAYED:
         return []
