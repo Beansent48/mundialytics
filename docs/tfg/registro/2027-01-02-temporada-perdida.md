@@ -29,7 +29,16 @@ minutos y volvió sin el modelo de jugadores. Son tres defectos encadenados.
 |---|---|---|---|---|
 | Haaland | 5 | 18 | 5 | 16 |
 | Mbappé | 7 | 18 | 7 | 17 |
-| Todas las apariciones del fichero | 7.868 | 23.955 | | |
+| Todas las apariciones del fichero | 7.868 | 23.955 | 734 | 2.265 |
+| Europa, todas las apariciones | 4.526 | 10.128 | 481 | 1.020 |
+
+El último partido de liga que contaban las plantillas era del 20 de septiembre de 2026.
+
+## Por qué justo ese día
+
+Con las 18 columnas del fichero, pandas 3.0.3 lo lee en bloques de 32.768 filas. Falla al pedir solo la
+temporada si un bloque posterior no tiene ninguna. Comprobado recortando el fichero real: con 32.768 filas
+lee bien y con 32.769 falla. El refresco del 2 de enero lo dejó en 32.789.
 
 ## El arreglo
 
@@ -40,6 +49,9 @@ minutos y volvió sin el modelo de jugadores. Son tres defectos encadenados.
 
 Comprobado con el fichero real: se lee la columna y el modelo de jugadores se ajusta con las 32.789
 filas. El cambio de un modelo a otro está probado con tests, no todavía con la API en marcha.
+
+La lectura por bloques tiene su propia prueba. Las cuatro primeras no la cubrían: seguían pasando al quitar
+ese arreglo.
 
 ## Lo que enseña
 

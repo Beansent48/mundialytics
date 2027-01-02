@@ -12,6 +12,10 @@
 - While new data is being fitted the API answers with the previous models. It used to
   answer 503 to every page: six minutes on the morning of 2027-01-02.
 
+### Tests
+- The season column is read from a file longer than one pandas chunk (32,768 rows at
+  18 columns), the size at which the read failed. Removing that fix broke no test before.
+
 ## Unreleased — The site says what the model really does (2027-01-02)
 
 ### Fixed
