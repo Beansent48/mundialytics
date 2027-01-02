@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Live 1X2 calibration (2027-01-02)
+
+### Research
+- Compare first logged forecasts with normalized closing probabilities on 324 matches. The 90 disagreements show an uncertain 8.49 point excess. Rolling temperature scaling misses its RPS criterion. See [the study](docs/tfg/registro/2027-01-02-calibracion-1x2-en-vivo.md). No serving changes.
+
 ## Unreleased — The lineup pass, graded live (2027-01-01)
 
 ### Changed
