@@ -4043,7 +4043,7 @@
      "market": "fouls",
      "scope": "Premier League",
      "n": 40,
-     "expected": 22.967,
+     "expected": 22.966,
      "actual": 22.55,
      "z": -0.54,
      "alert": false
