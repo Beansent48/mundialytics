@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Checked bibliography for the thesis (2027-01-02)
+
+### Added
+- `docs/tfg/04-bibliografia.md` and `referencias.bib`: 33 references by chapter, their
+  existence and metadata checked in Crossref (30) or on the publisher's page (3).
+
 ## Unreleased — The prediction log is published by months too (2027-01-02)
 
 ### Added
